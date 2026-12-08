@@ -283,9 +283,23 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: at 4° and 4× a 0.28 nm share allows 16 nm of mask height
 - [PASS] First rung: a fifth of 17 nm is 3.4 nm of overlay
 - [PASS] First rung: nearly four times 0.9 nm
+- [PASS] First rung: at 5 Pa a hydrogen molecule travels about 2 mm between collisions
+- [PASS] First rung: 5 m of hydrogen at 5 Pa absorbs about 3% (assumed 5×10⁻²⁰ cm² per molecule)
+- [PASS] First rung: at 10⁻⁷ Pa of a 100-unit vapour a full layer (10¹⁹ per m²) lands in under two hours
+- [PASS] First rung: a 50 nm speck on a 4× mask prints at 12.5 nm
+- [PASS] First rung: 1.5 W at the wafer needs 38 W on a half-covered mask
+- [PASS] First rung: of which 25 W stay in the mask
+- [PASS] First rung: a 152 mm mask plate 6.35 mm thick takes about 250 J to warm one degree
+- [PASS] First rung: so 25 W warm it a tenth of a degree a second
+- [PASS] First rung: at 5 billionths per degree a 104 mm pattern moves 0.13 nm at the wafer per degree
+- [PASS] First rung: the pieces give 170 wafers an hour at 20 mJ/cm²
+- [PASS] First rung: and 141 at 30 mJ/cm²
+- [PASS] First rung: within 5% of the specified 135
+- [PASS] First rung: the fitted wafer swap is 2 s if settling takes 30 ms
+- [PASS] First rung: and 5 s if it takes 3.8 ms
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 252 checks · 252 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 266 checks · 266 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -611,7 +625,15 @@ Measurement on this rung is not limited by light. Reading an alignment mark to a
 
 The overlay target itself could be loosened on this rung. A common rule of thumb, assumed here, asks for overlay of a fifth of the line width: 3.4 nm for 17 nm lines, nearly four times the 0.9 nm used above, and every share in this section would relax by the same factor. This dossier keeps the tighter number, because the higher rungs will need it.
 
+The machine's inside is thin hydrogen, and three sums say why it has to be so carefully kept. At 5 pascals a hydrogen molecule travels about 2 millimetres between collisions, so the gas can be made to flow as a curtain that sweeps dirt away from the mirrors; over 5 metres of path it absorbs about 3 percent of the light (the absorption strength is assumed). The dirt matters because the mirrors are so easily spoiled: at a stray-vapour pressure of a ten-millionth of a pascal, a mirror would collect a full layer of oily molecules in under two hours if every one stuck. And the mask is the most exposed part. A speck 50 nanometres across on the mask prints at 12.5, comparable to the lines, on every chip. A protective membrane would catch it, at the cost of 19 percent of the light.
+
+The mask also heats. To put 1.5 watts on the wafer, about 38 watts must strike a mask half-covered with absorbing pattern, and 25 of them stay in it. The mask's glass plate would warm by a tenth of a degree every second if nothing cooled it. With glass that expands 5 billionths per degree (assumed), each degree moves the image 0.13 nm at the wafer, so a few degrees would use the whole share. The mask needs a cooled clamp and a correction that follows its temperature, as the engineers describe.
+
+Do the pieces add up to the right speed? Put the numbers of this section together for the 2019 machine: 35 millimetres of scan at 0.3 metres a second, 50 thousandths of a second to turn around, 16 to settle, 96 fields, and 3.6 seconds to swap wafers. That gives 170 wafers an hour at 20 mJ/cm², ASML's figure, and 141 at 30, within 5 percent of its 135. The wafer-swap time is the one number chosen to fit; it comes out between 2 and 5 seconds depending on how fast the table settles, which is a believable range.
+
 > **OPEN-UNVERIFIED** — **Honest label:** we conjecture that a machine built to the values in this section — the traced optics, the published 250-watt source, a table and a cooling plate as simulated and sized here — would print 17 nm lines at about 150 wafers an hour. Nothing here has been built or independently checked. Graded by evidence: the optical design is verified on paper; the source is demonstrated, but only by its maker; the table is near published practice; and making and testing the mirrors has no public route yet, which is the largest unknown. Claim `G3` in the ledger.
+
+> **OPEN-UNVERIFIED** — **A first risk register — the drafter's judgment, not the author's.** Ranked by how likely each is to stop a builder. One: making the six mirrors to tens of picometres, the largest cut from a shape 0.72 metres across; no public route, confidence low. Two: measuring them well enough to know; one published small-optic precedent, confidence low. Three: a 250-watt source that keeps all but parts per million of its tin off the collector; shown only by its maker, confidence low. Four: reliability over months; learned only by running, confidence low. Five: contamination and a defect-free mask; confidence medium to low. Six: the tables, in six axes with real flexing; near published practice, confidence medium. Seven: heat control; medium. Eight: sensors and their steady errors; medium. Nine: mirror coatings; demonstrated in open literature, confidence medium to high. The first experiment this ordering suggests is to polish and measure one mirror. Claim `H3`.
 
 ### What a blueprint still needs
 

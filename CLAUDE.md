@@ -185,6 +185,9 @@ verification script, and its claim ledger all live here.
   `blueprint/stage/servo.py`. Stages 3, 5, 6 first pass: `E3` (cooling plate),
   `G1` (source budget), `G2` (measurement budgets), all OPEN-CAVEATED; `G3`
   (OPEN-UNVERIFIED) is the first-rung design conjecture with evidence classes.
+  Stages 7, 8 first pass and a stage-10 draft: `H1` (vacuum, mask), `H2`
+  (throughput model reproduces 170/135 wph within 5%), `H3` (risk register,
+  the DRAFTER's ranking - mirrors first).
   A hostile-referee pass on sections 08-10 is OWED and needs the author's go-ahead
   to spawn. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the

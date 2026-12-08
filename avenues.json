@@ -1701,6 +1701,90 @@
     "hi": 3.8
    },
    {
+    "label": "First rung: at 5 Pa a hydrogen molecule travels about 2 mm between collisions",
+    "expr": "1.380649e-23 * 295 / (sqrt(2) * pi * (2.9e-10) ** 2 * 5) * 1000",
+    "lo": 2.1,
+    "hi": 2.3
+   },
+   {
+    "label": "First rung: 5 m of hydrogen at 5 Pa absorbs about 3% (assumed 5×10⁻²⁰ cm² per molecule)",
+    "expr": "100 * (1 - exp(-(5 / (1.380649e-23 * 295)) * 5e-24 * 5))",
+    "lo": 2.9,
+    "hi": 3.1
+   },
+   {
+    "label": "First rung: at 10⁻⁷ Pa of a 100-unit vapour a full layer (10¹⁹ per m²) lands in under two hours",
+    "expr": "1e19 / (1e-7 / sqrt(2 * pi * 100 * 1.66054e-27 * 1.380649e-23 * 295)) / 3600",
+    "lo": 1.7,
+    "hi": 1.9
+   },
+   {
+    "label": "First rung: a 50 nm speck on a 4× mask prints at 12.5 nm",
+    "expr": "50 / 4",
+    "lo": 12.4,
+    "hi": 12.6
+   },
+   {
+    "label": "First rung: 1.5 W at the wafer needs 38 W on a half-covered mask",
+    "expr": "(1.5 / 0.7 ** 6) / (0.67 * 0.5)",
+    "lo": 37.5,
+    "hi": 38.5
+   },
+   {
+    "label": "First rung: of which 25 W stay in the mask",
+    "expr": "(1.5 / 0.7 ** 6) / (0.67 * 0.5) - (1.5 / 0.7 ** 6)",
+    "lo": 25,
+    "hi": 25.6
+   },
+   {
+    "label": "First rung: a 152 mm mask plate 6.35 mm thick takes about 250 J to warm one degree",
+    "expr": "0.152 ** 2 * 0.00635 * 2210 * 767",
+    "lo": 245,
+    "hi": 252
+   },
+   {
+    "label": "First rung: so 25 W warm it a tenth of a degree a second",
+    "expr": "((1.5 / 0.7 ** 6) / (0.67 * 0.5) - (1.5 / 0.7 ** 6)) / (0.152 ** 2 * 0.00635 * 2210 * 767)",
+    "lo": 0.1,
+    "hi": 0.105
+   },
+   {
+    "label": "First rung: at 5 billionths per degree a 104 mm pattern moves 0.13 nm at the wafer per degree",
+    "expr": "5e-9 * 0.104 * 1e9 / 4",
+    "lo": 0.129,
+    "hi": 0.131
+   },
+   {
+    "label": "First rung: the pieces give 170 wafers an hour at 20 mJ/cm²",
+    "expr": "3600 / (96 * (35 / 300 + 0.050 + 0.016) + 3.6)",
+    "lo": 169,
+    "hi": 171
+   },
+   {
+    "label": "First rung: and 141 at 30 mJ/cm²",
+    "expr": "3600 / (96 * (35 / 200 + 2 * (0.2 / 15 + 15 / 3000) + 0.016) + 3.6)",
+    "lo": 140,
+    "hi": 143
+   },
+   {
+    "label": "First rung: within 5% of the specified 135",
+    "expr": "3600 / (96 * (35 / 200 + 2 * (0.2 / 15 + 15 / 3000) + 0.016) + 3.6) / 135",
+    "lo": 1.04,
+    "hi": 1.06
+   },
+   {
+    "label": "First rung: the fitted wafer swap is 2 s if settling takes 30 ms",
+    "expr": "3600 / 170 - 96 * (35 / 300 + 0.050 + 0.030)",
+    "lo": 2.2,
+    "hi": 2.4
+   },
+   {
+    "label": "First rung: and 5 s if it takes 3.8 ms",
+    "expr": "3600 / 170 - 96 * (35 / 300 + 0.050 + 0.0038)",
+    "lo": 4.7,
+    "hi": 4.9
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
