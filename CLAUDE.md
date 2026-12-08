@@ -189,7 +189,10 @@ verification script, and its claim ledger all live here.
   (throughput model reproduces 170/135 wph within 5%), `H3` (risk register,
   the DRAFTER's ranking - mirrors first). Mirror evidence moved X -> N: `J1`
   (Nikon EUV1, NA 0.25, 0.4 nm RMS, REPORTED, abstract only), `J2` (Berkeley
-  at-wavelength interferometry, 0.038 nm reference accuracy).
+  at-wavelength interferometry, 0.038 nm reference accuracy). Higher rungs: `L1`
+  (REPORTED) - no readable public unobscured NA 0.33 prescription found; leads are
+  the NA 0.30 Zeiss table and obscured free-form Zeiss designs at NA 0.5+. The
+  unattended chain of four runs ENDED 2026-12-08; further work waits for the author.
   A hostile-referee pass on sections 08-10 is OWED and needs the author's go-ahead
   to spawn. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the

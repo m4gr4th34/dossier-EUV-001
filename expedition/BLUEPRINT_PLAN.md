@@ -48,8 +48,8 @@ reverse-engineered from hardware.
 | Rung | Lines | NA | Optics | Status |
 |------|-------|----|--------|--------|
 | 1 | 17 nm (k1 0.32) | 0.25 | six mirrors, the 1999 Hudyma layout (US 6,033,079) | design traced and verified (D1); carry this rung through stages 2-10 FIRST |
-| 2 | 13 nm | 0.33 | six mirrors, a different layout (the 1999 one is obscured above about 0.27) | no public prescription traced; leads: US 7,375,798 Table 14 (NA 0.30, read from printed pages), later Zeiss patents, own redesign |
-| 3 | 8 nm | 0.55 | anamorphic 4x/8x, obscured, much larger mirrors, half field | described in the paper (section 04); no design in hand |
+| 2 | 13 nm | 0.33 | six mirrors, a different layout (the 1999 one is obscured above about 0.27) | no public prescription traced. Search of 2026-12-08 (L1): no readable unobscured 0.33 design found. BEST LEAD: US 7,375,798 Table 14 (NA 0.30, rotationally symmetric; prints 14.4 nm at k1 0.32, 13 nm at k1 0.29) - read it from the printed PDF pages and trace it with raytrace.py. Fallback: own redesign with spacings and field radius free under a clearance constraint |
+| 3 | 8 nm | 0.55 | anamorphic 4x/8x, obscured, much larger mirrors, half field | described in the paper (section 04); no design in hand. Leads (L1): US 8,208,200 (NA 0.5-0.7, 8x, obscured, free-form) and US 9,013,677 (NA 0.5, 4x, 2 x 26 mm, obscured, free-form); tracing them needs free-form (XY-polynomial) and decentred-surface support in the ray tracer |
 
 The "Working target" below now applies to rung 1 with NA 0.25 in place of 0.33;
 the speed target is unchanged.

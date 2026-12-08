@@ -391,6 +391,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <span class="tag">OPEN-UNVERIFIED</span><b>Honest label:</b> we conjecture that a machine built to the values in this section — the traced optics, the published 250-watt source, a table and a cooling plate as simulated and sized here — would print 17 nm lines at about 150 wafers an hour. Nothing here has been built or independently checked. Graded by evidence: the optical design is verified on paper; the source is demonstrated, but only by its maker; the table is near published practice; and making and testing the mirrors has been shown only near the needed quality, by other makers, which is still the largest unknown. Claim <span class="mono">G3</span> in the ledger.
 </div>
 
+<p>For the higher rungs the public record thins. A limited search of later patents found no readable six-mirror design at an aperture of 0.33 with an unblocked centre. The nearest is the Zeiss design at 0.30 mentioned above, whose table still has to be read from the printed pages. At 0.30, lines of 14.4 nm print at today's difficulty factor of 0.32, and 13 nm lines would need 0.29, which is harder but above the limit of 0.25. For the 8 nm rung, two Zeiss patents describe six-mirror designs at apertures of 0.5 and more, with freely shaped mirrors and a hole through one of them <button class="cite" data-c="mann2007">US 8,208,200</button> <button class="cite" data-c="mann2010">US 9,013,677</button>. This dossier's ray tracer handles only mirrors that are symmetric about an axis, and their tables were not reached, so none of these is checked.</p>
+
 <div class="openclaim">
 <span class="tag">OPEN-UNVERIFIED</span><b>A first risk register — the drafter's judgment, not the author's.</b> Ranked by how likely each is to stop a builder. One: making the six mirrors to tens of picometres, the largest cut from a shape 0.72 metres across; shown near the needed quality by a second maker, confidence low. Two: measuring them well enough to know; a published method accurate to 0.04 nm that needs a synchrotron, confidence low to medium. Three: a 250-watt source that keeps all but parts per million of its tin off the collector; shown only by its maker, confidence low. Four: reliability over months; learned only by running, confidence low. Five: contamination and a defect-free mask; confidence medium to low. Six: the tables, in six axes with real flexing; near published practice, confidence medium. Seven: heat control; medium. Eight: sensors and their steady errors; medium. Nine: mirror coatings; demonstrated in open literature, confidence medium to high. The first experiment this ordering suggests is to polish and measure one mirror. Claim <span class="mono">H3</span>.
 </div>
@@ -728,6 +730,16 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   "who": "Goldberg and colleagues (Lawrence Berkeley National Laboratory, 2004)",
   "what": "Reports at-wavelength testing and alignment of a two-mirror EUV micro-exposure optic of numerical aperture 0.3, by shearing and point-diffraction interferometry: a wavefront quality of 0.55 nm RMS, about one twenty-fourth of the wavelength. It shows the method working at an aperture above this rung’s 0.25. Read as excerpts; full author list and title not confirmed.",
   "src": "Proc. SPIE 5374 (2004), https://goldberg.lbl.gov/papers/Goldberg_SPIE5374_2004.pdf"
+ },
+ "mann2007": {
+  "who": "Mann (Carl Zeiss SMT patent; priority 2007, filed 2011)",
+  "what": "A Zeiss patent on six-mirror EUV projection systems at numerical apertures of 0.50 to 0.70 with an eight-fold reduction and a 1 × 13 mm field. All use freely shaped (not rotationally symmetric) mirrors and a mirror with a hole through it, which blocks a few percent of the pupil; stated design errors are a few hundredths of a wave. A lead for the 8 nm rung. Only the first part of the text was read; the prescription tables were not reached.",
+  "src": "US Patent 8,208,200 B2, ‘Imaging optical system’, filed 8 Aug 2011, https://patents.google.com/patent/US8208200"
+ },
+ "mann2010": {
+  "who": "Mann & Shafer (Carl Zeiss SMT patent; priority 2010, filed 2012)",
+  "what": "A Zeiss patent on EUV imaging optics including six-mirror designs at numerical aperture 0.5 with a four-fold reduction and a 2 × 26 mm field, using freely shaped mirrors, and rotationally symmetric variants at 0.3 and 0.45; every embodiment read has a blocked part of the pupil. It shows where public high-aperture designs stand. Only the first part of the text was read; the tables were not reached.",
+  "src": "US Patent 9,013,677 B2, ‘Imaging optics, microlithography projection exposure apparatus having same and related methods’, filed 4 Sep 2012, https://patents.google.com/patent/US9013677"
  },
  "peters2022": {
   "who": "Peters (Semiconductor Engineering, 2022)",
