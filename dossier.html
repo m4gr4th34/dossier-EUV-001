@@ -414,7 +414,7 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>20 verified · 2 flagged · 45 reported</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>20 verified · 3 flagged · 45 reported</b></span>
     <span class="chip"><span class="dot o"></span>red team&nbsp;<b>21 resolved · 17 open</b></span>
   </div>
 
@@ -626,7 +626,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The traced optical design is a stand-in, and one figure does not quite match</summary>
-    <div class="body">The traced design has a numerical aperture of 0.25; printing 13 nm lines needs 0.33, and no public prescription at that aperture has been traced yet. The prescription was transcribed by an automated reader, not checked by eye against the printed patent; one coefficient was printed without its decimal point. The trace's wavefront error (0.012 to 0.029 waves at three field points) is of the size the patent states (0.014 to 0.024 at five) but not identical; the difference may be the focus and reference convention or a transcription error in a high-order term. The patent's legal status was not checked. The research plan is in expedition/BLUEPRINT_PLAN.md.</div>
+    <div class="body">The traced design has a numerical aperture of 0.25; printing 13 nm lines needs 0.33, and no public prescription at that aperture has been traced yet. Opening the traced design's stop to 0.33 gives 0.92 nm of error with no check for mirrors blocking the beam. A Zeiss patent (US 7,375,798) tabulates a 0.30 design, but the machine-readable table is scrambled and one coefficient is plainly corrupt; it needs reading from the printed pages. The prescription was transcribed by an automated reader, not checked by eye against the printed patent; one coefficient was printed without its decimal point. The trace's wavefront error (0.012 to 0.029 waves at three field points) is of the size the patent states (0.014 to 0.024 at five) but not identical; the difference may be the focus and reference convention or a transcription error in a high-order term. The patent's legal status was not checked. The research plan is in expedition/BLUEPRINT_PLAN.md.</div>
   </details>
 </section>
 
@@ -867,6 +867,11 @@ const cites = [
   "hudyma2000",
   "Hudyma (University of California / Lawrence Livermore National Laboratory; patent filed 1999) — US Patent 6,033,079, ‘High numerical aperture ring field projection system for extreme ultraviolet lithography’, https://patents.google.com/patent/US6033079",
   "V"
+ ],
+ [
+  "hudyma2008",
+  "Hudyma, Mann &amp; Dinger (Carl Zeiss SMT patent, granted 2008; priority 1999) — US Patent 7,375,798 B2, ‘Projection system for EUV lithography’, filed 24 Jan 2007, https://patents.google.com/patent/US7375798",
+  "F"
  ],
  [
   "peters2022",

@@ -174,8 +174,10 @@ verification script, and its claim ledger all live here.
   speed (2026-12-08) and asked the drafter to proceed without hand-holding:
   the staged plan is `expedition/BLUEPRINT_PLAN.md` — READ IT and continue
   from its status table.** Stage 1 (optics) is started: `D1` (OPEN-CAVEATED)
-  is an independent ray trace of a public six-mirror prescription, code in
-  `blueprint/optics/`. EXPLORATORY-CONJECTURE: `X1`, walled in
+  is an independent ray trace of a public six-mirror prescription (NA 0.25), code in
+  `blueprint/optics/`; `D2` explores it (0.92 nm error if opened to NA 0.33;
+  ~2 ppb curvature stability per mirror). A public NA 0.30 table (US 7,375,798)
+  is OCR-corrupt and untraced. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
   author's — adopt, change or delete each before any release.
 - REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and

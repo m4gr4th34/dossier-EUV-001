@@ -206,6 +206,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Blueprint: so each mirror may shift 0.14 nm
 - [PASS] Blueprint: the traced 0.39 nm is 0.029 of the 13.4 nm design wavelength
 - [PASS] Blueprint: and the traced 0.16 nm is 0.012
+- [PASS] Blueprint: opened to NA 0.33 the traced design’s 0.92 nm is 0.069 of the wavelength
+- [PASS] Blueprint: six traced curvature sensitivities (up to 0.13 nm per part in a billion) combine to 0.15
+- [PASS] Blueprint: so each mirror must hold its shape to about 2 parts in a billion
 - [PASS] Blueprint: a 42.7 mm golf ball at 390,000 km is 0.11 billionths of a radian
 - [PASS] Blueprint: 30 mJ/cm² warms 775 µm of silicon by 0.24 K
 - [PASS] Blueprint: heat crosses that thickness in about 7 ms
@@ -253,7 +256,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Small-field: 130 stripe seams cross a 26 mm chip
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 220 checks · 220 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 223 checks · 223 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -541,6 +544,8 @@ This demand is special to EUV. The light strikes the mask at six degrees. If the
 
 A mirror that tilts moves the image. By how much depends on the design, so this dossier traced rays through a published one: a six-mirror design from a patent filed in 1999 by Hudyma at Lawrence Livermore National Laboratory, with a numerical aperture of 0.25 [US 6,033,079]. The dossier's own ray-tracing code, written for the purpose, reproduces what the patent states: a four-fold reduction, the stated aperture, and a design error between 0.16 and 0.39 nm. In that design, a tilt of one billionth of a radian moves the image by 0.25 to 0.97 nm, depending on the mirror. For all six to stay inside one 0.28 nm share together, each may tilt by 0.21 billionths of a radian and shift sideways by 0.14 nm. Zeiss says its mirror tilts are controlled to below a billionth of a radian, and offers a picture: a laser bounced off the mirror would hit a golf ball on the Moon [Zeiss ’22]. A golf ball at that distance is 0.11 billionths of a radian. The traced design is an older, lower-aperture relative of the production optics, not the production design; its largest mirror is cut from a shape 0.72 metres across.
 
+Lines 13 nanometres wide need an aperture of 0.33, not 0.25. Opened up to 0.33, the same design's error grows from 0.27 to 0.92 nm. That is too much, but near enough to suggest the old design is a usable starting point for a new one; whether its mirrors would then block each other's light was not checked. A later Zeiss patent tabulates a design at 0.30 [US 7,375,798], but its published text is garbled and this dossier could not trace it.
+
 ### The wafer's heat, field by field
 
 Section 08 took the wafer as a whole. Now take one field. A dose of 30 mJ/cm² warms the silicon under it, 775 micrometres thick, by 0.24 of a degree; the heat spreads through that thickness in about 7 thousandths of a second, about as long as the slit takes to pass. Left free, a field 26 millimetres wide would grow by 16 nanometres. Its share is 0.28. So cooling and correction together must cut the effect 56-fold. The engineers' own two figures, tenfold and sixfold, multiply to 60. The agreement may be luck: the equal split is arbitrary, a real wafer is clamped, and the lamp's infrared is left out.
@@ -555,7 +560,7 @@ For dose, section 08 found 250 to 330 pulses on each point. If the slit had shar
 
 ### The mirrors' temperature
 
-Low-expansion glass has one temperature at which it does not expand at all. Near it, the expansion grows by about 1.6 billionths per degree for each degree away (an assumed typical value). Hold a mirror within a tenth of a degree of that point, and a one-degree difference across a tenth of a metre of glass moves the surface by 16 picometres, inside the 50 allowed. The patent of section 08 has different mirrors warming by different amounts, and gives each its own zero-expansion temperature [US 10,031,423]. The derived demand: glass matched to each mirror's working temperature to about a tenth of a degree, and a heater to keep it there.
+Low-expansion glass has one temperature at which it does not expand at all. Near it, the expansion grows by about 1.6 billionths per degree for each degree away (an assumed typical value). Hold a mirror within a tenth of a degree of that point, and a one-degree difference across a tenth of a metre of glass moves the surface by 16 picometres, inside the 50 allowed. The patent of section 08 has different mirrors warming by different amounts, and gives each its own zero-expansion temperature [US 10,031,423]. The traced design adds a number for the mirror as a whole: if one mirror's curvature changes by a part in a billion, the image moves by up to 0.13 nm, so for all six to share 0.28 nm each must hold its shape to about 2 parts in a billion. The derived demand: glass matched to each mirror's working temperature to about a tenth of a degree, and a heater to keep it there.
 
 *(figure: What each part must hold, from a 0.9 nm target — Four of the requirements derived in this section, on one logarithmic axis. An overlay target of 0.9 nm [REPORTED: ASML 2023] shared equally among ten error sources gives 0.28 nm each; that share allows 11 nm of mask height error and requires field heating to be cut 56-fold and floor vibration 400-fold. The allocation and the inputs are this dossier’s own [OPEN-CAVEATED]; none of these is a published ASML requirement.)*
 
@@ -764,6 +769,8 @@ The explanation that would tie it together is open. From every angle this chapte
 - **US 6,033,079** — Hudyma (University of California / Lawrence Livermore National Laboratory; patent filed 1999). A patent giving the complete optical prescription of a six-mirror EUV projection system: numerical aperture 0.25, four-fold reduction, a ring-shaped field 26 mm long and 2 mm wide, 1.5 m from mask to wafer, with every radius, spacing and aspheric coefficient tabulated. It is used here as a public stand-in for production optics: this dossier traced rays through it with its own code and reproduced its stated properties. Transcribed by an automated reader; its legal status was not checked. *US Patent 6,033,079, ‘High numerical aperture ring field projection system for extreme ultraviolet lithography’, https://patents.google.com/patent/US6033079*
 
 - **Zeiss ’22** — Bihr (Carl Zeiss SMT, 2022). Zeiss workshop slides on its EUV optics. They state that mirror tilts are controlled with sub-nanoradian accuracy for sub-nanometre image placement, and illustrate it with a laser deflected by the mirror hitting a golf ball on the Moon, about 390,000 km away. A vendor's statement and analogy, not a measurement. *‘EUV optics at ZEISS’ (presentation P53), 2022 EUVL Workshop, 9 Jun 2022, https://euvlitho.com/2022/P53.pdf*
+
+- **US 7,375,798** — Hudyma, Mann & Dinger (Carl Zeiss SMT patent, granted 2008; priority 1999). A Zeiss patent on six-mirror EUV projection systems with embodiments from numerical aperture 0.20 up to 0.30, each with a tabulated prescription. It shows that designs above 0.25 are in the public record. The table for the 0.30 design is scrambled in the machine-readable text and has not been traced or checked here; it is cited as the place to look. *US Patent 7,375,798 B2, ‘Projection system for EUV lithography’, filed 24 Jan 2007, https://patents.google.com/patent/US7375798*
 
 - **Anderson ’19** — Anderson, Allezy, Chao, Cork et al. (Lawrence Berkeley National Laboratory, 2019). Status report on the 0.5 NA EUV micro-field exposure tool at Berkeley Lab’s synchrotron, the research tool used to test resists down to the 2 nm node: a resolution of 8 nm over a field of 200 × 30 micrometres. It shows that leading-edge feature sizes can be printed with a small-field optic outside a production scanner. Read as excerpts of the open manuscript. *Proc. SPIE 10957, 1095708 (2019), doi:10.1117/12.2516339; manuscript at https://met.lbl.gov/files/SPIE-2019-Manuscript-v01.pdf*
 

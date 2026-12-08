@@ -1239,6 +1239,24 @@
     "hi": 0.0122
    },
    {
+    "label": "Blueprint: opened to NA 0.33 the traced design’s 0.92 nm is 0.069 of the wavelength",
+    "expr": "0.924 / 13.4",
+    "lo": 0.0685,
+    "hi": 0.0695
+   },
+   {
+    "label": "Blueprint: six traced curvature sensitivities (up to 0.13 nm per part in a billion) combine to 0.15",
+    "expr": "sqrt(0.0075 ** 2 + 0.0279 ** 2 + 0.1342 ** 2 + 0.0104 ** 2 + 0.0546 ** 2)",
+    "lo": 0.147,
+    "hi": 0.149
+   },
+   {
+    "label": "Blueprint: so each mirror must hold its shape to about 2 parts in a billion",
+    "expr": "0.9 / sqrt(10) / sqrt(0.0075 ** 2 + 0.0279 ** 2 + 0.1342 ** 2 + 0.0104 ** 2 + 0.0546 ** 2)",
+    "lo": 1.9,
+    "hi": 1.95
+   },
+   {
     "label": "Blueprint: a 42.7 mm golf ball at 390,000 km is 0.11 billionths of a radian",
     "expr": "0.04267 / 390000e3 * 1e9",
     "lo": 0.105,
