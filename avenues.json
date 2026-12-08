@@ -125,6 +125,17 @@
    ]
   },
   {
+   "name": "A small-field scanner",
+   "thesis": "We conjecture that the simplest machine reaching ASML’s result, though not its speed, is a two-mirror small-field optic with scanning tables: about one wafer an hour, a 22 W laser in place of 21.5 kW, almost no heat correction, tables at 0.3 g. A Berkeley research tool shows two mirrors can print 8 nm with a 0.21 nm wavefront over a tiny field. Untested: the field size, the stripe seams, hour-long drift. Ledger claims C0–C4.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "anderson2019",
+    "naulleau2015"
+   ]
+  },
+  {
    "name": "Challengers to the tin-plasma scanner",
    "thesis": "A Chinese prototype that generates EUV light but has made no working chips; free-electron-laser sources funded in the US and Japan with first prototypes dated 2028–2030; an X-ray startup claiming overlay under 1.6 nm. All known through company claims or press summaries. None has had an overlay, dose-stability or availability figure for a complete machine confirmed by anyone but itself.",
    "status": "REPORTED",
@@ -1274,6 +1285,198 @@
     "expr": "1.6e-9 * 0.1 * 1 * 0.1 * 1e12",
     "lo": 15.9,
     "hi": 16.1
+   },
+   {
+    "label": "Small-field: 96 fields in stripes 0.2 mm wide are 412 m of stripe",
+    "expr": "(96 * 8.58e-4 / 0.2e-3)",
+    "lo": 411,
+    "hi": 413
+   },
+   {
+    "label": "Small-field: at 0.1 m/s that takes 69 minutes",
+    "expr": "(96 * 8.58e-4 / 0.2e-3) / 0.1 / 60",
+    "lo": 68,
+    "hi": 69
+   },
+   {
+    "label": "Small-field: a 300 mm wafer needs 1,500 turnarounds",
+    "expr": "300 / 0.2",
+    "lo": 1500,
+    "hi": 1500
+   },
+   {
+    "label": "Small-field: each 68 ms at 0.3 g",
+    "expr": "1000 * 2 * 0.1 / (0.3 * 9.80665)",
+    "lo": 67.5,
+    "hi": 68.5
+   },
+   {
+    "label": "Small-field: together, 0.85 wafers an hour",
+    "expr": "3600 / ((96 * 8.58e-4 / 0.2e-3) / 0.1 + (300 / 0.2 * 2 * 0.1 / (0.3 * 9.80665)))",
+    "lo": 0.84,
+    "hi": 0.86
+   },
+   {
+    "label": "Small-field: a 0.6 mm field at 0.3 m/s and 1 g gives about 7",
+    "expr": "3600 / (96 * 8.58e-4 / 0.6e-3 / 0.3 + 300 / 0.6 * 2 * 0.3 / 9.80665)",
+    "lo": 7.3,
+    "hi": 7.5
+   },
+   {
+    "label": "Small-field: 220 wafers an hour is 258 times the slow setting",
+    "expr": "220 / (3600 / ((96 * 8.58e-4 / 0.2e-3) / 0.1 + (300 / 0.2 * 2 * 0.1 / (0.3 * 9.80665))))",
+    "lo": 255,
+    "hi": 260
+   },
+   {
+    "label": "Small-field: and 30 times the fast one",
+    "expr": "220 / (3600 / (96 * 8.58e-4 / 0.6e-3 / 0.3 + 300 / 0.6 * 2 * 0.3 / 9.80665))",
+    "lo": 29,
+    "hi": 31
+   },
+   {
+    "label": "Small-field: 30 mJ/cm² on a 0.2 mm stripe at 0.1 m/s is 6 mW",
+    "expr": "(300 * 0.2e-3 * 0.1) * 1000",
+    "lo": 5.99,
+    "hi": 6.01
+   },
+   {
+    "label": "Small-field: 500 times less than 3.0 W",
+    "expr": "3.0 / (300 * 0.2e-3 * 0.1)",
+    "lo": 499,
+    "hi": 501
+   },
+   {
+    "label": "Small-field: five reflections at 70% pass 17%",
+    "expr": "100 * 0.7 ** 5",
+    "lo": 16.5,
+    "hi": 17
+   },
+   {
+    "label": "Small-field: or 7.3% with the 2.3-fold shortfall of section 08",
+    "expr": "100 * (0.7 ** 5 / 2.3)",
+    "lo": 7.2,
+    "hi": 7.4
+   },
+   {
+    "label": "Small-field: so 82 mW at the doorway is enough",
+    "expr": "(300 * 0.2e-3 * 0.1) / (0.7 ** 5 / 2.3) * 1000",
+    "lo": 81,
+    "hi": 83
+   },
+   {
+    "label": "Small-field: 6,000 times less than 500 W",
+    "expr": "500 / ((300 * 0.2e-3 * 0.1) / (0.7 ** 5 / 2.3))",
+    "lo": 6000,
+    "hi": 6200
+   },
+   {
+    "label": "Small-field: at 19% collection and 2% conversion that is a 22 W laser",
+    "expr": "(300 * 0.2e-3 * 0.1) / (0.7 ** 5 / 2.3) / 0.19 / 0.02",
+    "lo": 21,
+    "hi": 22
+   },
+   {
+    "label": "Small-field: a thousandth of 21.5 kW",
+    "expr": "21500 / ((300 * 0.2e-3 * 0.1) / (0.7 ** 5 / 2.3) / 0.19 / 0.02)",
+    "lo": 990,
+    "hi": 1000
+   },
+   {
+    "label": "Small-field: a 0.2 × 0.5 mm field at NA 0.33 accepts 5 sr from a plasma under 93 µm",
+    "expr": "2 * sqrt(0.2 * 0.5 * pi * 0.33 ** 2 / 5 / pi) * 1000",
+    "lo": 93,
+    "hi": 94
+   },
+   {
+    "label": "Small-field: a 0.5 mm slit passes in 5 ms at 0.1 m/s",
+    "expr": "1000 * 0.5e-3 / 0.1",
+    "lo": 4.99,
+    "hi": 5.01
+   },
+   {
+    "label": "Small-field: 250 pulses in 5 ms need 50,000 pulses a second",
+    "expr": "250 / 0.005",
+    "lo": 50000,
+    "hi": 50000
+   },
+   {
+    "label": "Small-field: the first projection mirror absorbs 8 mW",
+    "expr": "(300 * 0.2e-3 * 0.1) / (0.7 ** 5 / 2.3) * 0.7 ** 3 * 0.3 * 1000",
+    "lo": 8.4,
+    "hi": 8.5
+   },
+   {
+    "label": "Small-field: 3,000 times less than 25 W",
+    "expr": "500 * 0.7 ** 5 * 0.3 / ((300 * 0.2e-3 * 0.1) / (0.7 ** 5 / 2.3) * 0.7 ** 3 * 0.3)",
+    "lo": 2950,
+    "hi": 3000
+   },
+   {
+    "label": "Small-field: heat spreads 1.3 mm in silicon in 5 ms",
+    "expr": "sqrt(4 * 8.8e-5 * 0.005) * 1000",
+    "lo": 1.3,
+    "hi": 1.35
+   },
+   {
+    "label": "Small-field: local warming is 0.018 K",
+    "expr": "((300 * 0.2e-3 * 0.1) / 0.1 / (2 * sqrt(4 * 8.8e-5 * 0.005) * 775e-6 * 2329 * 705))",
+    "lo": 0.0175,
+    "hi": 0.018
+   },
+   {
+    "label": "Small-field: 13 times less than 0.24 K",
+    "expr": "300 / (2329 * 705 * 775e-6) / ((300 * 0.2e-3 * 0.1) / 0.1 / (2 * sqrt(4 * 8.8e-5 * 0.005) * 775e-6 * 2329 * 705))",
+    "lo": 13,
+    "hi": 13.5
+   },
+   {
+    "label": "Small-field: a distortion of about 0.12 nm, inside a 0.28 nm share",
+    "expr": "2.6e-6 * ((300 * 0.2e-3 * 0.1) / 0.1 / (2 * sqrt(4 * 8.8e-5 * 0.005) * 775e-6 * 2329 * 705)) * 2 * sqrt(4 * 8.8e-5 * 0.005) * 1e9",
+    "lo": 0.12,
+    "hi": 0.125
+   },
+   {
+    "label": "Small-field: tables at 0.3 g instead of 8 g, 27 times gentler",
+    "expr": "8 / 0.3",
+    "lo": 26.5,
+    "hi": 27
+   },
+   {
+    "label": "Small-field: 0.28 nm at the edge of a 0.2 mm field is 2.8 parts in a million",
+    "expr": "0.9 / sqrt(10) / 0.1e6 * 1e6",
+    "lo": 2.8,
+    "hi": 2.9
+   },
+   {
+    "label": "Small-field: at the edge of a 26 mm field it is 0.02",
+    "expr": "0.9 / sqrt(10) / 13e6 * 1e6",
+    "lo": 0.021,
+    "hi": 0.023
+   },
+   {
+    "label": "Small-field: 130 times looser",
+    "expr": "13 / 0.1",
+    "lo": 130,
+    "hi": 130
+   },
+   {
+    "label": "Small-field: two mirrors may each be 71 pm wrong for 0.2 nm",
+    "expr": "0.2 / (2 * sqrt(2)) * 1000",
+    "lo": 70.5,
+    "hi": 71
+   },
+   {
+    "label": "Small-field: six may each be 41 pm",
+    "expr": "0.2 / (2 * sqrt(6)) * 1000",
+    "lo": 40.5,
+    "hi": 41
+   },
+   {
+    "label": "Small-field: 130 stripe seams cross a 26 mm chip",
+    "expr": "26 / 0.2",
+    "lo": 130,
+    "hi": 130
    },
    {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",

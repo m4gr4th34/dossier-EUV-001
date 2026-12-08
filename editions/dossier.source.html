@@ -6,10 +6,10 @@ active: dossier.html
 -->
 <!--slot:body-->
 <div class="statusbar">
-    <span class="chip"><span class="dot t"></span>claims&nbsp;<b>11 surveyed</b></span>
+    <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>17 verified · 2 flagged · 45 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>20 resolved · 15 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>19 verified · 2 flagged · 45 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>20 resolved · 16 open</b></span>
   </div>
 
 <section>
@@ -145,7 +145,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The conjecture may be the vendor's own story retold, and an obvious objection is unresearched</summary>
-    <div class="body">“Holistic lithography” is ASML's name for much the same idea, and Zeiss describes its mirror-making as a closed loop. No prior-art search was run on the framing, so no novelty is claimed. The referee also raised, from general knowledge, that ASML's former rivals built machines around nested control and did not bring EUV to production; if so, loops are at most necessary. The paper states this objection but has not researched it. The comparison of challengers in section 10 and forecast F5 inherit the weakness.</div>
+    <div class="body">“Holistic lithography” is ASML's name for much the same idea, and Zeiss describes its mirror-making as a closed loop. No prior-art search was run on the framing, so no novelty is claimed. The referee also raised, from general knowledge, that ASML's former rivals built machines around nested control and did not bring EUV to production; if so, loops are at most necessary. The paper states this objection but has not researched it. The comparison of challengers in section 11 and forecast F5 inherit the weakness.</div>
   </details>
 
   <details class="finding">
@@ -179,8 +179,8 @@ active: dossier.html
   </details>
 
   <details class="finding">
-    <summary><span class="tag open">OPEN</span>Sections 08 and 09 have not been through adversarial review</summary>
-    <div class="body">The first-principles section was added after the hostile-referee pass. The requirements tree of section 09 followed it. Their arithmetic is machine-checked (ledger N1), but their assumptions and reasoning (K1–K5, B0–B9) and the two tensions (K7, K8) have been examined only by the AI that wrote them. A fresh referee pass should cover it before any release.</div>
+    <summary><span class="tag open">OPEN</span>Sections 08 to 10 have not been through adversarial review</summary>
+    <div class="body">The first-principles section was added after the hostile-referee pass. The requirements tree of section 09 and the small-field design of section 10 followed it. Their arithmetic is machine-checked (ledger N1), but their assumptions and reasoning (K1–K5, B0–B9, C0–C4) and the two tensions (K7, K8) have been examined only by the AI that wrote them. A fresh referee pass should cover it before any release.</div>
   </details>
 
   <details class="finding">
@@ -206,6 +206,11 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The requirements tree rests on free choices</summary>
     <div class="body">Section 09 derives what each subsystem must achieve by sharing the overlay target equally among ten error sources. The number of sources, the equal split, a one-metre optical lever arm, a 3% contrast allowance, a quarter of the depth of focus and a floor-vibration grade are the dossier's own choices; each derived requirement scales with them. Five vendor figures agree with the tree in scale (ledger B0), which is weak evidence given that many free choices. It is a reference design, explicitly not ASML's budget, and it covers only the first of the five levels a blueprint would need.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The small-field scanner is an untested design</summary>
+    <div class="body">Section 10 conjectures that a two-mirror, small-field optic with scanning stages would reach leading-edge feature sizes with far lower demands on light, heat and acceleration, at a hundredth of the throughput (ledger C0). The supporting precedent is a research tool that prints stationary patches under synchrotron light. Unshown: that a two-mirror design gives a corrected field 0.2 mm wide at NA 0.33 with a scanning mask; that 130 seams per chip can be joined to 0.28 nm with a smooth dose; that a plasma under 90 micrometres delivers the light; that hour-long drift can be held. No search was made for earlier proposals of the same idea, and the alternative routes (multiple patterning, electron-beam writing, nanoimprint) are named but not analysed. The dossier's title and scope no longer quite cover this section; it may belong in a chapter of its own.</div>
   </details>
 </section>
 
@@ -475,6 +480,16 @@ const cites = [
   "zeiss2022",
   "Bihr (Carl Zeiss SMT, 2022) — ‘EUV optics at ZEISS’ (presentation P53), 2022 EUVL Workshop, 9 Jun 2022, https://euvlitho.com/2022/P53.pdf",
   "RV"
+ ],
+ [
+  "anderson2019",
+  "Anderson, Allezy, Chao, Cork et al. (Lawrence Berkeley National Laboratory, 2019) — Proc. SPIE 10957, 1095708 (2019), doi:10.1117/12.2516339; manuscript at https://met.lbl.gov/files/SPIE-2019-Manuscript-v01.pdf",
+  "V"
+ ],
+ [
+  "naulleau2015",
+  "Naulleau, Allezy, Anderson, Cork et al. (Lawrence Berkeley National Laboratory, 2015) — ‘Development of a high numerical aperture EUV lithography tool: the Berkeley MET5 platform’, 2015 International Symposium on EUV Lithography, poster P-LI-05, https://euvlsymposium.lbl.gov/pdf/2015/Posters/P-LI-05_Naulleau.pdf",
+  "V"
  ],
  [
   "peters2022",

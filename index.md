@@ -20,6 +20,7 @@ An Open Dossier · **EUV-001**
 | The steering conjecture | This dossier’s central conjecture: ASML’s precision in overlay, dose and focus is steered rather than built — stable hardware wrapped in nested measure-and-correct loops, each removing an error at least ten times the specification. Two ratios are now sourced, both from ASML (wafer placement, about 90,000; wafer heating, cut about tenfold and then about sixfold by two loops). They are reduction factors from the maker, not a full error budget, and the ordinary alternative is not excluded. Ledger claim T1. | OPEN-UNVERIFIED | — | vandenbrink2016, muller2003, zeiss2018, asmlmech, heertjes2020 |
 | Two numbers that do not fit comfortably | First-principles arithmetic flags two open tensions. At the efficiencies ASML published in 2019, a 600 W source is expected to need about 52 kW of laser light on the droplets, against the 40 kW TRUMPF describes; and a High-NA machine appears to deliver about the same share of its lamp’s light as the six-mirror design, which sits badly with the eight mirrors often quoted. Each hinges on a fact not in hand. Ledger claims K7 and K8. | OPEN-UNVERIFIED | — | fomenkov2019, trumpf, ar2025 |
 | A first requirements tree | We conjecture that ASML’s real error budget is of the scale this dossier derives from the published specifications: ten equal shares of 0.28 nm, hence 1.1 nm at the mask table, 11 nm of mask height, a tenth of a billionth of a radian in mirror aim, and a 56-fold cut in field heating. Five vendor figures agree in scale; the tree has five free choices, so that is weak evidence. It is a reference design, level one of five, not ASML’s budget. Ledger claims B0–B9. | OPEN-UNVERIFIED | — | heertjes2020, vanschoot2017, zeiss2022, baer2018 |
+| A small-field scanner | We conjecture that the simplest machine reaching ASML’s result, though not its speed, is a two-mirror small-field optic with scanning tables: about one wafer an hour, a 22 W laser in place of 21.5 kW, almost no heat correction, tables at 0.3 g. A Berkeley research tool shows two mirrors can print 8 nm with a 0.21 nm wavefront over a tiny field. Untested: the field size, the stripe seams, hour-long drift. Ledger claims C0–C4. | OPEN-UNVERIFIED | — | anderson2019, naulleau2015 |
 | Challengers to the tin-plasma scanner | A Chinese prototype that generates EUV light but has made no working chips; free-electron-laser sources funded in the US and Japan with first prototypes dated 2028–2030; an X-ray startup claiming overlay under 1.6 nm. All known through company claims or press summaries. None has had an overlay, dose-stability or availability figure for a complete machine confirmed by anyone but itself. | REPORTED | — | techrepublic2025, trendforce2026, nist2026, kek2025, substrate2025 |
 | F1 (proposed) — High-NA becomes a production tool | By 2027-12-31, ASML states a fleet-average availability of at least 90% for its EXE systems. It stood at 84% in July 2026 against ASML’s own forecast of 90% for the end of 2026. Drafted by AI; not yet adopted by the author. | FORECAST | ~65% by 2027-12-31 | technews2026, vangerven2026b |
 | F2 (proposed) — a second chipmaker ships on High-NA | By 2028-12-31, a chipmaker other than Intel, or ASML naming that chipmaker, announces volume shipments of a product with at least one High-NA-exposed layer. Drafted by AI; not yet adopted by the author. | FORECAST | ~55% by 2028-12-31 | asml2026jul, tsmc2026 |
@@ -213,9 +214,41 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Blueprint: one pulse in 250 is 0.4% of the dose
 - [PASS] Blueprint: and one in 330 is 0.3%
 - [PASS] Blueprint: 0.1 K from the zero point at 1.6 billionths per degree squared, over 1 K and 0.1 m, is 16 pm
+- [PASS] Small-field: 96 fields in stripes 0.2 mm wide are 412 m of stripe
+- [PASS] Small-field: at 0.1 m/s that takes 69 minutes
+- [PASS] Small-field: a 300 mm wafer needs 1,500 turnarounds
+- [PASS] Small-field: each 68 ms at 0.3 g
+- [PASS] Small-field: together, 0.85 wafers an hour
+- [PASS] Small-field: a 0.6 mm field at 0.3 m/s and 1 g gives about 7
+- [PASS] Small-field: 220 wafers an hour is 258 times the slow setting
+- [PASS] Small-field: and 30 times the fast one
+- [PASS] Small-field: 30 mJ/cm² on a 0.2 mm stripe at 0.1 m/s is 6 mW
+- [PASS] Small-field: 500 times less than 3.0 W
+- [PASS] Small-field: five reflections at 70% pass 17%
+- [PASS] Small-field: or 7.3% with the 2.3-fold shortfall of section 08
+- [PASS] Small-field: so 82 mW at the doorway is enough
+- [PASS] Small-field: 6,000 times less than 500 W
+- [PASS] Small-field: at 19% collection and 2% conversion that is a 22 W laser
+- [PASS] Small-field: a thousandth of 21.5 kW
+- [PASS] Small-field: a 0.2 × 0.5 mm field at NA 0.33 accepts 5 sr from a plasma under 93 µm
+- [PASS] Small-field: a 0.5 mm slit passes in 5 ms at 0.1 m/s
+- [PASS] Small-field: 250 pulses in 5 ms need 50,000 pulses a second
+- [PASS] Small-field: the first projection mirror absorbs 8 mW
+- [PASS] Small-field: 3,000 times less than 25 W
+- [PASS] Small-field: heat spreads 1.3 mm in silicon in 5 ms
+- [PASS] Small-field: local warming is 0.018 K
+- [PASS] Small-field: 13 times less than 0.24 K
+- [PASS] Small-field: a distortion of about 0.12 nm, inside a 0.28 nm share
+- [PASS] Small-field: tables at 0.3 g instead of 8 g, 27 times gentler
+- [PASS] Small-field: 0.28 nm at the edge of a 0.2 mm field is 2.8 parts in a million
+- [PASS] Small-field: at the edge of a 26 mm field it is 0.02
+- [PASS] Small-field: 130 times looser
+- [PASS] Small-field: two mirrors may each be 71 pm wrong for 0.2 nm
+- [PASS] Small-field: six may each be 41 pm
+- [PASS] Small-field: 130 stripe seams cross a 26 mm chip
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 183 checks · 183 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 215 checks · 215 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -357,7 +390,7 @@ A fifth observation is the strongest, because it comes with numbers and from the
 
 The bookkeeping behind all this is old. Around 1999 the machine-to-machine overlay budget of an ASML stepper was about 60 nanometres, broken down into dozens of small allowances — so much for the frame, so much for the interferometer [Muller ’03]. Today's 0.9 nanometres is 67 times tighter. Whether more of today's entries are closed by a sensor than by a tolerance is exactly what this dossier could not find out.
 
-> **OPEN-UNVERIFIED** — **Honest label:** the conjecture is this dossier's reading, it overlaps heavily with how ASML and Zeiss describe themselves, and nobody — human or machine — has checked it against numbers. Stated so that it can fail: **for overlay, dose and focus, the error the machine would make with a given loop held fixed is at least ten times its specification, and the loop removes it.** Two such ratios are now known, both from ASML: 80 micrometres of wafer placement against 0.9 nm, about ninety thousand; and the heat of exposure in the wafer, cut about tenfold by active cooling and, by the engineers' account, about sixfold more by a model. Both are the maker's figures, and the second pair are reduction factors, not yet an error measured against a specification. Section 08 adds this dossier's own estimates for heat. The others — how far the table strays between measurements, how much the lamp flickers pulse to pulse — sit in papers this dossier could not open (section 11 lists them). A published error budget showing those ratios near one would refute it. The alternative it must beat is the ordinary one: that this is simply good precision engineering, in which stable hardware supplies repeatability and calibration supplies accuracy, as in any instrument, and that calling it “steering” adds nothing. A further objection this draft has not researched: other makers of lithography machines also built around nested control, and did not bring EUV to production, so loops would be at most necessary, not sufficient. This is claim `T1` in the public ledger and an open challenge: **the first person to confirm or refute it from the primary literature gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** the conjecture is this dossier's reading, it overlaps heavily with how ASML and Zeiss describe themselves, and nobody — human or machine — has checked it against numbers. Stated so that it can fail: **for overlay, dose and focus, the error the machine would make with a given loop held fixed is at least ten times its specification, and the loop removes it.** Two such ratios are now known, both from ASML: 80 micrometres of wafer placement against 0.9 nm, about ninety thousand; and the heat of exposure in the wafer, cut about tenfold by active cooling and, by the engineers' account, about sixfold more by a model. Both are the maker's figures, and the second pair are reduction factors, not yet an error measured against a specification. Section 08 adds this dossier's own estimates for heat. The others — how far the table strays between measurements, how much the lamp flickers pulse to pulse — sit in papers this dossier could not open (section 12 lists them). A published error budget showing those ratios near one would refute it. The alternative it must beat is the ordinary one: that this is simply good precision engineering, in which stable hardware supplies repeatability and calibration supplies accuracy, as in any instrument, and that calling it “steering” adds nothing. A further objection this draft has not researched: other makers of lithography machines also built around nested control, and did not bring EUV to production, so loops would be at most necessary, not sufficient. This is claim `T1` in the public ledger and an open challenge: **the first person to confirm or refute it from the primary literature gets named credit in the next version.**
 
 ### Five things the conjecture does not explain
 
@@ -531,7 +564,43 @@ Think of five levels. Level one, this section, says what each part must do. Leve
 
 *Levels one and two can be reasoned out. Three can be pieced together. Four and five have to be built.*
 
-## 10 WHAT COMES NEXT, AND WHO ELSE
+## 10 A MACHINE SOMEONE COULD BUILD: TRADING SPEED FOR SIMPLICITY
+
+The aim changes here. The goal is not ASML's machine. It is ASML's result: lines 13 nanometres wide, placed to a nanometre, across a whole wafer. So ask of each hard problem in this chapter: does it come from the result, or from producing the result 220 times an hour?
+
+### What speed costs
+
+Wafers per hour are set by how wide a strip the machine prints in one pass and how fast the wafer moves. ASML's strip is 26 millimetres wide. Most of what is hard follows from that width and that speed. A wide, sharp field needs six large mirrors. Six mirrors and a wide field need hundreds of watts of light. The light heats the wafer and the mirrors, and that heat must be modelled away. The speed needs tables that pull 8 g. The size of the printed lines depends on none of this. It depends on the wavelength and the numerical aperture (section 02).
+
+### A precedent with two mirrors
+
+Research laboratories have printed at the leading edge for years with far simpler optics. The tool at Lawrence Berkeley National Laboratory that resist makers use has two mirrors, a numerical aperture of 0.5 and a resolution limit of 8 nanometres [Anderson ’19]. Its measured optical error is 0.21 nm at the centre of the field [Naulleau ’15], the same as the figure often quoted, without a source, for production machines. The price is the field: 0.2 by 0.03 millimetres. It prints test patches, not wafers, and its light comes from a synchrotron.
+
+### The proposal: scan a small field
+
+We conjecture that the simplest machine that reaches the result is a cross between the two: a two-mirror optic with a small field, and tables that sweep the mask and the wafer past it in narrow stripes until the wafer is covered. Take a field 0.2 millimetres wide and 0.5 long, at the NXE's numerical aperture of 0.33. Covering a wafer then means 412 metres of stripe. At a gentle 0.1 metres a second that takes 69 minutes, and the machine makes 0.85 wafers an hour. With a field 0.6 millimetres wide and ASML's scan speed it would make about 7. That is between 30 and 260 times slower than an NXE:3800E. It is a machine for making leading-edge chips at all, not for making them cheaply.
+
+### What becomes easier
+
+The light first. The wafer needs 6 thousandths of a watt, 500 times less. With only five reflections on the way, about 82 thousandths of a watt at the doorway would do, against 500 watts. At the efficiencies of section 03 and an assumed 2 percent conversion, that is a laser of about 22 watts: a thousandth of ASML's, and an ordinary industrial product. Two conditions come with it. A small field can only accept light from a small plasma, under about 90 micrometres across. And each point still needs its few hundred pulses, so the laser must fire about 50,000 times a second.
+
+Heat nearly disappears. The first mirror absorbs 8 thousandths of a watt instead of 25 watts, so the heaters and matched glass of section 09 are not needed. In the wafer, the same energy arrives over an hour instead of seconds, and silicon carries it 1.3 millimetres sideways while the slit passes. The local warming is 0.018 of a degree, 13 times less, and the distortion about 0.12 nm: inside its share with no correction at all. The 56-fold cut of section 09 becomes none.
+
+The tables need 0.3 g, not 8. The optics' magnification may be wrong by 2.8 parts in a million where the wide field allows 0.02, because an error at the edge of a narrow field is small. Two mirrors may each be wrong by 71 picometres where six may be wrong by 41, and they are small enough to test with published methods. And the mask's height (section 09) no longer has to be right; it only has to be known, because a narrow stripe can be shifted to compensate.
+
+*(figure: What giving up speed buys — A small-field scanner (0.2 mm field, 0.1 m/s) against an NXE:3800E, as ratios computed in this section: table acceleration, tolerance on magnification, drive-laser power and EUV power at the doorway. The lower row is what is paid: throughput. The NXE figures are vendor specifications [REPORTED]; the small-field machine is this dossier’s untested design conjecture [OPEN-UNVERIFIED], and its numbers are estimates under stated assumptions [OPEN-CAVEATED].)*
+
+### What does not
+
+Four things stay hard, and one gets harder. The tables must still hold 0.28 nm, now for an hour instead of sixteen seconds, so slow drift replaces fast vibration as the enemy; the answer is to re-measure the wafer's marks at every chip. The stripes must join: 130 seams cross every chip, each needing the same 0.28 nm and a smooth blend of dose, something only electron-beam writers do routinely. The two mirrors must still be made to tens of picometres. Masks, resist and a clean vacuum are needed as before, and the photon wall of section 07 does not move. And nobody has shown that a two-mirror design gives a sharp field 0.2 millimetres wide at this numerical aperture with a scanning mask; that is an assumption, and the first thing to test.
+
+> **OPEN-UNVERIFIED** — **Honest label:** the small-field scanner is this dossier's design conjecture. No such machine exists, and nobody has checked the design. It rests on one published precedent, a research tool that prints small patches, and on arithmetic. Other routes to the same result exist and are not analysed here: printing each layer several times with older light, writing directly with electron beams, and pressing patterns with a mould. Claim `C0` in the ledger, an open challenge: **the first person to show why this cannot work, or that it has been tried, gets named credit in the next version.**
+
+> **OPEN-CAVEATED** — **Verified within a stated scope:** the ratios in this section are recomputed by the console from stated inputs: the field size, scan speed, number of reflections, conversion efficiency and heat spreading are this dossier's assumptions. Claims `C1` to `C4`. This section has not been through adversarial review.
+
+*Most of what makes the machine impossible to copy is the price of speed. Give up the speed and what is left is two small mirrors, a very good table and patience.*
+
+## 11 WHAT COMES NEXT, AND WHO ELSE
 
 The counting wall gives one way to read ASML's roadmap. A brighter lamp can be spent on speed or on dose; ASML presents it as speed. A more transparent pellicle (A pellicle is a membrane a few tens of nanometres thick stretched in front of the mask to keep dust off it. A speck on the mask would print on every chip; a speck on the pellicle is out of focus and harmless. The light passes through it twice, on the way in and on the way out, so a 90% transparent pellicle costs 19% of the light.), masks that give a sharper image and resists that absorb more all buy photons or contrast directly. A pellicle that passes 90 percent, crossed twice, keeps only 81 percent of the light [LaPedus ’21].
 
@@ -557,7 +626,7 @@ The five estimates below were drafted by the AI system that wrote this chapter. 
 
 > **FORECAST** — **F5 — proposed estimate, ~80%:** ASML stays alone in EUV to 2030. **Signpost:** on 2030-12-31, no organisation other than ASML has a scanner working at 13.5 nm in volume chip production, and none has one whose overlay of 2 nm or better has been reported by a party other than its maker. Machines at other wavelengths do not count; a maker's own claim does not count. Resolves by a documented search on that date. Drafted by AI; awaiting the author's sign-off.
 
-## 11 A SANDBOX, AND A READING LIST
+## 12 A SANDBOX, AND A READING LIST
 
 This section holds two things kept apart from the main argument: one deliberately speculative idea, and the list of what would settle the open claims.
 
@@ -567,7 +636,7 @@ What would move the open claims to established? Mostly, reading. Seven documents
 
 Three things would need more than reading. The conjecture of section 06 would be supported by a published error budget showing, loop by loop, an uncorrected error many times the specification; it would be refuted by one showing those ratios near one. The photon wall would be tested by a production process shown to run well below k1 of 0.3 in a single exposure. And the reported specifications would become established the day someone other than ASML publishes a measurement of a current machine.
 
-## 12 SYNTHESIS
+## 13 SYNTHESIS
 
 How does ASML reach its numbers? The plain parts of the answer are established. A tin plasma, because tin happens to shine at the right colour. A long-wavelength laser, because it makes a plasma thin enough to see out of. Mirrors of molybdenum and silicon, because nothing else reflects, and even they lose three photons in ten. Lopsided optics in the newest machine, because a mirror mask leaves no other way to widen the cone. And at the end, a few photons per square nanometre, because that is what one percent of a 99-percent-inefficient lamp amounts to.
 
@@ -575,7 +644,7 @@ The numbers on the specification sheet are reported, not established. They are A
 
 Where the sources ran out, arithmetic was asked instead. The unverified figures for the optics, the dose, the stages and the sensors all turn out to be the size physics allows; the light that reaches the wafer comes out lower than a count of mirrors predicts; and the lamp's power and the High-NA mirror count each leave a question.
 
-From the specifications alone, a first requirements tree can be drawn: what each table, mirror, frame and mask must hold for the numbers to come out. It is this dossier's design, not ASML's, and it is only the first of five levels a blueprint would need.
+From the specifications alone, a first requirements tree can be drawn: what each table, mirror, frame and mask must hold for the numbers to come out. It is this dossier's design, not ASML's, and it is only the first of five levels a blueprint would need. And if the aim is the result and not the machine, most of the difficulty turns out to be the price of speed: a small-field scanner a hundred times slower would need a thousandth of the laser and almost none of the heat corrections. That design is a conjecture nobody has tested.
 
 The explanation that would tie it together is open. From every angle this chapter could reach, the machine looks like stable hardware wrapped in loops that measure and correct. That picture, if it survives the reading list, would account for the precision. It would not account for the speed, which is bought with raw power, or for the reliability, which is chemistry, or for the things that must simply be made right. And it ends at a wall no loop can climb, where the remaining error is the random arrival of light. On this reading, the frontier of the most precise machine ever sold is no longer in the machine.
 
@@ -688,6 +757,10 @@ The explanation that would tie it together is open. From every angle this chapte
 - **US 10,031,423** — Baer, Loering, Natt, Wittich, Laufer, Kürz et al. (Carl Zeiss SMT / ASML patent, 2018). A patent on keeping EUV mirrors in shape as they warm. Its simulation, for 16 W of light after the mask, has individual mirrors warming by about half a degree to a few degrees over hours; its remedy is glass chosen so that its thermal expansion is zero at each mirror’s working temperature, with a heater to hold the mirror there. A patent shows design intent, not what ships; only the first part of the text was read. *US Patent 10,031,423 B2, ‘EUV exposure apparatus with reflective elements having reduced influence of temperature variation’, granted 24 Jul 2018, https://patents.google.com/patent/US10031423B2*
 
 - **Zeiss ’22** — Bihr (Carl Zeiss SMT, 2022). Zeiss workshop slides on its EUV optics. They state that mirror tilts are controlled with sub-nanoradian accuracy for sub-nanometre image placement, and illustrate it with a laser deflected by the mirror hitting a golf ball on the Moon, about 390,000 km away. A vendor's statement and analogy, not a measurement. *‘EUV optics at ZEISS’ (presentation P53), 2022 EUVL Workshop, 9 Jun 2022, https://euvlitho.com/2022/P53.pdf*
+
+- **Anderson ’19** — Anderson, Allezy, Chao, Cork et al. (Lawrence Berkeley National Laboratory, 2019). Status report on the 0.5 NA EUV micro-field exposure tool at Berkeley Lab’s synchrotron, the research tool used to test resists down to the 2 nm node: a resolution of 8 nm over a field of 200 × 30 micrometres. It shows that leading-edge feature sizes can be printed with a small-field optic outside a production scanner. Read as excerpts of the open manuscript. *Proc. SPIE 10957, 1095708 (2019), doi:10.1117/12.2516339; manuscript at https://met.lbl.gov/files/SPIE-2019-Manuscript-v01.pdf*
+
+- **Naulleau ’15** — Naulleau, Allezy, Anderson, Cork et al. (Lawrence Berkeley National Laboratory, 2015). Poster on the same tool’s design: numerical aperture 0.5, five-fold reduction, light striking the mask at 6 degrees, a resolution limit of 8 nm, and a measured system wavefront error of 0.21 nm at the centre of the field against a specification of 0.5 nm. The optic is a two-mirror design. A conference poster with no DOI; read as excerpts. *‘Development of a high numerical aperture EUV lithography tool: the Berkeley MET5 platform’, 2015 International Symposium on EUV Lithography, poster P-LI-05, https://euvlsymposium.lbl.gov/pdf/2015/Posters/P-LI-05_Naulleau.pdf*
 
 - **LaPedus ’21** — LaPedus (Semiconductor Engineering, 2021). Trade-press history of the EUV pellicle, the membrane that keeps dust off the mask: transmission rose from 78% to about 90% between 2016 and 2021. Light crosses it twice, so every percent is paid twice. *‘EUV Pellicles Finally Ready’, Semiconductor Engineering, 22 Mar 2021, https://semiengineering.com/euv-pellicles-finally-ready*
 
