@@ -149,6 +149,9 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Reality check: at 30 mJ/cm² the light is on about six tenths of the time
 - [PASS] Reality check: the 2019 machine delivers 0.37% averaged over time
 - [PASS] Reality check: so idle time is a factor of 1.6
+- [PASS] Reality check: eleven mirrors each 0.50 nm wide pass a band of 0.15 nm
+- [PASS] Reality check: or 0.17 nm if each is 0.55 nm wide
+- [PASS] Reality check: against the 0.27 nm (2%) band in which source power is quoted
 - [PASS] Reality check: 0.60% of 500 W is 3.0 W
 - [PASS] Reality check: which exposes a wafer at 30 mJ/cm² in about 8 s
 - [PASS] Reality check: at about 0.4 m/s
@@ -186,10 +189,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Blueprint: a 20 kg table under a 300 Hz loop is held like a 71 N/µm spring
 - [PASS] Blueprint: 0.02 N moves it one 0.28 nm share
 - [PASS] Blueprint: which is the weight of two grams
-- [PASS] Blueprint: 4 g on 20 kg takes 785 N
-- [PASS] Blueprint: feedback alone would lag 11 µm
-- [PASS] Blueprint: feedforward right to a part in a thousand leaves 11 nm
-- [PASS] Blueprint: after 2 ms a 300 Hz loop has brought 11 nm below 0.28 nm
+- [PASS] Blueprint: 0.02 N against the simulated 22 N/µm is 0.9 nm
+- [PASS] Blueprint: 170 wafers an hour gives each of 96 fields 221 ms
+- [PASS] Blueprint: 33 mm plus a 2 mm slit at 0.3 m/s takes 117 ms
+- [PASS] Blueprint: two ramps to 0.3 m/s at 15 m/s² with 3,000 m/s³ of jerk take 50 ms
+- [PASS] Blueprint: leaving 54 ms to settle
 - [PASS] Blueprint: 3.1 µm/s of floor vibration at 10 Hz is 49 nm
 - [PASS] Blueprint: a 0.5 Hz mount passes one four-hundredth at 10 Hz
 - [PASS] Blueprint: leaving 0.12 nm
@@ -256,7 +260,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Small-field: 130 stripe seams cross a 26 mm chip
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 223 checks · 223 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 227 checks · 227 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -486,7 +490,7 @@ At 0.3 metres a second under a slit 1.5 to 2 millimetres wide (the width is this
 
 The same two throughputs measure something section 03 could only estimate. Ten more mJ/cm² on 96 fields is 8.2 joules; if it takes 5.5 seconds to deliver, the wafer receives 1.5 watts while the light is on. That is 0.60 percent of that generation's 250 watts at the doorway. The pulse trains agree: five thousand pulses of 5 millijoules, at 0.60 percent, put 0.15 joules on a field, and 20 mJ/cm² needs 0.17. Counting mirrors gave 0.85 to 1.4 percent. So the count of section 03 is too generous by a factor of 1.4 to 2.3, and if the machine cannot scan as fast as its light allows at the lower dose, by more. Something between the doorway and the wafer loses light that a list of mirrors and membranes does not show.
 
-That splits the factor of about three in claim `O3` in two. At 30 mJ/cm² the light is in use for 16.5 of every 26.7 seconds, about six tenths of the time; the rest is stepping, measuring and swapping wafers. Six tenths of 0.60 percent is the 0.37 percent that machine delivers averaged over time. Idle time accounts for a factor of 1.6. Unlisted losses account for the remaining factor of 1.4 to 2.3, and what they are stays open. Carried forward, the estimate makes a prediction. If the optics of an NXE:3800E pass the same 0.60 percent of 500 watts, it has 3.0 watts at the wafer, exposes for about 8 of its 16.4 seconds, and is expected to scan at about 0.4 metres a second at 30 mJ/cm², twice the 2019 machine's speed at that dose.
+That splits the factor of about three in claim `O3` in two. At 30 mJ/cm² the light is in use for 16.5 of every 26.7 seconds, about six tenths of the time; the rest is stepping, measuring and swapping wafers. Six tenths of 0.60 percent is the 0.37 percent that machine delivers averaged over time. Idle time accounts for a factor of 1.6. Unlisted losses account for the remaining factor of 1.4 to 2.3. One candidate is colour. Each mirror reflects only a band about half a nanometre wide, while source power is quoted over a band of 0.27 nm. Eleven mirrors in a row pass a narrower band than one, about 0.15 to 0.17 nm, so counting each mirror at its best reflectivity over-counts the light by a factor of 1.6 to 1.7. We conjecture that this is most of the missing loss; the width of a single mirror's band is assumed here, not sourced. Carried forward, the estimate makes a prediction. If the optics of an NXE:3800E pass the same 0.60 percent of 500 watts, it has 3.0 watts at the wafer, exposes for about 8 of its 16.4 seconds, and is expected to scan at about 0.4 metres a second at 30 mJ/cm², twice the 2019 machine's speed at that dose.
 
 ### The stages: the accelerations fit together
 
@@ -528,7 +532,9 @@ Take the overlay target of 0.9 nm. Many separate things can move the printed ima
 
 The wafer table's share is 0.28 nm. The mask is four times larger than its image, so the mask table gets 1.1 nm. The one requirement published for a prototype stage, 1.1 nm against 0.37 achieved [van Schoot ’17], is of that size; which stage it was, this dossier could not read.
 
-What does 0.28 nm ask of a control loop? Take the engineers' own example: a 20-kilogram table under a 300-cycle-a-second loop [Heertjes ’20]. Such a loop holds the table like a spring of 71 newtons per micrometre. A stray force of 0.02 newtons, the weight of two grams, moves it the whole 0.28 nm. So no cable or cooling hose may tug on the fine table, and that is what the coarse table underneath is for: it carries the hoses and follows closely enough that nothing pulls. Accelerating at 4 g takes 785 newtons. Feedback alone would lag by 11 micrometres. If the force commanded in advance is right to one part in a thousand, the lag is 11 nanometres, and the loop removes that in about 2 thousandths of a second. The engineers report settling in 3.9 [Heertjes ’20]. The derived demand: know the table's response to a part in a thousand.
+What does 0.28 nm ask of a control loop? Take the engineers' own example: a 20-kilogram table under a 300-cycle-a-second loop [Heertjes ’20]. Such a loop holds the table like a spring of some tens of newtons per micrometre: 71 by the simple formula, 22 in the controller simulated below. A stray force of 0.02 newtons, the weight of two grams, then moves it by 0.28 to 0.9 nm until the loop's slow correction catches up. So no cable or cooling hose may tug on the fine table, and that is what the coarse table underneath is for: it carries the hoses and follows closely enough that nothing pulls.
+
+How well must the motors be told in advance what to do? This dossier simulated the loop through one scan: the table accelerates to 0.3 metres a second and must then hold its place while the slit passes. With feedback alone the table lags by 8 micrometres. With the force commanded in advance, right to a part in a thousand but arriving one sample late, it lags by 104 nanometres and takes 30 thousandths of a second to settle. Sent one sample early, 8 nanometres and 16. Right to a part in ten thousand as well, 0.8 nanometres and 3.8, close to the 3.9 the engineers report [Heertjes ’20]. Once settled, the simulated table holds 0.2 nm of steady error and 0.1 nm of blur, inside its shares. An earlier version of this section estimated by hand that a part in a thousand and two thousandths of a second would do; the simulation shows that was optimistic. The time is there, though: at 170 wafers an hour each field has 221 thousandths of a second, of which 117 expose and 50 stop and restart the table, leaving 54 to settle. The derived demand: know the table's response to between a part in a thousand and a part in ten thousand, and time the command to better than one sample.
 
 ### The floor and the frame
 

@@ -897,6 +897,24 @@
     "hi": 1.65
    },
    {
+    "label": "Reality check: eleven mirrors each 0.50 nm wide pass a band of 0.15 nm",
+    "expr": "0.50 / sqrt(11)",
+    "lo": 0.15,
+    "hi": 0.152
+   },
+   {
+    "label": "Reality check: or 0.17 nm if each is 0.55 nm wide",
+    "expr": "0.55 / sqrt(11)",
+    "lo": 0.165,
+    "hi": 0.167
+   },
+   {
+    "label": "Reality check: against the 0.27 nm (2%) band in which source power is quoted",
+    "expr": "0.02 * 13.5",
+    "lo": 0.27,
+    "hi": 0.27
+   },
+   {
     "label": "Reality check: 0.60% of 500 W is 3.0 W",
     "expr": "500 * 0.0060",
     "lo": 2.99,
@@ -1119,28 +1137,34 @@
     "hi": 0.02
    },
    {
-    "label": "Blueprint: 4 g on 20 kg takes 785 N",
-    "expr": "20 * 4 * 9.80665",
-    "lo": 780,
-    "hi": 790
+    "label": "Blueprint: 0.02 N against the simulated 22 N/µm is 0.9 nm",
+    "expr": "0.02 / 22e6 * 1e9",
+    "lo": 0.9,
+    "hi": 0.92
    },
    {
-    "label": "Blueprint: feedback alone would lag 11 µm",
-    "expr": "20 * 4 * 9.80665 / (20 * (2 * pi * 300) ** 2) * 1e6",
-    "lo": 11,
-    "hi": 11.1
+    "label": "Blueprint: 170 wafers an hour gives each of 96 fields 221 ms",
+    "expr": "3600 / 170 / 96 * 1000",
+    "lo": 220,
+    "hi": 221
    },
    {
-    "label": "Blueprint: feedforward right to a part in a thousand leaves 11 nm",
-    "expr": "20 * 4 * 9.80665 / (20 * (2 * pi * 300) ** 2) * 1e9 * 0.001",
-    "lo": 11,
-    "hi": 11.1
+    "label": "Blueprint: 33 mm plus a 2 mm slit at 0.3 m/s takes 117 ms",
+    "expr": "35 / 0.3",
+    "lo": 116,
+    "hi": 117
    },
    {
-    "label": "Blueprint: after 2 ms a 300 Hz loop has brought 11 nm below 0.28 nm",
-    "expr": "20 * 4 * 9.80665 / (20 * (2 * pi * 300) ** 2) * 1e9 * 0.001 * exp(-0.002 * 2 * pi * 300)",
-    "lo": 0.2,
-    "hi": 0.285
+    "label": "Blueprint: two ramps to 0.3 m/s at 15 m/s² with 3,000 m/s³ of jerk take 50 ms",
+    "expr": "2 * (0.3 / 15 + 15 / 3000) * 1000",
+    "lo": 49.9,
+    "hi": 50.1
+   },
+   {
+    "label": "Blueprint: leaving 54 ms to settle",
+    "expr": "3600 / 170 / 96 * 1000 - 35 / 0.3 - 2 * (0.3 / 15 + 15 / 3000) * 1000",
+    "lo": 53,
+    "hi": 55
    },
    {
     "label": "Blueprint: 3.1 µm/s of floor vibration at 10 Hz is 49 nm",

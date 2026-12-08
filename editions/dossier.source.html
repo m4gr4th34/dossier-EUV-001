@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>20 verified · 3 flagged · 45 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>22 resolved · 17 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>23 resolved · 18 open</b></span>
   </div>
 
 <section>
@@ -226,6 +226,16 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>A claim that the 1999 design was a usable starting point for 0.33 was premature</summary>
     <div class="body">An earlier version of section 09 said that, opened to an aperture of 0.33, the traced design's error was near enough to suggest a usable starting point, with the blocking of light left unchecked. The check was then run: the beams collide with a mirror by 11 mm at 0.30 and 27 mm at 0.33. The sentence was replaced by the result. The lesson is recorded in the plan: check geometry before wavefront.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>A hand estimate of stage settling was optimistic</summary>
+    <div class="body">Section 09 first estimated that feedforward accurate to one part in a thousand, with a 300 Hz loop, would settle a stage in about 2 ms. A time-domain simulation (blueprint/stage/servo.py) gives 16 to 30 ms for that accuracy, depending on whether the command is timed to cancel the actuation delay, and 3.8 ms only at one part in ten thousand. The paragraph was rewritten from the simulation and the hand-estimate checks were removed. The 17 nm machine's timing still closes at 170 wafers an hour.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The stage simulation and the colour explanation are first passes</summary>
+    <div class="body">The stage simulation is one axis of a rigid 20 kg mass: no flexible modes (the engineers mention dynamics near 1 kHz), no cable or motor-ripple forces, white sensor and force noise of assumed size, and a textbook controller. Its steady error of 0.2 nm uses about 70% of the 0.28 nm share, so the margin is thin. The colour explanation for the missing light (ledger E1) assumes a Gaussian reflectivity band 0.50 to 0.55 nm wide per mirror and a flat source spectrum; neither is sourced, and fly's-eye fill losses in the illuminator are not modelled.</div>
   </details>
 </section>
 

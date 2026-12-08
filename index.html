@@ -383,7 +383,7 @@
   <p class="lede">A survey's verification weight sits mostly in the <a href="dossier.html">citation audit</a>; the console here runs the <em>consistency</em> checks — cross-avenue totals, internal arithmetic, and the rule that every forecast carries a dated signpost. Same arithmetic as <span class="mono">verification/verify_numbers.py</span>, which CI reruns on every commit.</p>
   <div class="console">
     <div class="console-head">
-      <span class="label">consistency console · <span id="ncheck">223</span> checks</span>
+      <span class="label">consistency console · <span id="ncheck">227</span> checks</span>
       <button id="run">Run all checks</button>
     </div>
     <div id="log" aria-live="polite" data-baked="1">
@@ -504,113 +504,117 @@
       <div class="row"><span class="badge p">PASS</span><span class="what">115 · Reality check: at 30 mJ/cm² the light is on about six tenths of the time</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">116 · Reality check: the 2019 machine delivers 0.37% averaged over time</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">117 · Reality check: so idle time is a factor of 1.6</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">118 · Reality check: 0.60% of 500 W is 3.0 W</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">119 · Reality check: which exposes a wafer at 30 mJ/cm² in about 8 s</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">120 · Reality check: at about 0.4 m/s</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">121 · Reality check: twice the 2019 machine’s 0.19 m/s</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">122 · Reality check: a 32 g mask table at 8× allows the wafer 4 g along the scan</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">123 · Reality check: a 26 mm step at 8 g takes 36 ms</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">124 · Reality check: a wafer at 0.3 m/s means a mask at 2.4 m/s</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">125 · Reality check: which reverses at 32 g in 15 ms</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">126 · Reality check: a red laser (632.8 nm) going out and back twice repeats every 158 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">127 · Reality check: 60 pm is one part in 2,600 of that</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">128 · Reality check: one part in 10⁸ of air density over 0.3 m shifts the reading 3 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">129 · Reality check: a 300 mm silicon wafer weighs 128 g</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">130 · Reality check: and takes 90 J to warm by one degree</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">131 · Reality check: one wafer’s exposure deposits 25 J</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">132 · Reality check: enough to warm it 0.27 K if no heat left</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">133 · Reality check: and to grow a free wafer by about 210 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">134 · Reality check: some 240 times the 0.9 nm overlay target</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">135 · Reality check: of 500 W, 84 W reach the first projection mirror (five 70% reflections)</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">136 · Reality check: and it absorbs about 25 W</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">137 · Reality check: 0.1 m of glass at 30 parts per billion per degree moves 3 nm per degree</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">138 · Reality check: sixty times a 50 pm shape error</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">139 · Reality check: tenfold from cooling and sixfold from the model is a factor of sixty</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">140 · Tension: in 2019, 19% of the plasma’s in-band light reached the doorway</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">141 · Tension: at 2019 efficiencies 600 W needs about 52 kW on the droplets</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">142 · Tension: 25% collection at 6% conversion would bring that to 40 kW</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">143 · Tension: 1,000 W at 2019 efficiencies needs about 86 kW</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">144 · Tension: or 42 kW at 8% conversion and 30% collection</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">145 · Tension: 2,000 W at 9% and 35% still needs more than 60 kW</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">146 · Tension: EXE:5200B at 175 wafers/hour, 50 mJ/cm², 188 half-fields delivers 2.0 W</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">147 · Tension: 0.33% of an assumed 600 W source</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">148 · Tension: and 0.25% at 135 wafers/hour</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">149 · Tension: two more mirrors at 70% would pass only 49% of the light</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">150 · Blueprint: ten equal shares of 0.9 nm, added as squares, are 0.28 nm each</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">151 · Blueprint: a mask four times larger gives the mask table 1.1 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">152 · Blueprint: a 20 kg table under a 300 Hz loop is held like a 71 N/µm spring</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">153 · Blueprint: 0.02 N moves it one 0.28 nm share</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">154 · Blueprint: which is the weight of two grams</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">155 · Blueprint: 4 g on 20 kg takes 785 N</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">156 · Blueprint: feedback alone would lag 11 µm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">157 · Blueprint: feedforward right to a part in a thousand leaves 11 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">158 · Blueprint: after 2 ms a 300 Hz loop has brought 11 nm below 0.28 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">159 · Blueprint: 3.1 µm/s of floor vibration at 10 Hz is 49 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">160 · Blueprint: a 0.5 Hz mount passes one four-hundredth at 10 Hz</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">161 · Blueprint: leaving 0.12 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">162 · Blueprint: 0.28 nm over half a metre is six parts in ten billion</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">163 · Blueprint: at 20 billionths per degree that is 28 thousandths of a degree</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">164 · Blueprint: and for aluminium (23 millionths per degree), 25 millionths of a degree</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">165 · Blueprint: at 6° and 4× the image moves 2.6% of a mask height error</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">166 · Blueprint: so a 0.28 nm share allows 11 nm of mask height</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">167 · Blueprint: at 5.355° and 8× the High-NA figure is 1.2%</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">168 · Blueprint: allowing 19 nm for a 0.7 nm target</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">169 · Blueprint: six traced tilt sensitivities (0.25–0.97 nm per nrad) combine to 1.35</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">170 · Blueprint: so each mirror may tilt 0.21 billionths of a radian</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">171 · Blueprint: six traced sideways sensitivities combine to 2.03 nm per nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">172 · Blueprint: so each mirror may shift 0.14 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">173 · Blueprint: the traced 0.39 nm is 0.029 of the 13.4 nm design wavelength</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">174 · Blueprint: and the traced 0.16 nm is 0.012</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">175 · Blueprint: opened to NA 0.33 the traced design’s 0.92 nm is 0.069 of the wavelength</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">176 · Blueprint: six traced curvature sensitivities (up to 0.13 nm per part in a billion) combine to 0.15</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">177 · Blueprint: so each mirror must hold its shape to about 2 parts in a billion</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">178 · Blueprint: a 42.7 mm golf ball at 390,000 km is 0.11 billionths of a radian</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">179 · Blueprint: 30 mJ/cm² warms 775 µm of silicon by 0.24 K</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">180 · Blueprint: heat crosses that thickness in about 7 ms</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">181 · Blueprint: a free 26 mm field would grow 16 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">182 · Blueprint: 56 times its 0.28 nm share</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">183 · Blueprint: a blur of 3.9% of the pitch costs 3% of the contrast</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">184 · Blueprint: that is 1.0 nm at a 26 nm pitch</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">185 · Blueprint: and 0.62 nm at a 16 nm pitch</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">186 · Blueprint: a quarter of 124 nm among six is about 13 nm each</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">187 · Blueprint: and under 5 nm each for High-NA</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">188 · Blueprint: one pulse in 250 is 0.4% of the dose</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">189 · Blueprint: and one in 330 is 0.3%</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">190 · Blueprint: 0.1 K from the zero point at 1.6 billionths per degree squared, over 1 K and 0.1 m, is 16 pm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">191 · Small-field: 96 fields in stripes 0.2 mm wide are 412 m of stripe</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">192 · Small-field: at 0.1 m/s that takes 69 minutes</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">193 · Small-field: a 300 mm wafer needs 1,500 turnarounds</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">194 · Small-field: each 68 ms at 0.3 g</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">195 · Small-field: together, 0.85 wafers an hour</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">196 · Small-field: a 0.6 mm field at 0.3 m/s and 1 g gives about 7</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">197 · Small-field: 220 wafers an hour is 258 times the slow setting</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">198 · Small-field: and 30 times the fast one</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">199 · Small-field: 30 mJ/cm² on a 0.2 mm stripe at 0.1 m/s is 6 mW</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">200 · Small-field: 500 times less than 3.0 W</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">201 · Small-field: five reflections at 70% pass 17%</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">202 · Small-field: or 7.3% with the 2.3-fold shortfall of section 08</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">203 · Small-field: so 82 mW at the doorway is enough</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">204 · Small-field: 6,000 times less than 500 W</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">205 · Small-field: at 19% collection and 2% conversion that is a 22 W laser</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">206 · Small-field: a thousandth of 21.5 kW</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">207 · Small-field: a 0.2 × 0.5 mm field at NA 0.33 accepts 5 sr from a plasma under 93 µm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">208 · Small-field: a 0.5 mm slit passes in 5 ms at 0.1 m/s</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">209 · Small-field: 250 pulses in 5 ms need 50,000 pulses a second</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">210 · Small-field: the first projection mirror absorbs 8 mW</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">211 · Small-field: 3,000 times less than 25 W</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">212 · Small-field: heat spreads 1.3 mm in silicon in 5 ms</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">213 · Small-field: local warming is 0.018 K</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">214 · Small-field: 13 times less than 0.24 K</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">215 · Small-field: a distortion of about 0.12 nm, inside a 0.28 nm share</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">216 · Small-field: tables at 0.3 g instead of 8 g, 27 times gentler</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">217 · Small-field: 0.28 nm at the edge of a 0.2 mm field is 2.8 parts in a million</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">218 · Small-field: at the edge of a 26 mm field it is 0.02</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">219 · Small-field: 130 times looser</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">220 · Small-field: two mirrors may each be 71 pm wrong for 0.2 nm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">221 · Small-field: six may each be 41 pm</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">222 · Small-field: 130 stripe seams cross a 26 mm chip</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">223 · Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay</span></div>
-      <div class="tally">TOTAL: 223 checks · 223 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">118 · Reality check: eleven mirrors each 0.50 nm wide pass a band of 0.15 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">119 · Reality check: or 0.17 nm if each is 0.55 nm wide</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">120 · Reality check: against the 0.27 nm (2%) band in which source power is quoted</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">121 · Reality check: 0.60% of 500 W is 3.0 W</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">122 · Reality check: which exposes a wafer at 30 mJ/cm² in about 8 s</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">123 · Reality check: at about 0.4 m/s</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">124 · Reality check: twice the 2019 machine’s 0.19 m/s</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">125 · Reality check: a 32 g mask table at 8× allows the wafer 4 g along the scan</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">126 · Reality check: a 26 mm step at 8 g takes 36 ms</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">127 · Reality check: a wafer at 0.3 m/s means a mask at 2.4 m/s</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">128 · Reality check: which reverses at 32 g in 15 ms</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">129 · Reality check: a red laser (632.8 nm) going out and back twice repeats every 158 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">130 · Reality check: 60 pm is one part in 2,600 of that</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">131 · Reality check: one part in 10⁸ of air density over 0.3 m shifts the reading 3 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">132 · Reality check: a 300 mm silicon wafer weighs 128 g</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">133 · Reality check: and takes 90 J to warm by one degree</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">134 · Reality check: one wafer’s exposure deposits 25 J</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">135 · Reality check: enough to warm it 0.27 K if no heat left</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">136 · Reality check: and to grow a free wafer by about 210 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">137 · Reality check: some 240 times the 0.9 nm overlay target</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">138 · Reality check: of 500 W, 84 W reach the first projection mirror (five 70% reflections)</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">139 · Reality check: and it absorbs about 25 W</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">140 · Reality check: 0.1 m of glass at 30 parts per billion per degree moves 3 nm per degree</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">141 · Reality check: sixty times a 50 pm shape error</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">142 · Reality check: tenfold from cooling and sixfold from the model is a factor of sixty</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">143 · Tension: in 2019, 19% of the plasma’s in-band light reached the doorway</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">144 · Tension: at 2019 efficiencies 600 W needs about 52 kW on the droplets</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">145 · Tension: 25% collection at 6% conversion would bring that to 40 kW</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">146 · Tension: 1,000 W at 2019 efficiencies needs about 86 kW</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">147 · Tension: or 42 kW at 8% conversion and 30% collection</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">148 · Tension: 2,000 W at 9% and 35% still needs more than 60 kW</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">149 · Tension: EXE:5200B at 175 wafers/hour, 50 mJ/cm², 188 half-fields delivers 2.0 W</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">150 · Tension: 0.33% of an assumed 600 W source</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">151 · Tension: and 0.25% at 135 wafers/hour</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">152 · Tension: two more mirrors at 70% would pass only 49% of the light</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">153 · Blueprint: ten equal shares of 0.9 nm, added as squares, are 0.28 nm each</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">154 · Blueprint: a mask four times larger gives the mask table 1.1 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">155 · Blueprint: a 20 kg table under a 300 Hz loop is held like a 71 N/µm spring</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">156 · Blueprint: 0.02 N moves it one 0.28 nm share</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">157 · Blueprint: which is the weight of two grams</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">158 · Blueprint: 0.02 N against the simulated 22 N/µm is 0.9 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">159 · Blueprint: 170 wafers an hour gives each of 96 fields 221 ms</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">160 · Blueprint: 33 mm plus a 2 mm slit at 0.3 m/s takes 117 ms</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">161 · Blueprint: two ramps to 0.3 m/s at 15 m/s² with 3,000 m/s³ of jerk take 50 ms</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">162 · Blueprint: leaving 54 ms to settle</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">163 · Blueprint: 3.1 µm/s of floor vibration at 10 Hz is 49 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">164 · Blueprint: a 0.5 Hz mount passes one four-hundredth at 10 Hz</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">165 · Blueprint: leaving 0.12 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">166 · Blueprint: 0.28 nm over half a metre is six parts in ten billion</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">167 · Blueprint: at 20 billionths per degree that is 28 thousandths of a degree</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">168 · Blueprint: and for aluminium (23 millionths per degree), 25 millionths of a degree</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">169 · Blueprint: at 6° and 4× the image moves 2.6% of a mask height error</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">170 · Blueprint: so a 0.28 nm share allows 11 nm of mask height</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">171 · Blueprint: at 5.355° and 8× the High-NA figure is 1.2%</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">172 · Blueprint: allowing 19 nm for a 0.7 nm target</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">173 · Blueprint: six traced tilt sensitivities (0.25–0.97 nm per nrad) combine to 1.35</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">174 · Blueprint: so each mirror may tilt 0.21 billionths of a radian</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">175 · Blueprint: six traced sideways sensitivities combine to 2.03 nm per nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">176 · Blueprint: so each mirror may shift 0.14 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">177 · Blueprint: the traced 0.39 nm is 0.029 of the 13.4 nm design wavelength</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">178 · Blueprint: and the traced 0.16 nm is 0.012</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">179 · Blueprint: opened to NA 0.33 the traced design’s 0.92 nm is 0.069 of the wavelength</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">180 · Blueprint: six traced curvature sensitivities (up to 0.13 nm per part in a billion) combine to 0.15</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">181 · Blueprint: so each mirror must hold its shape to about 2 parts in a billion</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">182 · Blueprint: a 42.7 mm golf ball at 390,000 km is 0.11 billionths of a radian</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">183 · Blueprint: 30 mJ/cm² warms 775 µm of silicon by 0.24 K</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">184 · Blueprint: heat crosses that thickness in about 7 ms</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">185 · Blueprint: a free 26 mm field would grow 16 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">186 · Blueprint: 56 times its 0.28 nm share</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">187 · Blueprint: a blur of 3.9% of the pitch costs 3% of the contrast</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">188 · Blueprint: that is 1.0 nm at a 26 nm pitch</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">189 · Blueprint: and 0.62 nm at a 16 nm pitch</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">190 · Blueprint: a quarter of 124 nm among six is about 13 nm each</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">191 · Blueprint: and under 5 nm each for High-NA</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">192 · Blueprint: one pulse in 250 is 0.4% of the dose</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">193 · Blueprint: and one in 330 is 0.3%</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">194 · Blueprint: 0.1 K from the zero point at 1.6 billionths per degree squared, over 1 K and 0.1 m, is 16 pm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">195 · Small-field: 96 fields in stripes 0.2 mm wide are 412 m of stripe</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">196 · Small-field: at 0.1 m/s that takes 69 minutes</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">197 · Small-field: a 300 mm wafer needs 1,500 turnarounds</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">198 · Small-field: each 68 ms at 0.3 g</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">199 · Small-field: together, 0.85 wafers an hour</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">200 · Small-field: a 0.6 mm field at 0.3 m/s and 1 g gives about 7</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">201 · Small-field: 220 wafers an hour is 258 times the slow setting</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">202 · Small-field: and 30 times the fast one</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">203 · Small-field: 30 mJ/cm² on a 0.2 mm stripe at 0.1 m/s is 6 mW</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">204 · Small-field: 500 times less than 3.0 W</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">205 · Small-field: five reflections at 70% pass 17%</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">206 · Small-field: or 7.3% with the 2.3-fold shortfall of section 08</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">207 · Small-field: so 82 mW at the doorway is enough</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">208 · Small-field: 6,000 times less than 500 W</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">209 · Small-field: at 19% collection and 2% conversion that is a 22 W laser</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">210 · Small-field: a thousandth of 21.5 kW</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">211 · Small-field: a 0.2 × 0.5 mm field at NA 0.33 accepts 5 sr from a plasma under 93 µm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">212 · Small-field: a 0.5 mm slit passes in 5 ms at 0.1 m/s</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">213 · Small-field: 250 pulses in 5 ms need 50,000 pulses a second</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">214 · Small-field: the first projection mirror absorbs 8 mW</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">215 · Small-field: 3,000 times less than 25 W</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">216 · Small-field: heat spreads 1.3 mm in silicon in 5 ms</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">217 · Small-field: local warming is 0.018 K</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">218 · Small-field: 13 times less than 0.24 K</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">219 · Small-field: a distortion of about 0.12 nm, inside a 0.28 nm share</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">220 · Small-field: tables at 0.3 g instead of 8 g, 27 times gentler</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">221 · Small-field: 0.28 nm at the edge of a 0.2 mm field is 2.8 parts in a million</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">222 · Small-field: at the edge of a 26 mm field it is 0.02</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">223 · Small-field: 130 times looser</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">224 · Small-field: two mirrors may each be 71 pm wrong for 0.2 nm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">225 · Small-field: six may each be 41 pm</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">226 · Small-field: 130 stripe seams cross a 26 mm chip</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">227 · Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay</span></div>
+      <div class="tally">TOTAL: 227 checks · 227 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
     </div>
   </div>
 </section>
@@ -865,7 +869,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 <p>The same two throughputs measure something section 03 could only estimate. Ten more mJ/cm² on 96 fields is 8.2 joules; if it takes 5.5 seconds to deliver, the wafer receives 1.5 watts while the light is on. That is 0.60 percent of that generation's 250 watts at the doorway. The pulse trains agree: five thousand pulses of 5 millijoules, at 0.60 percent, put 0.15 joules on a field, and 20 mJ/cm² needs 0.17. Counting mirrors gave 0.85 to 1.4 percent. So the count of section 03 is too generous by a factor of 1.4 to 2.3, and if the machine cannot scan as fast as its light allows at the lower dose, by more. Something between the doorway and the wafer loses light that a list of mirrors and membranes does not show.</p>
 
-<p>That splits the factor of about three in claim <span class="mono">O3</span> in two. At 30 mJ/cm² the light is in use for 16.5 of every 26.7 seconds, about six tenths of the time; the rest is stepping, measuring and swapping wafers. Six tenths of 0.60 percent is the 0.37 percent that machine delivers averaged over time. Idle time accounts for a factor of 1.6. Unlisted losses account for the remaining factor of 1.4 to 2.3, and what they are stays open. Carried forward, the estimate makes a prediction. If the optics of an NXE:3800E pass the same 0.60 percent of 500 watts, it has 3.0 watts at the wafer, exposes for about 8 of its 16.4 seconds, and is expected to scan at about 0.4 metres a second at 30 mJ/cm², twice the 2019 machine's speed at that dose.</p>
+<p>That splits the factor of about three in claim <span class="mono">O3</span> in two. At 30 mJ/cm² the light is in use for 16.5 of every 26.7 seconds, about six tenths of the time; the rest is stepping, measuring and swapping wafers. Six tenths of 0.60 percent is the 0.37 percent that machine delivers averaged over time. Idle time accounts for a factor of 1.6. Unlisted losses account for the remaining factor of 1.4 to 2.3. One candidate is colour. Each mirror reflects only a band about half a nanometre wide, while source power is quoted over a band of 0.27 nm. Eleven mirrors in a row pass a narrower band than one, about 0.15 to 0.17 nm, so counting each mirror at its best reflectivity over-counts the light by a factor of 1.6 to 1.7. We conjecture that this is most of the missing loss; the width of a single mirror's band is assumed here, not sourced. Carried forward, the estimate makes a prediction. If the optics of an NXE:3800E pass the same 0.60 percent of 500 watts, it has 3.0 watts at the wafer, exposes for about 8 of its 16.4 seconds, and is expected to scan at about 0.4 metres a second at 30 mJ/cm², twice the 2019 machine's speed at that dose.</p>
 
 <h3>The stages: the accelerations fit together</h3>
 
@@ -914,7 +918,9 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 <p>The wafer table's share is 0.28 nm. The mask is four times larger than its image, so the mask table gets 1.1 nm. The one requirement published for a prototype stage, 1.1 nm against 0.37 achieved <button class="cite" data-c="vanschoot2017">van Schoot ’17</button>, is of that size; which stage it was, this dossier could not read.</p>
 
-<p>What does 0.28 nm ask of a control loop? Take the engineers' own example: a 20-kilogram table under a 300-cycle-a-second loop <button class="cite" data-c="heertjes2020">Heertjes ’20</button>. Such a loop holds the table like a spring of 71 newtons per micrometre. A stray force of 0.02 newtons, the weight of two grams, moves it the whole 0.28 nm. So no cable or cooling hose may tug on the fine table, and that is what the coarse table underneath is for: it carries the hoses and follows closely enough that nothing pulls. Accelerating at 4 g takes 785 newtons. Feedback alone would lag by 11 micrometres. If the force commanded in advance is right to one part in a thousand, the lag is 11 nanometres, and the loop removes that in about 2 thousandths of a second. The engineers report settling in 3.9 <button class="cite" data-c="heertjes2020">Heertjes ’20</button>. The derived demand: know the table's response to a part in a thousand.</p>
+<p>What does 0.28 nm ask of a control loop? Take the engineers' own example: a 20-kilogram table under a 300-cycle-a-second loop <button class="cite" data-c="heertjes2020">Heertjes ’20</button>. Such a loop holds the table like a spring of some tens of newtons per micrometre: 71 by the simple formula, 22 in the controller simulated below. A stray force of 0.02 newtons, the weight of two grams, then moves it by 0.28 to 0.9 nm until the loop's slow correction catches up. So no cable or cooling hose may tug on the fine table, and that is what the coarse table underneath is for: it carries the hoses and follows closely enough that nothing pulls.</p>
+
+<p>How well must the motors be told in advance what to do? This dossier simulated the loop through one scan: the table accelerates to 0.3 metres a second and must then hold its place while the slit passes. With feedback alone the table lags by 8 micrometres. With the force commanded in advance, right to a part in a thousand but arriving one sample late, it lags by 104 nanometres and takes 30 thousandths of a second to settle. Sent one sample early, 8 nanometres and 16. Right to a part in ten thousand as well, 0.8 nanometres and 3.8, close to the 3.9 the engineers report <button class="cite" data-c="heertjes2020">Heertjes ’20</button>. Once settled, the simulated table holds 0.2 nm of steady error and 0.1 nm of blur, inside its shares. An earlier version of this section estimated by hand that a part in a thousand and two thousandths of a second would do; the simulation shows that was optimistic. The time is there, though: at 170 wafers an hour each field has 221 thousandths of a second, of which 117 expose and 50 stop and restart the table, leaving 54 to settle. The derived demand: know the table's response to between a part in a thousand and a part in ten thousand, and time the command to better than one sample.</p>
 
 <h3>The floor and the frame</h3>
 

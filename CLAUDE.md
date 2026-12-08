@@ -179,7 +179,10 @@ verification script, and its claim ledger all live here.
   ~2 ppb curvature stability per mirror). A public NA 0.30 table (US 7,375,798)
   is OCR-corrupt and untraced. **Author's ladder (2026-12-08): do 17 nm
   (NA 0.25, the verified design) end to end first, then 13 nm, then 8 nm** —
-  see the plan's resolution ladder. EXPLORATORY-CONJECTURE: `X1`, walled in
+  see the plan's resolution ladder. Stage 2 first pass: `E1` (OPEN-UNVERIFIED)
+  conjectures the missing light is the mirrors' spectral filtering (x1.6-1.7).
+  Stage 4 first pass: `E2` (OPEN-CAVEATED) is a simulated stage scan,
+  `blueprint/stage/servo.py`. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
   author's — adopt, change or delete each before any release.
 - REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and
@@ -188,7 +191,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 22 RESOLVED and 17 OPEN (including
+  `editions/dossier.source.html` publishes 23 RESOLVED and 18 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
