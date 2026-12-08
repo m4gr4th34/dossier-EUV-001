@@ -177,7 +177,9 @@ verification script, and its claim ledger all live here.
   is an independent ray trace of a public six-mirror prescription (NA 0.25), code in
   `blueprint/optics/`; `D2` explores it (cannot be opened to NA 0.33: beams hit M6 by 27 mm;
   ~2 ppb curvature stability per mirror). A public NA 0.30 table (US 7,375,798)
-  is OCR-corrupt and untraced. EXPLORATORY-CONJECTURE: `X1`, walled in
+  is OCR-corrupt and untraced. **Author's ladder (2026-12-08): do 17 nm
+  (NA 0.25, the verified design) end to end first, then 13 nm, then 8 nm** —
+  see the plan's resolution ladder. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
   author's — adopt, change or delete each before any release.
 - REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and

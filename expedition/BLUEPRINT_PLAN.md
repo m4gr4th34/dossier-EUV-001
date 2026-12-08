@@ -38,6 +38,22 @@ Chosen by the drafter; the author may overrule.
   quarters the stage accelerations.
 - Overlay target: 0.9 nm matched-machine, as in section 09's tree.
 
+## Resolution ladder (author's direction, 2026-12-08)
+
+"You can start by reverse engineering a 17nm [line], and then move on to 13 and
+then 8." Adopted. One complete machine is carried through every stage at each
+rung before climbing. Sources stay public documents and physics; nothing is
+reverse-engineered from hardware.
+
+| Rung | Lines | NA | Optics | Status |
+|------|-------|----|--------|--------|
+| 1 | 17 nm (k1 0.32) | 0.25 | six mirrors, the 1999 Hudyma layout (US 6,033,079) | design traced and verified (D1); carry this rung through stages 2-10 FIRST |
+| 2 | 13 nm | 0.33 | six mirrors, a different layout (the 1999 one is obscured above about 0.27) | no public prescription traced; leads: US 7,375,798 Table 14 (NA 0.30, read from printed pages), later Zeiss patents, own redesign |
+| 3 | 8 nm | 0.55 | anamorphic 4x/8x, obscured, much larger mirrors, half field | described in the paper (section 04); no design in hand |
+
+The "Working target" below now applies to rung 1 with NA 0.25 in place of 0.33;
+the speed target is unchanged.
+
 ## Evidence classes (used in the confidence ledger)
 
 - **D** demonstrated: open literature shows the required performance in hardware.
