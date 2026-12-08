@@ -1809,6 +1809,24 @@
     "hi": 0.295
    },
    {
+    "label": "First rung: a focus term of 27 nm at NA 0.2965 is a refocus of 1.2 µm",
+    "expr": "4 * 27 / 0.2965 ** 2 / 1000",
+    "lo": 1.2,
+    "hi": 1.25
+   },
+   {
+    "label": "First rung: 0.21 nm is 0.016 of the 13 nm design wavelength",
+    "expr": "0.213 / 13",
+    "lo": 0.016,
+    "hi": 0.017
+   },
+   {
+    "label": "First rung: and 0.25 nm is 0.019",
+    "expr": "0.250 / 13",
+    "lo": 0.019,
+    "hi": 0.0195
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

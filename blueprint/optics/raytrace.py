@@ -25,8 +25,9 @@ Z_IMG = z
 
 def sag(m, u):
     c = 1.0 / m["R"]; s = math.sqrt(1 - (1 + m["K"]) * c * c * u)
-    return (c * u / (1 + s) + m["A"] * u**2 + m["B"] * u**3 + m["C"] * u**4 + m["D"] * u**5 + m["E"] * u**6,
-            c / (2 * s) + 2 * m["A"] * u + 3 * m["B"] * u**2 + 4 * m["C"] * u**3 + 5 * m["D"] * u**4 + 6 * m["E"] * u**5)
+    F = m.get("F", 0.0)                   # optional 14th-order term
+    return (c * u / (1 + s) + m["A"] * u**2 + m["B"] * u**3 + m["C"] * u**4 + m["D"] * u**5 + m["E"] * u**6 + F * u**7,
+            c / (2 * s) + 2 * m["A"] * u + 3 * m["B"] * u**2 + 4 * m["C"] * u**3 + 5 * m["D"] * u**4 + 6 * m["E"] * u**5 + 7 * F * u**6)
 
 def rot(a):                               # rotation about x by angle a
     c, s = math.cos(a), math.sin(a)

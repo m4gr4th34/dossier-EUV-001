@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>22 verified · 4 flagged · 47 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>23 resolved · 18 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>22 verified · 3 flagged · 48 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>24 resolved · 18 open</b></span>
   </div>
 
 <section>
@@ -626,7 +626,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The traced optical design is a stand-in, and one figure does not quite match</summary>
-    <div class="body">The traced design has a numerical aperture of 0.25; printing 13 nm lines needs 0.33, and no public prescription at that aperture has been traced yet. Opening the traced design's stop to 0.33 gives 0.92 nm of error, and the beams then collide with the sixth mirror by 27 mm, so that layout cannot reach 0.33. A first re-optimisation of mirror shapes alone (blueprint/optics/design033.py) reduced the error by only a few percent; a real redesign must free the spacings and the field radius under a clearance constraint, and has not been done. Until it is, the only verified public design supports an aperture of 0.25, which prints about 17 nm lines, not 13. A further limited search (ledger L1) found no readable unobscured 0.33 prescription; later Zeiss patents hold obscured, free-form designs at 0.5 and above, which the dossier's axis-symmetric ray tracer cannot check and whose tables were not reached. A Zeiss patent (US 7,375,798) tabulates a 0.30 design, but the machine-readable table is scrambled and one coefficient is plainly corrupt; it needs reading from the printed pages. The prescription was transcribed by an automated reader, not checked by eye against the printed patent; one coefficient was printed without its decimal point. The trace's wavefront error (0.012 to 0.029 waves at three field points) is of the size the patent states (0.014 to 0.024 at five) but not identical; the difference may be the focus and reference convention or a transcription error in a high-order term. The patent's legal status was not checked. The research plan is in expedition/BLUEPRINT_PLAN.md.</div>
+    <div class="body">The traced design has a numerical aperture of 0.25; printing 13 nm lines needs 0.33, and no public prescription at that aperture has been traced yet. Opening the traced design's stop to 0.33 gives 0.92 nm of error, and the beams then collide with the sixth mirror by 27 mm, so that layout cannot reach 0.33. A first re-optimisation of mirror shapes alone (blueprint/optics/design033.py) reduced the error by only a few percent; a real redesign must free the spacings and the field radius under a clearance constraint, and has not been done. The verified public designs now reach an aperture of 0.30, which prints 14.4 nm lines at today's difficulty factor and 13 nm only at a harder one. A further limited search (ledger L1) found no readable unobscured 0.33 prescription; later Zeiss patents hold obscured, free-form designs at 0.5 and above, which the dossier's axis-symmetric ray tracer cannot check and whose tables were not reached. A Zeiss patent (US 7,375,798) tabulates a 0.30 design whose machine-readable table is scrambled; it has since been recovered and verified by ray trace (ledger D3). The prescription was transcribed by an automated reader, not checked by eye against the printed patent; one coefficient was printed without its decimal point. The trace's wavefront error (0.012 to 0.029 waves at three field points) is of the size the patent states (0.014 to 0.024 at five) but not identical; the difference may be the focus and reference convention or a transcription error in a high-order term. The patent's legal status was not checked. The research plan is in expedition/BLUEPRINT_PLAN.md.</div>
   </details>
 
   <details class="finding resolved">
@@ -642,6 +642,11 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The stage simulation, the colour explanation and the cooling-plate sizing are first passes</summary>
     <div class="body">The stage simulation is one axis of a rigid 20 kg mass: no flexible modes (the engineers mention dynamics near 1 kHz), no cable or motor-ripple forces, white sensor and force noise of assumed size, and a textbook controller. Its steady error of 0.2 nm uses about 70% of the 0.28 nm share, so the margin is thin. The colour explanation for the missing light (ledger E1) assumes a Gaussian reflectivity band 0.50 to 0.55 nm wide per mirror and a flat source spectrum; neither is sourced, and fly's-eye fill losses in the illuminator are not modelled. The cooling-plate sizing (ledger E3) is arithmetic on assumed values: gas conductivity, a 0.1 mm gap treated as ordinary conduction, plate length, and clamp conductance; no thermoelastic model of a clamped wafer has been run. The source and measurement budgets for the 17 nm rung (ledger G1, G2) are arithmetic on the published 2019 operating point and on an assumed alignment mark; debris mitigation, the actual sensors and their systematic errors are not designed. The vacuum, mask and throughput sums (H1, H2) use an assumed hydrogen absorption strength, sticking probability, pattern coverage and mask expansion, and the throughput model has one fitted number, the wafer-swap time. The risk register (H3) is the AI drafter's ranking, with no input from anyone who has built such a machine. The rung's overall claim (G3) is a conjecture, and its largest gap, making and testing the mirrors, now has near-precedents (ledger J1, J2: Nikon's 0.4 nm full-field optics, read only as an abstract, and Berkeley's at-wavelength interferometry) but no account of how surfaces are figured, and none at the 0.27 nm this rung's design needs.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>A scrambled patent table was recovered, with the ray trace as checksum</summary>
+    <div class="body">The NA 0.30 design of US Patent 7,375,798 (Table 14) is unreadable as machine text: columns are interleaved and at least one exponent is corrupt. The dossier rebuilt the layout on the hypothesis that the table's extra rows are the planes of other mirrors (blueprint/optics/trace_table14.py), then searched exponent and sign changes, keeping only those that sharpened the image (repair_table14.py). The result has a reduction of 0.249999, a telecentric image at an object height of 104 mm, NA 0.2965, and 0.21 to 0.25 nm of RMS error after a 1.2 micrometre refocus; its computed mirror diameters (157, 67, 232, 614, 81, 270 mm) match the patent's diameter column to a millimetre. Two entries differ from the text as read. One exponent (S2, E) is not constrained by the test. Nobody has compared the result with the printed patent by eye.</div>
   </details>
 </section>
 
@@ -886,7 +891,7 @@ const cites = [
  [
   "hudyma2008",
   "Hudyma, Mann &amp; Dinger (Carl Zeiss SMT patent, granted 2008; priority 1999) — US Patent 7,375,798 B2, ‘Projection system for EUV lithography’, filed 24 Jan 2007, https://patents.google.com/patent/US7375798",
-  "F"
+  "RV"
  ],
  [
   "murakami2009",

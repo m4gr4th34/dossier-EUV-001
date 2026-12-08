@@ -1,0 +1,86 @@
+{
+ "source": "RECOVERED by this dossier from US Patent 7,375,798 (Hudyma, Mann, Dinger; Carl Zeiss SMT), Table 14, the NA 0.30 embodiment. The machine-readable patent text is scrambled; the layout was rebuilt from the numbers an automated reader returned (trace_table14.py) and tested by ray trace. Two entries differ from the text as read: S4 coefficient A exponent (+12 in the text, -12 here) and the sign of S6 coefficient E; both were fixed by requiring a sharp image (repair_table14.py). The S2 coefficient E exponent is as read and is not constrained by the test. Curvatures carry only five significant digits, so best focus sits about 1.2 um from the tabulated image plane. Not checked by eye against the printed patent.",
+ "units": "mm",
+ "reference_wavelength_nm": 13.0,
+ "reduction": 4,
+ "stop": "S2",
+ "stop_radius": 33.63295,
+ "vertex_z_from_object": [
+  322.58500000000004,
+  103.28080000000003,
+  453.79010000000005,
+  75.00000000000006,
+  936.6988000000001,
+  588.1902000000001
+ ],
+ "z_image": 972.8183000000001,
+ "design_object_height_mm": 104.0,
+ "mirrors": [
+  {
+   "name": "S1",
+   "R": -1622.981416862777,
+   "K": 0.0,
+   "A": -5.19402e-09,
+   "B": 1.09614e-13,
+   "C": -3.44621e-18,
+   "D": 1.58573e-22,
+   "E": -7.07209e-27,
+   "F": 0.0
+  },
+  {
+   "name": "S2",
+   "R": 1494.5225747634918,
+   "K": 0.0,
+   "A": 1.69112e-08,
+   "B": 2.39908e-12,
+   "C": 2.89763e-16,
+   "D": 1.00572e-19,
+   "E": 1.84514e-29,
+   "F": 0.0
+  },
+  {
+   "name": "S3",
+   "R": 714.1275860345208,
+   "K": 0.0,
+   "A": -8.71271e-10,
+   "B": -1.47622e-15,
+   "C": -3.40869e-20,
+   "D": 4.32196e-24,
+   "E": -2.23484e-28,
+   "F": 0.0
+  },
+  {
+   "name": "S4",
+   "R": 695.7441331375973,
+   "K": 0.0,
+   "A": 2.1816499999999997e-12,
+   "B": 2.65405e-17,
+   "C": -2.01757e-22,
+   "D": 1.14856e-28,
+   "E": 1.49857e-32,
+   "F": -8.61043e-38
+  },
+  {
+   "name": "S5",
+   "R": 263.85502749369385,
+   "K": 0.0,
+   "A": 8.54406e-08,
+   "B": 2.25929e-12,
+   "C": 3.36372e-16,
+   "D": 1.92565e-20,
+   "E": 5.75469e-24,
+   "F": 0.0
+  },
+  {
+   "name": "S6",
+   "R": 405.3834927841738,
+   "K": 0.0,
+   "A": -3.61754e-12,
+   "B": -8.29704e-16,
+   "C": -1.5344e-20,
+   "D": -2.24433e-25,
+   "E": -5.91279e-30,
+   "F": 0.0
+  }
+ ]
+}
