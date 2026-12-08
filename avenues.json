@@ -1785,6 +1785,18 @@
     "hi": 4.9
    },
    {
+    "label": "First rung: Nikon’s reported 0.4 nm is one and a half times the traced design’s 0.27 nm",
+    "expr": "0.4 / 0.27",
+    "lo": 1.4,
+    "hi": 1.5
+   },
+   {
+    "label": "First rung: 0.55 nm is about one twenty-fourth of the 13.5 nm wavelength",
+    "expr": "13.5 / 0.55",
+    "lo": 24,
+    "hi": 25
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

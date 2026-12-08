@@ -187,7 +187,9 @@ verification script, and its claim ledger all live here.
   (OPEN-UNVERIFIED) is the first-rung design conjecture with evidence classes.
   Stages 7, 8 first pass and a stage-10 draft: `H1` (vacuum, mask), `H2`
   (throughput model reproduces 170/135 wph within 5%), `H3` (risk register,
-  the DRAFTER's ranking - mirrors first).
+  the DRAFTER's ranking - mirrors first). Mirror evidence moved X -> N: `J1`
+  (Nikon EUV1, NA 0.25, 0.4 nm RMS, REPORTED, abstract only), `J2` (Berkeley
+  at-wavelength interferometry, 0.038 nm reference accuracy).
   A hostile-referee pass on sections 08-10 is OWED and needs the author's go-ahead
   to spawn. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
