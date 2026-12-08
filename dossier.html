@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DOSSIER NNN — @@TITLE@@ (Open Dossier)</title>
-<meta name="description" content="@@DESCRIPTION@@. A survey that explains itself.">
+<title>Dossier EUV-001 — How ASML’s EUV Scanner Earns Its Nanometre (Open Dossier)</title>
+<meta name="description" content="How ASML’s extreme-ultraviolet lithography scanners reach 13 nm and 8 nm resolution with sub-nanometre overlay: the tin plasma, the picometre mirrors, the stages, and the nested correction loops that turn them into a specification. A survey that explains itself.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -341,7 +341,7 @@
   table{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
   th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
   th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2)}
-  td.st{font-family:var(--mono);font-size:11.5px;white-space:nowrap}
+  td.st{font-family:var(--mono);font-size:11.5px;min-width:15ch}
   td.st.v{color:var(--pass)}
   td.st.fl{color:var(--open)}
   td.st.rp{color:var(--coral)}
@@ -378,6 +378,11 @@
   .dot.t{box-shadow:0 0 7px -1px var(--teal)}
   .dot.v{box-shadow:0 0 7px -1px var(--violet)}
   .dot.c{box-shadow:0 0 7px -1px var(--coral)}
+  /* long source URLs wrap instead of widening the page */
+  table{table-layout:fixed}
+  th:nth-child(1){width:44px} th:nth-child(3){width:32%}
+  td{overflow-wrap:anywhere}
+  .finding .body{overflow-wrap:anywhere}
   /* Chrome width is UNIVERSAL and skin-owned: this rule is injected AFTER the head_extra slot so no
      edition's head_extra can widen the nav/provenance/eyebrow chrome (an edition may set its own
      .wrap body width, but the chrome stays identical on every page -> no cross-edition shift). */
@@ -387,43 +392,42 @@
 <body data-chrome="reading">
 <header>
   <div class="chrome">
-    <div class="eyebrow">An Open Dossier · <b>NNN</b></div>
+    <div class="eyebrow">An Open Dossier · <b>EUV-001</b></div>
     <div class="cta">
       <a class="btn" href="index.html">The paper</a>
       <a class="btn primary" href="dossier.html">Audit trail</a>
       <a class="btn" href="lineage.html">Chapters</a>
-      <a class="btn" href="https://github.com/YOURUSER/YOURREPO/issues" target="_blank" rel="noopener">Contribute ↗</a>
+      <a class="btn" href="https://github.com/m4gr4th34/dossier-EUV-001/issues" target="_blank" rel="noopener">Contribute ↗</a>
     </div>
     <div class="provenance" role="contentinfo" aria-label="Provenance and verification">
       <span class="pv-item"><span class="pv-k">Reading</span><span class="pv-v" id="pv-state">live tip</span></span>
       <a class="pv-item" id="pv-doi" href="#" target="_blank" rel="noopener"><span class="pv-k">Archived DOI</span><span class="pv-v" id="pv-doi-v">loading… ↗</span></a>
       <a class="pv-item" href="verify.html" target="_blank" rel="noopener"><span class="pv-k">Bitcoin timestamp</span><span class="pv-v">verify proof ↗</span></a>
-      <a class="pv-item" href="https://github.com/YOURUSER/YOURREPO" target="_blank" rel="noopener"><span class="pv-k">Source</span><span class="pv-v">full history ↗</span></a>
+      <a class="pv-item" href="https://github.com/m4gr4th34/dossier-EUV-001" target="_blank" rel="noopener"><span class="pv-k">Source</span><span class="pv-v">full history ↗</span></a>
     </div>
     <div class="lineage-strip" id="lineageStrip" aria-label="Lineage"></div>
-    <h1>Audit Trail — @@TITLE@@</h1>
-    <div class="byline" id="byline">@@NAME@@ · companion verification record</div>
+    <h1>Audit Trail — How ASML’s EUV Scanner Earns Its Nanometre</h1>
+    <div class="byline" id="byline">Irfan Ali-Khan · companion verification record</div>
   </div>
 </header>
 <div class="wrap">
   <div class="statusbar">
-    <span class="chip"><span class="dot t"></span>avenues&nbsp;<b>N surveyed</b></span>
-    <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>N (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>N verified · N flagged</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>N resolved · N open</b></span>
+    <span class="chip"><span class="dot t"></span>claims&nbsp;<b>9 surveyed</b></span>
+    <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>17 verified · 3 flagged · 41 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>18 resolved · 10 open</b></span>
   </div>
 
-<!-- ============================================================
-     SURVEY-shaped audit trail. For a survey the citation audit is
-     the centrepiece (most verification weight sits there, since
-     there is no single headline number), so it leads. Red-team
-     findings follow. The pipeline is unchanged machinery.
-     ============================================================ -->
+<section>
+  <div class="kicker coral">READ THIS FIRST</div>
+  <h2>What “verified” means on this page</h2>
+  <p class="lede">This chapter was researched, drafted and checked by an AI system in a single session on 8 December 2026. No human has yet reviewed any claim. “Verified” below means: an automated reader fetched the primary document and reported that it says what the paper says it says. For the sources marked “read twice”, a second automated pass on the same day re-extracted the specific numbers the paper uses and they matched. It does not mean a person opened the document. Sources behind the SPIE Digital Library's access wall could not be read at all and are flagged. Vendor documents are marked REPORTED whether or not their wording was confirmed, because the provenance is the point: ASML's slide really does say 0.9 nm, and that is still ASML's claim about ASML's machine.</p>
+</section>
 
 <section>
   <div class="kicker violet">SOURCES — THE CENTREPIECE</div>
   <h2>Citation audit</h2>
-  <p class="lede">In a survey, the citations carry the verification weight: every avenue stands on its sources, so every source is checked against the primary work or triangulated through three or more independent citing works. Interested-party sources (vendor roadmaps, press releases) are marked REPORTED, not verified — the provenance is the point.</p>
+  <p class="lede">Every source the paper cites, with how it was read and whose claim it is. Interested-party sources (vendor slides, annual reports, patents, press relays) are marked REPORTED, not verified.</p>
   <table>
     <thead><tr><th>#</th><th>Reference</th><th>Status</th></tr></thead>
     <tbody id="cites"></tbody>
@@ -433,35 +437,162 @@
 <section>
   <div class="kicker coral">ADVERSARIAL REVIEW</div>
   <h2>Red-team findings</h2>
-  <p class="lede">A hostile pass over the finished survey, published with it. Resolved findings were fixed before launch; open findings are stated as caveats in the avenues themselves.</p>
+  <p class="lede">A hostile pass over the finished draft by a fresh AI session briefed as a referee, with access to the research notes and the open web, plus the errors caught during drafting. Resolved findings were fixed before this draft was shared; open findings are stated as caveats in the paper itself. Nothing was withheld.</p>
 
-  <!-- RESOLVED FINDING EXAMPLE -->
   <details class="finding resolved">
-    <summary><span class="tag res">RESOLVED</span>DESCRIBE WHAT WAS CAUGHT AND FIXED</summary>
-    <div class="body">What was wrong, how it was found, what was corrected. The catch is the point — this is armor, not embarrassment. (For a survey, common catches: an avenue mislabeled ESTABLISHED on an interested-party source; a forecast missing its signpost; a REPORTED item stated without its mundane explanation.)</div>
+    <summary><span class="tag res">RESOLVED</span>Critical — the strongest piece of evidence was misdescribed and did not support the thesis</summary>
+    <div class="body">The draft cited a Fractilia/Intel measurement (local variation 2.09 nm against 0.33 nm wafer-wide) as the “fifth, and strongest” evidence that ASML's loops have corrected everything systematic. The referee re-read the source: the 21 nm-pitch lines were made by EUV at 42 nm pitch followed by pitch-halving, not by a single EUV exposure; the 2.09 nm is the variation of the EUV-defined gap over 8 nm segments, and the ratio depends on that segment length; the 0.33 nm came from 64 images on one wafer; and the experiment says nothing about scanner correction. A third automated read confirmed the flow and the segment length. Fixed: the result is now described accurately, removed from the evidence for the conjecture, and used only where it belongs, as evidence that the random term is large. The draft's claim that its own edge estimate “agrees” with the measurement is now “lands in the same range”, with the two free parameters admitted.</div>
   </details>
 
-  <!-- OPEN FINDING EXAMPLE -->
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Critical — an OPEN-UNVERIFIED thesis was written as fact</summary>
+    <div class="body">The doctrine says unverified claims are conjectured, never asserted. The first draft asserted the thesis in its section headings and in nearly every closing line (“It is steered to one”; “The mirror is as good as the metrology”; “Everything that can be measured has been corrected”). Its headline sentence, “Nothing in the machine is as precise as the machine”, was also false by the paper's own numbers: the 60 pm sensor and the 50 pm mirror are both finer than the 0.9 nm result. Fixed: the thesis is now stated as a conjecture throughout, the false sentence is gone, and each closing line either attributes its claim (“By Zeiss's own description…”) or is conditional.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Critical — the evidence list was neither independent nor discriminating, and the thesis could not fail</summary>
+    <div class="body">Of five items offered as evidence, one was ASML describing itself, one was true by definition (wider error scopes contain more error on any machine), one used opposite facts for the same conclusion, one ignored that every controller needs headroom, and one was the misdescribed measurement above. The proposed refutation (“the hardware meets specification with the loops switched off”) was vacuous: a levitated stage cannot run with its loops off. Fixed: the section now offers four observations “consistent with” the conjecture and says none excludes the alternatives; the conjecture is restated so it can fail (an uncorrected error at least ten times the specification, loop by loop); the ordinary alternative — stable hardware plus calibration, as in any precision instrument — is stated in the same box; and two limits the first draft had dropped (mirror roughness cannot be corrected in the machine; the scanner is blind to the customer's process) are restored. The count of things the conjecture does not explain went from three to five.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Critical — vendor numbers appeared unattributed in the abstract and opening</summary>
+    <div class="body">The abstract promised that vendor-only numbers are marked REPORTED, then opened with 13 nm, 8 nm, a nanometre and two hundred wafers an hour stated as plain fact. Several vendor claims (wafer alignment from 80 µm, the hydrogen valve, the scanner pressure) had no ledger row. Ledger rows were typed CITE with status REPORTED, which the constitution treats as a contradiction. Fixed: every such number is now attributed where it appears (“ASML specifies…”, “By ASML's account…”); a ledger row was added for the alignment and thermal claims; vendor rows are typed REPORTED. One part of this finding remains open — see “The REPORTED label is carrying more weight than the template intends”.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — the overlay arithmetic was invalid and its conclusion depended on an unstated assumption</summary>
+    <div class="body">The draft took ASML's three overlay figures (0.8, 0.9 and 1.4 nm), subtracted them as squares, and concluded that “the largest single share of the error now comes from outside the machine”. But the first two are acceptance targets written as upper bounds, the third is a capability ASML says the machine “supports”, not a measurement on a product, and the square-root rule applies only to independent random errors. Adding directly instead, the machine's share is 64%, the majority. Fixed: the three numbers are described as what they are, both addition rules are shown with both answers (41% and 64%), and the unconditional conclusion is deleted.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — the quantum-optics claim had the right conclusion, the wrong label and answered the wrong question</summary>
+    <div class="body">The draft claimed, as “verified within a stated scope”, that at most 3% of a photon occupies each mode of the source's light. The referee confirmed the mode counting but showed that “at most” was not a bound (the result scales inversely with the assumed source area: 18% for a 200 µm source), that both inputs were unsourced, that the pulse length the draft called unavailable is in one of its own references, and that the calculation addressed extra noise from bunching while the box asked whether quieter light could help. Fixed: the claim is split. That quieter light cannot help now rests on random thinning by the resist's 13.9% absorption — a textbook result needing no assumption about the lamp — and is asserted. That bunching is negligible now rests first on the thermal occupation number at the cited plasma temperature (1% to 11%), with the mode count demoted to a cross-check, and is labelled OPEN-CAVEATED with the thermal-emitter model and the assumed source size as the caveats.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — the photon budget double-counted a mirror and called two different quantities the same</summary>
+    <div class="body">The draft counted twelve reflections after the intermediate focus; the collector is already included in the power quoted there, so there are eleven. It then called the resulting transmission (about 1%) and the time-averaged delivered power (0.30%) “the same quantity” without explaining the factor of three. Its glossary said 0.3% “ends up in the resist”; that fraction reaches the wafer, and the resist absorbs about a seventh of it. And it flagged the assumed 96 fields per wafer as unsourced when its own primary source states it. Fixed in all four places; the unexplained factor of three is now stated as open (ledger O3).</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — the challengers box contradicted the research notes, and all five forecasts were hard to resolve</summary>
+    <div class="body">The draft said no challenger had published an overlay figure. The research notes record that an X-ray lithography startup has claimed overlay under 1.6 nm. The forecast built on that sentence was therefore already false on a loose reading, and would also have resolved true if a rival shipped machines without publishing overlay. The other forecasts depended on disclosures ASML does not always make, or required confirmation from a party that, on precedent, would not be the one to announce. Fixed: the startup's claim is cited with its caveat; each signpost now names who must say what and resolves false if nobody says it; F5 is restated around volume production and third-party confirmation; probabilities for F1, F3 and F5 were lowered; and all five are labelled as proposals drafted by an AI, not yet the author's.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — three ESTABLISHED cards leaned on vendor material</summary>
+    <div class="body">The plasma-physics card included the history of conversion efficiency (1% to 6%), which is the source builders' own account. The mirror card stated “twelve reflections” as fact when it is this dossier's count. The photon card's title claimed that photons “set every edge”, a causal claim beyond the arithmetic. Fixed: the efficiency history is attributed and moved out of the established claim (ledger S3 is now REPORTED); the count is marked as this dossier's; the title is now a statement of arithmetic. The optics-geometry card now says which part is arithmetic and which part is the designers' disclosure.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — the ladder of loops embellished its sources</summary>
+    <div class="body">ASML's page says position is measured 20,000 times a second; the draft wrote “20,000 corrections a second”. Sampling rate is not control bandwidth. The draft attributed a 67 ns timing window to a patent that states only a 5 µm targeting accuracy; the 67 ns is this dossier's arithmetic at an assumed speed. Six of eight rungs carried no citation, and one sentence (“far more of them are closed by a sensor”) asserted exactly what the paper elsewhere admits it could not find. Fixed: each rung now carries its standing in brackets (patent, vendor page, inference); the corrections claim is gone and the paper says the bandwidth is unpublished; the 67 ns is attributed to this dossier; the unsupported sentence is replaced by a statement that the answer is unknown.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — the mirror section contradicted itself and overstated the Zeiss slide</summary>
+    <div class="body">The draft said the mirror is polished “until the interferometer can no longer tell it from perfect” while reporting a mirror 2.5 to 5 times its metrology, which the instrument can certainly tell from perfect. It used “rougher” for figure error, a different specification from roughness. It claimed nobody outside Zeiss and ASML can measure these mirrors, overlooking a research tool at Berkeley built on Zeiss EUV optics. Fixed: the text now reports the ratio, quotes Zeiss's own description of a closed manufacturing loop, says Zeiss does not state whether metrology is the limit, gives the ordinary reading (a normal gauge ratio) equal prominence, and cites the Berkeley measurement as the nearest outside check.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — the verification claims overreached</summary>
+    <div class="body">The abstract said every number reached by arithmetic is recomputed; a dozen were not. The efficiency chain presented as an equation does not close: the published factors multiply to 284–312 W, not 250 W. Fixed: the abstract now says the declared arithmetic is recomputed and that the script checks sums, not inputs; the non-closure is stated in the text and entered in the ledger as open (S8); the declared claims went from 57 to 82, covering the numbers the referee listed.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — the mask argument was one constraint short</summary>
+    <div class="body">The draft derived the half-size field from one inequality and never said why the light cannot simply be tilted further. Fixed: the second constraint (the mask's limited angular acceptance and growing shadows, the reason a nine-degree design was rejected) is now in the text and the figure caption.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — citation defects</summary>
+    <div class="body">A throughput figure was attributed to the wrong article; one citation card credited ASML's current source with a stability figure published only for its 2019 source; two cards stated this dossier's inference as the source's finding; one card claimed a 2003 source documents what today's machines do; several chip labels were shared by two or three different sources; five claims had no citation; “six documents” introduced a list of eight; and one citation was attached to a sentence it did not support. All fixed; chip labels are now unique.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Major — the opening mixed two generations of machine; a one-sigma figure was compared with a three-sigma specification</summary>
+    <div class="body">The opening described the 2019 light source (50 kHz, 21.5 kW) and the 2024 scanner's specifications as one machine. The edge estimate of 0.7 nm (one standard deviation) was called comparable to a 0.9 nm specification quoted at three. Fixed: the opening names the 2019 source as such; the estimate is now also given at three sigma (about 2 nm), with the term defined.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Minor — a batch of slips</summary>
+    <div class="body">Fixed: “ten times more efficient” for the free-electron laser is now “four to ten times, on paper, before distribution losses”; the plasma is “forty to eighty” times hotter than the Sun's surface, not “some forty”; the layer-thickness figure is Zeiss's requirement on the average, not an achievement per layer; the Germany analogy now states its assumed mirror size and that it compares an average with a bump; electrostatic clamping is explained by the vacuum, not by heat; droplets are fired, not dropped; the tin figure assumes round-the-clock firing; masks are “12-inch against 6-inch”, not “twice as large”; the two source-power figures are no longer assigned to different machines; the conflict between ASML's own stage-acceleration figures is now in the text; the roadmap is no longer described as “one programme aimed at one target”.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Caught while drafting — three analogies failed recomputation, and one error was inherited from the research notes</summary>
+    <div class="body">Before the referee pass, recomputing the draft's own analogies caught three errors: the drive laser was compared to “four hundred kitchen kettles” (it is ten); the wafer table was said to out-accelerate a fighter jet (8 g does not exceed 9 g); the position sensor was called thirteen times finer than the overlay target (fifteen). Each is now a declared check. Separately, the synthesis pass caught an arithmetic slip in the source research notes, which estimated collector use at 10–12 gigapulses a month; at 50 kHz a gigapulse is 5.6 hours, so a month is closer to 100. The paper uses the corrected figure.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Caught while building — three defects in the publishing machinery</summary>
+    <div class="body">Measured in a browser, not inferred: (1) a script tag placed in the page skin's head_extra slot lands inside a style element, where it is inert text, so the figure runtime never loads — this dossier loads it from the foot slot instead, and the same defect was confirmed on a sister dossier; (2) inline mathematics cannot pass the markdown projector once it has been typeset, so this chapter uses plain symbols inline; (3) a go-deeper drawer whose prose is interleaved with equations fails the content-equivalence gate, so each drawer puts its prose first and its equations last. The first two are defects in the shared template, flagged for its maintainer rather than patched here.</div>
+  </details>
+
   <details class="finding">
-    <summary><span class="tag open">OPEN</span>DESCRIBE AN OPEN FINDING</summary>
-    <div class="body">What the risk is, why it's open, what would close it. If the author has made a deliberate choice to leave it open (per-claim waiver), state that here.</div>
+    <summary><span class="tag open">OPEN</span>No human has reviewed this chapter</summary>
+    <div class="body">Every claim, label, forecast and finding on these pages was produced by an AI system in one session. The author reviews by consistency and reality checks on end results; that review has not happened. Until it does, treat every ESTABLISHED label as provisional and every REPORTED figure as transcribed, not vouched for.</div>
   </details>
 
-  <!-- Add more findings as needed. Use class="finding resolved" for fixed ones. -->
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>“Verified” means an automated read, sometimes a single one</summary>
+    <div class="body">No source was opened by a person. Ledger rows S1, S2, O4 and P1 rest on one automated reading pass; nine sources were read twice. Automated readers summarise and can misreport; the referee's own web checks were made the same way. Closing this needs a human to open the cited pages, starting with the sources marked read once.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The quantitative core of the conjecture sits in eight unread documents</summary>
+    <div class="body">The SPIE Digital Library turned away the automated readers. Unread: van Schoot et al., J. Micro/Nanolith. MEMS MOEMS 16(4), 041010 (2017); van Schoot et al., J. Micro/Nanopattern. Mater. Metrol. 24(1), 011009 (2024); Proc. SPIE 12953, 129530V (2024), on the &gt;500 W source; the Zeiss SPIE optics papers of 2017 and 2024; Butler, IEEE Control Systems Magazine (2011); Butler, Heertjes et al., American Control Conference (2020); Patra et al., J. Micro/Nanopattern. Mater. Metrol. 25(4), 041807 (2026). Also unread: the Reuters originals behind the 1,000 W source (23 February 2026) and the Shenzhen prototype (17 December 2025). Ledger rows O6, M3, M5 and T1 wait on these.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The REPORTED label is carrying more weight than the template intends</summary>
+    <div class="body">The template's constitution treats REPORTED as a walled-off provenance tag: such material never enters the abstract or main results and is never a premise for another claim. In this dossier the vendor's specifications are the subject, so that wall cannot be kept literally. The chapter instead attributes every vendor number where it appears and makes each claim built on one conditional (“if the mirrors are at 50 pm…”). Whether that is an acceptable reading of the doctrine, or whether this dossier needs its own label for vendor specifications, is the author's decision.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The conjecture may be the vendor's own story retold, and an obvious objection is unresearched</summary>
+    <div class="body">“Holistic lithography” is ASML's name for much the same idea, and Zeiss describes its mirror-making as a closed loop. No prior-art search was run on the framing, so no novelty is claimed. The referee also raised, from general knowledge, that ASML's former rivals built machines around nested control and did not bring EUV to production; if so, loops are at most necessary. The paper states this objection but has not researched it. The comparison of challengers in section 08 and forecast F5 inherit the weakness.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The five forecasts are unsigned</summary>
+    <div class="body">A forecast in this format is the author's estimate. These five were drafted by the AI and are labelled as proposals. The author must adopt, change or delete each before any release. F1 and F3 still depend on ASML choosing to state a number.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Two gaps in the light-source accounting</summary>
+    <div class="body">The published efficiency chain leaves 12–20% of the power unaccounted for (ledger S8), and the factor of about three between the mirror-by-mirror transmission and the power actually delivered to the wafer is unexplained (ledger O3). The wall-plug figure rests on an analyst's estimate (ledger S7).</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The bunching estimate assumes a thermal emitter of assumed size</summary>
+    <div class="body">Ledger Q1b. The conclusion (a few percent at most, then diluted by loss) is robust to the pulse length, which is sourced, but the cross-check scales inversely with source area, which is assumed. A proper emission model or a measured source size would close it.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Readability falls short of the stated audience in places</summary>
+    <div class="body">The referee listed terms still used with little or no explanation for a reader without prerequisites (steradian, NILS, root-mean-square, chief ray, Poisson). Some were fixed in this draft (three sigma, pitch, node names, depth of focus); the go-deeper drawers and the light-statistics box remain harder than the rest of the page.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Many vendor citations resolve only to a web address</summary>
+    <div class="body">The constitution asks every citation for a DOI or arXiv identifier. Slide decks, press releases and company web pages have none. They are marked REPORTED and their addresses are given in full, but addresses rot; archiving copies before release would close this.</div>
+  </details>
 </section>
 
 <section>
   <div class="kicker teal">THE METHOD</div>
-  <h2>The Open Dossier pipeline</h2>
-  <p class="lede">The architecture that produced this record — reusable for every subsequent dossier.</p>
+  <h2>How this chapter was made</h2>
+  <p class="lede">The Open Dossier pipeline, as actually run for this chapter.</p>
   <ol class="phases">
-    <li><b>Prior-art reconnaissance</b><span>Extract candidate novelty claims; search each one, its components, and combinations; produce the established / adjacent / open table.</span></li>
-    <li><b>Claim ledger</b><span>Every claim typed — CITE, NUM, DERIV, NOVEL, EST, FORECAST — routed to its mandated verifier. A FORECAST's verifier is its dated, falsifiable signpost.</span></li>
-    <li><b>Drafting</b><span>Survey written against the open ledger. Reproducibility section and AI-assistance disclosure are mandatory.</span></li>
-    <li><b>Mechanical verification</b><span>Consistency checks recomputed by script; every citation checked. Fail = fix the paper, never the tolerance.</span></li>
-    <li><b>Adversarial review</b><span>Fresh AI sessions briefed as hostile referees. Findings published RESOLVED or OPEN.</span></li>
-    <li><b>Human review</b><span>Consistency and reality checks on end results. Per-claim waiver allowed — at exactly one price: the label tells the truth.</span></li>
-    <li><b>Publication</b><span>Repo live → GitHub Pages → Zenodo DOI (auto) → OpenTimestamps (auto) → community review via issues.</span></li>
+    <li><b>Research</b><span>Six parallel AI research passes (source, optics, stages and overlay, mask and resist, product specifications, systems integration), each instructed to date every number, record full source identity and flag anything not traced to a primary document. Their raw notes are in the repository under expedition/research_notes.</span></li>
+    <li><b>Synthesis</b><span>One AI pass wrote a 16,000-word report from the notes alone, tagging every number as specification, demonstration, target, press, analyst, research, patent, arithmetic or unverified, and keeping conflicts between sources visible. It is in the repository as expedition/CH1_RESEARCH_REPORT.md.</span></li>
+    <li><b>Claim ledger</b><span>Every claim typed — CITE, NUM, DERIV, EST, FORECAST — and given the strongest status its evidence allows. Vendor figures are REPORTED however primary the document.</span></li>
+    <li><b>Drafting</b><span>The paper written against the ledger, for a reader with no prerequisites.</span></li>
+    <li><b>Mechanical verification</b><span>Every number reached by arithmetic is declared once, as an expression and an interval, and evaluated by both the Python verifier and this site's console. Eight load-bearing primary sources were re-read by a second automated pass. Fail = fix the paper, never the tolerance.</span></li>
+    <li><b>Adversarial review</b><span>A fresh AI session briefed as a hostile referee. Findings published above, RESOLVED or OPEN.</span></li>
+    <li><b>Human review</b><span>Not yet done. The author reviews by consistency and reality checks on end results. Until then every label on the page is the AI's.</span></li>
+    <li><b>Publication</b><span>Not yet released: no DOI, no timestamp. This is a pre-release working draft.</span></li>
   </ol>
 </section>
 
@@ -483,23 +614,328 @@
 
 <script>
 // ---------------------------------------------------------------
-// CITATION TABLE — fill in your references here.
-// Format: ["KEY", "Author(s) — Venue, volume, page (year)", "STATUS"]
-// STATUS codes: "V" = verified primary, "T" = triangulated,
-//               "F" = flagged, "R" = REPORTED (interested-party /
-//               not independently reproduced — provenance, not a pass)
+// CITATION TABLE. Format: ["KEY", "Author(s) — source", "STATUS"]
+// V  = primary source read in full by an automated reader (8 Dec 2026)
+// S  = as V, and its load-bearing numbers re-read in a second automated pass
+// F  = flagged: abstract, OCR or relay only — check before release
+// R  = REPORTED: interested party or press relay
+// RV = REPORTED vendor document whose content was confirmed by automated read
+// RS = REPORTED vendor document whose load-bearing numbers were read twice
 // ---------------------------------------------------------------
 const cites = [
-  ["REF1", "Author et al. — Journal Vol, Page (Year)", "V"],
-  ["REF2", "Author et al. — Journal Vol, Page (Year)", "T"],
-  ["REF5", "Vendor roadmap / press release (Year)", "R"],
-  // add all your references here
+ [
+  "fomenkov2017",
+  "Fomenkov, Brandt, Ershov, Schafgans et al. (Cymer/ASML, 2017) — Advanced Optical Technologies 6(3-4), 173–186 (2017), doi:10.1515/aot-2017-0029",
+  "RV"
+ ],
+ [
+  "fomenkov2019",
+  "Fomenkov (ASML Fellow, 2019) — ‘EUV Source for Lithography in HVM: performance and prospects’, 2019 Source Workshop, Amsterdam, 5 Nov 2019, https://www.euvlitho.com/2019/S1.pdf",
+  "RS"
+ ],
+ [
+  "versolato2019",
+  "Versolato (ARCNL, 2019) — Plasma Sources Sci. Technol. 28, 083001 (2019), doi:10.1088/1361-6595/ab3302",
+  "V"
+ ],
+ [
+  "torretti2020",
+  "Torretti, Sheil, Schupp et al. (ARCNL / Los Alamos, 2020) — Nature Communications 11, 2334 (2020), doi:10.1038/s41467-020-15678-y",
+  "V"
+ ],
+ [
+  "hemminga2022",
+  "Hemminga, Versolato &amp; Sheil (ARCNL, 2022) — arXiv:2208.14223 (2022)",
+  "V"
+ ],
+ [
+  "trumpf",
+  "TRUMPF (product page, read Dec 2026) — TRUMPF, ‘EUV drive laser’, https://www.trumpf.com/en_US/products/lasers/euv-drive-laser",
+  "R"
+ ],
+ [
+  "us8809823",
+  "Senekerimyan &amp; Wehrens (ASML patent, 2014) — US Patent 8,809,823 B1, granted 19 Aug 2014, https://patents.google.com/patent/US8809823",
+  "RV"
+ ],
+ [
+  "feigl2009",
+  "Feigl et al. (Fraunhofer IOF with Cymer, 2009) — Fraunhofer IOF Annual Report 2009, https://www.iof.fraunhofer.de/content/dam/iof/en/documents/publications/annual-report/2009/Beitrag_T_Feigl.pdf",
+  "V"
+ ],
+ [
+  "piskin2025",
+  "Piskin, Volynets, Lee, Nam &amp; Kushner (Michigan / Samsung, 2025) — Plasma Sources Sci. Technol. 34, 125007 (2025), doi:10.1088/1361-6595/ae2208",
+  "V"
+ ],
+ [
+  "bajt2001",
+  "Bajt, Alameda, Barbee et al. (Lawrence Livermore, 2001) — ‘Improved reflectance and stability of Mo/Si multilayers’, LLNL report UCRL-JC-145925, 22 Oct 2001 (conference version of Opt. Eng. 41, 1797 (2002)), https://digital.library.unt.edu/ark:/67531/metadc733828/",
+  "S"
+ ],
+ [
+  "yulin2016",
+  "Yulin, Naujok, Müller &amp; Kaiser (Fraunhofer IOF, 2016) — Poster, PXRNMS Workshop, University of Twente (2016), https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/poster-presentations/yulin-pxrnms-2016-development-of-xuv-multilayer-coatings-in-iof.pdf",
+  "V"
+ ],
+ [
+  "vankampen2016",
+  "van Kampen (ASML Research, 2016) — ‘EUV optics lifetime’, PXRNMS Workshop, University of Twente, 10 Nov 2016, https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/oral-presentations/van-kampen-pxrnms-2016-optics-lifetime.pdf",
+  "RV"
+ ],
+ [
+  "lin2023",
+  "Lin, Chen, Wei, Yang &amp; Leng (2023) — High Power Laser Science and Engineering 11, e64 (2023), doi:10.1017/hpl.2023.53",
+  "V"
+ ],
+ [
+  "zeiss2018",
+  "Migura (Carl Zeiss SMT, 2018) — ‘Optics for EUV Lithography’, EUVL Workshop, Berkeley, 13 June 2018, https://www.euvlitho.com/2018/P22.pdf",
+  "RS"
+ ],
+ [
+  "zeiss2019",
+  "Migura (Carl Zeiss SMT, 2019) — ‘Optics for EUV Lithography’, EUVL Workshop, Berkeley, 12 June 2019, https://www.euvlitho.com/2019/P24.pdf",
+  "R"
+ ],
+ [
+  "lowisch2012",
+  "Lowisch, Kürz, Conradi, Kaiser, Seitz &amp; Wittich (Zeiss, 2012) — ‘Optics for the NXE:3300’, International Symposium on EUVL, 3 Oct 2012, https://euvlsymposium.lbl.gov/pdf/2012/pres/M.%20Lowisch.pdf",
+  "RV"
+ ],
+ [
+  "zeiss2021",
+  "Wischmeier, Graeupner, Kuerz (Zeiss), Stoeldraijer &amp; van Schoot (ASML) (2021) — ‘High NA EUV optics: a big step in lithographic resolution’, EUVL Workshop, 10 June 2021, https://euvlitho.com/2021/P52.pdf",
+  "R"
+ ],
+ [
+  "zeiss2024",
+  "Kaumanns, Neumann, Conradi &amp; Graeupner (Zeiss, 2024) — ‘Status and outlook of EUV optics at ZEISS’, EUVL Workshop, 6 June 2024, https://euvlitho.com/2024/P22.pdf",
+  "R"
+ ],
+ [
+  "heil2015",
+  "Heil, Kneer, Migura et al. (Zeiss) with van Schoot (ASML) (2015) — ‘Anamorphic High NA Optics enabling EUV Lithography with sub 8nm Resolution’, International Symposium on EUVL, Maastricht, 7 Oct 2015, https://euvlsymposium.lbl.gov/pdf/2015/Oral_Wednesday/Session9_EUV%20Lithography%20Extendibility/S9.2_Heil.pdf",
+  "RV"
+ ],
+ [
+  "hsu2017",
+  "Hsu &amp; Liu (Brion/ASML, 2017) — Advanced Optical Technologies 6(3-4), 293–310 (2017), doi:10.1515/aot-2017-0024",
+  "RV"
+ ],
+ [
+  "kerkhof2021",
+  "van de Kerkhof, Yakunin, Astakhov, van Kampen, van der Horst &amp; Banine (ASML, 2021) — J. Micro/Nanopattern. Mater. Metrol. 20(3), 033801 (2021); arXiv:2105.10029",
+  "RS"
+ ],
+ [
+  "asml5things",
+  "ASML (news story, 2024) — ‘5 things you should know about High NA EUV lithography’, 25 Jan 2024, https://www.asml.com/en/news/stories/2024/5-things-high-na-euv",
+  "RS"
+ ],
+ [
+  "asmlmech",
+  "ASML (technology page, read Dec 2026) — ‘Mechanics &amp; mechatronics’, https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics",
+  "RS"
+ ],
+ [
+  "vanschoot2017",
+  "van Schoot, Troost, Pirati et al. (ASML) with Kneer, Kaiser et al. (Zeiss) (2017) — ‘High-NA EUV lithography enabling Moore’s law in the next decade’, EUVL Workshop, Berkeley, 15 June 2017, https://www.euvlitho.com/2017/P22.pdf",
+  "R"
+ ],
+ [
+  "mastenbroek2021",
+  "Mastenbroek &amp; van Schoot (ASML, 2021) — ‘High-NA EUV Progress and Outlook’, EUVL Workshop, 8 June 2021, https://www.euvlitho.com/2021/P3.pdf",
+  "R"
+ ],
+ [
+  "vanschoot2022",
+  "van Schoot (ASML, 2022) — ‘High NA EUV: Getting closer to introduction’, EUVL Workshop, 7 June 2022, https://euvlitho.com/2022/P3.pdf",
+  "R"
+ ],
+ [
+  "maas2023",
+  "Maas, with Lercel, Smeets &amp; Young (ASML, 2023) — ‘EUV Industrialization’, 2023 EUVL Workshop, paper P62, https://euvlitho.com/2023/P62.pdf",
+  "RS"
+ ],
+ [
+  "ar2025",
+  "ASML Holding N.V. (annual report, 2026) — ASML 2025 Annual Report, Strategic report section, https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf",
+  "RS"
+ ],
+ [
+  "mathijssen2021",
+  "ASML (news story on Fellow Simon Mathijssen, 2021) — ‘Aligning lithography to the nanometer’, 22 Dec 2021, https://www.asml.com/en/news/stories/2021/fellow-simon-mathijssen-aligning-lithography-nanometer",
+  "R"
+ ],
+ [
+  "donose2020",
+  "Donose (ASML, 2020) — ‘Fast contactless hydrogen valve for wafer stage application’, DSPE DPPM case (2020), https://dspe.nl/knowledge/dppm-cases/fast-hydrogen-valve-for-wafer-stage-application",
+  "R"
+ ],
+ [
+  "vandenbrink2016",
+  "van den Brink (ASML, 2016) — Proc. SPIE 9778, 977802 (2016), doi:10.1117/12.2225538",
+  "F"
+ ],
+ [
+  "muller2003",
+  "Muller (2003, reissued 2023) — ‘The Waferstepper Challenge: Innovation and Reliability despite Complexity’, Gaudí systems architecting, https://www.gaudisite.nl/IRCwaferstepperPaper.pdf",
+  "V"
+ ],
+ [
+  "butler2020",
+  "Butler, Heertjes et al. (ASML / TU Eindhoven, 2020) — Proc. 2020 American Control Conference, 3686–3703, doi:10.23919/ACC45564.2020.9147464",
+  "F"
+ ],
+ [
+  "peters2022",
+  "Peters (Semiconductor Engineering, 2022) — ‘How Overlay Keeps Pace With EUV Patterning’, Semiconductor Engineering, 9 Aug 2022, https://semiengineering.com/how-overlay-keeps-pace-with-euv-patterning",
+  "R"
+ ],
+ [
+  "erdmann2017",
+  "Erdmann, Xu, Evanschitzky, Philipsen, Luong &amp; Hendrickx (Fraunhofer IISB / imec, 2017) — Advanced Optical Technologies 6(3-4), 187–201 (2017), doi:10.1515/aot-2017-0019",
+  "V"
+ ],
+ [
+  "fallica2017",
+  "Fallica, Haitjema, Wu, Castellanos Ortega, Brouwer &amp; Ekinci (PSI / ARCNL, 2017) — Proc. SPIE 10143, 101430A (2017), doi:10.1117/12.2257240",
+  "V"
+ ],
+ [
+  "mack2024",
+  "Mack (Fractilia) with Singh &amp; Gstrein (Intel) (2024) — ‘Modeling Edge Placement Error Performance of EUV and DSA Multipatterning Processes’, SPIE Advanced Lithography + Patterning, 27 Feb 2024, https://static1.squarespace.com/static/60106e4f45502509466c0e52/t/65df69745996692ba78de043/1709140343132/SPIE+2024+Mack+Intel+Stochastics+and+EPE.pdf",
+  "S"
+ ],
+ [
+  "leray2019",
+  "Leray &amp; De Bisschop (imec, 2019) — ‘EUV lithography: sailing along the stochastic cliffs’, imec magazine, 28 June 2019, https://imec-int.com/en/imec-magazine/imec-magazine-july-2019/euv-lithography-sailing-along-the-stochastic-cliffs",
+  "V"
+ ],
+ [
+  "lapedus2021",
+  "LaPedus (Semiconductor Engineering, 2021) — ‘EUV Pellicles Finally Ready’, Semiconductor Engineering, 22 Mar 2021, https://semiengineering.com/euv-pellicles-finally-ready",
+  "R"
+ ],
+ [
+  "mitsui2024",
+  "Mitsui Chemicals (press release, 2024) — Mitsui Chemicals press release, 28 May 2024, https://jp.mitsuichemicals.com/en/release/2024/2024_0528_1/index.htm",
+  "R"
+ ],
+ [
+  "imec2025",
+  "imec (press release, 2025) — ‘Imec demonstrates electrical yield for 20nm pitch metal lines obtained with High NA EUV single patterning’, 24 Feb 2025, https://www.imec-int.com/en/press/imec-demonstrates-electrical-yield-20nm-pitch-metal-lines-obtained-high-na-euv-single",
+  "V"
+ ],
+ [
+  "vangerven2025",
+  "van Gerven (Bits&amp;Chips, 2025) — ‘Intel begins acceptance testing of ASML’s EXE:5200B high-NA EUV scanner’, Bits&amp;Chips, 16 Dec 2025, https://bits-chips.com/article/intel-begins-acceptance-testing-of-asmls-exe5200b-high-na-euv-scanner/",
+  "R"
+ ],
+ [
+  "vangerven2026",
+  "van Gerven (Bits&amp;Chips, 2026) — ‘ASML hits 1,000 W in EUV source proof of concept’, Bits&amp;Chips, 24 Feb 2026, https://bits-chips.com/article/asml-hits-1000-w-in-euv-source-proof-of-concept/",
+  "R"
+ ],
+ [
+  "vangerven2026b",
+  "van Gerven (Bits&amp;Chips, 2026) — ‘ASML expects high-NA EUV to reach production-grade availability by year end’, Bits&amp;Chips, 2 Sep 2026, https://bits-chips.com/article/asml-expects-high-na-euv-to-reach-production-grade-availability-by-year-end/",
+  "R"
+ ],
+ [
+  "shilov2026",
+  "Shilov (Tom’s Hardware, 2026) — Tom’s Hardware, 24 Feb 2026, https://www.tomshardware.com/tech-industry/semiconductors/asml-makes-breakthrough-in-euv-chipmaking-tech-plans-to-increase-speed-by-50-percent-by-2030-new-1-000-watt-light-source-fires-three-lasers-at-100-000-tin-droplets-every-second",
+  "R"
+ ],
+ [
+  "technews2026",
+  "TechNews Taiwan (2026) — TechNews, 1 Sep 2026, https://technews.tw/2026/09/01/high-na-euv-moving-towards-the-era-of-high-volume-production/",
+  "R"
+ ],
+ [
+  "jones2022",
+  "Jones (SemiWiki / TechInsights, 2022) — ‘ASML EUV Update at SPIE’, SemiWiki, 24 June 2022, https://semiwiki.com/semiconductor-services/techinsights/314387-asml-euv-update-at-spie/",
+  "R"
+ ],
+ [
+  "asml2026jul",
+  "ASML (press release, 2026) — ‘High NA EUV reaches new readiness milestone with first high-volume Logic product’, 15 July 2026, https://investor.asml.com/news-releases/news-release-details/high-na-euv-reaches-new-readiness-milestone",
+  "R"
+ ],
+ [
+  "tsmc2026",
+  "TSMC and ASML (joint press release, 2026) — TSMC press release, 8 Sep 2026, https://pr.tsmc.com/english/news/3338",
+  "R"
+ ],
+ [
+  "shilov2024",
+  "Shilov (Tom’s Hardware, relaying TechInsights, 2024) — Tom’s Hardware, 31 Oct 2024, https://www.tomshardware.com/tech-industry/each-euv-chipmaking-tool-consumes-as-much-power-as-a-small-city-euv-fabs-to-consume-54-000-gigawatts-by-2030-more-than-singapore",
+  "R"
+ ],
+ [
+  "patra2026",
+  "Patra, Feldmann, Neumann &amp; Bottiglieri (Zeiss / ASML, 2026) — J. Micro/Nanopattern. Mater. Metrol. 25(4), 041807 (2026), doi:10.1117/1.JMM.25.4.041807",
+  "F"
+ ],
+ [
+  "techrepublic2025",
+  "TechRepublic (summarising a Reuters investigation, 2025) — ‘Inside China’s Manhattan Project’, TechRepublic, 18 Dec 2025, https://www.techrepublic.com/article/news-china-euv-prototype/",
+  "R"
+ ],
+ [
+  "trendforce2026",
+  "TrendForce (2026) — TrendForce, 15 Oct 2026, https://www.trendforce.com/news/2026/10/15/news-china-unveils-90-domestic-euv-light-source-prototype-mass-production-reportedly-3-5-years-away/",
+  "R"
+ ],
+ [
+  "nist2026",
+  "US Department of Commerce / NIST (2026) — NIST news release, 2 June 2026, https://nist.gov/news-events/news/2026/06/department-commerce-announces-finalization-chips-incentives-xlight-support",
+  "V"
+ ],
+ [
+  "kek2025",
+  "KEK, Japan (press release, 2025) — KEK press release, 23 May 2025, https://www.kek.jp/wp-content/uploads/2025/05/pr202505231400euv-fel.pdf",
+  "V"
+ ],
+ [
+  "asmlmeasure",
+  "ASML (technology page, read Dec 2026) — ‘Measuring accuracy’, https://www.asml.com/en/technology/lithography-principles/measuring-accuracy",
+  "R"
+ ],
+ [
+  "shilov2024b",
+  "Shilov (Tom’s Hardware, 2024) — ‘ASML delivers 3rd generation EUV chipmaking tool for 2nm and beyond’, Tom’s Hardware, 16 Mar 2024, https://www.tomshardware.com/tech-industry/manufacturing/asml-delivers-3rd-generation-euv-chipmaking-tool-for-2nm-and-beyond",
+  "R"
+ ],
+ [
+  "shilov2026b",
+  "Shilov (Tom’s Hardware, 2026) — Tom’s Hardware, 8 Sep 2026, https://www.tomshardware.com/tech-industry/semiconductors/intel-surpasses-one-million-high-na-euv-wafers-processed-outpaces-the-rest-of-the-industry-combined-company-also-trailblazing-giant-6-12-photomasks-to-speed-production-and-lower-costs1",
+  "R"
+ ],
+ [
+  "shilov2025",
+  "Shilov (Tom’s Hardware, 2025) — ‘TSMC reiterates it doesn’t need High-NA EUV for 1.4nm-class process technology’, Tom’s Hardware, 28 May 2025, https://www.tomshardware.com/tech-industry/semiconductors/tsmc-reiterates-it-doesnt-need-high-na-euv-for-1-4nm-class-process-technology",
+  "R"
+ ],
+ [
+  "lafontaine2025",
+  "La Fontaine et al. (Lawrence Berkeley National Laboratory, 2025) — Proc. SPIE 13686 (2025), doi:10.1117/12.3074981",
+  "V"
+ ],
+ [
+  "substrate2025",
+  "Shilov (Tom’s Hardware, 2025) — Tom’s Hardware, 31 Oct 2025, https://www.tomshardware.com/tech-industry/semiconductors/american-startup-substrate-promises-2nm-class-chipmaking-with-particle-accelerators-at-a-tenth-of-the-cost-of-euv-x-ray-lithography-system-has-potential-to-surpass-asmls-euv-scanners",
+  "R"
+ ]
 ];
 const lab = {
-  V: ["VERIFIED — primary source", "v"],
-  T: ["VERIFIED — triangulated \u00d73", "v"],
-  F: ["FLAGGED — check before submission", "fl"],
-  R: ["REPORTED — interested party, not independent", "rp"]
+  V:  ["VERIFIED — primary, automated read", "v"],
+  S:  ["VERIFIED — primary, read twice", "v"],
+  F:  ["FLAGGED — abstract / OCR / relay only", "fl"],
+  R:  ["REPORTED — interested party or press", "rp"],
+  RV: ["REPORTED — vendor; wording confirmed", "rp"],
+  RS: ["REPORTED — vendor; numbers read twice", "rp"]
 };
 document.getElementById('cites').innerHTML = cites.map((c, i) =>
   '<tr><td>' + (i+1) + '</td><td>' + c[1] + '</td>' +
@@ -605,10 +1041,37 @@ function buildChecks(){
   const expSign = signpostReq ? forecasts.length : withSignpost;
   c.push(["Consistency: every FORECAST has a dated signpost", withSignpost, [expSign, expSign]]);
   c.push(["Consistency: all forecast probabilities lie in ["+pctMin+","+pctMax+"]", outOfRange, [0, 0]]);
+  // NUMERIC CLAIMS — declarative, single-sourced from avenues.json ("checks" -> "numeric").
+  // verification/verify_numbers.py evaluates the SAME {label, expr, lo, hi} entries with the
+  // SAME closed vocabulary, so this page and CI cannot disagree about a number.
+  (RULES.numeric || []).forEach(n => c.push([n.label, evalClaim(n.expr), [n.lo, n.hi]]));
   return c;
 }
+// Closed claim vocabulary (mirror of verify_numbers.py): numbers, + - * / **, parentheses,
+// and the names in CLAIM_FNS. Every token is checked before the expression is evaluated.
+const CLAIM_FNS = {
+  sqrt: Math.sqrt,
+  exp: Math.exp,
+  pi: Math.PI,
+  sin_deg: d => Math.sin(d * Math.PI / 180),
+  asin_deg: x => Math.asin(x) * 180 / Math.PI
+};
+function evalClaim(expr){
+  const tok = /\s*(\d+\.?\d*(?:[eE][+-]?\d+)?|\*\*|[-+*/(),]|[a-z_]+)/y;
+  let pos = 0;
+  while(pos < expr.length){
+    if(expr.slice(pos).trim() === '') break;
+    tok.lastIndex = pos;
+    const m = tok.exec(expr);
+    if(!m) throw new Error('illegal token in claim expression: ' + expr);
+    if(/^[a-z_]/.test(m[1]) && !(m[1] in CLAIM_FNS)) throw new Error('name not in claim vocabulary: ' + m[1]);
+    pos = tok.lastIndex;
+  }
+  const names = Object.keys(CLAIM_FNS);
+  return Number(new Function(...names, '"use strict"; return (' + expr + ');')(...names.map(k => CLAIM_FNS[k])));
+}
 
-const fmt = v => v >= 1e4 ? v.toExponential(2) : (Number.isInteger(v) ? String(v) : v.toFixed(4));
+const fmt = v => v >= 1e4 ? v.toExponential(2) : (Number.isInteger(v) ? String(v) : Number(v.toPrecision(4)).toString());
 const runBtn = document.getElementById('run');
 const logEl  = document.getElementById('log');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -671,11 +1134,11 @@ fetch('provenance.json').then(r=>r.json()).then(p=>{
     d.href='verify.html';
   } else if(isIndex){
     var cd=p.concept_doi||'';
-    if(!cd || cd.indexOf('TODO')===0){ v.textContent='DOI after first release'; d.href='https://github.com/YOURUSER/YOURREPO'; }
+    if(!cd || cd.indexOf('TODO')===0){ v.textContent='DOI after first release'; d.href='https://github.com/m4gr4th34/dossier-EUV-001'; }
     else { d.href='https://doi.org/'+cd; v.textContent=cd+' \u2197'; }
   } else if(!p.version_doi || p.version_doi.indexOf('TODO')===0){
     v.textContent='DOI after first release';
-    d.href='https://github.com/YOURUSER/YOURREPO';
+    d.href='https://github.com/m4gr4th34/dossier-EUV-001';
   } else {
     d.href='https://doi.org/'+p.version_doi; v.textContent=p.version_doi+' \u2197';
   }
@@ -750,7 +1213,7 @@ fetch('provenance.json').then(r=>r.json()).then(p=>{
   // drafts are never baked, so they still fall through to the generic fallback below.
   if(document.querySelector('#pv-doi[data-doi-baked]')) return;
   document.getElementById('pv-doi-v').textContent='see repository \u2197';
-  document.getElementById('pv-doi').href='https://github.com/YOURUSER/YOURREPO';});
+  document.getElementById('pv-doi').href='https://github.com/m4gr4th34/dossier-EUV-001';});
 </script>
 <div class="lbx" id="lbx" role="dialog" aria-modal="true" aria-label="Figure, full size" aria-hidden="true">
   <img id="lbx-img" alt="">

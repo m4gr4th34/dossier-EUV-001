@@ -127,16 +127,68 @@ labeled one is not.**
   resolves it true or refuted.
 
 ## What this project is
-The strategy room for **Dossier [NNN / short-name]: [ONE-LINE TOPIC]**.
+The strategy room for **Dossier EUV-001 — How ASML's EUV Scanner Earns Its
+Nanometre: how, exactly, ASML reaches its lithography specifications, subsystem
+by subsystem, and whether one mechanism (nested measure-and-correct loops)
+explains it.**
 Connected repo: this synced repository. The dossier's two reading
 surfaces (the self-explaining front door and the audit trail), its manuscript, its
 verification script, and its claim ledger all live here.
 
 ## Standing context (edit per dossier)
-- [List this dossier's open claims by ledger id.]
-- [List current open red-team findings.]
-- [Note anything a fresh session must know: the topic's sensitivities, the
-  key prior work, the boldest claims and exactly how they're labeled.]
+- Shape: survey, apparatus-first. Chapter 1 is a WORKING DRAFT produced by an AI
+  system in one session on 2026-12-08 as a capability test. **The author has not
+  reviewed it.** No release, no DOI, nothing frozen.
+- Open claims by ledger id: `T1` (the steering conjecture — the dossier's central
+  claim, OPEN-UNVERIFIED; stated so it can fail: uncorrected error at least ten
+  times specification, loop by loop); `S7` (wall-plug efficiency rests on an
+  analyst estimate); `S8` (the published efficiency chain leaves 12–20%
+  unaccounted for); `O3` (factor of ~3 between mirror-chain transmission and
+  delivered power); `O6` (current-tool wavefront, flare, EXE mirror count and size
+  — NOT asserted); `M3` (stage budgets and bandwidths unread); `M5` (the machine's
+  share of on-product overlay is 41% or 64% depending on an unknown addition
+  rule). OPEN-CAVEATED: `O5`, `P2`, `Q1b`. EXPLORATORY-CONJECTURE: `X1`, walled in
+  section 09. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
+  author's — adopt, change or delete each before any release.
+- REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and
+  every press-relayed figure is REPORTED, never ESTABLISHED, however primary the
+  document. ESTABLISHED is reserved for independent peer-reviewed physics and for
+  arithmetic the checks recompute. Do not promote a vendor number without an
+  independent measurement.
+- Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
+  `editions/dossier.source.html` publishes 18 RESOLVED and 10 OPEN (including
+  drafting catches). The largest open one is a doctrine question for the author:
+  the constitution walls REPORTED material out of the abstract and forbids it as a
+  premise, but here vendor specifications ARE the subject; the chapter attributes
+  every vendor number in place and makes derived claims conditional. Decide
+  whether that reading stands or whether this dossier needs its own label.
+- The verification debt is mostly READING. The SPIE Digital Library turned away
+  the automated readers. The documents that would close most open rows: van Schoot
+  et al., JM3 16(4) 041010 (2017); van Schoot et al., JM3 24(1) 011009 (2024);
+  Proc. SPIE 12953 129530V (2024, >500 W source); Butler, IEEE Control Systems
+  Magazine (2011) and Butler, Heertjes et al., ACC 2020; Patra et al., JM3 25(4)
+  041807 (2026, Hyper-NA). The Reuters originals for the 1,000 W source
+  (23 Feb 2026) and the Shenzhen prototype (17 Dec 2025) were also not read.
+- Known conflicts kept visible, not merged: NXE:3800E 220 vs 230 wph; EXE:5200B
+  175 (rated) vs 135 (acceptance) vs 125 (stitched) wph; source repetition rate
+  50 vs 60 kHz; pre-pulse wavelength (CO2 vs 1 µm); stage accelerations (ASML
+  pages disagree); four versions of the "Germany" mirror analogy.
+- Machinery that differs from the template (candidates to prove here, then
+  promote upward): (1) numeric claims are DECLARATIVE — `avenues.json` →
+  `checks.numeric` holds `{label, expr, lo, hi}`; `verification/verify_numbers.py`
+  and `buildChecks()` in `skin/edition.html` both evaluate the same expression
+  strings with the same closed vocabulary, so prose/Python/JS cannot drift.
+  Changing a number = edit the prose AND that one entry. (2) `figures/qcwall.js`
+  is vendored from dossier-QC-003 (type `"qc"`: lines / budget / ruler). (3) The
+  figure runtime is loaded from the `foot` slot, NOT `head_extra`: in the skin
+  `{{head_extra}}` sits inside `<style>`, where a `<script>` tag is inert text.
+- Two template-level defects found while building (not fixed here — they belong
+  upstream): inline `span.math` cannot pass `render_markdown.js` once KaTeX has
+  rendered it (the regex stops at the first nested `</span>`); and a go-deeper
+  drawer whose prose is interleaved with equations fails `verify_projection.js`
+  (the drawer body is one atom) — put the prose first and the equations last.
+- `expedition/` holds the research report and the six raw research-note files the
+  chapter was written from. They are provenance, not the paper.
 
 ## Geography (three layers)
 1. **GitHub = the truth.** The synced repo is the canonical state.

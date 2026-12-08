@@ -1,15 +1,672 @@
 {
-  "avenues": [
-    {"name": "PLACEHOLDER avenue A", "thesis": "One-line thesis — what this avenue is and why it's in play.", "status": "ESTABLISHED",     "forecast": null, "signpost": null,   "cites": ["REF1", "REF2"]},
-    {"name": "PLACEHOLDER avenue B", "thesis": "One-line thesis for an avenue with a central open question.",   "status": "OPEN-UNVERIFIED", "forecast": null, "signpost": null,   "cites": ["REF3"]},
-    {"name": "PLACEHOLDER avenue C", "thesis": "One-line thesis for an avenue you're making a forward bet on.",  "status": "FORECAST",        "forecast": 35,   "signpost": "2030", "cites": ["REF4"]},
-    {"name": "PLACEHOLDER avenue D", "thesis": "One-line thesis sourced only to an interested party / roadmap.", "status": "REPORTED",        "forecast": null, "signpost": null,   "cites": ["REF5"]}
-  ],
-  "checks": {
-    "_comment": "Single source of truth for the consistency-check RULES. Both index.html's console and verification/verify_numbers.py read these, so a threshold can never drift between the page and the verifier. Change a rule HERE and both sides enforce it on next run. (The check LOGIC is still written in each language — see AUTHORING.md — but the rules it enforces live only here.)",
-    "min_avenues": 1,
-    "forecast_signpost_required": true,
-    "forecast_pct_min": 0,
-    "forecast_pct_max": 100
+ "avenues": [
+  {
+   "name": "Why tin, and why a long-wavelength laser",
+   "thesis": "Tin ions Sn8+ to Sn14+ pile their emission into the 2% band at 13.5 nm, and a 10.6 µm drive laser keeps the plasma thin enough to let that light out. Independent, peer-reviewed plasma physics. (The efficiency history, about 1% to about 6% after a flattening pre-pulse was added, is the source builders’ own account.)",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "versolato2019",
+    "torretti2020",
+    "hemminga2022"
+   ]
+  },
+  {
+   "name": "Mirrors that cap near 70% per bounce",
+   "thesis": "A molybdenum/silicon stack with a 6.9 nm period reflects 68–70% at 13.5 nm in two independent laboratories’ measurements. About a dozen such reflections (this dossier’s count) pass about 1% of the light. No coating in the open literature does materially better.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "bajt2001",
+    "yulin2016"
+   ]
+  },
+  {
+   "name": "The lopsided optics follow from geometry",
+   "thesis": "A mirror mask lit at 6° cannot accept a light cone wider than 6°. At NA 0.55 and 4× reduction the cone half-angle is 7.9°; at 8× it is 3.9°. So High-NA demagnifies 8× in the scan direction, and the field halves. The geometry is arithmetic, recomputed by this page’s checks; the tilt angles and the choice of 8× are the designers’ own disclosures.",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "heil2015",
+    "hsu2017",
+    "zeiss2024"
+   ]
+  },
+  {
+   "name": "A few absorbed photons per nm² at the reference dose",
+   "thesis": "At 30 mJ/cm² only 20.4 photons land on each square nanometre and a 30 nm organic resist absorbs about 2.8 of them (arithmetic on measured absorption). In a Fractilia/Intel measurement on an EUV-plus-pitch-halving process at 21 nm pitch, local variation (2.09 nm, three-sigma) was six times the wafer-level variation (0.33 nm).",
+   "status": "ESTABLISHED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "fallica2017",
+    "mack2024",
+    "leray2019"
+   ]
+  },
+  {
+   "name": "The headline specifications",
+   "thesis": "NXE:3800E: 0.33 NA, 13 nm, at least 220 wafers/hour at 30 mJ/cm², matched-machine overlay at most 0.9 nm. EXE:5200B: 0.55 NA, 8 nm, 175 wafers/hour at 50 mJ/cm² rated (135 at customer acceptance), 0.7 nm overlay. All from ASML's own documents or trade press relaying ASML; no independent measurement is public.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "maas2023",
+    "ar2025",
+    "vangerven2025",
+    "technews2026"
+   ]
+  },
+  {
+   "name": "Picometre mirrors, 60 pm sensors, 8 g and 32 g stages",
+   "thesis": "Zeiss reports mirror figure near 50 pm rms against interferometers repeatable to about 10 pm; ASML reports stage position sampled about 20,000 times a second by sensors good to about 60 pm, and High-NA stages accelerating at 8 g (wafer) and 32 g (reticle). Vendor slide decks and web pages; not independently reproduced.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "zeiss2018",
+    "zeiss2021",
+    "asmlmech",
+    "asml5things"
+   ]
+  },
+  {
+   "name": "A 1,000 W source has been demonstrated",
+   "thesis": "ASML's 2025 annual report dates a first 1,000 W EUV source demonstration to April 2025; every technical detail (about 100 kHz, three laser pulses per droplet) comes from press relays of one Reuters interview. Whether the power was dose-controlled or sustained is not stated anywhere this dossier could read.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "ar2025",
+    "vangerven2026",
+    "shilov2026"
+   ]
+  },
+  {
+   "name": "The steering conjecture",
+   "thesis": "This dossier’s central conjecture: ASML’s precision in overlay, dose and focus is steered rather than built — stable hardware wrapped in nested measure-and-correct loops, each removing an error at least ten times the specification. It overlaps with how ASML and Zeiss describe themselves, and no error budget has been read to test it. Ledger claim T1.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "vandenbrink2016",
+    "muller2003",
+    "zeiss2018",
+    "asmlmech"
+   ]
+  },
+  {
+   "name": "Challengers to the tin-plasma scanner",
+   "thesis": "A Chinese prototype that generates EUV light but has made no working chips; free-electron-laser sources funded in the US and Japan with first prototypes dated 2028–2030; an X-ray startup claiming overlay under 1.6 nm. All known through company claims or press summaries. None has had an overlay, dose-stability or availability figure for a complete machine confirmed by anyone but itself.",
+   "status": "REPORTED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "techrepublic2025",
+    "trendforce2026",
+    "nist2026",
+    "kek2025",
+    "substrate2025"
+   ]
+  },
+  {
+   "name": "F1 (proposed) — High-NA becomes a production tool",
+   "thesis": "By 2027-12-31, ASML states a fleet-average availability of at least 90% for its EXE systems. It stood at 84% in July 2026 against ASML’s own forecast of 90% for the end of 2026. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 65,
+   "signpost": "2027-12-31",
+   "cites": [
+    "technews2026",
+    "vangerven2026b"
+   ]
+  },
+  {
+   "name": "F2 (proposed) — a second chipmaker ships on High-NA",
+   "thesis": "By 2028-12-31, a chipmaker other than Intel, or ASML naming that chipmaker, announces volume shipments of a product with at least one High-NA-exposed layer. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 55,
+   "signpost": "2028-12-31",
+   "cites": [
+    "asml2026jul",
+    "tsmc2026"
+   ]
+  },
+  {
+   "name": "F3 (proposed) — the kilowatt source reaches a customer",
+   "thesis": "By 2031-12-31, ASML states that it has shipped to a customer a scanner whose source is rated at 1,000 W or more at intermediate focus. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 30,
+   "signpost": "2031-12-31",
+   "cites": [
+    "vangerven2026",
+    "shilov2026"
+   ]
+  },
+  {
+   "name": "F4 (proposed) — nanotube pellicles enter production",
+   "thesis": "By 2028-12-31, a chipmaker, ASML or a pellicle supplier names a customer using carbon-nanotube pellicles in volume production. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 50,
+   "signpost": "2028-12-31",
+   "cites": [
+    "mitsui2024",
+    "lapedus2021"
+   ]
+  },
+  {
+   "name": "F5 (proposed) — ASML stays alone in EUV to 2030",
+   "thesis": "On 2030-12-31, no organisation other than ASML has a 13.5 nm scanner in volume chip production, and none has one whose overlay of 2 nm or better has been reported by a party other than its maker. Resolves by a documented search on that date. Drafted by AI; not yet adopted by the author.",
+   "status": "FORECAST",
+   "forecast": 80,
+   "signpost": "2030-12-31",
+   "cites": [
+    "techrepublic2025",
+    "trendforce2026"
+   ]
   }
+ ],
+ "checks": {
+  "_comment": "Single source of truth for the consistency-check RULES and, in this dossier, for the NUMERIC CLAIMS too. Both index.html's console and verification/verify_numbers.py read this block. The 'numeric' list below is declarative: each entry is the exact claim as it reads on the page, an arithmetic expression, and the interval the manuscript states. Both sides evaluate the same expression string with the same small vocabulary (numbers, + - * / **, parentheses, and sqrt, exp, sin_deg, asin_deg, pi), so a number can never drift between the page and the verifier. Fail = fix the paper, never the interval.",
+  "min_avenues": 1,
+  "forecast_signpost_required": true,
+  "forecast_pct_min": 0,
+  "forecast_pct_max": 100,
+  "numeric": [
+   {
+    "label": "Photon: one 13.5 nm photon carries 91.8 eV (hc/λ)",
+    "expr": "1239.842 / 13.5",
+    "lo": 91.75,
+    "hi": 91.85
+   },
+   {
+    "label": "Photon: that is 14.3 times a 193 nm deep-UV photon",
+    "expr": "193 / 13.5",
+    "lo": 14.25,
+    "hi": 14.35
+   },
+   {
+    "label": "Photon: 13.5 nm is about forty times shorter than green light at 550 nm",
+    "expr": "550 / 13.5",
+    "lo": 40,
+    "hi": 41.5
+   },
+   {
+    "label": "Photon: 30 mJ/cm² delivers 20.4 photons per nm²",
+    "expr": "30 * 1e-17 / (1239.842 / 13.5 * 1.602177e-19)",
+    "lo": 20.35,
+    "hi": 20.45
+   },
+   {
+    "label": "Photon: a 30 nm organic resist (α = 5 per µm) absorbs 13.9% of them",
+    "expr": "100 * (1 - exp(-5 * 0.030))",
+    "lo": 13.85,
+    "hi": 13.95
+   },
+   {
+    "label": "Photon: so about 2.8 photons are absorbed per nm² at 30 mJ/cm²",
+    "expr": "30 * 1e-17 / (1239.842 / 13.5 * 1.602177e-19) * (1 - exp(-5 * 0.030))",
+    "lo": 2.75,
+    "hi": 2.85
+   },
+   {
+    "label": "Edge: an edge segment 13 nm long and 5 nm deep at half brightness absorbs about 92 photons",
+    "expr": "30 * 1e-17 / (1239.842 / 13.5 * 1.602177e-19) * (1 - exp(-5 * 0.030)) * 0.5 * 13 * 5",
+    "lo": 90,
+    "hi": 95
+   },
+   {
+    "label": "Edge: counting noise on 92 photons moves that edge about 0.7 nm (one sigma) at NILS 2",
+    "expr": "13 / 2 / sqrt(30 * 1e-17 / (1239.842 / 13.5 * 1.602177e-19) * (1 - exp(-5 * 0.030)) * 0.5 * 13 * 5)",
+    "lo": 0.65,
+    "hi": 0.75
+   },
+   {
+    "label": "Edge: that is about 2 nm at three sigma",
+    "expr": "3 * 13 / 2 / sqrt(30 * 1e-17 / (1239.842 / 13.5 * 1.602177e-19) * (1 - exp(-5 * 0.030)) * 0.5 * 13 * 5)",
+    "lo": 1.95,
+    "hi": 2.1
+   },
+   {
+    "label": "Edge: which is more than twice the 0.9 nm overlay target",
+    "expr": "3 * 13 / 2 / sqrt(30 * 1e-17 / (1239.842 / 13.5 * 1.602177e-19) * (1 - exp(-5 * 0.030)) * 0.5 * 13 * 5) / 0.9",
+    "lo": 2.0,
+    "hi": 2.4
+   },
+   {
+    "label": "Edge: measured local variation was 6.3 times the wafer-level (2.09 nm / 0.33 nm)",
+    "expr": "2.09 / 0.33",
+    "lo": 6.3,
+    "hi": 6.4
+   },
+   {
+    "label": "Resolution: 13 nm at NA 0.33 is Rayleigh k1 = 0.32",
+    "expr": "13 * 0.33 / 13.5",
+    "lo": 0.315,
+    "hi": 0.325
+   },
+   {
+    "label": "Resolution: 8 nm at NA 0.55 is Rayleigh k1 = 0.33",
+    "expr": "8 * 0.55 / 13.5",
+    "lo": 0.325,
+    "hi": 0.335
+   },
+   {
+    "label": "Resolution: depth of focus λ/NA² is 124 nm at NA 0.33",
+    "expr": "13.5 / 0.33 ** 2",
+    "lo": 123.5,
+    "hi": 124.5
+   },
+   {
+    "label": "Resolution: and 45 nm at NA 0.55",
+    "expr": "13.5 / 0.55 ** 2",
+    "lo": 44.5,
+    "hi": 45.5
+   },
+   {
+    "label": "Resolution: 5 nm at NA 0.75 would need k1 = 0.28",
+    "expr": "5 * 0.75 / 13.5",
+    "lo": 0.275,
+    "hi": 0.285
+   },
+   {
+    "label": "Resolution: with only 24 nm depth of focus",
+    "expr": "13.5 / 0.75 ** 2",
+    "lo": 23.5,
+    "hi": 24.5
+   },
+   {
+    "label": "Mask: cone half-angle at NA 0.33, 4× is 4.7° (inside a 6° chief ray)",
+    "expr": "asin_deg(0.33 / 4)",
+    "lo": 4.65,
+    "hi": 4.75
+   },
+   {
+    "label": "Mask: at NA 0.55, 4× it is 7.9° (the cones would overlap)",
+    "expr": "asin_deg(0.55 / 4)",
+    "lo": 7.85,
+    "hi": 7.95
+   },
+   {
+    "label": "Mask: at NA 0.55, 8× it is 3.9° (inside the 5.355° adopted)",
+    "expr": "asin_deg(0.55 / 8)",
+    "lo": 3.85,
+    "hi": 3.95
+   },
+   {
+    "label": "Mask: a 6° chief ray at 4× allows at most NA 0.42",
+    "expr": "4 * sin_deg(6)",
+    "lo": 0.415,
+    "hi": 0.425
+   },
+   {
+    "label": "Mask: 8× on a 132 mm mask leaves a 16.5 mm field",
+    "expr": "132 / 8",
+    "lo": 16.5,
+    "hi": 16.5
+   },
+   {
+    "label": "Source: a 27 µm droplet is a third the width of an 80 µm hair",
+    "expr": "27 / 80",
+    "lo": 0.3,
+    "hi": 0.37
+   },
+   {
+    "label": "Source: 21.5 kW is the power of ten 2.2 kW kettles",
+    "expr": "21.5 / 2.2",
+    "lo": 9.5,
+    "hi": 10.5
+   },
+   {
+    "label": "Source: a plasma at 20 eV is forty times hotter than the Sun’s 5,800 K surface",
+    "expr": "20 * 11604.5 / 5800",
+    "lo": 39,
+    "hi": 41
+   },
+   {
+    "label": "Source: and at 40 eV, eighty times",
+    "expr": "40 * 11604.5 / 5800",
+    "lo": 79,
+    "hi": 81
+   },
+   {
+    "label": "Source: 21.5 kW at 50 kHz is 0.43 J per main pulse",
+    "expr": "21500 / 50000",
+    "lo": 0.425,
+    "hi": 0.435
+   },
+   {
+    "label": "Source: 250 W at 50 kHz is 5 mJ of EUV per pulse at intermediate focus",
+    "expr": "1000 * 250 / 50000",
+    "lo": 5,
+    "hi": 5
+   },
+   {
+    "label": "Source: 6.0% of 21.5 kW is 1.29 kW of in-band EUV emitted",
+    "expr": "21500 * 0.060 / 1000",
+    "lo": 1.285,
+    "hi": 1.295
+   },
+   {
+    "label": "Source: 250 W of that 1.29 kW arrives, so about four fifths is lost on the way",
+    "expr": "100 * (1 - 250 / (21500 * 0.060))",
+    "lo": 79,
+    "hi": 82
+   },
+   {
+    "label": "Source: 250 W out of 21.5 kW is 1.2% laser-to-intermediate-focus",
+    "expr": "100 * 250 / 21500",
+    "lo": 1.15,
+    "hi": 1.25
+   },
+   {
+    "label": "Source: the published chain multiplies out to 284 W (5 sr collected)",
+    "expr": "(21500 * 0.060 * 5 / (2 * pi) * 0.41 * 0.75 * 0.9)",
+    "lo": 283,
+    "hi": 285
+   },
+   {
+    "label": "Source: or 312 W (5.5 sr collected), not 250 W",
+    "expr": "(21500 * 0.060 * 5.5 / (2 * pi) * 0.41 * 0.75 * 0.9)",
+    "lo": 311,
+    "hi": 314
+   },
+   {
+    "label": "Source: so 12% of the chain is unaccounted for at 5 sr",
+    "expr": "100 * (1 - 250 / (21500 * 0.060 * 5 / (2 * pi) * 0.41 * 0.75 * 0.9))",
+    "lo": 11.5,
+    "hi": 12.5
+   },
+   {
+    "label": "Source: and 20% at 5.5 sr",
+    "expr": "100 * (1 - 250 / (21500 * 0.060 * 5.5 / (2 * pi) * 0.41 * 0.75 * 0.9))",
+    "lo": 19.5,
+    "hi": 20.5
+   },
+   {
+    "label": "Source: a 27 µm droplet at 50 kHz, fired around the clock, is about 310 g of tin a day",
+    "expr": "4 / 3 * pi * (13.5e-4) ** 3 * 7.0 * 50000 * 86400",
+    "lo": 305,
+    "hi": 315
+   },
+   {
+    "label": "Source: ±5 µm at 75 m/s is a ±67 ns timing window",
+    "expr": "5e-6 / 75 * 1e9",
+    "lo": 66,
+    "hi": 68
+   },
+   {
+    "label": "Source: one gigapulse at 50 kHz is 5.6 hours of firing",
+    "expr": "1e9 / 50000 / 3600",
+    "lo": 5.5,
+    "hi": 5.6
+   },
+   {
+    "label": "Source: a 3% duty cycle leaves the source idle 97% of the time",
+    "expr": "100 - 3",
+    "lo": 97,
+    "hi": 97
+   },
+   {
+    "label": "Source: 250 W from an estimated 1.17 MW is 0.021% from the wall",
+    "expr": "100 * 250 / 1.17e6",
+    "lo": 0.021,
+    "hi": 0.022
+   },
+   {
+    "label": "Source: a free-electron laser targeting 10 kW from 5 MW would be 0.2%",
+    "expr": "100 * 10000 / 5e6",
+    "lo": 0.2,
+    "hi": 0.2
+   },
+   {
+    "label": "Source: about ten times the 250 W tin-plasma estimate",
+    "expr": "(10000 / 5e6) / (250 / 1.17e6)",
+    "lo": 9.3,
+    "hi": 9.5
+   },
+   {
+    "label": "Source: and about four times the 600 W one",
+    "expr": "(10000 / 5e6) / (600 / 1.17e6)",
+    "lo": 3.8,
+    "hi": 4.0
+   },
+   {
+    "label": "Optics: eleven reflections at 67% pass 1.2% of the light",
+    "expr": "100 * 0.67 ** 11",
+    "lo": 1.2,
+    "hi": 1.25
+   },
+   {
+    "label": "Optics: eleven reflections at 70% pass 2.0%",
+    "expr": "100 * 0.70 ** 11",
+    "lo": 1.95,
+    "hi": 2.0
+   },
+   {
+    "label": "Optics: with an 85% membrane and a 90.6% pellicle crossed twice, 0.85%",
+    "expr": "100 * 0.67 ** 11 * 0.85 * 0.906 ** 2",
+    "lo": 0.84,
+    "hi": 0.86
+   },
+   {
+    "label": "Optics: to 1.4%",
+    "expr": "100 * 0.70 ** 11 * 0.85 * 0.906 ** 2",
+    "lo": 1.37,
+    "hi": 1.39
+   },
+   {
+    "label": "Optics: NXE:3800E delivers about 1.5 W to the wafer (30 mJ/cm², 96 full fields, 220 wafers/hour)",
+    "expr": "0.030 * 8.58 * 96 / (3600 / 220)",
+    "lo": 1.45,
+    "hi": 1.55
+   },
+   {
+    "label": "Optics: that is 0.30% of a 500 W source",
+    "expr": "100 * 0.030 * 8.58 * 96 / (3600 / 220) / 500",
+    "lo": 0.295,
+    "hi": 0.305
+   },
+   {
+    "label": "Optics: 0.2% of a 6.9 nm period is 14 pm",
+    "expr": "0.002 * 6900",
+    "lo": 13.5,
+    "hi": 14.5
+   },
+   {
+    "label": "Optics: a 50 pm figure is 2.5 times the 20 pm metrology reproducibility",
+    "expr": "50 / 20",
+    "lo": 2.5,
+    "hi": 2.5
+   },
+   {
+    "label": "Optics: and 5 times the 10 pm repeatability",
+    "expr": "50 / 10",
+    "lo": 5,
+    "hi": 5
+   },
+   {
+    "label": "Optics: 50 pm figure on six mirrors gives 0.24 nm of wavefront error (2σ√6)",
+    "expr": "2 * 0.050 * sqrt(6)",
+    "lo": 0.235,
+    "hi": 0.245
+   },
+   {
+    "label": "Optics: 100 pm roughness scatters 0.87% per mirror ((4πσ/λ)²)",
+    "expr": "100 * (4 * pi * 0.1 / 13.5) ** 2",
+    "lo": 0.865,
+    "hi": 0.875
+   },
+   {
+    "label": "Optics: six such mirrors scatter about 5%",
+    "expr": "6 * 100 * (4 * pi * 0.1 / 13.5) ** 2",
+    "lo": 5.0,
+    "hi": 5.4
+   },
+   {
+    "label": "Optics: 50 pm on a 0.4 m mirror (assumed size) scales to 106 µm across 850 km",
+    "expr": "50e-12 / 0.4 * 850e3 * 1e6",
+    "lo": 105,
+    "hi": 107
+   },
+   {
+    "label": "Optics: a 90% pellicle crossed twice keeps 81%",
+    "expr": "100 * 0.90 ** 2",
+    "lo": 80.5,
+    "hi": 81.5
+   },
+   {
+    "label": "Optics: so it costs 19% of the light",
+    "expr": "100 * (1 - 0.90 ** 2)",
+    "lo": 18.5,
+    "hi": 19.5
+   },
+   {
+    "label": "Motion: 0 to 100 km/h in 0.09 s is 31.5 g",
+    "expr": "100 / 3.6 / 0.09 / 9.80665",
+    "lo": 31,
+    "hi": 32
+   },
+   {
+    "label": "Motion: 220 wafers an hour is one wafer every 16.4 s",
+    "expr": "3600 / 220",
+    "lo": 16.3,
+    "hi": 16.5
+   },
+   {
+    "label": "Motion: EXE:5200B has at most 0.11 s per half-field (175 wafers/hour, 188 fields)",
+    "expr": "3600 / 175 / 188",
+    "lo": 0.105,
+    "hi": 0.115
+   },
+   {
+    "label": "Motion: silicon (2.6 parts per million per kelvin) warmed by 0.001 K grows 0.8 nm over 300 mm",
+    "expr": "2.6e-6 * 0.001 * 0.3 * 1e9",
+    "lo": 0.75,
+    "hi": 0.85
+   },
+   {
+    "label": "Motion: 5 Pa is a twenty-thousandth of ordinary air pressure",
+    "expr": "101325 / 5",
+    "lo": 19500,
+    "hi": 21000
+   },
+   {
+    "label": "Motion: 80 µm down to 0.9 nm is a factor of about ninety thousand",
+    "expr": "80000 / 0.9",
+    "lo": 85000,
+    "hi": 92000
+   },
+   {
+    "label": "Overlay: 0.9 nm across a 300 mm wafer is 3 parts per billion",
+    "expr": "0.9e-9 / 0.3 * 1e9",
+    "lo": 2.95,
+    "hi": 3.05
+   },
+   {
+    "label": "Overlay: 3 parts per billion of the 3,940 km from Los Angeles to New York is 12 mm",
+    "expr": "3e-9 * 3940e3 * 1000",
+    "lo": 11.5,
+    "hi": 12.5
+   },
+   {
+    "label": "Overlay: if errors add as squares, the machine’s 0.9 nm is 41% of 1.4 nm",
+    "expr": "100 * 0.9 ** 2 / 1.4 ** 2",
+    "lo": 41,
+    "hi": 42
+   },
+   {
+    "label": "Overlay: and the process adds √(1.4² − 0.9²) = 1.07 nm",
+    "expr": "sqrt(1.4 ** 2 - 0.9 ** 2)",
+    "lo": 1.065,
+    "hi": 1.075
+   },
+   {
+    "label": "Overlay: if errors add directly, the machine’s 0.9 nm is 64% of 1.4 nm",
+    "expr": "100 * 0.9 / 1.4",
+    "lo": 64,
+    "hi": 65
+   },
+   {
+    "label": "Overlay: 0.9 nm is 67 times tighter than the 60 nm budget of about 1999",
+    "expr": "60 / 0.9",
+    "lo": 66,
+    "hi": 68
+   },
+   {
+    "label": "Overlay: a 60 pm sensor is 7% of a 0.9 nm target",
+    "expr": "100 * 0.060 / 0.9",
+    "lo": 6.5,
+    "hi": 7.0
+   },
+   {
+    "label": "Overlay: 0.9 nm is fifteen times a 60 pm sensor",
+    "expr": "0.9 / 0.060",
+    "lo": 14.5,
+    "hi": 15.5
+   },
+   {
+    "label": "Light statistics: thinning to 13.9% restores at least 86% of the counting noise",
+    "expr": "100 * (1 - 0.139)",
+    "lo": 86,
+    "hi": 86.2
+   },
+   {
+    "label": "Light statistics: so perfect light could cut the fluctuation by about 7%",
+    "expr": "100 * (1 - sqrt(1 - 0.139))",
+    "lo": 7.1,
+    "hi": 7.3
+   },
+   {
+    "label": "Light statistics: a thermal emitter at 20 eV puts 1% of a photon in each mode at 91.84 eV",
+    "expr": "100 / (exp(91.84 / 20) - 1)",
+    "lo": 0.95,
+    "hi": 1.05
+   },
+   {
+    "label": "Light statistics: and 11% at 40 eV",
+    "expr": "100 / (exp(91.84 / 40) - 1)",
+    "lo": 11,
+    "hi": 11.5
+   },
+   {
+    "label": "Light statistics: the 2% band stays in step for 2.25 fs",
+    "expr": "(13.5e-9 / (2.99792458e8 * 0.02)) * 1e15",
+    "lo": 2.245,
+    "hi": 2.255
+   },
+   {
+    "label": "Light statistics: about 1.4×10¹⁵ photons are collected per pulse (in units of 10¹⁵)",
+    "expr": "(0.060 * 0.43 * 5 / (2 * pi) / (1239.842 / 13.5 * 1.602177e-19)) / 1e15",
+    "lo": 1.35,
+    "hi": 1.45
+   },
+   {
+    "label": "Light statistics: a 0.5 mm source into 5 sr has about ten billion directions (in billions)",
+    "expr": "(2 * pi * (250e-6) ** 2 * 5 / (13.5e-9) ** 2) / 1e9",
+    "lo": 10,
+    "hi": 11.5
+   },
+   {
+    "label": "Light statistics: mode counting gives 3% of a photon per mode for a 10 ns flash",
+    "expr": "100 * (0.060 * 0.43 * 5 / (2 * pi) / (1239.842 / 13.5 * 1.602177e-19)) / ((2 * pi * (250e-6) ** 2 * 5 / (13.5e-9) ** 2) * 10e-9 / (13.5e-9 / (2.99792458e8 * 0.02)))",
+    "lo": 2.8,
+    "hi": 3.0
+   },
+   {
+    "label": "Light statistics: and 0.3% for a 100 ns flash",
+    "expr": "100 * (0.060 * 0.43 * 5 / (2 * pi) / (1239.842 / 13.5 * 1.602177e-19)) / ((2 * pi * (250e-6) ** 2 * 5 / (13.5e-9) ** 2) * 100e-9 / (13.5e-9 / (2.99792458e8 * 0.02)))",
+    "lo": 0.28,
+    "hi": 0.3
+   },
+   {
+    "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
+    "expr": "2 ** (4 / 3)",
+    "lo": 2.5,
+    "hi": 2.55
+   }
+  ]
+ }
 }

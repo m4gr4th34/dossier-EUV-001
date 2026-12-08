@@ -1,19 +1,29 @@
-An Open Dossier · **NNN**
+An Open Dossier · **EUV-001**
 
-# @@TITLE@@
+# How ASML’s EUV Scanner Earns Its Nanometre
 
-*@@NAME@@ — @@AFFILIATION@@*
+*Irfan Ali-Khan — Independent Researcher*
 
-@@ABSTRACT@@. This dossier surveys @@FIELD@@: the live avenues, what each rests on, and where the open questions and forward bets sit. Every card in the landscape below carries an honest status label — established findings asserted, open questions and forecasts labeled as such. End it with: **Don't trust this paper — run it.**
+**Chapter 1 — the anatomy of a specification. Working draft, produced by an AI system and not yet reviewed by the author.** ASML specifies that its extreme-ultraviolet scanners print features 13 nm and 8 nm wide and stack each layer of a chip on the last to within a nanometre, at more than two hundred wafers an hour. This dossier asks how. It walks the machine subsystem by subsystem — the tin plasma, the mirrors, the stages, the mask and the resist — and then tests one unifying conjecture: that the precision is steered rather than built, produced while the machine runs by nested loops that measure an error and cancel it. Physics confirmed by independent laboratories is asserted plainly. Numbers that come only from ASML, Zeiss or the press that relays them are attributed and marked REPORTED. The conjecture itself is marked OPEN-UNVERIFIED, because the papers that hold its quantitative core could not be opened. The arithmetic on this page is declared once and recomputed by a script each time the page changes; the script checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
 | Avenue | Thesis | Status | Forecast | Sources |
 |---|---|---|---|---|
-| PLACEHOLDER avenue A | One-line thesis — what this avenue is and why it's in play. | ESTABLISHED | — | REF1, REF2 |
-| PLACEHOLDER avenue B | One-line thesis for an avenue with a central open question. | OPEN-UNVERIFIED | — | REF3 |
-| PLACEHOLDER avenue C | One-line thesis for an avenue you're making a forward bet on. | FORECAST | ~35% by 2030 | REF4 |
-| PLACEHOLDER avenue D | One-line thesis sourced only to an interested party / roadmap. | REPORTED | — | REF5 |
+| Why tin, and why a long-wavelength laser | Tin ions Sn8+ to Sn14+ pile their emission into the 2% band at 13.5 nm, and a 10.6 µm drive laser keeps the plasma thin enough to let that light out. Independent, peer-reviewed plasma physics. (The efficiency history, about 1% to about 6% after a flattening pre-pulse was added, is the source builders’ own account.) | ESTABLISHED | — | versolato2019, torretti2020, hemminga2022 |
+| Mirrors that cap near 70% per bounce | A molybdenum/silicon stack with a 6.9 nm period reflects 68–70% at 13.5 nm in two independent laboratories’ measurements. About a dozen such reflections (this dossier’s count) pass about 1% of the light. No coating in the open literature does materially better. | ESTABLISHED | — | bajt2001, yulin2016 |
+| The lopsided optics follow from geometry | A mirror mask lit at 6° cannot accept a light cone wider than 6°. At NA 0.55 and 4× reduction the cone half-angle is 7.9°; at 8× it is 3.9°. So High-NA demagnifies 8× in the scan direction, and the field halves. The geometry is arithmetic, recomputed by this page’s checks; the tilt angles and the choice of 8× are the designers’ own disclosures. | ESTABLISHED | — | heil2015, hsu2017, zeiss2024 |
+| A few absorbed photons per nm² at the reference dose | At 30 mJ/cm² only 20.4 photons land on each square nanometre and a 30 nm organic resist absorbs about 2.8 of them (arithmetic on measured absorption). In a Fractilia/Intel measurement on an EUV-plus-pitch-halving process at 21 nm pitch, local variation (2.09 nm, three-sigma) was six times the wafer-level variation (0.33 nm). | ESTABLISHED | — | fallica2017, mack2024, leray2019 |
+| The headline specifications | NXE:3800E: 0.33 NA, 13 nm, at least 220 wafers/hour at 30 mJ/cm², matched-machine overlay at most 0.9 nm. EXE:5200B: 0.55 NA, 8 nm, 175 wafers/hour at 50 mJ/cm² rated (135 at customer acceptance), 0.7 nm overlay. All from ASML's own documents or trade press relaying ASML; no independent measurement is public. | REPORTED | — | maas2023, ar2025, vangerven2025, technews2026 |
+| Picometre mirrors, 60 pm sensors, 8 g and 32 g stages | Zeiss reports mirror figure near 50 pm rms against interferometers repeatable to about 10 pm; ASML reports stage position sampled about 20,000 times a second by sensors good to about 60 pm, and High-NA stages accelerating at 8 g (wafer) and 32 g (reticle). Vendor slide decks and web pages; not independently reproduced. | REPORTED | — | zeiss2018, zeiss2021, asmlmech, asml5things |
+| A 1,000 W source has been demonstrated | ASML's 2025 annual report dates a first 1,000 W EUV source demonstration to April 2025; every technical detail (about 100 kHz, three laser pulses per droplet) comes from press relays of one Reuters interview. Whether the power was dose-controlled or sustained is not stated anywhere this dossier could read. | REPORTED | — | ar2025, vangerven2026, shilov2026 |
+| The steering conjecture | This dossier’s central conjecture: ASML’s precision in overlay, dose and focus is steered rather than built — stable hardware wrapped in nested measure-and-correct loops, each removing an error at least ten times the specification. It overlaps with how ASML and Zeiss describe themselves, and no error budget has been read to test it. Ledger claim T1. | OPEN-UNVERIFIED | — | vandenbrink2016, muller2003, zeiss2018, asmlmech |
+| Challengers to the tin-plasma scanner | A Chinese prototype that generates EUV light but has made no working chips; free-electron-laser sources funded in the US and Japan with first prototypes dated 2028–2030; an X-ray startup claiming overlay under 1.6 nm. All known through company claims or press summaries. None has had an overlay, dose-stability or availability figure for a complete machine confirmed by anyone but itself. | REPORTED | — | techrepublic2025, trendforce2026, nist2026, kek2025, substrate2025 |
+| F1 (proposed) — High-NA becomes a production tool | By 2027-12-31, ASML states a fleet-average availability of at least 90% for its EXE systems. It stood at 84% in July 2026 against ASML’s own forecast of 90% for the end of 2026. Drafted by AI; not yet adopted by the author. | FORECAST | ~65% by 2027-12-31 | technews2026, vangerven2026b |
+| F2 (proposed) — a second chipmaker ships on High-NA | By 2028-12-31, a chipmaker other than Intel, or ASML naming that chipmaker, announces volume shipments of a product with at least one High-NA-exposed layer. Drafted by AI; not yet adopted by the author. | FORECAST | ~55% by 2028-12-31 | asml2026jul, tsmc2026 |
+| F3 (proposed) — the kilowatt source reaches a customer | By 2031-12-31, ASML states that it has shipped to a customer a scanner whose source is rated at 1,000 W or more at intermediate focus. Drafted by AI; not yet adopted by the author. | FORECAST | ~30% by 2031-12-31 | vangerven2026, shilov2026 |
+| F4 (proposed) — nanotube pellicles enter production | By 2028-12-31, a chipmaker, ASML or a pellicle supplier names a customer using carbon-nanotube pellicles in volume production. Drafted by AI; not yet adopted by the author. | FORECAST | ~50% by 2028-12-31 | mitsui2024, lapedus2021 |
+| F5 (proposed) — ASML stays alone in EUV to 2030 | On 2030-12-31, no organisation other than ASML has a 13.5 nm scanner in volume chip production, and none has one whose overlay of 2 nm or better has been reported by a party other than its maker. Resolves by a documented search on that date. Drafted by AI; not yet adopted by the author. | FORECAST | ~80% by 2030-12-31 | techrepublic2025, trendforce2026 |
 
 ## Consistency checks
 
@@ -22,67 +32,461 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Consistency: at least one avenue in the landscape
 - [PASS] Consistency: every FORECAST has a dated signpost
 - [PASS] Consistency: all forecast probabilities lie in [0,100]
+- [PASS] Photon: one 13.5 nm photon carries 91.8 eV (hc/λ)
+- [PASS] Photon: that is 14.3 times a 193 nm deep-UV photon
+- [PASS] Photon: 13.5 nm is about forty times shorter than green light at 550 nm
+- [PASS] Photon: 30 mJ/cm² delivers 20.4 photons per nm²
+- [PASS] Photon: a 30 nm organic resist (α = 5 per µm) absorbs 13.9% of them
+- [PASS] Photon: so about 2.8 photons are absorbed per nm² at 30 mJ/cm²
+- [PASS] Edge: an edge segment 13 nm long and 5 nm deep at half brightness absorbs about 92 photons
+- [PASS] Edge: counting noise on 92 photons moves that edge about 0.7 nm (one sigma) at NILS 2
+- [PASS] Edge: that is about 2 nm at three sigma
+- [PASS] Edge: which is more than twice the 0.9 nm overlay target
+- [PASS] Edge: measured local variation was 6.3 times the wafer-level (2.09 nm / 0.33 nm)
+- [PASS] Resolution: 13 nm at NA 0.33 is Rayleigh k1 = 0.32
+- [PASS] Resolution: 8 nm at NA 0.55 is Rayleigh k1 = 0.33
+- [PASS] Resolution: depth of focus λ/NA² is 124 nm at NA 0.33
+- [PASS] Resolution: and 45 nm at NA 0.55
+- [PASS] Resolution: 5 nm at NA 0.75 would need k1 = 0.28
+- [PASS] Resolution: with only 24 nm depth of focus
+- [PASS] Mask: cone half-angle at NA 0.33, 4× is 4.7° (inside a 6° chief ray)
+- [PASS] Mask: at NA 0.55, 4× it is 7.9° (the cones would overlap)
+- [PASS] Mask: at NA 0.55, 8× it is 3.9° (inside the 5.355° adopted)
+- [PASS] Mask: a 6° chief ray at 4× allows at most NA 0.42
+- [PASS] Mask: 8× on a 132 mm mask leaves a 16.5 mm field
+- [PASS] Source: a 27 µm droplet is a third the width of an 80 µm hair
+- [PASS] Source: 21.5 kW is the power of ten 2.2 kW kettles
+- [PASS] Source: a plasma at 20 eV is forty times hotter than the Sun’s 5,800 K surface
+- [PASS] Source: and at 40 eV, eighty times
+- [PASS] Source: 21.5 kW at 50 kHz is 0.43 J per main pulse
+- [PASS] Source: 250 W at 50 kHz is 5 mJ of EUV per pulse at intermediate focus
+- [PASS] Source: 6.0% of 21.5 kW is 1.29 kW of in-band EUV emitted
+- [PASS] Source: 250 W of that 1.29 kW arrives, so about four fifths is lost on the way
+- [PASS] Source: 250 W out of 21.5 kW is 1.2% laser-to-intermediate-focus
+- [PASS] Source: the published chain multiplies out to 284 W (5 sr collected)
+- [PASS] Source: or 312 W (5.5 sr collected), not 250 W
+- [PASS] Source: so 12% of the chain is unaccounted for at 5 sr
+- [PASS] Source: and 20% at 5.5 sr
+- [PASS] Source: a 27 µm droplet at 50 kHz, fired around the clock, is about 310 g of tin a day
+- [PASS] Source: ±5 µm at 75 m/s is a ±67 ns timing window
+- [PASS] Source: one gigapulse at 50 kHz is 5.6 hours of firing
+- [PASS] Source: a 3% duty cycle leaves the source idle 97% of the time
+- [PASS] Source: 250 W from an estimated 1.17 MW is 0.021% from the wall
+- [PASS] Source: a free-electron laser targeting 10 kW from 5 MW would be 0.2%
+- [PASS] Source: about ten times the 250 W tin-plasma estimate
+- [PASS] Source: and about four times the 600 W one
+- [PASS] Optics: eleven reflections at 67% pass 1.2% of the light
+- [PASS] Optics: eleven reflections at 70% pass 2.0%
+- [PASS] Optics: with an 85% membrane and a 90.6% pellicle crossed twice, 0.85%
+- [PASS] Optics: to 1.4%
+- [PASS] Optics: NXE:3800E delivers about 1.5 W to the wafer (30 mJ/cm², 96 full fields, 220 wafers/hour)
+- [PASS] Optics: that is 0.30% of a 500 W source
+- [PASS] Optics: 0.2% of a 6.9 nm period is 14 pm
+- [PASS] Optics: a 50 pm figure is 2.5 times the 20 pm metrology reproducibility
+- [PASS] Optics: and 5 times the 10 pm repeatability
+- [PASS] Optics: 50 pm figure on six mirrors gives 0.24 nm of wavefront error (2σ√6)
+- [PASS] Optics: 100 pm roughness scatters 0.87% per mirror ((4πσ/λ)²)
+- [PASS] Optics: six such mirrors scatter about 5%
+- [PASS] Optics: 50 pm on a 0.4 m mirror (assumed size) scales to 106 µm across 850 km
+- [PASS] Optics: a 90% pellicle crossed twice keeps 81%
+- [PASS] Optics: so it costs 19% of the light
+- [PASS] Motion: 0 to 100 km/h in 0.09 s is 31.5 g
+- [PASS] Motion: 220 wafers an hour is one wafer every 16.4 s
+- [PASS] Motion: EXE:5200B has at most 0.11 s per half-field (175 wafers/hour, 188 fields)
+- [PASS] Motion: silicon (2.6 parts per million per kelvin) warmed by 0.001 K grows 0.8 nm over 300 mm
+- [PASS] Motion: 5 Pa is a twenty-thousandth of ordinary air pressure
+- [PASS] Motion: 80 µm down to 0.9 nm is a factor of about ninety thousand
+- [PASS] Overlay: 0.9 nm across a 300 mm wafer is 3 parts per billion
+- [PASS] Overlay: 3 parts per billion of the 3,940 km from Los Angeles to New York is 12 mm
+- [PASS] Overlay: if errors add as squares, the machine’s 0.9 nm is 41% of 1.4 nm
+- [PASS] Overlay: and the process adds √(1.4² − 0.9²) = 1.07 nm
+- [PASS] Overlay: if errors add directly, the machine’s 0.9 nm is 64% of 1.4 nm
+- [PASS] Overlay: 0.9 nm is 67 times tighter than the 60 nm budget of about 1999
+- [PASS] Overlay: a 60 pm sensor is 7% of a 0.9 nm target
+- [PASS] Overlay: 0.9 nm is fifteen times a 60 pm sensor
+- [PASS] Light statistics: thinning to 13.9% restores at least 86% of the counting noise
+- [PASS] Light statistics: so perfect light could cut the fluctuation by about 7%
+- [PASS] Light statistics: a thermal emitter at 20 eV puts 1% of a photon in each mode at 91.84 eV
+- [PASS] Light statistics: and 11% at 40 eV
+- [PASS] Light statistics: the 2% band stays in step for 2.25 fs
+- [PASS] Light statistics: about 1.4×10¹⁵ photons are collected per pulse (in units of 10¹⁵)
+- [PASS] Light statistics: a 0.5 mm source into 5 sr has about ten billion directions (in billions)
+- [PASS] Light statistics: mode counting gives 3% of a photon per mode for a 10 ns flash
+- [PASS] Light statistics: and 0.3% for a 100 ns flash
+- [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 3 checks · 3 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 85 checks · 85 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
-**THE CHAPTER · NARRATIVE**
+**CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
-## 01 THE FIELD, AND WHY SURVEY IT
+## 01 A MACHINE THAT SHOULD NOT WORK
 
-Open with the field as a story: what is the question everyone in this area is circling, why is it hard, and why is a map of the whole landscape — rather than one more result — the useful thing to publish right now? Introduce your first tappable term (Replace this with a 3-5 sentence plain-language explanation of the term, written for a smart non-specialist. What is it, why does it matter to this field, and what is the one surprising thing about it?) here, and your first sourced claim [Journal 'YY].
+In the one light source ASML has described in full, a 2019 model, a droplet of molten tin a third the width of a human hair is fired across a vacuum chamber fifty thousand times a second. A laser pulse flattens it into a pancake. A second, far stronger pulse, from a beam that averages the power of ten kitchen kettles, turns the pancake into a plasma forty to eighty times hotter than the surface of the Sun. For an instant the plasma glows in extreme ultraviolet (Extreme ultraviolet, or EUV, is light with a wavelength of 13.5 nanometres — about forty times shorter than visible light and close to soft X-rays. Shorter waves can draw finer lines, which is why chipmakers wanted it. The catch is that almost everything absorbs it, including air and glass, so the whole machine must run in vacuum and use mirrors instead of lenses.) light. That is the lamp.
 
-*End the opening with the one line a reader should carry into the rest of the survey.*
+The lamp is the easy part to describe and the hard part to believe. The light it makes is absorbed by air, by glass, by every material known, so there are no lenses, only mirrors, and each mirror throws away three photons in ten. About a dozen reflections later, roughly one percent of the light is left. With that, by ASML's specification, today's machine draws lines 13 nanometres wide and places each layer of a chip on the previous one to within 0.9 nanometres across a wafer 300 millimetres wide. That is three parts in a billion: hitting a target in New York from Los Angeles to within 12 millimetres. It does this while the wafer rides a table that accelerates harder than a rocket at lift-off, and it does it for a new wafer every 16.4 seconds.
 
-## 02 ESTABLISHED FOUNDATIONS
+A specification sheet tells you *what* the machine does. This dossier is about *how*. The usual answer is a list of marvels: the brightest lamp, the smoothest mirrors, the fastest stages. Each marvel is real, and each gets its section below. But the list is not an explanation. A perfect mirror in a machine that drifts by a nanometre an hour is useless. The interesting question is what turns good parts into a number you can guarantee.
 
-State plainly what the field has actually demonstrated — the bedrock every avenue shares. These are ESTABLISHED claims: asserted directly, each with a citation [Journal 'YY]. Being confident here is correct, not incautious; documented facts are bedrock, and timidity about them is its own kind of dishonesty. Save the hedging for the claims that have earned it.
+The answer this chapter proposes, and then tries to break, is a conjecture. **The machine may not be built to a nanometre at all. It may be steered to one.** On this view the hardware supplies stability — things that stay put and repeat — and the accuracy comes from measuring what went wrong, many times a second, and correcting it, loop inside loop. Where that idea holds, it would explain a great deal. It also fails in instructive places, and the last of them is a wall made of physics: there are not enough photons.
 
-**Go deeper: NAME THE TECHNICAL LAYER**
+*Is the machine built to a nanometre, or steered to one? That is the question.*
 
-Equations and formal detail live here, collapsed by default. The narrative above must be complete without opening this.
+## 02 WHAT “BEST IN CLASS” MEANS, IN NUMBERS
+
+ASML sells two families of EUV scanner. They differ in one number, the numerical aperture (Numerical aperture, or NA, measures how wide a cone of light the optics gather and focus onto the wafer. A wider cone can form a finer image, in the same way a larger telescope sees finer detail. The smallest printable feature is proportional to the wavelength divided by the NA. The surprise is the price: the depth of focus — how far the wafer can sit from perfect focus and still print — shrinks with the square of the NA, so a sharper machine is also a far fussier one.). The NXE family has an NA of 0.33; its newest member, the NXE:3800E, first delivered in March 2024 [Shilov Mar ’24], is the workhorse of advanced chip factories. The EXE family has an NA of 0.55 and is called High-NA; its current model, the EXE:5200B, was in customer acceptance testing by the end of 2025 [van Gerven Dec ’25].
+
+Four numbers define the state of the art, and all four are ASML's. **Resolution**: 13 nm for the NXE and 8 nm for the EXE. **Throughput**: at least 220 wafers per hour (Wafers per hour, the machine’s productivity. It is always quoted at a stated dose, because a process that needs twice the light per wafer runs about half as fast. Comparing two throughput numbers without checking that the doses match is the most common mistake in reading a lithography spec sheet.) for the NXE:3800E and 175 for the EXE:5200B. **Overlay (Overlay is how accurately one layer of a chip lands on the layer beneath it. A modern chip has dozens of layers, and a contact that misses the wire it was meant to touch by a few nanometres is a dead transistor. Overlay, not resolution, is often the number that decides whether a factory makes money. It is quoted as a mean plus three standard deviations, so nearly every point on the wafer is inside it.)**: at most 0.9 nm between two different NXE:3800E machines, and 0.7 nm for the EXE:5200B. **Light**: more than 500 watts of EUV from the source the two families share, with 600 watts reported for its top configuration [Maas ’23] [ASML AR ’25] [van Gerven Dec ’25] [van Gerven Feb ’26].
+
+> **REPORTED** — **Non-independent source:** every number in the paragraph above comes from ASML's own slides and annual report, or from trade press relaying ASML and its customers. This dossier found no measurement of an NXE:3800E's or EXE:5200B's overlay or throughput published by anyone else. The numbers also carry fine print. The two throughputs are quoted at different doses (Dose is the amount of light energy delivered to each square centimetre of the wafer, in millijoules per square centimetre. More dose means more photons and a cleaner image, but a slower machine. ASML quotes the NXE at 30 and the EXE at 50, which is why their throughput numbers cannot be compared directly.) (30 and 50 mJ/cm²) and cannot be compared directly. ASML's 2025 annual report gives the NXE:3800E as 220 wafers per hour in its text and 230 in its chief executive's interview. The EXE:5200B is rated at 175, but ASML's own product manager gave 135 as the figure at customer acceptance [TechNews ’26], and trade press reports 125 when two half-size fields must be stitched together [Shilov Sep ’26]. The 0.9 nm is an acceptance-test target, measured against reference wafers. The mundane reading is the likely one: a rated figure is a best case under stated conditions, and a factory sees less — leading fabs were running 2 to 2.5 nm of overlay on real products in 2022 [Peters ’22].
+
+A fifth number, how often the machine is actually running, is the least documented. The most recent public figures for the NXE fleet date from 2022: a little under 90% across installed tools and about 93% for the then-newest model, against about 95% for the older deep-ultraviolet machines [Jones ’22]. The High-NA fleet stood at 84% in July 2026, with ASML forecasting 90% by the end of the year and aiming at 93% [van Gerven Sep ’26]. These too are ASML's figures, relayed by the press.
+
+*The targets are few. Every one of them comes with a dose, a date and a footnote.*
+
+## 03 LIGHT: A TIN PLASMA, AND A NINETY-NINE PERCENT LOSS
+
+Start with the lamp, in the one version whose numbers ASML has published in full: the 250-watt source of 2019. A nozzle fires droplets of liquid tin 27 micrometres across, 50,000 of them a second, each about a millimetre and a half behind the last. Fired around the clock, that is about 310 grams of tin a day [Fomenkov ’17] [Fomenkov ’19]. The laser that hits them is a chain of amplifiers that multiplies a few watts of seed light more than ten-thousandfold [TRUMPF]. Each droplet is hit at least twice. A small pulse flattens it into a disc a few hundred micrometres wide and tens of nanometres thick [Versolato ’19]. Then the main pulse, 0.43 joules of infrared light, turns the disc into a plasma (A laser-produced plasma is a gas so hot that its atoms have lost many of their electrons, created by focusing a laser pulse onto a small target. Here the target is tin and the plasma reaches a few hundred thousand degrees. Stripped tin ions shed energy as light, and at the right temperature much of it comes out at exactly the colour the mirrors can reflect.).
+
+Why tin? Because of a coincidence of atomic physics. Tin atoms that have lost between eight and fourteen electrons all happen to radiate at nearly the same wavelength, 13.5 nanometres, so a plasma containing a mix of them piles its light into one narrow band [Versolato ’19] [Torretti ’20]. Why a carbon-dioxide laser, with its long 10.6-micrometre wavelength? Because long-wavelength light is stopped by a much thinner plasma — a hundred times less dense than one made with an ordinary one-micrometre laser. A thin plasma lets its own EUV light out instead of reabsorbing it [Hemminga ’22]. Those two answers are independent, peer-reviewed physics.
+
+And why the first, flattening pulse? Because a round droplet is the wrong shape to absorb the main pulse. By the source builders' own account, reshaping the target lifted the conversion efficiency (Conversion efficiency is the fraction of the laser’s energy that comes out as EUV light in the narrow band of wavelengths the mirrors accept (the in-band light). By the builders’ account it started near 1% and now sits near 6%. An independent review puts the realistic ceiling near 9%, so most of the possible gain is already in hand — more light now has to come from a bigger laser firing faster.) from about one percent to about six, the single largest gain in the source's history [Fomenkov ’17]. An independent review puts the realistic ceiling near nine percent [Versolato ’19].
+
+Now the accounting. For that 2019 source ASML published the whole chain: 21.5 kilowatts of laser light on the droplets yields 250 watts of EUV at the intermediate focus (The intermediate focus is the point where the collector mirror brings the plasma’s light to a focus, at the doorway between the source and the rest of the scanner. Source power is always quoted there. It is a convention worth knowing, because averaged over time only about 0.3% of the power at intermediate focus reaches the wafer, and the resist absorbs only a fraction of that.), the doorway into the scanner [Fomenkov ’19]. That is 1.2 percent. The rest is lost: 94 percent never becomes EUV of the right colour, and four fifths of the EUV that is made is lost on the way out — it flies in the wrong direction, is absorbed by the gas, or fails to reflect from the collecting mirror.
+
+*(figure: Where the drive laser’s power goes — The one fully published operating point of a shipped source (NXE:3400B/C, 2019): 21.5 kW of CO2 light on the droplets, 6.0% converted to in-band EUV, 250 W delivered under dose control [REPORTED: ASML slides, 2019]. The split is this dossier’s arithmetic on those three numbers. The scanner then delivers, averaged over time, about 0.3% of that 1.2% to the wafer.)*
+
+Then the scanner takes its share. After the doorway the light meets, by this dossier's count, eleven more mirrors, the mask among them. At 67 to 70 percent each, they pass between 1.2 and 2.0 percent. Two thin protective membranes on the way bring that down to between 0.85 and 1.4 percent. That is the best case while light is flowing. The machine is not always exposing: it steps, settles and swaps wafers. Averaged over time, an NXE:3800E printing 220 wafers an hour at 30 mJ/cm² delivers about 1.5 watts to the wafer, which is 0.30 percent of a 500-watt source. The gap between about one percent and 0.3 percent is the idle time plus losses this simple count leaves out; this dossier could not find the split.
+
+> **OPEN-UNVERIFIED** — **Honest label:** how much electricity does all this take? ASML publishes no figure. The only numbers are an analyst's estimates (about 1,170 kW for an NXE, about 1,400 kW for an EXE) relayed by the press [Shilov Oct ’24]. On that basis 250 W of EUV is 0.021% of the power drawn from the wall, and each watt at the wafer costs on the order of a megawatt. This is claim `S7` in the public ledger and an open challenge: **the first person to confirm or refute it from a primary source gets named credit in the next version.** Claim `O3`, the unexplained factor of three between the mirror count and the delivered power, is open on the same terms.
+
+Facing the plasma is a single curved mirror, more than 660 millimetres across in the one published design, that gathers the light and focuses it into the scanner [Feigl ’09]. Published designs etch a fine grating into its surface so that the reflected laser light cancels itself while the EUV reflects normally [Lin ’23]. What stops the tin from coating that mirror? Chemistry. The chamber is filled with thin, flowing hydrogen. It slows the tin ions before they hit the mirror, and it reacts with tin that does land to form a gas that is pumped away. By ASML's account, mirror wear fell from 0.6 percent per billion pulses to 0.15 percent across three machine generations [Fomenkov ’19]. A billion pulses sounds like a long time. At 50,000 a second it is 5.6 hours. For today's sources there is no such published detail; an independent modelling group describes them as running at 50 to 60 thousand pulses a second and up to about 600 watts [Piskin ’25].
+
+One more detail matters for everything that follows. The source is not run flat out. ASML reports that it is held about ten percent below what it could deliver, and that a controller uses the headroom to trim the pulses so the total stays within half a percent of the target [Fomenkov ’17] [Fomenkov ’19]. Each exposure is built from a train of about five thousand pulses [van de Kerkhof ’21], so random pulse-to-pulse flicker also averages down. Any controller needs headroom, and this one's has shrunk — from about 45 percent on early sources to 10 — but a tenth of the machine's hardest-won resource is still spent on control. Remember that trade. It is the first sighting of this chapter's main idea.
+
+**Go deeper: the photon energy, the plasma density, and the efficiency chain**
+
+A photon's energy follows from its wavelength (eq. 1). At 13.5 nm it is 91.8 electron-volts, 14.3 times that of the 193 nm deep-ultraviolet photons the previous generation of machines used. Laser light cannot travel through a plasma denser than a critical density, which falls with the square of the laser wavelength (eq. 2). That is the whole case for the long-wavelength laser: at 10.6 µm the light is absorbed where the plasma is about a hundred times thinner than at 1 µm, thin enough for the EUV to escape. The efficiency chain at the published 250 W operating point is sketched in eq. 3. The 21.5 kW on the droplet at 6.0% conversion makes 1.29 kW of in-band light, emitted into a half-sphere. The collector catches 5 to 5.5 of the available 2π steradians of solid angle. ASML's slide gives a collector reflectivity of 41% without defining it, the gas absorbs perhaps a quarter, and a tenth is held back as dose margin. Multiplied out, that gives 284 to 312 W, not 250 W. The chain as published does not close: 12 to 20 percent is unaccounted for, and this dossier does not know where it goes.
 
 ```math
-E = mc^2
+E = \frac{hc}{\lambda} = \frac{1239.842\ \mathrm{eV\,nm}}{13.5\ \mathrm{nm}} = 91.8\ \mathrm{eV} \tag{eq.\ 1}
 ```
 
-## 03 THE AVENUES
+```math
+n_c = \frac{\varepsilon_0 m_e \omega^2}{e^2} \;\propto\; \frac{1}{\lambda^2} \tag{eq.\ 2}
+```
 
-The heart of the survey: walk each avenue in turn, and label each exactly as strongly as its evidence allows. The four conventions below show every status home.
+```math
+P_{\mathrm{IF}} \approx P_{\mathrm{laser}} \cdot \eta_{\mathrm{CE}} \cdot \frac{\Omega}{2\pi} \cdot R_{\mathrm{coll}} \cdot T_{\mathrm{gas}} \cdot (1 - m_{\mathrm{dose}}) \tag{eq.\ 3}
+```
 
-### Avenue A — a mature, documented direction
+*The lamp is a triumph of physics and a disaster of efficiency. Both facts matter later.*
 
-Describe it in plain language and assert what is established about it, with sources [Journal 'YY]. No callout box — established prose carries itself.
+## 04 MIRRORS: SHAPED BY A LOOP OF POLISHING AND MEASURING
 
-### Avenue B — a direction with a central open question
+No single surface reflects EUV well. The trick is to stack them. An EUV mirror is a sandwich of forty to sixty pairs of molybdenum and silicon layers (A multilayer mirror is a stack of alternating thin films — here molybdenum and silicon, each pair about 6.9 nanometres thick. Each interface reflects a tiny fraction of the light, and the thicknesses are chosen so that all those tiny reflections add up in step. It is the same physics that gives soap bubbles and butterfly wings their colour, tuned to one wavelength with atomic precision.), each pair 6.9 nanometres thick, so that the weak reflection from every boundary adds up in step. Two independent laboratories have measured what such a stack can do: 68 to 70 percent [Bajt ’01] [Yulin ’16]. That is the ceiling, and it is why the machine throws away most of its light. It also sets a strict cleanliness budget: by ASML's reckoning, losing one more percent per mirror costs a tenth of the machine's output, and one percent is about five atomic layers of carbon [van Kampen ’16]. Zeiss, which makes the optics of every ASML scanner, lists as its requirement that the layer thickness be controlled to 0.2 percent [Zeiss ’19]. On a 6.9-nanometre pair that is 14 picometres, a fraction of the width of one atom — achievable as an average over the stack, since no single boundary is that sharp.
 
-Lay out the avenue, then mark the open question honestly, right where it arises:
+The shape of the mirror matters as much as its coating. The measure is figure error (Figure error is how far a mirror’s actual surface departs from its ideal mathematical shape, as a root-mean-square average over the surface. For EUV mirrors it is quoted in picometres — trillionths of a metre. A typical atom is about 200 picometres across, so these surfaces are correct, on average, to a fraction of an atom. That is possible only because the average is taken over an enormous number of atoms.). Zeiss reports that its mirrors are polished to about 50 picometres, and that its newest and largest, for the High-NA machine, target about 20 [Zeiss ’18] [Zeiss ’21]. The popular way to convey this is to scale the mirror up to the size of Germany and say the bumps would be a tenth of a millimetre high. As arithmetic it works, if the mirror is 0.4 metres across (this dossier's assumption): 50 picometres scales to 106 micrometres across 850 kilometres. But be careful with the analogy. It exists in at least four versions, from Zeiss and ASML (one swaps Germany for France), with bumps of 15 micrometres, 20 micrometres, 100 micrometres and one millimetre. They cannot all describe the same mirror, and ASML's one millimetre is not consistent with the picometre figures at all.
 
-> **OPEN-UNVERIFIED** — **Honest label:** DESCRIBE THE UNVERIFIED CLAIM. State that it is claim `CNN` in the public ledger and an open challenge: **the first person to confirm or refute it gets named credit in the next version.**
+The more revealing number is on the same Zeiss slide. The instruments that measure the mirror repeat to about 10 picometres and agree with each other to about 20. So the mirror departs from its ideal shape by only two and a half to five times what the instrument can resolve. Zeiss names the method — computer-controlled polishing, then removing material atom by atom with an ion beam, then interferometry — and says in its own words that manufacturing and metrology “are closing the loop” on the shape. Measure, remove a little, measure again. Whether the measurement is what finally limits the mirror, Zeiss does not say.
 
-### Avenue C — a direction you are making a forward bet on
+> **REPORTED** — **Non-independent source:** the 50 pm and 20 pm figure errors, the 10 pm and 20 pm metrology numbers, and the 0.2% coating requirement are Zeiss's own slides, and a slide reports a best or typical case chosen by the maker. The nearest outside check this dossier found is a research instrument at Berkeley built around a smaller set of Zeiss EUV optics, whose operators measured a combined optical error of 0.31 nm [La Fontaine ’25]. That is the size of error picometre-class mirrors should produce, but it is a different instrument, not a production scanner. The ordinary alternative reading of the mirror numbers also deserves equal weight: a factor of two and a half to five between a part and its gauge is normal good practice in any precision workshop, and need not mean the gauge is the limit.
 
-Where you offer a judgment about how an avenue will develop, label it as a forecast — never smuggle an estimate in as a fact:
+### Two constraints explain the strangest feature of the newest machine
 
-> **FORECAST** — **Labeled estimate:** STATE THE ESTIMATE (e.g. ~35%) AND THE REASONING BEHIND IT. **Signpost:** name the dated, falsifiable event that will later mark this right or wrong (e.g. "by 2030, X is demonstrated at scale Y"). A forecast without a dated signpost is just an opinion with a number on it; the signpost is its verifier.
+The pattern to be printed lives on a mask, and the mask is itself a mirror. Light cannot pass through it, so it must arrive at an angle and leave at an angle — six degrees off vertical in the NXE. The incoming cone of light and the outgoing cone must not overlap. That is the first constraint, and it is sharp. The cone's half-angle at the mask is set by the numerical aperture divided by the machine's reduction ratio (A scanner projects a reduced image of the mask onto the wafer. The NXE shrinks the mask pattern four times in both directions. Anamorphic optics shrink it by different amounts in the two directions — four times one way and eight times the other — so a circle on the wafer is an ellipse on the mask. It is an unusual design, used because the alternative did not fit.). For the NXE, at 0.33 and four times reduction, the half-angle is 4.7 degrees. It fits inside six. For a 0.55 machine at four times reduction it would be 7.9 degrees. It does not fit. A six-degree tilt allows a numerical aperture of at most 0.42.
 
-### Avenue D — a direction sourced only to an interested party
+Why not simply tilt the light more? That is the second constraint. The mask's own multilayer coating reflects well only over a limited range of angles, and the pattern on the mask is a raised layer that casts longer shadows the more obliquely it is lit. The designers considered a nine-degree tilt and rejected it [Heil ’15].
 
-Some avenues live mostly on vendor roadmaps, press-release figures, or claims that have not been independently reproduced. Record them — but mark the provenance plainly:
+*(figure: The cone that must fit at the mask — The half-angle of the light cone at the mask, arcsin(NA / reduction), must stay below the tilt of the incoming light or the incoming and reflected cones overlap. Curves are computed from that formula; the tilt angles are from Zeiss and ASML design papers [CITE: Heil et al. 2015; Zeiss 2024]. At 4× the limit is NA 0.42. At 8× the same limit is not reached until about NA 0.75–0.85, which is where ‘Hyper-NA’ studies begin. A second constraint, not drawn, stops the tilt itself from growing: the mask reflects well only over a limited range of angles.)*
 
-> **REPORTED** — **Non-independent source:** NAME THE INTERESTED-PARTY SOURCE and state plainly it is not independently reproduced. Give the mundane candidate explanation with at least equal prominence (or state that none has been identified). This is recorded for completeness; it is NOT the author's claim, and it gets no vote on any other claim's status.
+The way out was to shrink the mask image eight times instead of four, but only in the direction in which the light is tilted. At eight times, the half-angle drops to 3.9 degrees and fits again. The cost is immediate and permanent: a standard mask is 132 millimetres long, and 132 divided by eight is 16.5. The High-NA machine exposes a field half the size of its predecessor's, so it must make twice as many exposures per wafer, so its stages had to become much faster [Heil ’15] [Hsu ’17] [Zeiss ’24]. The geometry here is plain arithmetic, recomputed by this page's checks; the design values are the designers' own disclosures. In September 2026 ASML and TSMC announced a plan to move the industry from 6-inch to 12-inch masks, in production by 2033 [TSMC ’26]. That is how much the halved field costs.
 
-## 04 WHAT WOULD SETTLE THE OPEN QUESTIONS
+The tilted light has one more cost. The pattern on the mask is tens of nanometres thick, several wavelengths tall, and light arriving at an angle casts shadows from it that shift and blur the image. Simulations put the resulting focus differences at tens of nanometres [Erdmann ’17]. But these errors are the same every time, so they are computed in advance and designed out of the mask and the illumination. Hold on to that: an error that repeats can be removed before it happens.
 
-For each open avenue, spell out the specific result, measurement, or signpost that would move it from open to established. This is what turns a survey from a snapshot into an instrument: a reader knows exactly what work is worth doing next, and your OPEN claims become standing invitations with named credit attached.
+> **OPEN-UNVERIFIED** — **Honest label:** several numbers you will find quoted for the current optics could not be traced to any primary source for this dossier, and are therefore not asserted here: a combined optical error (wavefront error) below 0.2 nm for the NXE:3400 and later; any wavefront or stray-light figure for the EXE; the number of mirrors in the EXE projection optics (often given as eight); and the diameter of its largest mirror (often given as about 1.2 m). The newest published system numbers are from 2012: wavefront error below 0.4 nm and stray light of about 4% for the first NXE:3300 optics [Lowisch ’12]. A textbook estimate says that if the mirrors are at 50 pm, six of them should give about 0.24 nm, which is consistent with the folklore but does not confirm it. This is claim `O6` in the ledger: **the first person to supply a primary source gets named credit in the next version.**
 
-## 05 SYNTHESIS
+**Go deeper: the Bragg condition, the cone inequality, and what a picometre of figure costs**
 
-Pull the landscape together: which avenues are solid, which are live bets, which are mostly noise, and what the honest shape of the field is once every claim wears its true label. Close on the line you want to leave the reader with.
+A multilayer reflects when the path difference between reflections from successive pairs is one wavelength (eq. 4). Near normal incidence that puts the pair thickness at about half the wavelength; the measured 6.9 nm is slightly more than 13.5/2 because the wave travels a little faster inside the stack. The no-overlap condition at a reflective mask says the half-angle of the light cone must be smaller than the tilt of its central ray, called the chief ray (eq. 5, with numerical aperture NA at the wafer and reduction ratio *M*). A surface error of height *σ* on a mirror delays the reflected wave by twice that; six mirrors with independent errors add as the square root of the sum of squares, and roughness at finer scales scatters light out of the image altogether (eq. 6). With 50 pm of figure error the first relation gives 0.24 nm. With 100 pm of roughness the second gives 0.87% per mirror, about 5% over six mirrors — close to the 4% stray light measured on the 2012 optics. Roughness at these fine scales cannot be corrected once the machine is built. It has to be polished in.
 
-*End with the line your readers should carry away.*
+```math
+m\lambda = 2d\cos\theta \quad\Rightarrow\quad d \approx \frac{\lambda}{2} \tag{eq.\ 4}
+```
+
+```math
+\arcsin\!\left(\frac{\mathrm{NA}}{M}\right) \lt \theta_{\mathrm{chief}} \quad\Rightarrow\quad \mathrm{NA}_{\max} = M \sin\theta_{\mathrm{chief}} = 4\sin 6^\circ = 0.42 \tag{eq.\ 5}
+```
+
+```math
+\sigma_{\mathrm{wavefront}} \approx 2\sigma\sqrt{6}, \qquad \mathrm{scatter\ per\ mirror} \approx \left(\frac{4\pi\sigma}{\lambda}\right)^{2} \tag{eq.\ 6}
+```
+
+*By Zeiss's own description, a mirror correct to a fraction of an atom is made by a loop: polish, measure, repeat.*
+
+## 05 MOTION: FROM EIGHTY MICROMETRES TO UNDER ONE NANOMETRE
+
+The image is formed through a narrow slit, and the mask and the wafer slide past it together, the mask four or eight times faster than the wafer. The wafer rides a table that floats on magnetic fields in the vacuum. ASML says the High-NA wafer table accelerates at 8 g and the mask table at 32 g, twice and four times the previous machine [ASML ’24]; other ASML pages give different figures for unnamed models, and the conflict is unresolved. ASML's comparison for the mask table is a racing car reaching 100 km/h in 0.09 seconds, and the sum checks out at 31.5 g. At its rated speed the EXE:5200B has at most 0.11 seconds for each half-size field — ASML's own model counts 188 of them on a wafer [van Schoot ’22].
+
+How does a table moving that violently land within a nanometre? ASML says the position of the wafer table is measured about 20,000 times a second by sensors good to about 60 picometres [ASML mechatronics]. Sixty picometres is 7 percent of the 0.9-nanometre overlay target. The sensor is far finer than the result it serves. How quickly the motors can act on those measurements is not published.
+
+The same pattern repeats one level up. By ASML's account, a wafer arrives on the table placed only to within about 80 micrometres — the robot that carries it is no better than that. A sensor then reads tens of marks left on the wafer by earlier layers, in several colours of light, and works out where the wafer actually is, how it has stretched, and how it is tilted, to a fraction of a nanometre [Mathijssen ’21]. In one pass the machine closes a gap of about ninety thousand to one.
+
+*(figure: Six decades of length in one machine — Lengths the machine controls, on one logarithmic axis. Mirror figure, overlay target, arrival placement and droplet size are vendor figures [REPORTED: Zeiss 2021; ASML 2019, 2021, 2023]; the wavelength is established. The lower row is the same wafer before and after the alignment sensor has read its marks.)*
+
+Heat is the other enemy. A silicon wafer that warms by a thousandth of a degree grows by 0.8 nanometres across its width. The scanner's interior is held at about 5 pascals of hydrogen, a twenty-thousandth of ordinary air pressure [van de Kerkhof ’21], so there is no air to carry heat away and no suction to hold the wafer down. The wafer is held by electric fields instead, and ASML engineers describe bleeding a little extra hydrogen into the gap beneath it to conduct heat, through a valve on the moving table that switches in five thousandths of a second [Donose ’20].
+
+ASML quotes overlay at three nested levels. For the NXE:3800E the acceptance targets are at most 0.8 nm when the same machine prints both layers on the same table and at most 0.9 nm when two different machines print them; and ASML says the machine supports 1.4 nm on a customer's product [Maas ’23]. The previous model's figures were 0.9, 1.1 and 1.7 [Mastenbroek ’21]. What share of the 1.4 is the machine's own? It depends on how errors combine, and ASML does not say. If the contributions are random and independent they add as squares, and the machine's 0.9 accounts for 41 percent of the total, with the customer's process — which bends and stresses the wafer between layers — adding the larger part, 1.07 nm. If they are systematic they add directly, and the machine accounts for 64 percent. The truth lies between.
+
+> **OPEN-UNVERIFIED** — **Honest label:** the mechanical heart of this section is thinly sourced. The stage accelerations, the 20,000 measurements a second and the 60 pm sensors come from ASML web pages, and the page with the last two is not specific to any model. The published stage accuracy is a single 2017 test of a prototype (0.37 nm against a 1.1 nm requirement) [van Schoot ’17]. How fast the control loops respond, how the error divides between steady offset and vibration, scan speeds, settling times and the number of marks read on an EUV machine were not found in any source this dossier could open. The standard engineering reviews [Butler ’20] were read only as abstracts. The three overlay numbers are two targets and one stated capability, not measurements, and how they combine is unknown. Claims `M3` and `M5` in the ledger: **named credit to whoever supplies the primary numbers.**
+
+*By ASML's account the table is watched twenty thousand times a second, by something fifteen times finer than the answer.*
+
+## 06 THE CONJECTURE: IS THE PRECISION STEERED RATHER THAN BUILT?
+
+Three sections, three sightings of the same thing. The lamp is run below its limit so that a controller has room to trim it. The mirror is shaped by a loop of polishing and measuring. The table is told where it is twenty thousand times a second. Here is the conjecture that would tie them together.
+
+**We conjecture that ASML reaches its precision by turning problems of accuracy into problems of measurement.** On this view the hardware is built to be stable and repeatable: glass that barely expands, a frame that does not shake, a vacuum, temperatures held steady. It is not built to be right. An error that repeats is then treated as a signal: measure it, model it, subtract it. An error that is random is treated as noise: average it over many samples, and it shrinks as the square root of their number. And the corrections are stacked by speed. Each loop (A feedback loop measures a result, compares it with the target, and adjusts something to shrink the difference — a thermostat is the everyday example. Feed-forward is its faster cousin: predict the disturbance before it happens, from a model, and cancel it in advance. A lithography scanner runs both kinds at once, at timescales from millionths of a second to years.) handles what the faster ones beneath it cannot see: slow drift, errors in the sensors themselves, the shape of the next wafer.
+
+Here is the ladder as this dossier has pieced it together, fastest loop first, with the standing of each rung in brackets. Every 20 millionths of a second, a droplet's own flight triggers the laser that hits it; from the patent's stated targeting accuracy of 5 micrometres, this dossier computes a timing window of about 67 billionths of a second at 75 metres a second [US 8,809,823] [a patent: design intent for an earlier machine]. Over each train of pulses, the dose controller trims the lamp [ASML's account, 2017–19]. Twenty thousand times a second, the table's position is measured [ASML web page]. Before every wafer, marks and heights are measured, and models of how the mirrors, the mask and the wafer are warming adjust the optics [ASML's descriptions; details unpublished]. After every batch, separate measuring machines find errors the scanner cannot see in itself and send back corrections field by field [ASML's descriptions]. At intervals, test wafers pull each machine back to its baseline and to its neighbours [inference; the schedule is unpublished]. Over months, in Oberkochen, interferometers steer the polishing of each mirror [Zeiss's account]. And over years, data from the whole fleet — ASML says up to 31 terabytes per machine per week [ASML measuring] — comes back as upgrades [inference].
+
+Four observations are consistent with this picture. None of them excludes the alternatives. First, ASML's long-time technology chief described the technology's history in just these terms: over four decades overlay improved about a thousandfold while the number of things the machine could correct grew about ten-thousandfold [van den Brink ’16]. That is ASML describing itself, and ASML's name for its strategy, “holistic lithography”, is this same idea. Second, the measuring instruments are finer than the results: the table's sensor is fifteen times finer than the overlay target. Third, the lamp spends a tenth of its output on control. Fourth, a wafer that arrives 80 micrometres out of place leaves printed to a nanometre, which no amount of careful building could achieve without a measurement in between.
+
+The bookkeeping behind all this is old. Around 1999 the machine-to-machine overlay budget of an ASML stepper was about 60 nanometres, broken down into dozens of small allowances — so much for the frame, so much for the interferometer [Muller ’03]. Today's 0.9 nanometres is 67 times tighter. Whether more of today's entries are closed by a sensor than by a tolerance is exactly what this dossier could not find out.
+
+> **OPEN-UNVERIFIED** — **Honest label:** the conjecture is this dossier's reading, it overlaps heavily with how ASML and Zeiss describe themselves, and nobody — human or machine — has checked it against numbers. Stated so that it can fail: **for overlay, dose and focus, the error the machine would make with a given loop held fixed is at least ten times its specification, and the loop removes it.** One such ratio is known, from ASML: 80 micrometres of wafer placement against 0.9 nm, about ninety thousand. The others — how far the table strays between measurements, how much the lamp flickers pulse to pulse, how far the image drifts as the mirrors warm — sit in papers this dossier could not open (section 09 lists them). A published error budget showing those ratios near one would refute it. The alternative it must beat is the ordinary one: that this is simply good precision engineering, in which stable hardware supplies repeatability and calibration supplies accuracy, as in any instrument, and that calling it “steering” adds nothing. A further objection this draft has not researched: other makers of lithography machines also built around nested control, and did not bring EUV to production, so loops would be at most necessary, not sufficient. This is claim `T1` in the public ledger and an open challenge: **the first person to confirm or refute it from the primary literature gets named credit in the next version.**
+
+### Five things the conjecture does not explain
+
+An idea is only worth as much as the cases it fails on, so here they are, stated as prominently as the idea itself.
+
+**It does not explain throughput.** Wafers per hour are bought with photons, and the photon budget of section 03 is a chain of losses fixed by physics: conversion capped near 9 percent, reflection capped near 70 percent per mirror, a dozen mirrors, a gas that absorbs. No loop recovers a photon that was never made. ASML's answer has been a bigger laser firing faster. The decisions that made the machine possible at all — tin, the long-wavelength laser, the flattening pulse, the lopsided optics — were discoveries, not corrections.
+
+**It does not explain reliability.** Whether the machine is running is governed by where the tin goes, how fast hydrogen cleans it up, how quickly a worn part can be swapped. That is chemistry and modular design. High-NA at 84 percent against an aim of 93 shows how much of this is still ground out in the field.
+
+**It does not cover what must be built in.** The fine-scale roughness of a mirror scatters light out of the image, and nothing in the running machine can put it back; it has to be polished in at the factory. The same goes for the thickness of the coating layers and the stiffness of the frame. Steering needs something stable to steer.
+
+**The machine's loops are blind outside the machine.** What a customer's process does to a wafer between layers is invisible to the scanner unless separate measuring tools report it. That is where a large part of the on-product overlay comes from.
+
+**And it stops at a wall.** A loop can only correct an error it can measure before the error is made. The last error in the chain is not like that. It is made fresh, at random, in every square nanometre of every wafer, and it is the subject of the next section.
+
+*Measure what repeats. Average what doesn't. If the conjecture is right, what is left over is the frontier.*
+
+## 07 WHERE CORRECTION ENDS: COUNTING PHOTONS
+
+Light comes in packets. An EUV photon carries 91.8 electron-volts, about fourteen times the energy of the deep-ultraviolet photons used before. So for the same energy delivered to the wafer there are fourteen times fewer of them. At a dose of 30 mJ/cm², 20.4 photons land on each square nanometre. The light-sensitive film, the resist (Photoresist is the light-sensitive coating on the wafer. Where light is absorbed, a chemical change lets a developer wash the film away (or leaves it behind), turning the projected image into a physical pattern. For EUV the film must be very thin — tens of nanometres — so it catches only a small fraction of the photons that hit it.), is only about 30 nanometres thick and catches about 14 percent of them [Fallica ’17]. That leaves 2.8 absorbed photons per square nanometre. These are illustrative inputs — ASML's reference dose and a typical film — not any factory's settings.
+
+*(figure: How few photons draw the pattern — Photons absorbed per square nanometre of resist, from dose ÷ photon energy × absorbed fraction (model lines). Absorption strengths are measured values: about 5 per micrometre for organic resists and 11–14.7 per micrometre for research tin-based resists, drawn here at the midpoint [CITE: Fallica et al. 2017]. The doses 30 and 50 mJ/cm² are ASML’s throughput reference doses, not disclosed factory settings.)*
+
+Now think about the edge of a printed line. Whether a given spot ends up as line or as gap depends on how many photons happened to be absorbed near it. Photons arrive at random, like raindrops; a patch that expects 100 will get 90 one time and 110 the next. A rough estimate, with assumed numbers: a stretch of edge 13 nanometres long, smeared over a depth of 5 nanometres, in light at half its full brightness, absorbs about 92 photons. The random swing on 92 is about ten percent. For an image of ordinary sharpness, a ten percent swing in light moves the edge by about 0.7 nanometres. That is one standard deviation. Specifications are quoted at three sigma (Three sigma means three standard deviations: the range that contains nearly all — about 99.7% — of a randomly varying quantity. Chip specifications are quoted this way because a chip has billions of features and nearly all of them must work. A one-sigma figure has to be multiplied by three before it is compared with a specification.), and at three sigma the estimate is about 2 nanometres for a single edge — more than twice the machine's machine-to-machine overlay target, from photon counting alone.
+
+The estimate is crude, and it has two adjustable inputs, so it proves little by itself. But measurements made by others land in the same range. Fractilia and Intel made lines at a 21-nanometre pitch (Pitch is the distance from one line to the next identical line — the width of a line plus the gap beside it. It is the honest measure of how densely a pattern is packed. Half the pitch is the typical feature size. Chip generations have marketing names like ‘3-nanometre node’ that are not dimensions of anything; the real pitches are several times larger.) by printing with EUV at double that pitch and then halving it with a deposition step. The gaps defined by the EUV exposure varied from place to place by 2.09 nm (three sigma, measured over 8-nanometre stretches), while their average drifted across the wafer by only 0.33 nm [Mack ’24]. The local, random variation was six times the wafer-wide one. The size of that ratio depends on how long a stretch is measured, and the experiment says nothing about what the scanner corrected; what it shows is that the random part is large.
+
+Worse than rough edges are outright failures: two lines that bridge, a line that breaks, a contact hole that never opens. Their probability rises steeply on both sides of a narrow safe window, and more light pushes back one cliff but not the other [Leray ’19]. Chris Mack of Fractilia puts this family of random effects — stochastics (Stochastics is the industry’s word for random, feature-to-feature variation in printed patterns: rough edges, lines of uneven width, and occasional missing or merged features. It comes from the graininess of light and of chemistry — a small number of photons absorbed, a small number of molecules reacting. Unlike most errors in lithography, it cannot be measured in advance and subtracted, because it is different every time.) — at about half of the total budget for where an edge may land, at the generation of chips marketed as 3 nanometres [Peters ’22].
+
+This is part of why EUV has never been run in production anywhere near its theoretical resolution. In the standard formula, the smallest feature equals a factor called k1 times the wavelength over the numerical aperture, and optics alone would allow k1 to reach 0.25. ASML's 13 nm and 8 nm correspond to k1 of 0.32 and 0.33. The tightest High-NA lines published with a measured electrical yield are at a 20-nanometre pitch — lines 10 nm wide, not 8 — further still from the limit [imec ’25]. Two things hold the practical limit above the optical one: the shadows cast by the thick mask, and the photons.
+
+The honest statement of the wall is a little broader than photon counting. Each absorbed photon releases a small spray of electrons that wander a few nanometres before triggering chemistry, and the chemistry is grainy too. There is also a floor of bridging defects whose origin, by imec's account, has not been identified [Leray ’19]. The uncorrectable term is the statistics of a small number of discrete events per feature. No loop reaches it, because there is nothing to measure until it has already happened.
+
+Could cleverer light help — light whose photons arrive more evenly than raindrops? No, and this part needs no assumptions about the lamp. Even a perfectly regular stream of photons would be thinned at random by the resist, which absorbs only 13.9 percent of them. Random thinning of that depth restores at least 86 percent of the raindrop noise, so the best conceivable light would cut the fluctuation by about 7 percent. And no such light could survive a path that loses more than 99 percent of it on the way. The only levers are the plain ones: more absorbed photons, a sharper image, less smearing.
+
+> **OPEN-CAVEATED** — **Verified within a stated scope:** the opposite worry is that light from a hot plasma is clumpier than raindrops, adding noise on top. Within a simple model it is not, to within a few percent. A hot body in equilibrium puts a fixed average number of photons into each independent wave pattern it can emit, set only by its temperature: at 92 electron-volts that number is 1 percent for a plasma at 20 eV and 11 percent at 40 eV, and the extra clumping is at most that. A second estimate, counting the wave patterns directly for a flash under 100 billionths of a second long [van de Kerkhof ’21], agrees: between 0.3 and 3 percent. After the losses on the way to the wafer the effect is diluted to nothing. **The caveat:** both estimates treat the plasma as a simple thermal emitter, and the second assumes an emitting region half a millimetre across, which is not in any source read here; a smaller region gives a larger number. Closing the caveat is bounded work: a proper emission model, or a measured source size. Claim `Q1b` in the ledger.
+
+**Go deeper: photons per square nanometre, the edge estimate, and why the light is as random as raindrops**
+
+One millijoule per square centimetre is 10⁻¹⁷ joules per square nanometre, so a dose *D* delivers the photon density of eq. 7, and a film of thickness *d* and absorption strength *α* absorbs the fraction in eq. 8. The edge estimate treats the count *N* of photons absorbed near an edge as a random (Poisson) count, whose typical fluctuation is 1/√*N* of itself. An image whose brightness changes by a factor NILS across one feature width converts that into the displacement of eq. 9. The averaging area (13 nm by 5 nm) and the value NILS = 2 are assumptions chosen to be typical; the estimate ignores the electron spray and the chemistry, which add further randomness. For the question of quieter light: if a stream with noise level *F* (1 for raindrops, 0 for perfectly regular) loses all but a fraction *η* of its photons at random, the noise level becomes that of eq. 10; with *F* = 0 and *η* = 0.139 it is 0.861. For the question of clumpier light: a thermal emitter at temperature *T* puts the number of photons of eq. 11 into each mode — each independent wave pattern, defined by direction, colour and polarisation — and light in *M* such modes carrying *n̄* photons fluctuates as in eq. 12, so the excess over raindrop noise is just the number of photons per mode. As a cross-check, a band 2% wide at 13.5 nm stays in step with itself for only 2.25 femtoseconds, so a flash of 10 to 100 nanoseconds contains millions of independent time slices; a source half a millimetre across radiating into 5 steradians contains about ten billion independent directions; and dividing the roughly 1.4×10¹⁵ collected photons per pulse among them all gives between 0.3% and 3% of a photon per mode.
+
+```math
+n = \frac{D}{E_{\mathrm{photon}}} = 0.680\ \mathrm{nm^{-2}} \times D\,[\mathrm{mJ/cm^2}] \tag{eq.\ 7}
+```
+
+```math
+f = 1 - e^{-\alpha d} = 1 - e^{-5\ \mu\mathrm{m}^{-1} \times 0.030\ \mu\mathrm{m}} = 13.9\% \tag{eq.\ 8}
+```
+
+```math
+\delta x \approx \frac{\mathrm{CD}}{\mathrm{NILS}} \cdot \frac{1}{\sqrt{N}} = \frac{13\ \mathrm{nm}}{2} \cdot \frac{1}{\sqrt{92}} \approx 0.7\ \mathrm{nm} \tag{eq.\ 9}
+```
+
+```math
+F_{\mathrm{out}} = 1 - \eta\,(1 - F_{\mathrm{in}}) \tag{eq.\ 10}
+```
+
+```math
+\bar n_{\mathrm{mode}} = \frac{1}{e^{E/k_B T} - 1} \tag{eq.\ 11}
+```
+
+```math
+\mathrm{Var}(n) = \bar n\left(1 + \frac{\bar n}{M}\right) \tag{eq.\ 12}
+```
+
+*However good the steering, the last error is the graininess of light itself.*
+
+## 08 WHAT COMES NEXT, AND WHO ELSE
+
+The counting wall gives one way to read ASML's roadmap. A brighter lamp can be spent on speed or on dose; ASML presents it as speed. A more transparent pellicle (A pellicle is a membrane a few tens of nanometres thick stretched in front of the mask to keep dust off it. A speck on the mask would print on every chip; a speck on the pellicle is out of focus and harmless. The light passes through it twice, on the way in and on the way out, so a 90% transparent pellicle costs 19% of the light.), masks that give a sharper image and resists that absorb more all buy photons or contrast directly. A pellicle that passes 90 percent, crossed twice, keeps only 81 percent of the light [LaPedus ’21].
+
+> **REPORTED** — **Non-independent source:** the headline item is a 1,000-watt source. ASML's 2025 annual report says a first 1,000 W source was demonstrated in April 2025 [ASML AR ’25]. Every technical detail — about 100,000 droplets a second, three laser pulses per droplet, products around 2030 — comes from press accounts of a single Reuters interview, which this dossier read only through those accounts [van Gerven Feb ’26] [Shilov Feb ’26]. None says whether the power was held under dose control or for how long. That matters: in 2019 ASML showed 500 W, but in bursts 15 thousandths of a second long with the source idle 97 percent of the time [Fomenkov ’19]. The mundane reading is that 1,000 W is a laboratory milestone of the same kind, years from a factory.
+
+The High-NA machine is in a similar in-between state. By ASML's announcement, Intel began shipping a product with High-NA layers in July 2026, on layers that can also be made the older way [ASML Jul ’26]. TSMC, the largest customer, said in 2025 that it would not use High-NA for its next two generations [Shilov May ’25] and has since committed to 2030 [TSMC ’26]. Beyond it, Zeiss and ASML have published a study of a still wider “Hyper-NA” design, 0.75 or more [Patra ’26]. The arithmetic shows why nobody is hurrying: printing 5 nm at 0.75 would need k1 of 0.28, closer to the limit than EUV has ever run, with a depth of focus of only 24 nanometres.
+
+> **REPORTED** — **Non-independent source:** and the challengers. Press summaries of a Reuters investigation describe a prototype in Shenzhen that generates EUV light but has made no working chips [TechRepublic ’25]. A Chinese company reports a light source of more than 15 W, stable to 5% [TrendForce ’26]; ASML ships 600 W, and published half-a-percent dose stability for its 250 W source. In the United States and Japan, public money is going into a different kind of lamp altogether, the free-electron laser, with first prototypes due between 2028 and 2030 [NIST ’26] [KEK ’25]. On paper, and before the losses of piping light to ten scanners, it would be four to ten times more efficient than the analyst's estimate for tin plasma. And an American startup, Substrate, claims an X-ray machine with overlay under 1.6 nm [Shilov Oct ’25]. All of this is company claims and press reports. The equally prominent mundane fact: none of these efforts has had an overlay, dose-stability or uptime figure for a complete machine confirmed by anyone but itself.
+
+If the conjecture of section 06 is right, it suggests a yardstick for any challenger: not how many watts of EUV they can make, but whether they have the sensors, the models and the fleet of installed machines needed to turn watts into nanometres. ASML has been building those since 1984. If the conjecture is wrong, the yardstick is wrong with it.
+
+### Five proposed forecasts, each with a date on which it can be marked wrong
+
+The five estimates below were drafted by the AI system that wrote this chapter. They become the author's forecasts only when he signs them; until then read them as proposals. Each resolves on public statements by the named parties, including press reports that quote them; if no qualifying statement exists on the date, the forecast resolves as false.
+
+> **FORECAST** — **F1 — proposed estimate, ~65%:** High-NA becomes a production tool. ASML's own forecast is 90% availability by the end of 2026, from 84% in July; the estimate allows a year of slippage and the chance that ASML stops disclosing the number, as it has for the older fleet. **Signpost:** by 2027-12-31, ASML states a fleet-average availability of at least 90% for its EXE systems. Drafted by AI; awaiting the author's sign-off.
+
+> **FORECAST** — **F2 — proposed estimate, ~55%:** a second chipmaker ships on High-NA. Trade press reports two memory makers aiming at production use by 2028; such dates slip about as often as they hold. **Signpost:** by 2028-12-31, a chipmaker other than Intel, or ASML naming that chipmaker, announces volume shipments of a product with at least one High-NA-exposed layer. Drafted by AI; awaiting the author's sign-off.
+
+> **FORECAST** — **F3 — proposed estimate, ~30%:** the kilowatt source reaches a customer. ASML went from a 500 W burst demonstration in 2019 to shipping 500 W about five to six years later; the same lag from April 2025 lands around 2030–31. Press accounts of ASML's roadmap put the machines that need it in the early 2030s, and the new source also needs new debris handling, pellicles and resists. **Signpost:** by 2031-12-31, ASML states that it has shipped to a customer a scanner whose source is rated at 1,000 W or more at intermediate focus. Drafted by AI; awaiting the author's sign-off.
+
+> **FORECAST** — **F4 — proposed estimate, ~50%:** carbon-nanotube pellicles enter production. Suppliers are building capacity [Mitsui ’24], but no chipmaker has confirmed use. **Signpost:** by 2028-12-31, a chipmaker, ASML or a pellicle supplier names a customer using carbon-nanotube pellicles in volume production. Drafted by AI; awaiting the author's sign-off.
+
+> **FORECAST** — **F5 — proposed estimate, ~80%:** ASML stays alone in EUV to 2030. **Signpost:** on 2030-12-31, no organisation other than ASML has a scanner working at 13.5 nm in volume chip production, and none has one whose overlay of 2 nm or better has been reported by a party other than its maker. Machines at other wavelengths do not count; a maker's own claim does not count. Resolves by a documented search on that date. Drafted by AI; awaiting the author's sign-off.
+
+## 09 A SANDBOX, AND A READING LIST
+
+This section holds two things kept apart from the main argument: one deliberately speculative idea, and the list of what would settle the open claims.
+
+> **EXPLORATORY** — **Exploratory conjecture — asserts no truth value, and nothing above depends on it.** **Premise:** if the keynote's two endpoints are right — accuracy up a thousandfold while correctable parameters grew ten-thousandfold — and if that relation is a law rather than a coincidence, then accuracy improves as the three-quarter power of correction capacity. **Predicted signature:** each further halving of overlay needs about two and a half times as many independent corrections, so a machine holding 0.45 nm between machines should expose roughly 2.5 times as many adjustable parameters per exposure as today's NXE:3800E. **Cost:** the law is drawn through two points read from damaged text; it names no mechanism; today's parameter count is itself unpublished, so the prediction cannot yet be tested; and section 07 suggests the law must end where the error stops being correctable at all. Ledger claim `X1`.
+
+What would move the open claims to established? Mostly, reading. Eight documents hold most of what this chapter could not verify: the two journal papers describing the High-NA system (2017 and 2024); the 2024 conference paper on the 500 W source; the Zeiss optics papers of 2017 and 2024; the two control-engineering reviews by Butler and colleagues (2011 and 2020) [Butler ’20]; and the 2026 Hyper-NA paper [Patra ’26]. All sit behind a publisher's wall that turned away the automated readers used here. A person with library access could close most of the amber boxes on this page in an afternoon, and anyone who does will be named in the next version.
+
+Three things would need more than reading. The conjecture of section 06 would be supported by a published error budget showing, loop by loop, an uncorrected error many times the specification; it would be refuted by one showing those ratios near one. The photon wall would be tested by a production process shown to run well below k1 of 0.3 in a single exposure. And the reported specifications would become established the day someone other than ASML publishes a measurement of a current machine.
+
+## 10 SYNTHESIS
+
+How does ASML reach its numbers? The plain parts of the answer are established. A tin plasma, because tin happens to shine at the right colour. A long-wavelength laser, because it makes a plasma thin enough to see out of. Mirrors of molybdenum and silicon, because nothing else reflects, and even they lose three photons in ten. Lopsided optics in the newest machine, because a mirror mask leaves no other way to widen the cone. And at the end, a few photons per square nanometre, because that is what one percent of a 99-percent-inefficient lamp amounts to.
+
+The numbers on the specification sheet are reported, not established. They are ASML's, they carry footnotes, and the gap between a rated 175 wafers an hour and an accepted 135 is a fair measure of how to read them.
+
+The explanation that would tie it together is open. From every angle this chapter could reach, the machine looks like stable hardware wrapped in loops that measure and correct. That picture, if it survives the reading list, would account for the precision. It would not account for the speed, which is bought with raw power, or for the reliability, which is chemistry, or for the things that must simply be made right. And it ends at a wall no loop can climb, where the remaining error is the random arrival of light. On this reading, the frontier of the most precise machine ever sold is no longer in the machine.
+
+*Much of what repeats appears to have been corrected. What is left is, more and more, counting.*
 
 ## References
 
-- **Journal 'YY** — @@CITE-WHO@@. @@CITE-WHAT@@ *@@CITE-SRC@@*
+- **Shilov Mar ’24** — Shilov (Tom’s Hardware, 2024). Reports ASML's first delivery of the NXE:3800E in March 2024. Used here only for that date. *‘ASML delivers 3rd generation EUV chipmaking tool for 2nm and beyond’, Tom’s Hardware, 16 Mar 2024, https://www.tomshardware.com/tech-industry/manufacturing/asml-delivers-3rd-generation-euv-chipmaking-tool-for-2nm-and-beyond*
 
-- **Journal 'YY** — @@CITE-WHO@@. @@CITE-WHAT@@ *@@CITE-SRC@@*
+- **van Gerven Dec ’25** — van Gerven (Bits&Chips, 2025). Dutch trade press reporting that Intel had begun acceptance testing of the EXE:5200B, including the 0.7 nm overlay figure. A press relay of vendor and customer statements. *‘Intel begins acceptance testing of ASML’s EXE:5200B high-NA EUV scanner’, Bits&Chips, 16 Dec 2025, https://bits-chips.com/article/intel-begins-acceptance-testing-of-asmls-exe5200b-high-na-euv-scanner/*
+
+- **Maas ’23** — Maas, with Lercel, Smeets & Young (ASML, 2023). The NXE:3800E acceptance targets: overlay at most 0.8 nm same-chuck and 0.9 nm machine-to-machine, a stated capability of 1.4 nm on product, and at least 220 wafers an hour for 96 full fields at 30 mJ/cm², with more than 500 W of source power. The primary document for today's low-NA headline numbers — and the vendor's own. *‘EUV Industrialization’, 2023 EUVL Workshop, paper P62, https://euvlitho.com/2023/P62.pdf*
+
+- **ASML AR ’25** — ASML Holding N.V. (annual report, 2026). States 220 wafers an hour for the NXE:3800E (230 in the CEO interview in the same report), 175 for the EXE:5200B, and that a first 1,000 W source was demonstrated in April 2025. The company's own account of its products. *ASML 2025 Annual Report, Strategic report section, https://ourbrand.asml.com/m/8ab959d4926657b/original/asml-2025-annual-report-strategic-report-section.pdf*
+
+- **van Gerven Feb ’26** — van Gerven (Bits&Chips, 2026). Reports ASML's 1,000 W source proof of concept and describes the current baseline as 60 kHz and 600 W. One of four press relays of a single Reuters interview; none says whether the power was dose-controlled or sustained. *‘ASML hits 1,000 W in EUV source proof of concept’, Bits&Chips, 24 Feb 2026, https://bits-chips.com/article/asml-hits-1000-w-in-euv-source-proof-of-concept/*
+
+- **TechNews ’26** — TechNews Taiwan (2026). Reports an ASML product manager at SEMICON Taiwan giving 135 wafers an hour as the EXE:5200B customer-acceptance figure, 84% fleet availability, and more than 1.35 million wafers exposed on High-NA. A press relay of ASML statements. *TechNews, 1 Sep 2026, https://technews.tw/2026/09/01/high-na-euv-moving-towards-the-era-of-high-volume-production/*
+
+- **Shilov Sep ’26** — Shilov (Tom’s Hardware, 2026). Reports Intel's statement that it has processed more than a million wafers on High-NA machines, and gives 125 wafers an hour for the EXE:5200B when half-size fields must be stitched. A press relay of company statements. *Tom’s Hardware, 8 Sep 2026, https://www.tomshardware.com/tech-industry/semiconductors/intel-surpasses-one-million-high-na-euv-wafers-processed-outpaces-the-rest-of-the-industry-combined-company-also-trailblazing-giant-6-12-photomasks-to-speed-production-and-lower-costs1*
+
+- **Peters ’22** — Peters (Semiconductor Engineering, 2022). Trade-press reporting, quoting ASML and Fractilia, that leading fabs ran 2–2.5 nm on-product overlay in 2022 and that random effects make up about half of the edge-placement budget at the 3 nm node. *‘How Overlay Keeps Pace With EUV Patterning’, Semiconductor Engineering, 9 Aug 2022, https://semiengineering.com/how-overlay-keeps-pace-with-euv-patterning*
+
+- **Jones ’22** — Jones (SemiWiki / TechInsights, 2022). Relays ASML's 2022 conference figures for fleet availability: a little under 90% for installed 0.33 NA tools and about 93% for the NXE:3600D, against about 95% for older deep-UV tools. The most recent low-NA availability numbers found. *‘ASML EUV Update at SPIE’, SemiWiki, 24 June 2022, https://semiwiki.com/semiconductor-services/techinsights/314387-asml-euv-update-at-spie/*
+
+- **van Gerven Sep ’26** — van Gerven (Bits&Chips, 2026). Reports ASML's expectation that High-NA availability, 84% in July 2026, reaches 90% by the end of 2026, with ten systems running at four customers. A press relay of ASML's own forecast. *‘ASML expects high-NA EUV to reach production-grade availability by year end’, Bits&Chips, 2 Sep 2026, https://bits-chips.com/article/asml-expects-high-na-euv-to-reach-production-grade-availability-by-year-end/*
+
+- **Fomenkov ’17** — Fomenkov, Brandt, Ershov, Schafgans et al. (Cymer/ASML, 2017). The source builders' own review of how the tin-plasma light source works and scales: droplet generation, pre-pulse shaping, conversion efficiency rising from about 1% to about 6%, a dose margin shrinking from 45% to 10%, and dose stability within ±0.5%. The fullest public description of the light source; peer-reviewed, written by an interested party. *Advanced Optical Technologies 6(3-4), 173–186 (2017), doi:10.1515/aot-2017-0029*
+
+- **Fomenkov ’19** — Fomenkov (ASML Fellow, 2019). Slides giving the one fully specified operating point of a shipped source: 21.5 kW of CO2 light on the droplet at 50 kHz, 6.0% conversion efficiency, 41% collector reflectivity, 10% dose margin, 250 W out. Also collector wear per gigapulse and field dose statistics. *‘EUV Source for Lithography in HVM: performance and prospects’, 2019 Source Workshop, Amsterdam, 5 Nov 2019, https://www.euvlitho.com/2019/S1.pdf*
+
+- **TRUMPF** — TRUMPF (product page, read Dec 2026). The laser maker's description of the drive laser: seed lasers of a few watts amplified in stages by more than 10,000 times to as much as 40 kW average power. Vendor description, used here only for the architecture of the amplifier chain. *TRUMPF, ‘EUV drive laser’, https://www.trumpf.com/en_US/products/lasers/euv-drive-laser*
+
+- **Versolato ’19** — Versolato (ARCNL, 2019). An independent topical review of the atomic and plasma physics behind tin EUV sources: which ions emit, why the plasma must be near 20–40 eV, why a long drive wavelength helps, and a realistic efficiency ceiling near 9%. It is the physics bedrock this chapter's source section stands on. *Plasma Sources Sci. Technol. 28, 083001 (2019), doi:10.1088/1361-6595/ab3302*
+
+- **Torretti ’20** — Torretti, Sheil, Schupp et al. (ARCNL / Los Alamos, 2020). Showed that most of tin's 13.5 nm emission comes from transitions between multiply-excited states, not the textbook singly-excited ones. It matters here as independent confirmation that the atomic physics of the source is understood from first principles. *Nature Communications 11, 2334 (2020), doi:10.1038/s41467-020-15678-y*
+
+- **Hemminga ’22** — Hemminga, Versolato & Sheil (ARCNL, 2022). Radiation-hydrodynamic simulations comparing drive-laser wavelengths from 1 to 10.6 µm: the CO2-driven plasma has an EUV optical depth near 0.5 against about 6 for a 1 µm laser. This is the quantitative reason the long-wavelength laser lets the light escape. *arXiv:2208.14223 (2022)*
+
+- **Shilov Oct ’24** — Shilov (Tom’s Hardware, relaying TechInsights, 2024). Relays an analyst estimate that a low-NA EUV scanner draws about 1,170 kW and a High-NA tool about 1,400 kW. ASML publishes no per-tool power figure, so every efficiency number built on this is an estimate. *Tom’s Hardware, 31 Oct 2024, https://www.tomshardware.com/tech-industry/each-euv-chipmaking-tool-consumes-as-much-power-as-a-small-city-euv-fabs-to-consume-54-000-gigawatts-by-2030-more-than-singapore*
+
+- **Feigl ’09** — Feigl et al. (Fraunhofer IOF with Cymer, 2009). Reports the first large collector mirror: more than 660 mm across, gathering 5.5 steradians, with measured reflectivity of 57–65% across its surface. It is the only primary description of the collector's size this dossier found. *Fraunhofer IOF Annual Report 2009, https://www.iof.fraunhofer.de/content/dam/iof/en/documents/publications/annual-report/2009/Beitrag_T_Feigl.pdf*
+
+- **Lin ’23** — Lin, Chen, Wei, Yang & Leng (2023). A review of how unwanted wavelengths are removed from a tin-plasma source, including a grating etched into the collector that cancels reflected infrared light, and membrane transmissions of 85% and 90.6%. Independent of ASML. *High Power Laser Science and Engineering 11, e64 (2023), doi:10.1017/hpl.2023.53*
+
+- **Piskin ’25** — Piskin, Volynets, Lee, Nam & Kushner (Michigan / Samsung, 2025). An independent model of the hydrogen plasma inside an EUV source. It describes commercial sources as running at 50–60 kHz and up to about 600 W, and notes that one nanometre of tin on a mirror can cut reflectivity by up to 10%. *Plasma Sources Sci. Technol. 34, 125007 (2025), doi:10.1088/1361-6595/ae2208*
+
+- **van de Kerkhof ’21** — van de Kerkhof, Yakunin, Astakhov, van Kampen, van der Horst & Banine (ASML, 2021). Describes the roughly 5 Pa hydrogen atmosphere inside the scanner and the plasma the EUV light creates in it, and gives the light's time structure: pulses shorter than 100 nanoseconds, about 5 mJ each, in trains of about 5,000. Peer-reviewed, by ASML authors. *J. Micro/Nanopattern. Mater. Metrol. 20(3), 033801 (2021); arXiv:2105.10029*
+
+- **Bajt ’01** — Bajt, Alameda, Barbee et al. (Lawrence Livermore, 2001). Measured 68.2–68.8% reflectance for standard molybdenum/silicon multilayers with a 6.9 nm period, and 70.0% at 13.5 nm when ultra-thin boron-carbide barriers were added. This national-laboratory result is why every mirror in the machine loses about 30% of the light. *‘Improved reflectance and stability of Mo/Si multilayers’, LLNL report UCRL-JC-145925, 22 Oct 2001 (conference version of Opt. Eng. 41, 1797 (2002)), https://digital.library.unt.edu/ark:/67531/metadc733828/*
+
+- **Yulin ’16** — Yulin, Naujok, Müller & Kaiser (Fraunhofer IOF, 2016). A second laboratory's multilayer result: 69.9% reflectance with a 0.50 nm bandwidth. Two independent institutes landing within a fraction of a percent of each other is what makes ‘about 70%’ an established ceiling rather than a vendor claim. *Poster, PXRNMS Workshop, University of Twente (2016), https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/poster-presentations/yulin-pxrnms-2016-development-of-xuv-multilayer-coatings-in-iof.pdf*
+
+- **van Kampen ’16** — van Kampen (ASML Research, 2016). Counts about ten mirrors in a scanner and states the contamination budget: a 1% loss per mirror costs about 10% of productivity, and 1% is roughly five atomic layers of carbon. It explains why the whole optical path runs in a thin hydrogen atmosphere. *‘EUV optics lifetime’, PXRNMS Workshop, University of Twente, 10 Nov 2016, https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/oral-presentations/van-kampen-pxrnms-2016-optics-lifetime.pdf*
+
+- **Zeiss ’19** — Migura (Carl Zeiss SMT, 2019). Zeiss's stated coating requirements for scanner mirrors: reflectivity above 67%, with layer thickness and lateral uniformity each controlled to better than 0.2%. Vendor figures. *‘Optics for EUV Lithography’, EUVL Workshop, Berkeley, 12 June 2019, https://www.euvlitho.com/2019/P24.pdf*
+
+- **Zeiss ’18** — Migura (Carl Zeiss SMT, 2018). Zeiss slides stating that a mirror surface is polished to about 50 pm rms, that the interferometers measuring it repeat to about 10 pm and reproduce to about 20 pm, and that manufacturing and metrology close the loop on the mirror's shape. The maker's own description of how its mirrors are made. *‘Optics for EUV Lithography’, EUVL Workshop, Berkeley, 13 June 2018, https://www.euvlitho.com/2018/P22.pdf*
+
+- **Zeiss ’21** — Wischmeier, Graeupner, Kuerz (Zeiss), Stoeldraijer & van Schoot (ASML) (2021). High-NA optics status: a figure target near 20 pm rms, measured roughness of 42–61 pm, and a 26 × 1.6 mm exposure slit at the wafer. Vendor slides. *‘High NA EUV optics: a big step in lithographic resolution’, EUVL Workshop, 10 June 2021, https://euvlitho.com/2021/P52.pdf*
+
+- **La Fontaine ’25** — La Fontaine et al. (Lawrence Berkeley National Laboratory, 2025). Status of a research exposure tool built around Zeiss 0.5 NA EUV optics, with a measured wavefront error of 0.31 nm rms and stray light below 2%. It is the nearest thing to an outside measurement of Zeiss EUV optics, on a research instrument rather than a production scanner; read through the research notes, not re-read. *Proc. SPIE 13686 (2025), doi:10.1117/12.3074981*
+
+- **Heil ’15** — Heil, Kneer, Migura et al. (Zeiss) with van Schoot (ASML) (2015). The design study that chose anamorphic optics for High-NA: above about NA 0.4 the light cones at the mask overlap unless the mask is demagnified more, so the scan direction went to 8× and the field halved to 26 × 16.5 mm. *‘Anamorphic High NA Optics enabling EUV Lithography with sub 8nm Resolution’, International Symposium on EUVL, Maastricht, 7 Oct 2015, https://euvlsymposium.lbl.gov/pdf/2015/Oral_Wednesday/Session9_EUV%20Lithography%20Extendibility/S9.2_Heil.pdf*
+
+- **Hsu ’17** — Hsu & Liu (Brion/ASML, 2017). A journal account of the consequences of anamorphic High-NA imaging for mask making and for depth of focus. Used here as the peer-reviewed companion to the Zeiss design slides. *Advanced Optical Technologies 6(3-4), 293–310 (2017), doi:10.1515/aot-2017-0024*
+
+- **Zeiss ’24** — Kaumanns, Neumann, Conradi & Graeupner (Zeiss, 2024). Status of the High-NA optics as shipped: anamorphic 4×/8× reduction with a 5.355° chief-ray angle, and mirror positioning controlled below 0.1 nanoradian. Vendor slides. *‘Status and outlook of EUV optics at ZEISS’, EUVL Workshop, 6 June 2024, https://euvlitho.com/2024/P22.pdf*
+
+- **TSMC ’26** — TSMC and ASML (joint press release, 2026). Announces a plan to move from 6-inch to 12-inch masks (pilot line 2031, production 2033) and commits TSMC to High-NA production from 2030. The larger mask would undo the half-size field that anamorphic optics forced. *TSMC press release, 8 Sep 2026, https://pr.tsmc.com/english/news/3338*
+
+- **Erdmann ’17** — Erdmann, Xu, Evanschitzky, Philipsen, Luong & Hendrickx (Fraunhofer IISB / imec, 2017). Simulations of how a thick absorber lit at 6° distorts the image: orientation-dependent shadowing and focus shifts of tens of nanometres. Because these errors are predictable, they can be pre-corrected in the mask design. *Advanced Optical Technologies 6(3-4), 187–201 (2017), doi:10.1515/aot-2017-0019*
+
+- **Lowisch ’12** — Lowisch, Kürz, Conradi, Kaiser, Seitz & Wittich (Zeiss, 2012). The design and measured quality of the six-mirror 0.33 NA optics: 4× reduction, 6° chief-ray angle, wavefront error below 0.4 nm rms, flare about 4%. These remain the most recent system wavefront and flare numbers in the open record. *‘Optics for the NXE:3300’, International Symposium on EUVL, 3 Oct 2012, https://euvlsymposium.lbl.gov/pdf/2012/pres/M.%20Lowisch.pdf*
+
+- **ASML ’24** — ASML (news story, 2024). ASML's statement that the High-NA wafer stage accelerates at 8 g and the reticle stage at 32 g — twice and four times the previous platform — and that the exposure field is half the size. Vendor statement. *‘5 things you should know about High NA EUV lithography’, 25 Jan 2024, https://www.asml.com/en/news/stories/2024/5-things-high-na-euv*
+
+- **van Schoot ’22** — van Schoot (ASML, 2022). ASML's 2022 High-NA roadmap, including the throughput model that counts 188 half-fields per wafer. Used here for that field count and for showing how early throughput targets drifted. *‘High NA EUV: Getting closer to introduction’, EUVL Workshop, 7 June 2022, https://euvlitho.com/2022/P3.pdf*
+
+- **ASML mechatronics** — ASML (technology page, read Dec 2026). ASML's statement that wafer position is measured about 20,000 times a second by sensors accurate to about 60 picometres. Generic to its scanners, not specific to a model; vendor statement. *‘Mechanics & mechatronics’, https://www.asml.com/en/technology/lithography-principles/mechanics-and-mechatronics*
+
+- **Mathijssen ’21** — ASML (news story on Fellow Simon Mathijssen, 2021). Explains that a wafer arrives on the stage placed only to about 80 micrometres, and that the alignment sensor then finds it to a fraction of a nanometre using tens of marks read in several colours. *‘Aligning lithography to the nanometer’, 22 Dec 2021, https://www.asml.com/en/news/stories/2021/fellow-simon-mathijssen-aligning-lithography-nanometer*
+
+- **Donose ’20** — Donose (ASML, 2020). An engineering case study of a contactless hydrogen valve on the wafer stage that switches in 5 ms; one use is to condition the wafer thermally. It shows how heat is managed in a machine with no air. *‘Fast contactless hydrogen valve for wafer stage application’, DSPE DPPM case (2020), https://dspe.nl/knowledge/dppm-cases/fast-hydrogen-valve-for-wafer-stage-application*
+
+- **Mastenbroek ’21** — Mastenbroek & van Schoot (ASML, 2021). Gives the NXE:3600D overlay at three nested levels — 0.9 nm same-chuck, 1.1 nm machine-to-machine, 1.7 nm on product — at 160 wafers an hour. Vendor slides. *‘High-NA EUV Progress and Outlook’, EUVL Workshop, 8 June 2021, https://www.euvlitho.com/2021/P3.pdf*
+
+- **van Schoot ’17** — van Schoot, Troost, Pirati et al. (ASML) with Kneer, Kaiser et al. (Zeiss) (2017). The first full description of the High-NA machine concept, including the only published stage-accuracy test: 0.37 nm moving-average error on a mask-stage prototype against a 1.1 nm requirement. *‘High-NA EUV lithography enabling Moore’s law in the next decade’, EUVL Workshop, Berkeley, 15 June 2017, https://www.euvlitho.com/2017/P22.pdf*
+
+- **Butler ’20** — Butler, Heertjes et al. (ASML / TU Eindhoven, 2020). A tutorial on how wafer scanners are controlled, expected to contain the servo bandwidths and error budgets this chapter's thesis needs. Only its abstract was read; it is cited as the place to look, not as support. *Proc. 2020 American Control Conference, 3686–3703, doi:10.23919/ACC45564.2020.9147464*
+
+- **US 8,809,823** — Senekerimyan & Wehrens (ASML patent, 2014). Describes how each droplet's crossing of a thin laser curtain triggers the firing of the main laser, while cameras steer later droplets. A patent shows design intent for an earlier generation, not what ships today. *US Patent 8,809,823 B1, granted 19 Aug 2014, https://patents.google.com/patent/US8809823*
+
+- **ASML measuring** — ASML (technology page, read Dec 2026). ASML's statement that each scanner carries hundreds of sensors and thousands of actuators and can produce up to 31 terabytes of sensor data a week. Vendor statement; it indicates the scale of the measuring effort behind each machine. *‘Measuring accuracy’, https://www.asml.com/en/technology/lithography-principles/measuring-accuracy*
+
+- **van den Brink ’16** — van den Brink (ASML, 2016). A keynote by ASML's long-time technology chief tracing overlay correction from 4 adjustable parameters in 1979 to 99 by 1993 and beyond: accuracy improved about a thousandfold while correction capability grew about ten-thousandfold. Read through imperfect text extraction, so its numbers are approximate here. *Proc. SPIE 9778, 977802 (2016), doi:10.1117/12.2225538*
+
+- **Muller ’03** — Muller (2003, reissued 2023). A practitioner's account of how a wafer stepper's overlay budget was decomposed around 1999: about 60 nm machine-to-machine, split into dozens of contributions added linearly or in quadrature. It documents the budgeting method; it says nothing about today's machines. *‘The Waferstepper Challenge: Innovation and Reliability despite Complexity’, Gaudí systems architecting, https://www.gaudisite.nl/IRCwaferstepperPaper.pdf*
+
+- **Fallica ’17** — Fallica, Haitjema, Wu, Castellanos Ortega, Brouwer & Ekinci (PSI / ARCNL, 2017). Measured how strongly photoresists absorb EUV: about 4.7–4.9 per micrometre for organic resists and 11–14.7 per micrometre for tin-based ones. These measurements fix how few photons a thin resist film can catch. *Proc. SPIE 10143, 101430A (2017), doi:10.1117/12.2257240*
+
+- **Mack ’24** — Mack (Fractilia) with Singh & Gstrein (Intel) (2024). Measured lines made by EUV exposure followed by pitch-halving. At 21 nm final pitch the EUV-defined gaps varied locally by 2.09 nm and the local edge position by 1.58 nm, against 0.33 nm of wafer-level variation (all three-sigma, 8 nm segments, 64 images). It shows how large the random, place-to-place part of the error is; Fractilia sells the measurement software and Intel is an ASML customer. *‘Modeling Edge Placement Error Performance of EUV and DSA Multipatterning Processes’, SPIE Advanced Lithography + Patterning, 27 Feb 2024, https://static1.squarespace.com/static/60106e4f45502509466c0e52/t/65df69745996692ba78de043/1709140343132/SPIE+2024+Mack+Intel+Stochastics+and+EPE.pdf*
+
+- **Leray ’19** — Leray & De Bisschop (imec, 2019). Describes random printing failures — bridged or broken lines, missing contacts — whose probability climbs steeply on both sides of a narrow safe window. More light pushes back one cliff but not the other. *‘EUV lithography: sailing along the stochastic cliffs’, imec magazine, 28 June 2019, https://imec-int.com/en/imec-magazine/imec-magazine-july-2019/euv-lithography-sailing-along-the-stochastic-cliffs*
+
+- **imec ’25** — imec (press release, 2025). Reports metal lines at 20 nm pitch, printed in a single High-NA exposure, with more than 90% electrical yield. This is the tightest pitch with published working-circuit evidence, well above the machine's 16 nm resolution limit. *‘Imec demonstrates electrical yield for 20nm pitch metal lines obtained with High NA EUV single patterning’, 24 Feb 2025, https://www.imec-int.com/en/press/imec-demonstrates-electrical-yield-20nm-pitch-metal-lines-obtained-high-na-euv-single*
+
+- **LaPedus ’21** — LaPedus (Semiconductor Engineering, 2021). Trade-press history of the EUV pellicle, the membrane that keeps dust off the mask: transmission rose from 78% to about 90% between 2016 and 2021. Light crosses it twice, so every percent is paid twice. *‘EUV Pellicles Finally Ready’, Semiconductor Engineering, 22 Mar 2021, https://semiengineering.com/euv-pellicles-finally-ready*
+
+- **Shilov Feb ’26** — Shilov (Tom’s Hardware, 2026). Relays the Reuters interview on the 1,000 W source: about 100,000 droplets a second, three laser pulses per droplet, products around 2030, and a path to 1,500 W. A press relay; the Reuters original was not read for this dossier. *Tom’s Hardware, 24 Feb 2026, https://www.tomshardware.com/tech-industry/semiconductors/asml-makes-breakthrough-in-euv-chipmaking-tech-plans-to-increase-speed-by-50-percent-by-2030-new-1-000-watt-light-source-fires-three-lasers-at-100-000-tin-droplets-every-second*
+
+- **ASML Jul ’26** — ASML (press release, 2026). Announces that Intel has begun volume shipments of a logic product with High-NA-exposed layers. The first production use of the 0.55 NA machine, on layers that can also be made the older way. *‘High NA EUV reaches new readiness milestone with first high-volume Logic product’, 15 July 2026, https://investor.asml.com/news-releases/news-release-details/high-na-euv-reaches-new-readiness-milestone*
+
+- **Shilov May ’25** — Shilov (Tom’s Hardware, 2025). Reports a TSMC executive saying the company will not use High-NA machines for its A16 and A14 generations. It shows that the machine's largest potential customer judged it not yet worth its cost. *‘TSMC reiterates it doesn’t need High-NA EUV for 1.4nm-class process technology’, Tom’s Hardware, 28 May 2025, https://www.tomshardware.com/tech-industry/semiconductors/tsmc-reiterates-it-doesnt-need-high-na-euv-for-1-4nm-class-process-technology*
+
+- **Patra ’26** — Patra, Feldmann, Neumann & Bottiglieri (Zeiss / ASML, 2026). A system study of ‘Hyper-NA’ optics with numerical aperture of at least 0.75 at the same wavelength. The paper itself was not read; this dossier knows it only through trade-press summaries, which name depth of focus as the main obstacle. *J. Micro/Nanopattern. Mater. Metrol. 25(4), 041807 (2026), doi:10.1117/1.JMM.25.4.041807*
+
+- **TechRepublic ’25** — TechRepublic (summarising a Reuters investigation, 2025). Summarises reporting that a prototype EUV machine in Shenzhen generates EUV light but has produced no working chips, with a government target of 2028. A summary of a news investigation this dossier did not read directly. *‘Inside China’s Manhattan Project’, TechRepublic, 18 Dec 2025, https://www.techrepublic.com/article/news-china-euv-prototype/*
+
+- **TrendForce ’26** — TrendForce (2026). Reports a Chinese company's EUV light-source prototype at more than 15 W with 5% energy stability. Company-reported figures via trade press; for scale, ASML ships a 600 W source and published 0.5% dose stability for its 250 W source of 2017–19. *TrendForce, 15 Oct 2026, https://www.trendforce.com/news/2026/10/15/news-china-unveils-90-domestic-euv-light-source-prototype-mass-production-reportedly-3-5-years-away/*
+
+- **NIST ’26** — US Department of Commerce / NIST (2026). Announces finalised federal funding of 150 million dollars for xLight, a startup building a free-electron-laser EUV source, with a first prototype due in 2028. An official funding announcement, not a performance result. *NIST news release, 2 June 2026, https://nist.gov/news-events/news/2026/06/department-commerce-announces-finalization-chips-incentives-xlight-support*
+
+- **KEK ’25** — KEK, Japan (press release, 2025). Describes a national programme for an accelerator-based EUV source targeting 10 kW of light from about 5 MW of electricity, enough for roughly ten scanners, with practical machines more than a decade away. A target, not a demonstration. *KEK press release, 23 May 2025, https://www.kek.jp/wp-content/uploads/2025/05/pr202505231400euv-fel.pdf*
+
+- **Shilov Oct ’25** — Shilov (Tom’s Hardware, 2025). Reports the claims of Substrate, a US startup building an X-ray lithography machine around a particle accelerator: 12 nm features and overlay under 1.6 nm. Company claims via press; analysts quoted elsewhere call the public evidence scarce. *Tom’s Hardware, 31 Oct 2025, https://www.tomshardware.com/tech-industry/semiconductors/american-startup-substrate-promises-2nm-class-chipmaking-with-particle-accelerators-at-a-tenth-of-the-cost-of-euv-x-ray-lithography-system-has-potential-to-surpass-asmls-euv-scanners*
+
+- **Mitsui ’24** — Mitsui Chemicals (press release, 2024). Announces a production line for carbon-nanotube pellicles specified at 92% transmission or better and survival above 1 kW of source power. A supplier's plan, not evidence of use in a fab. *Mitsui Chemicals press release, 28 May 2024, https://jp.mitsuichemicals.com/en/release/2024/2024_0528_1/index.htm*

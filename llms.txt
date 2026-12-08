@@ -1,6 +1,6 @@
-# @@TITLE@@
+# How ASML’s EUV Scanner Earns Its Nanometre
 
-> @@ABSTRACT@@.
+> Chapter 1 — the anatomy of a specification.
 
 ## Working draft
 
