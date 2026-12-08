@@ -138,17 +138,29 @@ verification script, and its claim ledger all live here.
 ## Standing context (edit per dossier)
 - Shape: survey, apparatus-first. Chapter 1 is a WORKING DRAFT produced by an AI
   system in one session on 2026-12-08 as a capability test. **The author has not
-  reviewed it.** No release, no DOI, nothing frozen.
+  reviewed it.** No release, no DOI, nothing frozen. Section 08 (first-principles
+  reality checks) was added the same day, after the referee pass, at the author's
+  request; it has NOT been red-teamed.
 - Open claims by ledger id: `T1` (the steering conjecture — the dossier's central
   claim, OPEN-UNVERIFIED; stated so it can fail: uncorrected error at least ten
   times specification, loop by loop); `S7` (wall-plug efficiency rests on an
   analyst estimate); `S8` (the published efficiency chain leaves 12–20%
   unaccounted for); `O3` (factor of ~3 between mirror-chain transmission and
-  delivered power); `O6` (current-tool wavefront, flare, EXE mirror count and size
-  — NOT asserted); `M3` (stage budgets and bandwidths unread); `M5` (the machine's
+  delivered power — now split by `K3` into ~1.6 idle time and 1.4–2.3 of
+  unidentified optical loss); `O6` (current-tool wavefront, flare, EXE mirror count and size
+  — NOT asserted); `M3` (control architecture now sourced from Heertjes et al. 2020; budgets,
+  settling times and named-machine scan speeds still unread); `K7` (600–1,000 W
+  needs more laser power than the 40 kW TRUMPF describes, at 2019 efficiencies);
+  `K8` (EXE delivers about the same share of light as the six-mirror NXE, which
+  sits badly with eight mirrors); `M5` (the machine's
   share of on-product overlay is 41% or 64% depending on an unknown addition
-  rule). OPEN-CAVEATED: `O5`, `P2`, `Q1b`. EXPLORATORY-CONJECTURE: `X1`, walled in
-  section 09. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
+  rule). OPEN-CAVEATED: `O5`, `P2`, `Q1b`, and the section-08 plausibility
+  estimates `K1`–`K5` (each is "the size physics allows", never "right"; scan
+  speed ~0.3 m/s at 20 mJ/cm² and 0.60% doorway-to-wafer transmission are
+  inferred from the NXE:3400C's two throughputs, slit width and mirror properties
+  assumed). `K6` is
+  REPORTED (ASML engineers' own wafer-heating reduction factors, ~10x and ~6x).
+  EXPLORATORY-CONJECTURE: `X1`, walled in section 10. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
   author's — adopt, change or delete each before any release.
 - REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and
   every press-relayed figure is REPORTED, never ESTABLISHED, however primary the
@@ -156,8 +168,8 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 18 RESOLVED and 10 OPEN (including
-  drafting catches). The largest open one is a doctrine question for the author:
+  `editions/dossier.source.html` publishes 20 RESOLVED and 14 OPEN (including
+  drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
   every vendor number in place and makes derived claims conditional. Decide
@@ -166,13 +178,16 @@ verification script, and its claim ledger all live here.
   the automated readers. The documents that would close most open rows: van Schoot
   et al., JM3 16(4) 041010 (2017); van Schoot et al., JM3 24(1) 011009 (2024);
   Proc. SPIE 12953 129530V (2024, >500 W source); Butler, IEEE Control Systems
-  Magazine (2011) and Butler, Heertjes et al., ACC 2020; Patra et al., JM3 25(4)
-  041807 (2026, Hyper-NA). The Reuters originals for the 1,000 W source
+  Magazine (2011); Patra et al., JM3 25(4) 041807 (2026, Hyper-NA). READ since
+  the first draft: Heertjes, Butler et al., ACC 2020 (doi:10.23919/ACC45564.2020.9147464),
+  from a licensed PDF the author supplied — cite it, never commit the PDF. The Reuters originals for the 1,000 W source
   (23 Feb 2026) and the Shenzhen prototype (17 Dec 2025) were also not read.
 - Known conflicts kept visible, not merged: NXE:3800E 220 vs 230 wph; EXE:5200B
   175 (rated) vs 135 (acceptance) vs 125 (stitched) wph; source repetition rate
   50 vs 60 kHz; pre-pulse wavelength (CO2 vs 1 µm); stage accelerations (ASML
-  pages disagree); four versions of the "Germany" mirror analogy.
+  pages disagree); four versions of the "Germany" mirror analogy; stage sampling
+  5 kHz (Heertjes et al. worked example) vs 20,000/s (ASML page); machine mass
+  64,380 kg (Heertjes et al.) vs 150–200 t (press).
 - Machinery that differs from the template (candidates to prove here, then
   promote upward): (1) numeric claims are DECLARATIVE — `avenues.json` →
   `checks.numeric` holds `{label, expr, lo, hi}`; `verification/verify_numbers.py`

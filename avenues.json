@@ -87,7 +87,7 @@
   },
   {
    "name": "The steering conjecture",
-   "thesis": "This dossier’s central conjecture: ASML’s precision in overlay, dose and focus is steered rather than built — stable hardware wrapped in nested measure-and-correct loops, each removing an error at least ten times the specification. It overlaps with how ASML and Zeiss describe themselves, and no error budget has been read to test it. Ledger claim T1.",
+   "thesis": "This dossier’s central conjecture: ASML’s precision in overlay, dose and focus is steered rather than built — stable hardware wrapped in nested measure-and-correct loops, each removing an error at least ten times the specification. Two ratios are now sourced, both from ASML (wafer placement, about 90,000; wafer heating, cut about tenfold and then about sixfold by two loops). They are reduction factors from the maker, not a full error budget, and the ordinary alternative is not excluded. Ledger claim T1.",
    "status": "OPEN-UNVERIFIED",
    "forecast": null,
    "signpost": null,
@@ -95,7 +95,20 @@
     "vandenbrink2016",
     "muller2003",
     "zeiss2018",
-    "asmlmech"
+    "asmlmech",
+    "heertjes2020"
+   ]
+  },
+  {
+   "name": "Two numbers that do not fit comfortably",
+   "thesis": "First-principles arithmetic flags two open tensions. At the efficiencies ASML published in 2019, a 600 W source is expected to need about 52 kW of laser light on the droplets, against the 40 kW TRUMPF describes; and a High-NA machine appears to deliver about the same share of its lamp’s light as the six-mirror design, which sits badly with the eight mirrors often quoted. Each hinges on a fact not in hand. Ledger claims K7 and K8.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "fomenkov2019",
+    "trumpf",
+    "ar2025"
    ]
   },
   {
@@ -660,6 +673,396 @@
     "expr": "100 * (0.060 * 0.43 * 5 / (2 * pi) / (1239.842 / 13.5 * 1.602177e-19)) / ((2 * pi * (250e-6) ** 2 * 5 / (13.5e-9) ** 2) * 100e-9 / (13.5e-9 / (2.99792458e8 * 0.02)))",
     "lo": 0.28,
     "hi": 0.3
+   },
+   {
+    "label": "Reality check: 40 pm on six mirrors gives 0.20 nm of wavefront error",
+    "expr": "2 * 0.040 * sqrt(6)",
+    "lo": 0.195,
+    "hi": 0.2
+   },
+   {
+    "label": "Reality check: 20 pm on six mirrors gives 0.10 nm",
+    "expr": "2 * 0.020 * sqrt(6)",
+    "lo": 0.095,
+    "hi": 0.1
+   },
+   {
+    "label": "Reality check: and 0.11 nm on eight",
+    "expr": "2 * 0.020 * sqrt(8)",
+    "lo": 0.11,
+    "hi": 0.115
+   },
+   {
+    "label": "Reality check: 0.2 nm is one sixty-eighth of the 13.5 nm wavelength",
+    "expr": "13.5 / 0.2",
+    "lo": 67,
+    "hi": 68
+   },
+   {
+    "label": "Reality check: which leaves the image 99% as sharp as a perfect one",
+    "expr": "100 * exp(-(2 * pi * 0.2 / 13.5) ** 2)",
+    "lo": 99,
+    "hi": 99.3
+   },
+   {
+    "label": "Reality check: 5,000 pulses at 50,000 a second last a tenth of a second",
+    "expr": "5000 / 50000",
+    "lo": 0.1,
+    "hi": 0.1
+   },
+   {
+    "label": "Reality check: 33 mm in that time is 0.33 m/s at the wafer",
+    "expr": "0.033 / (5000 / 50000)",
+    "lo": 0.325,
+    "hi": 0.335
+   },
+   {
+    "label": "Reality check: a mask at 1.2 m/s, reduced four times, is 0.3 m/s at the wafer",
+    "expr": "1.2 / 4",
+    "lo": 0.295,
+    "hi": 0.305
+   },
+   {
+    "label": "Reality check: a 1.5 mm slit at 0.3 m/s lights each point for 5 ms",
+    "expr": "1000 * 0.0015 / 0.3",
+    "lo": 4.9,
+    "hi": 5.1
+   },
+   {
+    "label": "Reality check: a 2 mm slit for 7 ms",
+    "expr": "1000 * 0.002 / 0.3",
+    "lo": 6.5,
+    "hi": 7
+   },
+   {
+    "label": "Reality check: 5 ms at 50,000 pulses a second is 250 pulses",
+    "expr": "0.0015 / 0.3 * 50000",
+    "lo": 249,
+    "hi": 251
+   },
+   {
+    "label": "Reality check: and 6.7 ms is 330",
+    "expr": "0.002 / 0.3 * 50000",
+    "lo": 330,
+    "hi": 335
+   },
+   {
+    "label": "Reality check: 250 pulses average flicker down sixteen-fold",
+    "expr": "sqrt(0.0015 / 0.3 * 50000)",
+    "lo": 15.5,
+    "hi": 16.5
+   },
+   {
+    "label": "Reality check: and 330 pulses eighteen-fold",
+    "expr": "sqrt(0.002 / 0.3 * 50000)",
+    "lo": 18,
+    "hi": 18.5
+   },
+   {
+    "label": "Reality check: so 0.5% at three sigma allows about 3% per pulse (1.5 mm slit)",
+    "expr": "0.5 / 3 * sqrt(0.0015 / 0.3 * 50000)",
+    "lo": 2.6,
+    "hi": 3.1
+   },
+   {
+    "label": "Reality check: or 3.0% per pulse (2 mm slit)",
+    "expr": "0.5 / 3 * sqrt(0.002 / 0.3 * 50000)",
+    "lo": 2.6,
+    "hi": 3.1
+   },
+   {
+    "label": "Reality check: 170 wafers an hour is one every 21.2 s",
+    "expr": "3600 / 170",
+    "lo": 21.1,
+    "hi": 21.3
+   },
+   {
+    "label": "Reality check: and 135 is one every 26.7 s",
+    "expr": "3600 / 135",
+    "lo": 26.6,
+    "hi": 26.75
+   },
+   {
+    "label": "Reality check: so 10 mJ/cm² more costs 5.5 s a wafer",
+    "expr": "(3600 / 135 - 3600 / 170)",
+    "lo": 5.45,
+    "hi": 5.55
+   },
+   {
+    "label": "Reality check: if that is all exposure, the wafer is lit for 11 s at 20 mJ/cm²",
+    "expr": "2 * (3600 / 135 - 3600 / 170)",
+    "lo": 10.9,
+    "hi": 11.1
+   },
+   {
+    "label": "Reality check: and for 16.5 s at 30 mJ/cm²",
+    "expr": "3 * (3600 / 135 - 3600 / 170)",
+    "lo": 16.4,
+    "hi": 16.6
+   },
+   {
+    "label": "Reality check: 96 fields of 33 mm in 11 s is 0.29 m/s",
+    "expr": "96 * 0.033 / (2 * (3600 / 135 - 3600 / 170))",
+    "lo": 0.285,
+    "hi": 0.295
+   },
+   {
+    "label": "Reality check: and in 16.5 s, 0.19 m/s",
+    "expr": "96 * 0.033 / (3 * (3600 / 135 - 3600 / 170))",
+    "lo": 0.19,
+    "hi": 0.195
+   },
+   {
+    "label": "Reality check: 10 mJ/cm² more on 96 fields is 8.2 J",
+    "expr": "0.010 * 8.58 * 96",
+    "lo": 8.2,
+    "hi": 8.3
+   },
+   {
+    "label": "Reality check: delivered in 5.5 s, that is 1.5 W at the wafer",
+    "expr": "0.010 * 8.58 * 96 / (3600 / 135 - 3600 / 170)",
+    "lo": 1.49,
+    "hi": 1.51
+   },
+   {
+    "label": "Reality check: which is 0.60% of a 250 W source",
+    "expr": "100 * 0.010 * 8.58 * 96 / (3600 / 135 - 3600 / 170) / 250",
+    "lo": 0.595,
+    "hi": 0.605
+   },
+   {
+    "label": "Reality check: 5,000 pulses of 5 mJ at 0.60% put 0.15 J on a field",
+    "expr": "5000 * 0.005 * 0.0060",
+    "lo": 0.149,
+    "hi": 0.151
+   },
+   {
+    "label": "Reality check: and 20 mJ/cm² on an 8.58 cm² field needs 0.17 J",
+    "expr": "0.020 * 8.58",
+    "lo": 0.17,
+    "hi": 0.175
+   },
+   {
+    "label": "Reality check: the mirror count’s 0.85% is 1.4 times that 0.60%",
+    "expr": "100 * 0.67 ** 11 * 0.85 * 0.906 ** 2 / 0.60",
+    "lo": 1.38,
+    "hi": 1.45
+   },
+   {
+    "label": "Reality check: and its 1.4% is 2.3 times",
+    "expr": "100 * 0.70 ** 11 * 0.85 * 0.906 ** 2 / 0.60",
+    "lo": 2.25,
+    "hi": 2.35
+   },
+   {
+    "label": "Reality check: at 30 mJ/cm² the light is on about six tenths of the time",
+    "expr": "3 * (3600 / 135 - 3600 / 170) / (3600 / 135)",
+    "lo": 0.61,
+    "hi": 0.63
+   },
+   {
+    "label": "Reality check: the 2019 machine delivers 0.37% averaged over time",
+    "expr": "100 * 0.030 * 8.58 * 96 / (3600 / 135) / 250",
+    "lo": 0.365,
+    "hi": 0.375
+   },
+   {
+    "label": "Reality check: so idle time is a factor of 1.6",
+    "expr": "(3600 / 135) / (3 * (3600 / 135 - 3600 / 170))",
+    "lo": 1.6,
+    "hi": 1.65
+   },
+   {
+    "label": "Reality check: 0.60% of 500 W is 3.0 W",
+    "expr": "500 * 0.0060",
+    "lo": 2.99,
+    "hi": 3.01
+   },
+   {
+    "label": "Reality check: which exposes a wafer at 30 mJ/cm² in about 8 s",
+    "expr": "0.030 * 8.58 * 96 / (500 * 0.0060)",
+    "lo": 8,
+    "hi": 8.5
+   },
+   {
+    "label": "Reality check: at about 0.4 m/s",
+    "expr": "96 * 0.033 / (0.030 * 8.58 * 96 / (500 * 0.0060))",
+    "lo": 0.38,
+    "hi": 0.4
+   },
+   {
+    "label": "Reality check: twice the 2019 machine’s 0.19 m/s",
+    "expr": "(96 * 0.033 / (0.030 * 8.58 * 96 / (500 * 0.0060))) / (96 * 0.033 / (3 * (3600 / 135 - 3600 / 170)))",
+    "lo": 1.95,
+    "hi": 2.05
+   },
+   {
+    "label": "Reality check: a 32 g mask table at 8× allows the wafer 4 g along the scan",
+    "expr": "32 / 8",
+    "lo": 4,
+    "hi": 4
+   },
+   {
+    "label": "Reality check: a 26 mm step at 8 g takes 36 ms",
+    "expr": "1000 * 2 * sqrt(0.026 / (8 * 9.80665))",
+    "lo": 36,
+    "hi": 36.8
+   },
+   {
+    "label": "Reality check: a wafer at 0.3 m/s means a mask at 2.4 m/s",
+    "expr": "0.3 * 8",
+    "lo": 2.39,
+    "hi": 2.41
+   },
+   {
+    "label": "Reality check: which reverses at 32 g in 15 ms",
+    "expr": "1000 * 2 * 0.3 * 8 / (32 * 9.80665)",
+    "lo": 15,
+    "hi": 15.6
+   },
+   {
+    "label": "Reality check: a red laser (632.8 nm) going out and back twice repeats every 158 nm",
+    "expr": "632.8 / 4",
+    "lo": 158,
+    "hi": 158.5
+   },
+   {
+    "label": "Reality check: 60 pm is one part in 2,600 of that",
+    "expr": "632.8 / 4 / 0.060",
+    "lo": 2600,
+    "hi": 2650
+   },
+   {
+    "label": "Reality check: one part in 10⁸ of air density over 0.3 m shifts the reading 3 nm",
+    "expr": "1e-8 * 0.3 * 1e9",
+    "lo": 2.95,
+    "hi": 3.05
+   },
+   {
+    "label": "Reality check: a 300 mm silicon wafer weighs 128 g",
+    "expr": "1000 * pi * 0.15 ** 2 * 775e-6 * 2329",
+    "lo": 127,
+    "hi": 128.5
+   },
+   {
+    "label": "Reality check: and takes 90 J to warm by one degree",
+    "expr": "pi * 0.15 ** 2 * 775e-6 * 2329 * 705",
+    "lo": 89.5,
+    "hi": 90.5
+   },
+   {
+    "label": "Reality check: one wafer’s exposure deposits 25 J",
+    "expr": "0.030 * 8.58 * 96",
+    "lo": 24.5,
+    "hi": 25
+   },
+   {
+    "label": "Reality check: enough to warm it 0.27 K if no heat left",
+    "expr": "0.030 * 8.58 * 96 / (pi * 0.15 ** 2 * 775e-6 * 2329 * 705)",
+    "lo": 0.27,
+    "hi": 0.28
+   },
+   {
+    "label": "Reality check: and to grow a free wafer by about 210 nm",
+    "expr": "2.6e-6 * 0.030 * 8.58 * 96 / (pi * 0.15 ** 2 * 775e-6 * 2329 * 705) * 0.3 * 1e9",
+    "lo": 205,
+    "hi": 220
+   },
+   {
+    "label": "Reality check: some 240 times the 0.9 nm overlay target",
+    "expr": "2.6e-6 * 0.030 * 8.58 * 96 / (pi * 0.15 ** 2 * 775e-6 * 2329 * 705) * 0.3 * 1e9 / 0.9",
+    "lo": 230,
+    "hi": 245
+   },
+   {
+    "label": "Reality check: of 500 W, 84 W reach the first projection mirror (five 70% reflections)",
+    "expr": "500 * 0.7 ** 5",
+    "lo": 83.5,
+    "hi": 84.5
+   },
+   {
+    "label": "Reality check: and it absorbs about 25 W",
+    "expr": "500 * 0.7 ** 5 * 0.3",
+    "lo": 25,
+    "hi": 25.5
+   },
+   {
+    "label": "Reality check: 0.1 m of glass at 30 parts per billion per degree moves 3 nm per degree",
+    "expr": "30e-9 * 0.1 * 1e9",
+    "lo": 2.95,
+    "hi": 3.05
+   },
+   {
+    "label": "Reality check: sixty times a 50 pm shape error",
+    "expr": "30e-9 * 0.1 * 1e9 / 0.050",
+    "lo": 59.5,
+    "hi": 60.5
+   },
+   {
+    "label": "Reality check: tenfold from cooling and sixfold from the model is a factor of sixty",
+    "expr": "10 * 6",
+    "lo": 60,
+    "hi": 60
+   },
+   {
+    "label": "Tension: in 2019, 19% of the plasma’s in-band light reached the doorway",
+    "expr": "100 * 250 / (21500 * 0.060)",
+    "lo": 19,
+    "hi": 19.5
+   },
+   {
+    "label": "Tension: at 2019 efficiencies 600 W needs about 52 kW on the droplets",
+    "expr": "21.5 * 600 / 250",
+    "lo": 51,
+    "hi": 52
+   },
+   {
+    "label": "Tension: 25% collection at 6% conversion would bring that to 40 kW",
+    "expr": "600 / (0.25 * 0.060) / 1000",
+    "lo": 39.9,
+    "hi": 40.1
+   },
+   {
+    "label": "Tension: 1,000 W at 2019 efficiencies needs about 86 kW",
+    "expr": "21.5 * 1000 / 250",
+    "lo": 85.5,
+    "hi": 86.5
+   },
+   {
+    "label": "Tension: or 42 kW at 8% conversion and 30% collection",
+    "expr": "1000 / (0.30 * 0.08) / 1000",
+    "lo": 41,
+    "hi": 42.5
+   },
+   {
+    "label": "Tension: 2,000 W at 9% and 35% still needs more than 60 kW",
+    "expr": "2000 / (0.35 * 0.09) / 1000",
+    "lo": 60,
+    "hi": 65
+   },
+   {
+    "label": "Tension: EXE:5200B at 175 wafers/hour, 50 mJ/cm², 188 half-fields delivers 2.0 W",
+    "expr": "0.050 * 4.29 * 188 / (3600 / 175)",
+    "lo": 1.9,
+    "hi": 2.05
+   },
+   {
+    "label": "Tension: 0.33% of an assumed 600 W source",
+    "expr": "100 * 0.050 * 4.29 * 188 / (3600 / 175) / 600",
+    "lo": 0.32,
+    "hi": 0.335
+   },
+   {
+    "label": "Tension: and 0.25% at 135 wafers/hour",
+    "expr": "100 * 0.050 * 4.29 * 188 / (3600 / 135) / 600",
+    "lo": 0.245,
+    "hi": 0.255
+   },
+   {
+    "label": "Tension: two more mirrors at 70% would pass only 49% of the light",
+    "expr": "100 * 0.7 ** 2",
+    "lo": 48.5,
+    "hi": 49.5
    },
    {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",

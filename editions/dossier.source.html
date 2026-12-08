@@ -6,16 +6,16 @@ active: dossier.html
 -->
 <!--slot:body-->
 <div class="statusbar">
-    <span class="chip"><span class="dot t"></span>claims&nbsp;<b>9 surveyed</b></span>
+    <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>17 verified · 3 flagged · 41 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>18 resolved · 10 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>17 verified · 2 flagged · 44 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>20 resolved · 14 open</b></span>
   </div>
 
 <section>
   <div class="kicker coral">READ THIS FIRST</div>
   <h2>What “verified” means on this page</h2>
-  <p class="lede">This chapter was researched, drafted and checked by an AI system in a single session on 8 December 2026. No human has yet reviewed any claim. “Verified” below means: an automated reader fetched the primary document and reported that it says what the paper says it says. For the sources marked “read twice”, a second automated pass on the same day re-extracted the specific numbers the paper uses and they matched. It does not mean a person opened the document. Sources behind the SPIE Digital Library's access wall could not be read at all and are flagged. Vendor documents are marked REPORTED whether or not their wording was confirmed, because the provenance is the point: ASML's slide really does say 0.9 nm, and that is still ASML's claim about ASML's machine.</p>
+  <p class="lede">This chapter was researched, drafted and checked by an AI system in a single session on 8 December 2026. No human has yet reviewed any claim. “Verified” below means: an automated reader fetched the primary document and reported that it says what the paper says it says. For the sources marked “read twice”, a second automated pass on the same day re-extracted the specific numbers the paper uses and they matched. It does not mean a person opened the document. Sources behind the SPIE Digital Library's access wall could not be read at all and are flagged. One paywalled paper, the 2020 control tutorial by Heertjes, Butler and colleagues, was later supplied by the author as a PDF and read in full by the AI; it is the only source here a person handed over. Vendor documents are marked REPORTED whether or not their wording was confirmed, because the provenance is the point: ASML's slide really does say 0.9 nm, and that is still ASML's claim about ASML's machine.</p>
 </section>
 
 <section>
@@ -31,7 +31,7 @@ active: dossier.html
 <section>
   <div class="kicker coral">ADVERSARIAL REVIEW</div>
   <h2>Red-team findings</h2>
-  <p class="lede">A hostile pass over the finished draft by a fresh AI session briefed as a referee, with access to the research notes and the open web, plus the errors caught during drafting. Resolved findings were fixed before this draft was shared; open findings are stated as caveats in the paper itself. Nothing was withheld.</p>
+  <p class="lede">A hostile pass over the finished draft by a fresh AI session briefed as a referee, with access to the research notes and the open web, plus the errors caught during drafting. Resolved findings were fixed before this draft was shared; open findings are stated as caveats in the paper itself. Nothing was withheld. Section 08 of the paper was written after that pass and has not been through one; the last entries below record that.</p>
 
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Critical — the strongest piece of evidence was misdescribed and did not support the thesis</summary>
@@ -134,8 +134,8 @@ active: dossier.html
   </details>
 
   <details class="finding">
-    <summary><span class="tag open">OPEN</span>The quantitative core of the conjecture sits in eight unread documents</summary>
-    <div class="body">The SPIE Digital Library turned away the automated readers. Unread: van Schoot et al., J. Micro/Nanolith. MEMS MOEMS 16(4), 041010 (2017); van Schoot et al., J. Micro/Nanopattern. Mater. Metrol. 24(1), 011009 (2024); Proc. SPIE 12953, 129530V (2024), on the &gt;500 W source; the Zeiss SPIE optics papers of 2017 and 2024; Butler, IEEE Control Systems Magazine (2011); Butler, Heertjes et al., American Control Conference (2020); Patra et al., J. Micro/Nanopattern. Mater. Metrol. 25(4), 041807 (2026). Also unread: the Reuters originals behind the 1,000 W source (23 February 2026) and the Shenzhen prototype (17 December 2025). Ledger rows O6, M3, M5 and T1 wait on these.</div>
+    <summary><span class="tag open">OPEN</span>The quantitative core of the conjecture sits in seven unread documents</summary>
+    <div class="body">The SPIE Digital Library turned away the automated readers. Unread: van Schoot et al., J. Micro/Nanolith. MEMS MOEMS 16(4), 041010 (2017); van Schoot et al., J. Micro/Nanopattern. Mater. Metrol. 24(1), 011009 (2024); Proc. SPIE 12953, 129530V (2024), on the &gt;500 W source; the Zeiss SPIE optics papers of 2017 and 2024; Butler, IEEE Control Systems Magazine (2011); Patra et al., J. Micro/Nanopattern. Mater. Metrol. 25(4), 041807 (2026). Also unread: the Reuters originals behind the 1,000 W source (23 February 2026) and the Shenzhen prototype (17 December 2025). Ledger rows O6, M3, M5, T1, K7 and K8 wait on these. An eighth, Heertjes, Butler et al., American Control Conference (2020), was supplied by the author as a PDF after the first draft and read in full; it partly closed M3 and gave T1 its second sourced ratio.</div>
   </details>
 
   <details class="finding">
@@ -145,7 +145,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The conjecture may be the vendor's own story retold, and an obvious objection is unresearched</summary>
-    <div class="body">“Holistic lithography” is ASML's name for much the same idea, and Zeiss describes its mirror-making as a closed loop. No prior-art search was run on the framing, so no novelty is claimed. The referee also raised, from general knowledge, that ASML's former rivals built machines around nested control and did not bring EUV to production; if so, loops are at most necessary. The paper states this objection but has not researched it. The comparison of challengers in section 08 and forecast F5 inherit the weakness.</div>
+    <div class="body">“Holistic lithography” is ASML's name for much the same idea, and Zeiss describes its mirror-making as a closed loop. No prior-art search was run on the framing, so no novelty is claimed. The referee also raised, from general knowledge, that ASML's former rivals built machines around nested control and did not bring EUV to production; if so, loops are at most necessary. The paper states this objection but has not researched it. The comparison of challengers in section 09 and forecast F5 inherit the weakness.</div>
   </details>
 
   <details class="finding">
@@ -155,7 +155,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Two gaps in the light-source accounting</summary>
-    <div class="body">The published efficiency chain leaves 12–20% of the power unaccounted for (ledger S8), and the factor of about three between the mirror-by-mirror transmission and the power actually delivered to the wafer is unexplained (ledger O3). The wall-plug figure rests on an analyst's estimate (ledger S7).</div>
+    <div class="body">The published efficiency chain leaves 12–20% of the power unaccounted for (ledger S8), and the factor of about three between the mirror-by-mirror transmission and the power actually delivered to the wafer is now split in two (ledger O3, K3): from ASML’s two throughputs at two doses, section 08 infers that idle time accounts for a factor of about 1.6 and that losses not on the mirror list account for a further 1.4 to 2.3. What those losses are is open. The wall-plug figure rests on an analyst's estimate (ledger S7).</div>
   </details>
 
   <details class="finding">
@@ -171,6 +171,36 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Many vendor citations resolve only to a web address</summary>
     <div class="body">The constitution asks every citation for a DOI or arXiv identifier. Slide decks, press releases and company web pages have none. They are marked REPORTED and their addresses are given in full, but addresses rot; archiving copies before release would close this.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>A paywalled control paper was cited from its abstract and under the wrong first author</summary>
+    <div class="body">The first draft cited the 2020 American Control Conference tutorial as “Butler, Heertjes et al.” and had read only its abstract. The author supplied the paper. It was read in full: the first author is Heertjes, and the authors are ASML and Cymer engineers, so it is a vendor-authored, peer-reviewed source. The citation card, sections 05 and 06 and ledger rows M3, T1 and K6 were rewritten from the text. The licensed PDF itself is not in this repository.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Section 08 has not been through adversarial review</summary>
+    <div class="body">The first-principles section was added after the hostile-referee pass. Its arithmetic is machine-checked (ledger N1), but its assumptions and reasoning (K1–K5) and its two tensions (K7, K8) have been examined only by the AI that wrote them. A fresh referee pass should cover it before any release.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Two new conflicts between sources, kept visible</summary>
+    <div class="body">The control engineers' worked example samples the stage 5,000 times a second, while ASML's technology page says 20,000; they presumably describe different machines or loops. The same paper gives the pictured EUV system's mass as 64,380 kg, while press accounts quote 150 to 200 tonnes for a complete machine; the two may count different things. Neither figure is used in an argument.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The scan speed and at-wafer power are inferred, not sourced</summary>
+    <div class="body">Section 08 infers a wafer scan speed of about 0.3 m/s at 20 mJ/cm² and 1.5 W at the wafer during exposure for the NXE:3400C. Three ASML statements agree on it (throughputs of 170 and 135 wafers an hour at two doses; 5,000-pulse trains; a typical mask speed of 1.2 m/s), but none is a stated scan speed, the tutorial also covers older machines, and the inference assumes the non-exposing time is the same at both doses and a 250 W source. Ledger K2 and K3 carry the caveats; the 0.4 m/s figure for the NXE:3800E is a conditional prediction.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>A first version of section 08 paired a scan speed with the wrong dose</summary>
+    <div class="body">While drafting, the light-budget check multiplied a 0.3 m/s scan speed by a 30 mJ/cm² dose and found 0.94% of the source power at the wafer, in apparent agreement with the mirror count. ASML’s specification page shows that speed belongs to the 20 mJ/cm² rating. Redone from the two published throughputs, the figure is 0.60%, and the agreement became a shortfall: the mirror count is too generous by a factor of 1.4 to 2.3. Caught before publication; the corrected arithmetic is what the page carries.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Figures crowd at phone width</summary>
+    <div class="body">At about 390 pixels wide, the legends and labels of the line charts and the power-budget bar overlap or are clipped; the figures read cleanly on a desktop screen and through each figure's expand button. The two length rulers were simplified to stay legible on a phone. The cause is in the vendored figure module, which does not thin its labels for narrow screens.</div>
   </details>
 </section>
 
@@ -422,9 +452,19 @@ const cites = [
   "V"
  ],
  [
-  "butler2020",
-  "Butler, Heertjes et al. (ASML / TU Eindhoven, 2020) — Proc. 2020 American Control Conference, 3686–3703, doi:10.23919/ACC45564.2020.9147464",
-  "F"
+  "heertjes2020",
+  "Heertjes, Butler, Dirkx, van der Meulen, Ahlawat, O’Brien, Simonelli, Teng &amp; Zhao (ASML / Cymer, 2020) — ‘Control of Wafer Scanners: Methods and Developments’, Proc. 2020 American Control Conference, 3686–3703, doi:10.23919/ACC45564.2020.9147464",
+  "RV"
+ ],
+ [
+  "baer2018",
+  "Baer, Loering, Natt, Wittich, Laufer, Kürz et al. (Carl Zeiss SMT / ASML patent, 2018) — US Patent 10,031,423 B2, ‘EUV exposure apparatus with reflective elements having reduced influence of temperature variation’, granted 24 Jul 2018, https://patents.google.com/patent/US10031423B2",
+  "RV"
+ ],
+ [
+  "asml3400c",
+  "ASML (product page, read Dec 2026) — ASML, ‘TWINSCAN NXE:3400C’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400c",
+  "RV"
  ],
  [
   "peters2022",
