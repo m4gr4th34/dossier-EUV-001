@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>20 verified · 3 flagged · 45 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>21 resolved · 17 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>22 resolved · 17 open</b></span>
   </div>
 
 <section>
@@ -220,7 +220,12 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The traced optical design is a stand-in, and one figure does not quite match</summary>
-    <div class="body">The traced design has a numerical aperture of 0.25; printing 13 nm lines needs 0.33, and no public prescription at that aperture has been traced yet. Opening the traced design's stop to 0.33 gives 0.92 nm of error with no check for mirrors blocking the beam. A Zeiss patent (US 7,375,798) tabulates a 0.30 design, but the machine-readable table is scrambled and one coefficient is plainly corrupt; it needs reading from the printed pages. The prescription was transcribed by an automated reader, not checked by eye against the printed patent; one coefficient was printed without its decimal point. The trace's wavefront error (0.012 to 0.029 waves at three field points) is of the size the patent states (0.014 to 0.024 at five) but not identical; the difference may be the focus and reference convention or a transcription error in a high-order term. The patent's legal status was not checked. The research plan is in expedition/BLUEPRINT_PLAN.md.</div>
+    <div class="body">The traced design has a numerical aperture of 0.25; printing 13 nm lines needs 0.33, and no public prescription at that aperture has been traced yet. Opening the traced design's stop to 0.33 gives 0.92 nm of error, and the beams then collide with the sixth mirror by 27 mm, so that layout cannot reach 0.33. A first re-optimisation of mirror shapes alone (blueprint/optics/design033.py) reduced the error by only a few percent; a real redesign must free the spacings and the field radius under a clearance constraint, and has not been done. Until it is, the only verified public design supports an aperture of 0.25, which prints about 17 nm lines, not 13. A Zeiss patent (US 7,375,798) tabulates a 0.30 design, but the machine-readable table is scrambled and one coefficient is plainly corrupt; it needs reading from the printed pages. The prescription was transcribed by an automated reader, not checked by eye against the printed patent; one coefficient was printed without its decimal point. The trace's wavefront error (0.012 to 0.029 waves at three field points) is of the size the patent states (0.014 to 0.024 at five) but not identical; the difference may be the focus and reference convention or a transcription error in a high-order term. The patent's legal status was not checked. The research plan is in expedition/BLUEPRINT_PLAN.md.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>A claim that the 1999 design was a usable starting point for 0.33 was premature</summary>
+    <div class="body">An earlier version of section 09 said that, opened to an aperture of 0.33, the traced design's error was near enough to suggest a usable starting point, with the blocking of light left unchecked. The check was then run: the beams collide with a mirror by 11 mm at 0.30 and 27 mm at 0.33. The sentence was replaced by the result. The lesson is recorded in the plan: check geometry before wavefront.</div>
   </details>
 </section>
 

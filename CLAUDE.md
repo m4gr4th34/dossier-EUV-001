@@ -175,7 +175,7 @@ verification script, and its claim ledger all live here.
   the staged plan is `expedition/BLUEPRINT_PLAN.md` — READ IT and continue
   from its status table.** Stage 1 (optics) is started: `D1` (OPEN-CAVEATED)
   is an independent ray trace of a public six-mirror prescription (NA 0.25), code in
-  `blueprint/optics/`; `D2` explores it (0.92 nm error if opened to NA 0.33;
+  `blueprint/optics/`; `D2` explores it (cannot be opened to NA 0.33: beams hit M6 by 27 mm;
   ~2 ppb curvature stability per mirror). A public NA 0.30 table (US 7,375,798)
   is OCR-corrupt and untraced. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
@@ -186,7 +186,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 21 RESOLVED and 17 OPEN (including
+  `editions/dossier.source.html` publishes 22 RESOLVED and 17 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
