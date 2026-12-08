@@ -4,7 +4,7 @@ An Open Dossier · **EUV-001**
 
 *Irfan Ali-Khan — Independent Researcher*
 
-**Chapter 1 — the anatomy of a specification. Working draft, produced by an AI system and not yet reviewed by the author.** ASML specifies that its extreme-ultraviolet scanners print features 13 nm and 8 nm wide and stack each layer of a chip on the last to within a nanometre, at more than two hundred wafers an hour. This dossier asks how. It walks the machine subsystem by subsystem — the tin plasma, the mirrors, the stages, the mask and the resist — and then tests one unifying conjecture: that the precision is steered rather than built, produced while the machine runs by nested loops that measure an error and cancel it. Physics confirmed by independent laboratories is asserted plainly. Numbers that come only from ASML, Zeiss or the press that relays them are attributed and marked REPORTED. The conjecture itself is marked OPEN-UNVERIFIED, because the papers that hold its quantitative core could not be opened. Where sources ran out, a late section asks instead whether the unverified numbers are the size that physics allows. The arithmetic on this page is declared once and recomputed by a script each time the page changes; the script checks the sums, not the inputs. **Don't trust this paper — run it.**
+**Chapter 1 — the anatomy of a specification. Working draft, produced by an AI system and not yet reviewed by the author.** ASML specifies that its extreme-ultraviolet scanners print features 13 nm and 8 nm wide and stack each layer of a chip on the last to within a nanometre, at more than two hundred wafers an hour. This dossier asks how. It walks the machine subsystem by subsystem — the tin plasma, the mirrors, the stages, the mask and the resist — and then tests one unifying conjecture: that the precision is steered rather than built, produced while the machine runs by nested loops that measure an error and cancel it. Physics confirmed by independent laboratories is asserted plainly. Numbers that come only from ASML, Zeiss or the press that relays them are attributed and marked REPORTED. The conjecture itself is marked OPEN-UNVERIFIED, because the papers that hold its quantitative core could not be opened. Where sources ran out, a late section asks instead whether the unverified numbers are the size that physics allows, and another begins to work out what each part of such a machine must achieve. The arithmetic on this page is declared once and recomputed by a script each time the page changes; the script checks the sums, not the inputs. **Don't trust this paper — run it.**
 
 ## Avenues
 
@@ -19,6 +19,7 @@ An Open Dossier · **EUV-001**
 | A 1,000 W source has been demonstrated | ASML's 2025 annual report dates a first 1,000 W EUV source demonstration to April 2025; every technical detail (about 100 kHz, three laser pulses per droplet) comes from press relays of one Reuters interview. Whether the power was dose-controlled or sustained is not stated anywhere this dossier could read. | REPORTED | — | ar2025, vangerven2026, shilov2026 |
 | The steering conjecture | This dossier’s central conjecture: ASML’s precision in overlay, dose and focus is steered rather than built — stable hardware wrapped in nested measure-and-correct loops, each removing an error at least ten times the specification. Two ratios are now sourced, both from ASML (wafer placement, about 90,000; wafer heating, cut about tenfold and then about sixfold by two loops). They are reduction factors from the maker, not a full error budget, and the ordinary alternative is not excluded. Ledger claim T1. | OPEN-UNVERIFIED | — | vandenbrink2016, muller2003, zeiss2018, asmlmech, heertjes2020 |
 | Two numbers that do not fit comfortably | First-principles arithmetic flags two open tensions. At the efficiencies ASML published in 2019, a 600 W source is expected to need about 52 kW of laser light on the droplets, against the 40 kW TRUMPF describes; and a High-NA machine appears to deliver about the same share of its lamp’s light as the six-mirror design, which sits badly with the eight mirrors often quoted. Each hinges on a fact not in hand. Ledger claims K7 and K8. | OPEN-UNVERIFIED | — | fomenkov2019, trumpf, ar2025 |
+| A first requirements tree | We conjecture that ASML’s real error budget is of the scale this dossier derives from the published specifications: ten equal shares of 0.28 nm, hence 1.1 nm at the mask table, 11 nm of mask height, a tenth of a billionth of a radian in mirror aim, and a 56-fold cut in field heating. Five vendor figures agree in scale; the tree has five free choices, so that is weak evidence. It is a reference design, level one of five, not ASML’s budget. Ledger claims B0–B9. | OPEN-UNVERIFIED | — | heertjes2020, vanschoot2017, zeiss2022, baer2018 |
 | Challengers to the tin-plasma scanner | A Chinese prototype that generates EUV light but has made no working chips; free-electron-laser sources funded in the US and Japan with first prototypes dated 2028–2030; an X-ray startup claiming overlay under 1.6 nm. All known through company claims or press summaries. None has had an overlay, dose-stability or availability figure for a complete machine confirmed by anyone but itself. | REPORTED | — | techrepublic2025, trendforce2026, nist2026, kek2025, substrate2025 |
 | F1 (proposed) — High-NA becomes a production tool | By 2027-12-31, ASML states a fleet-average availability of at least 90% for its EXE systems. It stood at 84% in July 2026 against ASML’s own forecast of 90% for the end of 2026. Drafted by AI; not yet adopted by the author. | FORECAST | ~65% by 2027-12-31 | technews2026, vangerven2026b |
 | F2 (proposed) — a second chipmaker ships on High-NA | By 2028-12-31, a chipmaker other than Intel, or ASML naming that chipmaker, announces volume shipments of a product with at least one High-NA-exposed layer. Drafted by AI; not yet adopted by the author. | FORECAST | ~55% by 2028-12-31 | asml2026jul, tsmc2026 |
@@ -179,9 +180,42 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Tension: 0.33% of an assumed 600 W source
 - [PASS] Tension: and 0.25% at 135 wafers/hour
 - [PASS] Tension: two more mirrors at 70% would pass only 49% of the light
+- [PASS] Blueprint: ten equal shares of 0.9 nm, added as squares, are 0.28 nm each
+- [PASS] Blueprint: a mask four times larger gives the mask table 1.1 nm
+- [PASS] Blueprint: a 20 kg table under a 300 Hz loop is held like a 71 N/µm spring
+- [PASS] Blueprint: 0.02 N moves it one 0.28 nm share
+- [PASS] Blueprint: which is the weight of two grams
+- [PASS] Blueprint: 4 g on 20 kg takes 785 N
+- [PASS] Blueprint: feedback alone would lag 11 µm
+- [PASS] Blueprint: feedforward right to a part in a thousand leaves 11 nm
+- [PASS] Blueprint: after 2 ms a 300 Hz loop has brought 11 nm below 0.28 nm
+- [PASS] Blueprint: 3.1 µm/s of floor vibration at 10 Hz is 49 nm
+- [PASS] Blueprint: a 0.5 Hz mount passes one four-hundredth at 10 Hz
+- [PASS] Blueprint: leaving 0.12 nm
+- [PASS] Blueprint: 0.28 nm over half a metre is six parts in ten billion
+- [PASS] Blueprint: at 20 billionths per degree that is 28 thousandths of a degree
+- [PASS] Blueprint: and for aluminium (23 millionths per degree), 25 millionths of a degree
+- [PASS] Blueprint: at 6° and 4× the image moves 2.6% of a mask height error
+- [PASS] Blueprint: so a 0.28 nm share allows 11 nm of mask height
+- [PASS] Blueprint: at 5.355° and 8× the High-NA figure is 1.2%
+- [PASS] Blueprint: allowing 19 nm for a 0.7 nm target
+- [PASS] Blueprint: 0.28 nm at one metre is a mirror tilt of 0.14 billionths of a radian
+- [PASS] Blueprint: a 42.7 mm golf ball at 390,000 km is 0.11 billionths of a radian
+- [PASS] Blueprint: 30 mJ/cm² warms 775 µm of silicon by 0.24 K
+- [PASS] Blueprint: heat crosses that thickness in about 7 ms
+- [PASS] Blueprint: a free 26 mm field would grow 16 nm
+- [PASS] Blueprint: 56 times its 0.28 nm share
+- [PASS] Blueprint: a blur of 3.9% of the pitch costs 3% of the contrast
+- [PASS] Blueprint: that is 1.0 nm at a 26 nm pitch
+- [PASS] Blueprint: and 0.62 nm at a 16 nm pitch
+- [PASS] Blueprint: a quarter of 124 nm among six is about 13 nm each
+- [PASS] Blueprint: and under 5 nm each for High-NA
+- [PASS] Blueprint: one pulse in 250 is 0.4% of the dose
+- [PASS] Blueprint: and one in 330 is 0.3%
+- [PASS] Blueprint: 0.1 K from the zero point at 1.6 billionths per degree squared, over 1 K and 0.1 m, is 16 pm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 150 checks · 150 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 183 checks · 183 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -323,7 +357,7 @@ A fifth observation is the strongest, because it comes with numbers and from the
 
 The bookkeeping behind all this is old. Around 1999 the machine-to-machine overlay budget of an ASML stepper was about 60 nanometres, broken down into dozens of small allowances — so much for the frame, so much for the interferometer [Muller ’03]. Today's 0.9 nanometres is 67 times tighter. Whether more of today's entries are closed by a sensor than by a tolerance is exactly what this dossier could not find out.
 
-> **OPEN-UNVERIFIED** — **Honest label:** the conjecture is this dossier's reading, it overlaps heavily with how ASML and Zeiss describe themselves, and nobody — human or machine — has checked it against numbers. Stated so that it can fail: **for overlay, dose and focus, the error the machine would make with a given loop held fixed is at least ten times its specification, and the loop removes it.** Two such ratios are now known, both from ASML: 80 micrometres of wafer placement against 0.9 nm, about ninety thousand; and the heat of exposure in the wafer, cut about tenfold by active cooling and, by the engineers' account, about sixfold more by a model. Both are the maker's figures, and the second pair are reduction factors, not yet an error measured against a specification. Section 08 adds this dossier's own estimates for heat. The others — how far the table strays between measurements, how much the lamp flickers pulse to pulse — sit in papers this dossier could not open (section 10 lists them). A published error budget showing those ratios near one would refute it. The alternative it must beat is the ordinary one: that this is simply good precision engineering, in which stable hardware supplies repeatability and calibration supplies accuracy, as in any instrument, and that calling it “steering” adds nothing. A further objection this draft has not researched: other makers of lithography machines also built around nested control, and did not bring EUV to production, so loops would be at most necessary, not sufficient. This is claim `T1` in the public ledger and an open challenge: **the first person to confirm or refute it from the primary literature gets named credit in the next version.**
+> **OPEN-UNVERIFIED** — **Honest label:** the conjecture is this dossier's reading, it overlaps heavily with how ASML and Zeiss describe themselves, and nobody — human or machine — has checked it against numbers. Stated so that it can fail: **for overlay, dose and focus, the error the machine would make with a given loop held fixed is at least ten times its specification, and the loop removes it.** Two such ratios are now known, both from ASML: 80 micrometres of wafer placement against 0.9 nm, about ninety thousand; and the heat of exposure in the wafer, cut about tenfold by active cooling and, by the engineers' account, about sixfold more by a model. Both are the maker's figures, and the second pair are reduction factors, not yet an error measured against a specification. Section 08 adds this dossier's own estimates for heat. The others — how far the table strays between measurements, how much the lamp flickers pulse to pulse — sit in papers this dossier could not open (section 11 lists them). A published error budget showing those ratios near one would refute it. The alternative it must beat is the ordinary one: that this is simply good precision engineering, in which stable hardware supplies repeatability and calibration supplies accuracy, as in any instrument, and that calling it “steering” adds nothing. A further objection this draft has not researched: other makers of lithography machines also built around nested control, and did not bring EUV to production, so loops would be at most necessary, not sufficient. This is claim `T1` in the public ledger and an open challenge: **the first person to confirm or refute it from the primary literature gets named credit in the next version.**
 
 ### Five things the conjecture does not explain
 
@@ -441,7 +475,63 @@ Second, the number of mirrors in the High-NA optics, often given as eight. By se
 
 *Where the sources ran out, the numbers still had to obey arithmetic. Most do. Two are worth a second look.*
 
-## 09 WHAT COMES NEXT, AND WHO ELSE
+## 09 TOWARD A BLUEPRINT: WHAT EACH PART MUST DO
+
+Could someone build this machine from this page? No. But a builder's first document is not a drawing. It is a list: for the machine to meet its specification, what must each part achieve? Engineers call that list a requirements tree (A requirements tree starts from what the whole machine must do and divides it, branch by branch, into what each part must do. It is written before anything is designed, and every later design decision is checked against it. It says what is needed, not how to achieve it.). This section starts one, using only physics and the published specifications. It is this dossier's own reference design: one self-consistent way to meet the numbers. It is not ASML's budget, which is not public.
+
+### The method: share the error out
+
+Take the overlay target of 0.9 nm. Many separate things can move the printed image: the wafer table, the mask table, the reading of the alignment marks, the placing of the mask's image, heat in the wafer, heat in the mask, distortion in the mirrors, drift of the frame everything is measured against, the clamp under the wafer, and the height of the mask. Independent errors add as squares. Give these ten equal shares and each may contribute 0.28 nm. The equal split is arbitrary, and a real budget gives most room to whatever is hardest. But it sets the scale, and each share can be turned into a demand on one part.
+
+### The tables
+
+The wafer table's share is 0.28 nm. The mask is four times larger than its image, so the mask table gets 1.1 nm. The one requirement published for a prototype stage, 1.1 nm against 0.37 achieved [van Schoot ’17], is of that size; which stage it was, this dossier could not read.
+
+What does 0.28 nm ask of a control loop? Take the engineers' own example: a 20-kilogram table under a 300-cycle-a-second loop [Heertjes ’20]. Such a loop holds the table like a spring of 71 newtons per micrometre. A stray force of 0.02 newtons, the weight of two grams, moves it the whole 0.28 nm. So no cable or cooling hose may tug on the fine table, and that is what the coarse table underneath is for: it carries the hoses and follows closely enough that nothing pulls. Accelerating at 4 g takes 785 newtons. Feedback alone would lag by 11 micrometres. If the force commanded in advance is right to one part in a thousand, the lag is 11 nanometres, and the loop removes that in about 2 thousandths of a second. The engineers report settling in 3.9 [Heertjes ’20]. The derived demand: know the table's response to a part in a thousand.
+
+### The floor and the frame
+
+A very good factory floor still shakes, at about 3 micrometres a second (an assumed standard grade). At 10 cycles a second that is a motion of 49 nanometres. The engineers describe air mounts tuned to half a cycle a second [Heertjes ’20]. Such a mount passes one four-hundredth of a 10-cycle vibration: 0.12 nm. So the mount they describe is about what the budget needs.
+
+Every position is measured against a frame. For the frame's share, half a metre of it may change by 0.28 nm, six parts in ten billion. A glass-ceramic that expands 20 billionths per degree must then hold its temperature to 28 thousandths of a degree. Aluminium would need 25 millionths. So the frame must be made of something that barely expands, or be re-measured often, or both.
+
+### The mask's height
+
+This demand is special to EUV. The light strikes the mask at six degrees. If the mask's surface sits too high or too low, the reflected image moves sideways, by 2.6 percent of the height error once the optics have shrunk it. A share of 0.28 nm then allows a height error of 11 nanometres, across a mask more than ten centimetres wide. A grain of dust behind the mask, or a clamp that bends it, moves the pattern on every chip. The High-NA design is gentler: a smaller angle and eight-fold shrinking give 1.2 percent, and 19 nanometres for its tighter target of 0.7 nm.
+
+### The mirrors' aim
+
+A mirror that tilts moves the image by twice the tilt times the distance to the wafer. Take that distance as one metre (an assumption about the layout). A share of 0.28 nm allows a tilt of 0.14 billionths of a radian. Zeiss says its mirror tilts are controlled to below a billionth of a radian, and offers a picture: a laser bounced off the mirror would hit a golf ball on the Moon [Zeiss ’22]. A golf ball at that distance is 0.11 billionths of a radian. The derived number and the vendor's picture agree.
+
+### The wafer's heat, field by field
+
+Section 08 took the wafer as a whole. Now take one field. A dose of 30 mJ/cm² warms the silicon under it, 775 micrometres thick, by 0.24 of a degree; the heat spreads through that thickness in about 7 thousandths of a second, about as long as the slit takes to pass. Left free, a field 26 millimetres wide would grow by 16 nanometres. Its share is 0.28. So cooling and correction together must cut the effect 56-fold. The engineers' own two figures, tenfold and sixfold, multiply to 60. The agreement may be luck: the equal split is arbitrary, a real wafer is clamped, and the lamp's infrared is left out.
+
+### Sharpness, focus and dose
+
+Vibration too fast to steer blurs the image. A blur of 3.9 percent of the distance between lines costs 3 percent of the contrast (the 3 percent is this dossier's allowance). That is 1.0 nm for the NXE's finest lines and 0.62 nm for the High-NA machine's: the newer tables must be steadier while accelerating harder.
+
+For focus, take a quarter of the depth of focus as the allowance and share it among six contributors. Each gets about 13 nanometres in the NXE and under 5 in the High-NA machine. The wafer's surface, the table beneath it and the sensor that maps it must each be good to a few nanometres over every field.
+
+For dose, section 08 found 250 to 330 pulses on each point. If the slit had sharp edges, one pulse more or fewer would change the dose by 0.3 to 0.4 percent, nearly the whole half-percent allowance. So the light in the slit must fade in and out gradually along the scan, so that the first and last pulses count for little. Pulse arithmetic alone sets a demand on the illuminator.
+
+### The mirrors' temperature
+
+Low-expansion glass has one temperature at which it does not expand at all. Near it, the expansion grows by about 1.6 billionths per degree for each degree away (an assumed typical value). Hold a mirror within a tenth of a degree of that point, and a one-degree difference across a tenth of a metre of glass moves the surface by 16 picometres, inside the 50 allowed. The patent of section 08 has different mirrors warming by different amounts, and gives each its own zero-expansion temperature [US 10,031,423]. The derived demand: glass matched to each mirror's working temperature to about a tenth of a degree, and a heater to keep it there.
+
+*(figure: What each part must hold, from a 0.9 nm target — Four of the requirements derived in this section, on one logarithmic axis. An overlay target of 0.9 nm [REPORTED: ASML 2023] shared equally among ten error sources gives 0.28 nm each; that share allows 11 nm of mask height error and requires field heating to be cut 56-fold and floor vibration 400-fold. The allocation and the inputs are this dossier’s own [OPEN-CAVEATED]; none of these is a published ASML requirement.)*
+
+> **OPEN-CAVEATED** — **Verified within a stated scope:** each number above follows from its stated inputs and is recomputed by the console. The scope is narrow. The split into ten equal shares, the one-metre lever arm, the 3 percent contrast allowance, the quarter of the depth of focus and the floor grade are this dossier's choices, and a different choice moves each answer in proportion. These are requirements a machine could be built to, claims `B1` to `B9` in the ledger. They are not ASML's requirements.
+
+> **OPEN-UNVERIFIED** — **Honest label:** we conjecture that ASML's real budget is of this scale. Five published figures sit where this tree puts them: a 1.1 nm stage requirement, settling in a few thousandths of a second, half-cycle air mounts, a sixty-fold cut in wafer heating, and a tenth of a billionth of a radian in mirror aim. All five are vendor figures, and with five free choices in the tree, agreement in scale is weak evidence. Claim `B0`, an open challenge: **the first person to check any branch against a published budget gets named credit in the next version.** This section was written after the adversarial review and has not been through one.
+
+### What a blueprint still needs
+
+Think of five levels. Level one, this section, says what each part must do. Level two says how: which loops, sensors and motors, and how fast each must act. That level can be tested without hardware, because a control loop can be simulated and its error computed; it is this dossier's next step. Level three is the parts themselves: mirror glass, clamps, motors, coatings. Patents and papers describe some of them. Level four is the models and calibrations, such as the wafer-heating model with its tens of thousands of variables. Those are fitted to measurements of real machines. Level five is the tools that make and test the parts, such as the instruments that measure a mirror to ten picometres, and the suppliers who run them.
+
+*Levels one and two can be reasoned out. Three can be pieced together. Four and five have to be built.*
+
+## 10 WHAT COMES NEXT, AND WHO ELSE
 
 The counting wall gives one way to read ASML's roadmap. A brighter lamp can be spent on speed or on dose; ASML presents it as speed. A more transparent pellicle (A pellicle is a membrane a few tens of nanometres thick stretched in front of the mask to keep dust off it. A speck on the mask would print on every chip; a speck on the pellicle is out of focus and harmless. The light passes through it twice, on the way in and on the way out, so a 90% transparent pellicle costs 19% of the light.), masks that give a sharper image and resists that absorb more all buy photons or contrast directly. A pellicle that passes 90 percent, crossed twice, keeps only 81 percent of the light [LaPedus ’21].
 
@@ -467,7 +557,7 @@ The five estimates below were drafted by the AI system that wrote this chapter. 
 
 > **FORECAST** — **F5 — proposed estimate, ~80%:** ASML stays alone in EUV to 2030. **Signpost:** on 2030-12-31, no organisation other than ASML has a scanner working at 13.5 nm in volume chip production, and none has one whose overlay of 2 nm or better has been reported by a party other than its maker. Machines at other wavelengths do not count; a maker's own claim does not count. Resolves by a documented search on that date. Drafted by AI; awaiting the author's sign-off.
 
-## 10 A SANDBOX, AND A READING LIST
+## 11 A SANDBOX, AND A READING LIST
 
 This section holds two things kept apart from the main argument: one deliberately speculative idea, and the list of what would settle the open claims.
 
@@ -477,13 +567,15 @@ What would move the open claims to established? Mostly, reading. Seven documents
 
 Three things would need more than reading. The conjecture of section 06 would be supported by a published error budget showing, loop by loop, an uncorrected error many times the specification; it would be refuted by one showing those ratios near one. The photon wall would be tested by a production process shown to run well below k1 of 0.3 in a single exposure. And the reported specifications would become established the day someone other than ASML publishes a measurement of a current machine.
 
-## 11 SYNTHESIS
+## 12 SYNTHESIS
 
 How does ASML reach its numbers? The plain parts of the answer are established. A tin plasma, because tin happens to shine at the right colour. A long-wavelength laser, because it makes a plasma thin enough to see out of. Mirrors of molybdenum and silicon, because nothing else reflects, and even they lose three photons in ten. Lopsided optics in the newest machine, because a mirror mask leaves no other way to widen the cone. And at the end, a few photons per square nanometre, because that is what one percent of a 99-percent-inefficient lamp amounts to.
 
 The numbers on the specification sheet are reported, not established. They are ASML's, they carry footnotes, and the gap between a rated 175 wafers an hour and an accepted 135 is a fair measure of how to read them.
 
 Where the sources ran out, arithmetic was asked instead. The unverified figures for the optics, the dose, the stages and the sensors all turn out to be the size physics allows; the light that reaches the wafer comes out lower than a count of mirrors predicts; and the lamp's power and the High-NA mirror count each leave a question.
+
+From the specifications alone, a first requirements tree can be drawn: what each table, mirror, frame and mask must hold for the numbers to come out. It is this dossier's design, not ASML's, and it is only the first of five levels a blueprint would need.
 
 The explanation that would tie it together is open. From every angle this chapter could reach, the machine looks like stable hardware wrapped in loops that measure and correct. That picture, if it survives the reading list, would account for the precision. It would not account for the speed, which is bought with raw power, or for the reliability, which is chemistry, or for the things that must simply be made right. And it ends at a wall no loop can climb, where the remaining error is the random arrival of light. On this reading, the frontier of the most precise machine ever sold is no longer in the machine.
 
@@ -594,6 +686,8 @@ The explanation that would tie it together is open. From every angle this chapte
 - **ASML NXE:3400C** — ASML (product page, read Dec 2026). ASML’s specification page for the TWINSCAN NXE:3400C, the 0.33 NA scanner that began shipping in 2019: throughput of at least 170 wafers per hour at a dose of 20 mJ/cm² and at least 135 at 30 mJ/cm², with a 26 × 33 mm field. The pair of throughputs at two doses is what lets the exposure time be separated from the idle time. Vendor specification. *ASML, ‘TWINSCAN NXE:3400C’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400c*
 
 - **US 10,031,423** — Baer, Loering, Natt, Wittich, Laufer, Kürz et al. (Carl Zeiss SMT / ASML patent, 2018). A patent on keeping EUV mirrors in shape as they warm. Its simulation, for 16 W of light after the mask, has individual mirrors warming by about half a degree to a few degrees over hours; its remedy is glass chosen so that its thermal expansion is zero at each mirror’s working temperature, with a heater to hold the mirror there. A patent shows design intent, not what ships; only the first part of the text was read. *US Patent 10,031,423 B2, ‘EUV exposure apparatus with reflective elements having reduced influence of temperature variation’, granted 24 Jul 2018, https://patents.google.com/patent/US10031423B2*
+
+- **Zeiss ’22** — Bihr (Carl Zeiss SMT, 2022). Zeiss workshop slides on its EUV optics. They state that mirror tilts are controlled with sub-nanoradian accuracy for sub-nanometre image placement, and illustrate it with a laser deflected by the mirror hitting a golf ball on the Moon, about 390,000 km away. A vendor's statement and analogy, not a measurement. *‘EUV optics at ZEISS’ (presentation P53), 2022 EUVL Workshop, 9 Jun 2022, https://euvlitho.com/2022/P53.pdf*
 
 - **LaPedus ’21** — LaPedus (Semiconductor Engineering, 2021). Trade-press history of the EUV pellicle, the membrane that keeps dust off the mask: transmission rose from 78% to about 90% between 2016 and 2021. Light crosses it twice, so every percent is paid twice. *‘EUV Pellicles Finally Ready’, Semiconductor Engineering, 22 Mar 2021, https://semiengineering.com/euv-pellicles-finally-ready*
 

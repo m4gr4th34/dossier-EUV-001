@@ -6,10 +6,10 @@ active: dossier.html
 -->
 <!--slot:body-->
 <div class="statusbar">
-    <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
+    <span class="chip"><span class="dot t"></span>claims&nbsp;<b>11 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>17 verified · 2 flagged · 44 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>20 resolved · 14 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>17 verified · 2 flagged · 45 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>20 resolved · 15 open</b></span>
   </div>
 
 <section>
@@ -145,7 +145,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The conjecture may be the vendor's own story retold, and an obvious objection is unresearched</summary>
-    <div class="body">“Holistic lithography” is ASML's name for much the same idea, and Zeiss describes its mirror-making as a closed loop. No prior-art search was run on the framing, so no novelty is claimed. The referee also raised, from general knowledge, that ASML's former rivals built machines around nested control and did not bring EUV to production; if so, loops are at most necessary. The paper states this objection but has not researched it. The comparison of challengers in section 09 and forecast F5 inherit the weakness.</div>
+    <div class="body">“Holistic lithography” is ASML's name for much the same idea, and Zeiss describes its mirror-making as a closed loop. No prior-art search was run on the framing, so no novelty is claimed. The referee also raised, from general knowledge, that ASML's former rivals built machines around nested control and did not bring EUV to production; if so, loops are at most necessary. The paper states this objection but has not researched it. The comparison of challengers in section 10 and forecast F5 inherit the weakness.</div>
   </details>
 
   <details class="finding">
@@ -179,8 +179,8 @@ active: dossier.html
   </details>
 
   <details class="finding">
-    <summary><span class="tag open">OPEN</span>Section 08 has not been through adversarial review</summary>
-    <div class="body">The first-principles section was added after the hostile-referee pass. Its arithmetic is machine-checked (ledger N1), but its assumptions and reasoning (K1–K5) and its two tensions (K7, K8) have been examined only by the AI that wrote them. A fresh referee pass should cover it before any release.</div>
+    <summary><span class="tag open">OPEN</span>Sections 08 and 09 have not been through adversarial review</summary>
+    <div class="body">The first-principles section was added after the hostile-referee pass. The requirements tree of section 09 followed it. Their arithmetic is machine-checked (ledger N1), but their assumptions and reasoning (K1–K5, B0–B9) and the two tensions (K7, K8) have been examined only by the AI that wrote them. A fresh referee pass should cover it before any release.</div>
   </details>
 
   <details class="finding">
@@ -201,6 +201,11 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Figures crowd at phone width</summary>
     <div class="body">At about 390 pixels wide, the legends and labels of the line charts and the power-budget bar overlap or are clipped; the figures read cleanly on a desktop screen and through each figure's expand button. The two length rulers were simplified to stay legible on a phone. The cause is in the vendored figure module, which does not thin its labels for narrow screens.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The requirements tree rests on free choices</summary>
+    <div class="body">Section 09 derives what each subsystem must achieve by sharing the overlay target equally among ten error sources. The number of sources, the equal split, a one-metre optical lever arm, a 3% contrast allowance, a quarter of the depth of focus and a floor-vibration grade are the dossier's own choices; each derived requirement scales with them. Five vendor figures agree with the tree in scale (ledger B0), which is weak evidence given that many free choices. It is a reference design, explicitly not ASML's budget, and it covers only the first of the five levels a blueprint would need.</div>
   </details>
 </section>
 
@@ -464,6 +469,11 @@ const cites = [
  [
   "asml3400c",
   "ASML (product page, read Dec 2026) — ASML, ‘TWINSCAN NXE:3400C’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400c",
+  "RV"
+ ],
+ [
+  "zeiss2022",
+  "Bihr (Carl Zeiss SMT, 2022) — ‘EUV optics at ZEISS’ (presentation P53), 2022 EUVL Workshop, 9 Jun 2022, https://euvlitho.com/2022/P53.pdf",
   "RV"
  ],
  [

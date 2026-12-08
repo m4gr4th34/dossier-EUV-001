@@ -140,7 +140,7 @@ verification script, and its claim ledger all live here.
   system in one session on 2026-12-08 as a capability test. **The author has not
   reviewed it.** No release, no DOI, nothing frozen. Section 08 (first-principles
   reality checks) was added the same day, after the referee pass, at the author's
-  request; it has NOT been red-teamed.
+  request; it has NOT been red-teamed. Section 09 (requirements tree) likewise.
 - Open claims by ledger id: `T1` (the steering conjecture — the dossier's central
   claim, OPEN-UNVERIFIED; stated so it can fail: uncorrected error at least ten
   times specification, loop by loop); `S7` (wall-plug efficiency rests on an
@@ -160,7 +160,12 @@ verification script, and its claim ledger all live here.
   inferred from the NXE:3400C's two throughputs, slit width and mirror properties
   assumed). `K6` is
   REPORTED (ASML engineers' own wafer-heating reduction factors, ~10x and ~6x).
-  EXPLORATORY-CONJECTURE: `X1`, walled in section 10. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
+  Section 09 is a REQUIREMENTS TREE (blueprint level one of five): `B1`–`B9`
+  OPEN-CAVEATED derived requirements under the dossier's own allocation (ten
+  equal overlay shares of 0.28 nm) — a reference design, NEVER to be worded as
+  ASML's budget; `B0` (OPEN-UNVERIFIED) conjectures the real budget is of that
+  scale. Next planned step: level two, loop-by-loop architecture tested by
+  simulation. EXPLORATORY-CONJECTURE: `X1`, walled in section 11. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
   author's — adopt, change or delete each before any release.
 - REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and
   every press-relayed figure is REPORTED, never ESTABLISHED, however primary the
@@ -168,7 +173,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 20 RESOLVED and 14 OPEN (including
+  `editions/dossier.source.html` publishes 20 RESOLVED and 15 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

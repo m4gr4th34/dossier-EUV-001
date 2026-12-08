@@ -112,6 +112,19 @@
    ]
   },
   {
+   "name": "A first requirements tree",
+   "thesis": "We conjecture that ASML’s real error budget is of the scale this dossier derives from the published specifications: ten equal shares of 0.28 nm, hence 1.1 nm at the mask table, 11 nm of mask height, a tenth of a billionth of a radian in mirror aim, and a 56-fold cut in field heating. Five vendor figures agree in scale; the tree has five free choices, so that is weak evidence. It is a reference design, level one of five, not ASML’s budget. Ledger claims B0–B9.",
+   "status": "OPEN-UNVERIFIED",
+   "forecast": null,
+   "signpost": null,
+   "cites": [
+    "heertjes2020",
+    "vanschoot2017",
+    "zeiss2022",
+    "baer2018"
+   ]
+  },
+  {
    "name": "Challengers to the tin-plasma scanner",
    "thesis": "A Chinese prototype that generates EUV light but has made no working chips; free-electron-laser sources funded in the US and Japan with first prototypes dated 2028–2030; an X-ray startup claiming overlay under 1.6 nm. All known through company claims or press summaries. None has had an overlay, dose-stability or availability figure for a complete machine confirmed by anyone but itself.",
    "status": "REPORTED",
@@ -1063,6 +1076,204 @@
     "expr": "100 * 0.7 ** 2",
     "lo": 48.5,
     "hi": 49.5
+   },
+   {
+    "label": "Blueprint: ten equal shares of 0.9 nm, added as squares, are 0.28 nm each",
+    "expr": "0.9 / sqrt(10)",
+    "lo": 0.28,
+    "hi": 0.29
+   },
+   {
+    "label": "Blueprint: a mask four times larger gives the mask table 1.1 nm",
+    "expr": "4 * 0.9 / sqrt(10)",
+    "lo": 1.1,
+    "hi": 1.15
+   },
+   {
+    "label": "Blueprint: a 20 kg table under a 300 Hz loop is held like a 71 N/µm spring",
+    "expr": "(20 * (2 * pi * 300) ** 2) / 1e6",
+    "lo": 70.5,
+    "hi": 71.5
+   },
+   {
+    "label": "Blueprint: 0.02 N moves it one 0.28 nm share",
+    "expr": "(20 * (2 * pi * 300) ** 2) * 0.9 / sqrt(10) * 1e-9",
+    "lo": 0.02,
+    "hi": 0.0205
+   },
+   {
+    "label": "Blueprint: which is the weight of two grams",
+    "expr": "0.002 * 9.80665",
+    "lo": 0.0195,
+    "hi": 0.02
+   },
+   {
+    "label": "Blueprint: 4 g on 20 kg takes 785 N",
+    "expr": "20 * 4 * 9.80665",
+    "lo": 780,
+    "hi": 790
+   },
+   {
+    "label": "Blueprint: feedback alone would lag 11 µm",
+    "expr": "20 * 4 * 9.80665 / (20 * (2 * pi * 300) ** 2) * 1e6",
+    "lo": 11,
+    "hi": 11.1
+   },
+   {
+    "label": "Blueprint: feedforward right to a part in a thousand leaves 11 nm",
+    "expr": "20 * 4 * 9.80665 / (20 * (2 * pi * 300) ** 2) * 1e9 * 0.001",
+    "lo": 11,
+    "hi": 11.1
+   },
+   {
+    "label": "Blueprint: after 2 ms a 300 Hz loop has brought 11 nm below 0.28 nm",
+    "expr": "20 * 4 * 9.80665 / (20 * (2 * pi * 300) ** 2) * 1e9 * 0.001 * exp(-0.002 * 2 * pi * 300)",
+    "lo": 0.2,
+    "hi": 0.285
+   },
+   {
+    "label": "Blueprint: 3.1 µm/s of floor vibration at 10 Hz is 49 nm",
+    "expr": "3.1e-6 / (2 * pi * 10) * 1e9",
+    "lo": 49,
+    "hi": 49.5
+   },
+   {
+    "label": "Blueprint: a 0.5 Hz mount passes one four-hundredth at 10 Hz",
+    "expr": "(10 / 0.5) ** 2",
+    "lo": 400,
+    "hi": 400
+   },
+   {
+    "label": "Blueprint: leaving 0.12 nm",
+    "expr": "3.1e-6 / (2 * pi * 10) * 1e9 / (10 / 0.5) ** 2",
+    "lo": 0.12,
+    "hi": 0.125
+   },
+   {
+    "label": "Blueprint: 0.28 nm over half a metre is six parts in ten billion",
+    "expr": "0.9 / sqrt(10) * 1e-9 / 0.5 * 1e10",
+    "lo": 5.6,
+    "hi": 5.8
+   },
+   {
+    "label": "Blueprint: at 20 billionths per degree that is 28 thousandths of a degree",
+    "expr": "0.9 / sqrt(10) * 1e-9 / 0.5 / 20e-9 * 1000",
+    "lo": 28,
+    "hi": 29
+   },
+   {
+    "label": "Blueprint: and for aluminium (23 millionths per degree), 25 millionths of a degree",
+    "expr": "0.9 / sqrt(10) * 1e-9 / 0.5 / 23e-6 * 1e6",
+    "lo": 24.5,
+    "hi": 25
+   },
+   {
+    "label": "Blueprint: at 6° and 4× the image moves 2.6% of a mask height error",
+    "expr": "100 * (sin_deg(6) / sqrt(1 - sin_deg(6) ** 2)) / 4",
+    "lo": 2.6,
+    "hi": 2.65
+   },
+   {
+    "label": "Blueprint: so a 0.28 nm share allows 11 nm of mask height",
+    "expr": "0.9 / sqrt(10) / ((sin_deg(6) / sqrt(1 - sin_deg(6) ** 2)) / 4)",
+    "lo": 10.5,
+    "hi": 11
+   },
+   {
+    "label": "Blueprint: at 5.355° and 8× the High-NA figure is 1.2%",
+    "expr": "100 * (sin_deg(5.355) / sqrt(1 - sin_deg(5.355) ** 2)) / 8",
+    "lo": 1.15,
+    "hi": 1.2
+   },
+   {
+    "label": "Blueprint: allowing 19 nm for a 0.7 nm target",
+    "expr": "0.7 / sqrt(10) / ((sin_deg(5.355) / sqrt(1 - sin_deg(5.355) ** 2)) / 8)",
+    "lo": 18.5,
+    "hi": 19.5
+   },
+   {
+    "label": "Blueprint: 0.28 nm at one metre is a mirror tilt of 0.14 billionths of a radian",
+    "expr": "0.9 / sqrt(10) / 2 / 1.0",
+    "lo": 0.14,
+    "hi": 0.145
+   },
+   {
+    "label": "Blueprint: a 42.7 mm golf ball at 390,000 km is 0.11 billionths of a radian",
+    "expr": "0.04267 / 390000e3 * 1e9",
+    "lo": 0.105,
+    "hi": 0.115
+   },
+   {
+    "label": "Blueprint: 30 mJ/cm² warms 775 µm of silicon by 0.24 K",
+    "expr": "300 / (2329 * 705 * 775e-6)",
+    "lo": 0.23,
+    "hi": 0.24
+   },
+   {
+    "label": "Blueprint: heat crosses that thickness in about 7 ms",
+    "expr": "(775e-6) ** 2 / 8.8e-5 * 1000",
+    "lo": 6.5,
+    "hi": 7
+   },
+   {
+    "label": "Blueprint: a free 26 mm field would grow 16 nm",
+    "expr": "2.6e-6 * 300 / (2329 * 705 * 775e-6) * 0.026 * 1e9",
+    "lo": 15.5,
+    "hi": 16.5
+   },
+   {
+    "label": "Blueprint: 56 times its 0.28 nm share",
+    "expr": "2.6e-6 * 300 / (2329 * 705 * 775e-6) * 0.026 * 1e9 / (0.9 / sqrt(10))",
+    "lo": 55,
+    "hi": 57
+   },
+   {
+    "label": "Blueprint: a blur of 3.9% of the pitch costs 3% of the contrast",
+    "expr": "100 * (1 - exp(-2 * pi ** 2 * 0.039 ** 2))",
+    "lo": 2.9,
+    "hi": 3.0
+   },
+   {
+    "label": "Blueprint: that is 1.0 nm at a 26 nm pitch",
+    "expr": "0.039 * 26",
+    "lo": 1.0,
+    "hi": 1.02
+   },
+   {
+    "label": "Blueprint: and 0.62 nm at a 16 nm pitch",
+    "expr": "0.039 * 16",
+    "lo": 0.62,
+    "hi": 0.63
+   },
+   {
+    "label": "Blueprint: a quarter of 124 nm among six is about 13 nm each",
+    "expr": "13.5 / 0.33 ** 2 / 4 / sqrt(6)",
+    "lo": 12.5,
+    "hi": 13
+   },
+   {
+    "label": "Blueprint: and under 5 nm each for High-NA",
+    "expr": "13.5 / 0.55 ** 2 / 4 / sqrt(6)",
+    "lo": 4.5,
+    "hi": 4.6
+   },
+   {
+    "label": "Blueprint: one pulse in 250 is 0.4% of the dose",
+    "expr": "100 / 250",
+    "lo": 0.4,
+    "hi": 0.4
+   },
+   {
+    "label": "Blueprint: and one in 330 is 0.3%",
+    "expr": "100 / 330",
+    "lo": 0.3,
+    "hi": 0.31
+   },
+   {
+    "label": "Blueprint: 0.1 K from the zero point at 1.6 billionths per degree squared, over 1 K and 0.1 m, is 16 pm",
+    "expr": "1.6e-9 * 0.1 * 1 * 0.1 * 1e12",
+    "lo": 15.9,
+    "hi": 16.1
    },
    {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
