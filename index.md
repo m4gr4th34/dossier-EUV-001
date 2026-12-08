@@ -218,6 +218,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Blueprint: heat crosses that thickness in about 7 ms
 - [PASS] Blueprint: a free 26 mm field would grow 16 nm
 - [PASS] Blueprint: 56 times its 0.28 nm share
+- [PASS] Blueprint: at 1,000 W/m²K the clamp cools the wafer over 1.3 s
+- [PASS] Blueprint: and at 300 W/m²K over about 4 s
+- [PASS] Blueprint: in a 0.117 s exposure the clamp removes 9% of the heat at best
+- [PASS] Blueprint: and 3% at worst
+- [PASS] Blueprint: heat travels 6 mm sideways in silicon in 0.117 s
+- [PASS] Blueprint: hydrogen (0.18 W/m·K) across a 0.1 mm gap conducts 1,800 W/m²K
+- [PASS] Blueprint: two 10 mm plates at 0.3 m/s cover each point for 67 ms
+- [PASS] Blueprint: plates 2.5 K colder then remove the whole 30 mJ/cm² dose
 - [PASS] Blueprint: a blur of 3.9% of the pitch costs 3% of the contrast
 - [PASS] Blueprint: that is 1.0 nm at a 26 nm pitch
 - [PASS] Blueprint: and 0.62 nm at a 16 nm pitch
@@ -260,7 +268,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Small-field: 130 stripe seams cross a 26 mm chip
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 227 checks · 227 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 235 checks · 235 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -555,6 +563,8 @@ Lines 13 nanometres wide need an aperture of 0.33, not 0.25. Opened up to 0.33, 
 ### The wafer's heat, field by field
 
 Section 08 took the wafer as a whole. Now take one field. A dose of 30 mJ/cm² warms the silicon under it, 775 micrometres thick, by 0.24 of a degree; the heat spreads through that thickness in about 7 thousandths of a second, about as long as the slit takes to pass. Left free, a field 26 millimetres wide would grow by 16 nanometres. Its share is 0.28. So cooling and correction together must cut the effect 56-fold. The engineers' own two figures, tenfold and sixfold, multiply to 60. The agreement may be luck: the equal split is arbitrary, a real wafer is clamped, and the lamp's infrared is left out.
+
+Can the clamp underneath take the heat away in time? No. Gas between wafer and clamp conducts heat, at an assumed 300 to 1,000 watts per square metre per degree, and at that rate the wafer cools over 1.3 to 4 seconds. A field is exposed in 0.117 seconds, in which the clamp removes between 3 and 9 percent of the heat. Sideways, heat travels only 6 millimetres in that time, a quarter of the field's width. So within a field the heat stays where it lands, and it must be taken from above. That is what the engineers' cold plates do. A plate a tenth of a millimetre above the wafer, with hydrogen in the gap, conducts about 1,800 watts per square metre per degree (the gas conductivity is assumed). With plates 10 millimetres long before and after the slit, each point spends 67 thousandths of a second under them, and plates 2.5 degrees colder than the wafer carry away the whole dose. To cut the distortion tenfold, the cooling must match the dose to a tenth: the plates' temperature to a quarter of a degree, switched in step with the light. The derived demand is a cooling plate whose effect is known to a few percent, and a model for the rest.
 
 ### Sharpness, focus and dose
 
