@@ -200,7 +200,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Blueprint: so a 0.28 nm share allows 11 nm of mask height
 - [PASS] Blueprint: at 5.355° and 8× the High-NA figure is 1.2%
 - [PASS] Blueprint: allowing 19 nm for a 0.7 nm target
-- [PASS] Blueprint: 0.28 nm at one metre is a mirror tilt of 0.14 billionths of a radian
+- [PASS] Blueprint: six traced tilt sensitivities (0.25–0.97 nm per nrad) combine to 1.35
+- [PASS] Blueprint: so each mirror may tilt 0.21 billionths of a radian
+- [PASS] Blueprint: six traced sideways sensitivities combine to 2.03 nm per nm
+- [PASS] Blueprint: so each mirror may shift 0.14 nm
+- [PASS] Blueprint: the traced 0.39 nm is 0.029 of the 13.4 nm design wavelength
+- [PASS] Blueprint: and the traced 0.16 nm is 0.012
 - [PASS] Blueprint: a 42.7 mm golf ball at 390,000 km is 0.11 billionths of a radian
 - [PASS] Blueprint: 30 mJ/cm² warms 775 µm of silicon by 0.24 K
 - [PASS] Blueprint: heat crosses that thickness in about 7 ms
@@ -248,7 +253,7 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Small-field: 130 stripe seams cross a 26 mm chip
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 215 checks · 215 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 220 checks · 220 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -534,7 +539,7 @@ This demand is special to EUV. The light strikes the mask at six degrees. If the
 
 ### The mirrors' aim
 
-A mirror that tilts moves the image by twice the tilt times the distance to the wafer. Take that distance as one metre (an assumption about the layout). A share of 0.28 nm allows a tilt of 0.14 billionths of a radian. Zeiss says its mirror tilts are controlled to below a billionth of a radian, and offers a picture: a laser bounced off the mirror would hit a golf ball on the Moon [Zeiss ’22]. A golf ball at that distance is 0.11 billionths of a radian. The derived number and the vendor's picture agree.
+A mirror that tilts moves the image. By how much depends on the design, so this dossier traced rays through a published one: a six-mirror design from a patent filed in 1999 by Hudyma at Lawrence Livermore National Laboratory, with a numerical aperture of 0.25 [US 6,033,079]. The dossier's own ray-tracing code, written for the purpose, reproduces what the patent states: a four-fold reduction, the stated aperture, and a design error between 0.16 and 0.39 nm. In that design, a tilt of one billionth of a radian moves the image by 0.25 to 0.97 nm, depending on the mirror. For all six to stay inside one 0.28 nm share together, each may tilt by 0.21 billionths of a radian and shift sideways by 0.14 nm. Zeiss says its mirror tilts are controlled to below a billionth of a radian, and offers a picture: a laser bounced off the mirror would hit a golf ball on the Moon [Zeiss ’22]. A golf ball at that distance is 0.11 billionths of a radian. The traced design is an older, lower-aperture relative of the production optics, not the production design; its largest mirror is cut from a shape 0.72 metres across.
 
 ### The wafer's heat, field by field
 
@@ -554,7 +559,7 @@ Low-expansion glass has one temperature at which it does not expand at all. Near
 
 *(figure: What each part must hold, from a 0.9 nm target — Four of the requirements derived in this section, on one logarithmic axis. An overlay target of 0.9 nm [REPORTED: ASML 2023] shared equally among ten error sources gives 0.28 nm each; that share allows 11 nm of mask height error and requires field heating to be cut 56-fold and floor vibration 400-fold. The allocation and the inputs are this dossier’s own [OPEN-CAVEATED]; none of these is a published ASML requirement.)*
 
-> **OPEN-CAVEATED** — **Verified within a stated scope:** each number above follows from its stated inputs and is recomputed by the console. The scope is narrow. The split into ten equal shares, the one-metre lever arm, the 3 percent contrast allowance, the quarter of the depth of focus and the floor grade are this dossier's choices, and a different choice moves each answer in proportion. These are requirements a machine could be built to, claims `B1` to `B9` in the ledger. They are not ASML's requirements.
+> **OPEN-CAVEATED** — **Verified within a stated scope:** each number above follows from its stated inputs and is recomputed by the console. The scope is narrow. The split into ten equal shares, the 1999 design standing in for the production optics, the 3 percent contrast allowance, the quarter of the depth of focus and the floor grade are this dossier's choices, and a different choice moves each answer in proportion. These are requirements a machine could be built to, claims `B1` to `B9` in the ledger. They are not ASML's requirements.
 
 > **OPEN-UNVERIFIED** — **Honest label:** we conjecture that ASML's real budget is of this scale. Five published figures sit where this tree puts them: a 1.1 nm stage requirement, settling in a few thousandths of a second, half-cycle air mounts, a sixty-fold cut in wafer heating, and a tenth of a billionth of a radian in mirror aim. All five are vendor figures, and with five free choices in the tree, agreement in scale is weak evidence. Claim `B0`, an open challenge: **the first person to check any branch against a published budget gets named credit in the next version.** This section was written after the adversarial review and has not been through one.
 
@@ -755,6 +760,8 @@ The explanation that would tie it together is open. From every angle this chapte
 - **ASML NXE:3400C** — ASML (product page, read Dec 2026). ASML’s specification page for the TWINSCAN NXE:3400C, the 0.33 NA scanner that began shipping in 2019: throughput of at least 170 wafers per hour at a dose of 20 mJ/cm² and at least 135 at 30 mJ/cm², with a 26 × 33 mm field. The pair of throughputs at two doses is what lets the exposure time be separated from the idle time. Vendor specification. *ASML, ‘TWINSCAN NXE:3400C’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400c*
 
 - **US 10,031,423** — Baer, Loering, Natt, Wittich, Laufer, Kürz et al. (Carl Zeiss SMT / ASML patent, 2018). A patent on keeping EUV mirrors in shape as they warm. Its simulation, for 16 W of light after the mask, has individual mirrors warming by about half a degree to a few degrees over hours; its remedy is glass chosen so that its thermal expansion is zero at each mirror’s working temperature, with a heater to hold the mirror there. A patent shows design intent, not what ships; only the first part of the text was read. *US Patent 10,031,423 B2, ‘EUV exposure apparatus with reflective elements having reduced influence of temperature variation’, granted 24 Jul 2018, https://patents.google.com/patent/US10031423B2*
+
+- **US 6,033,079** — Hudyma (University of California / Lawrence Livermore National Laboratory; patent filed 1999). A patent giving the complete optical prescription of a six-mirror EUV projection system: numerical aperture 0.25, four-fold reduction, a ring-shaped field 26 mm long and 2 mm wide, 1.5 m from mask to wafer, with every radius, spacing and aspheric coefficient tabulated. It is used here as a public stand-in for production optics: this dossier traced rays through it with its own code and reproduced its stated properties. Transcribed by an automated reader; its legal status was not checked. *US Patent 6,033,079, ‘High numerical aperture ring field projection system for extreme ultraviolet lithography’, https://patents.google.com/patent/US6033079*
 
 - **Zeiss ’22** — Bihr (Carl Zeiss SMT, 2022). Zeiss workshop slides on its EUV optics. They state that mirror tilts are controlled with sub-nanoradian accuracy for sub-nanometre image placement, and illustrate it with a laser deflected by the mirror hitting a golf ball on the Moon, about 390,000 km away. A vendor's statement and analogy, not a measurement. *‘EUV optics at ZEISS’ (presentation P53), 2022 EUVL Workshop, 9 Jun 2022, https://euvlitho.com/2022/P53.pdf*
 

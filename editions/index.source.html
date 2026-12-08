@@ -332,7 +332,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 
 <h3>The mirrors' aim</h3>
 
-<p>A mirror that tilts moves the image by twice the tilt times the distance to the wafer. Take that distance as one metre (an assumption about the layout). A share of 0.28 nm allows a tilt of 0.14 billionths of a radian. Zeiss says its mirror tilts are controlled to below a billionth of a radian, and offers a picture: a laser bounced off the mirror would hit a golf ball on the Moon <button class="cite" data-c="zeiss2022">Zeiss ’22</button>. A golf ball at that distance is 0.11 billionths of a radian. The derived number and the vendor's picture agree.</p>
+<p>A mirror that tilts moves the image. By how much depends on the design, so this dossier traced rays through a published one: a six-mirror design from a patent filed in 1999 by Hudyma at Lawrence Livermore National Laboratory, with a numerical aperture of 0.25 <button class="cite" data-c="hudyma2000">US 6,033,079</button>. The dossier's own ray-tracing code, written for the purpose, reproduces what the patent states: a four-fold reduction, the stated aperture, and a design error between 0.16 and 0.39 nm. In that design, a tilt of one billionth of a radian moves the image by 0.25 to 0.97 nm, depending on the mirror. For all six to stay inside one 0.28 nm share together, each may tilt by 0.21 billionths of a radian and shift sideways by 0.14 nm. Zeiss says its mirror tilts are controlled to below a billionth of a radian, and offers a picture: a laser bounced off the mirror would hit a golf ball on the Moon <button class="cite" data-c="zeiss2022">Zeiss ’22</button>. A golf ball at that distance is 0.11 billionths of a radian. The traced design is an older, lower-aperture relative of the production optics, not the production design; its largest mirror is cut from a shape 0.72 metres across.</p>
 
 <h3>The wafer's heat, field by field</h3>
 
@@ -356,7 +356,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
     <figcaption class="lf-caption">Four of the requirements derived in this section, on one logarithmic axis. An overlay target of 0.9 nm [REPORTED: ASML 2023] shared equally among ten error sources gives 0.28 nm each; that share allows 11 nm of mask height error and requires field heating to be cut 56-fold and floor vibration 400-fold. The allocation and the inputs are this dossier’s own [OPEN-CAVEATED]; none of these is a published ASML requirement.</figcaption></figure>
 
 <div class="openclaim">
-<span class="tag">OPEN-CAVEATED</span><b>Verified within a stated scope:</b> each number above follows from its stated inputs and is recomputed by the console. The scope is narrow. The split into ten equal shares, the one-metre lever arm, the 3 percent contrast allowance, the quarter of the depth of focus and the floor grade are this dossier's choices, and a different choice moves each answer in proportion. These are requirements a machine could be built to, claims <span class="mono">B1</span> to <span class="mono">B9</span> in the ledger. They are not ASML's requirements.
+<span class="tag">OPEN-CAVEATED</span><b>Verified within a stated scope:</b> each number above follows from its stated inputs and is recomputed by the console. The scope is narrow. The split into ten equal shares, the 1999 design standing in for the production optics, the 3 percent contrast allowance, the quarter of the depth of focus and the floor grade are this dossier's choices, and a different choice moves each answer in proportion. These are requirements a machine could be built to, claims <span class="mono">B1</span> to <span class="mono">B9</span> in the ledger. They are not ASML's requirements.
 </div>
 
 <div class="openclaim">
@@ -671,6 +671,11 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
   "who": "Naulleau, Allezy, Anderson, Cork et al. (Lawrence Berkeley National Laboratory, 2015)",
   "what": "Poster on the same tool’s design: numerical aperture 0.5, five-fold reduction, light striking the mask at 6 degrees, a resolution limit of 8 nm, and a measured system wavefront error of 0.21 nm at the centre of the field against a specification of 0.5 nm. The optic is a two-mirror design. A conference poster with no DOI; read as excerpts.",
   "src": "‘Development of a high numerical aperture EUV lithography tool: the Berkeley MET5 platform’, 2015 International Symposium on EUV Lithography, poster P-LI-05, https://euvlsymposium.lbl.gov/pdf/2015/Posters/P-LI-05_Naulleau.pdf"
+ },
+ "hudyma2000": {
+  "who": "Hudyma (University of California / Lawrence Livermore National Laboratory; patent filed 1999)",
+  "what": "A patent giving the complete optical prescription of a six-mirror EUV projection system: numerical aperture 0.25, four-fold reduction, a ring-shaped field 26 mm long and 2 mm wide, 1.5 m from mask to wafer, with every radius, spacing and aspheric coefficient tabulated. It is used here as a public stand-in for production optics: this dossier traced rays through it with its own code and reproduced its stated properties. Transcribed by an automated reader; its legal status was not checked.",
+  "src": "US Patent 6,033,079, ‘High numerical aperture ring field projection system for extreme ultraviolet lithography’, https://patents.google.com/patent/US6033079"
  },
  "peters2022": {
   "who": "Peters (Semiconductor Engineering, 2022)",

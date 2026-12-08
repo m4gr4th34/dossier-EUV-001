@@ -1,0 +1,95 @@
+# Blueprint research pathway
+
+Working plan for taking Dossier EUV-001 from "how ASML does it" to a first
+blueprint: a design for a machine that reaches the same result at comparable
+speed. Written by the AI drafter on 2026-12-08 at the author's direction
+("map out a research pathway forward for yourself ... without needing me to
+handhold every step"). **The author has not reviewed this plan.** It is a
+process document, not a claim; claims live in the paper and the ledger.
+
+## The goal, stated so it can be judged
+
+Author's requirement (2026-12-08): reproduce the END RESULT of leading-edge
+lithography at COMPARABLE OR BETTER SPEED than ASML. Not a copy of ASML's
+machine.
+
+What paper can honestly deliver, and what this plan aims at:
+
+> A complete, self-consistent design in which every number is sourced or
+> derived and machine-checked, and every subsystem either (a) points to a
+> published demonstration at the required performance, or (b) names the
+> experiment that would settle it. Plus a ranked risk register.
+
+What paper cannot deliver: proof that the machine competes. Fabrication yield,
+lifetime, uptime and cost are measured on hardware. Any overall probability of
+success is a FORECAST and belongs to the author.
+
+## Working target ("T-2019")
+
+Chosen by the drafter; the author may overrule.
+
+- EUV projection scanner, 13.5 nm, NA 0.33, 4x, 26 x 33 mm field, six-mirror
+  projection optics. Forced by speed: section 10 of the paper shows a small
+  field cannot reach it, and maskless writing is ruled out by data rate.
+- About 135-170 wafers/hour (the NXE:3400C class of 2019), run in pairs to
+  match one current machine. Reason: it is the most documented generation
+  (the 250 W source operating point is fully published), its early optical
+  designs are believed to be in expired patents, and halving the speed
+  quarters the stage accelerations.
+- Overlay target: 0.9 nm matched-machine, as in section 09's tree.
+
+## Evidence classes (used in the confidence ledger)
+
+- **D** demonstrated: open literature shows the required performance in hardware.
+- **N** near: demonstrated within about 3x of the requirement, or at smaller scale.
+- **P** on paper: derived or simulated here; no hardware evidence found.
+- **X** unknown: no public route found. Each X needs a named experiment.
+
+Drafter's confidence per item is stated as low / medium / high with one line of
+reasoning. It is the drafter's, not the author's.
+
+## Stages
+
+Each stage ends with: code committed under `blueprint/`, a short labelled
+section in the paper, ledger rows, declared checks, findings in the audit
+trail, and this file's status table updated.
+
+| # | Stage | Exit test | Status |
+|---|-------|-----------|--------|
+| 0 | Target and method | This file committed | DONE 2026-12-08 |
+| 1 | Projection optics | A public six-mirror prescription found, ray-traced independently (NA, field, wavefront), and toleranced: figure, tilt and position sensitivities replace the assumed 1 m lever arm of B5. Mirror sizes and asphere departures listed. | PART DONE 2026-12-08: US 6,033,079 (NA 0.25) traced and toleranced, ledger D1/B5. STILL TO DO: a public NA 0.33 prescription; figure-error and thermal sensitivities per mirror; fabrication and metrology route with evidence class per mirror |
+| 2 | Illuminator and light budget | Reflection count fixed; the 1.4-2.3x unexplained loss (K3, O3) either found in the literature or carried as margin; etendue checked | todo |
+| 3 | Source | 250 W operating point reproduced as a power/timing budget; collector lifetime and debris route sourced; accelerator source assessed as the alternative | todo |
+| 4 | Stages and control | Time-domain simulation of a dual-stage scan (feedforward + feedback) giving moving-average and moving-standard-deviation errors against B2 and B7; isolation against B3 | todo |
+| 5 | Heat | Finite-difference wafer model with clamp and cooling, against B6; mirror and mask heating against B5 | todo |
+| 6 | Measurement | Alignment, levelling and position sensing schemes with noise budgets; overlay budget closed end to end | todo |
+| 7 | Vacuum, contamination, mask | Hydrogen environment, mirror lifetime, pellicle or no pellicle | todo |
+| 8 | Integration | Throughput model reproduces 135/170 wph; full error budget closes; open items listed | todo |
+| 9 | Adversarial review | Fresh hostile-referee pass on each stage; findings published | todo |
+| 10 | Risk register and gate | Ranked hardware experiments with cost/time class; author decides on forecasts and release | todo |
+
+Stage 9 runs after every stage, not only at the end.
+
+## Rules for whoever continues this (human or AI)
+
+1. Read `CLAUDE.md` first. Its doctrine governs: every label true; vendor
+   numbers REPORTED; fix the paper, never the tolerance.
+2. Public sources only: papers, expired or published patents, vendor public
+   pages. Nothing proprietary, leaked or reverse-engineered from hardware.
+3. Design-study depth. If a stage would produce manufacturing instructions for
+   export-controlled equipment rather than an analysis of public knowledge,
+   stop and put the question to the author.
+4. Compute, do not estimate: every stage's numbers come from code in
+   `blueprint/` that anyone can run.
+5. A derived design is the dossier's reference design. Never word it as ASML's.
+6. When a search finds that an assumption was wrong, say so in the audit trail
+   as a RESOLVED finding and fix every copy.
+7. Stop and ask the author only for: releases, forecasts, label doctrine,
+   scope of the dossier, and rule 3.
+
+## Known scope problem
+
+The paper's title is about ASML's machine; stages 1-10 design a different one.
+Recommendation to the author: freeze Chapter 1 at the end of section 08 and
+make the blueprint its own chapter. Until the author decides, new material
+goes into the working draft, labelled.

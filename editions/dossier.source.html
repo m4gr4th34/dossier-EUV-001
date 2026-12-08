@@ -8,8 +8,8 @@ active: dossier.html
 <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>19 verified · 2 flagged · 45 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>20 resolved · 16 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>20 verified · 2 flagged · 45 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>21 resolved · 17 open</b></span>
   </div>
 
 <section>
@@ -205,12 +205,22 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The requirements tree rests on free choices</summary>
-    <div class="body">Section 09 derives what each subsystem must achieve by sharing the overlay target equally among ten error sources. The number of sources, the equal split, a one-metre optical lever arm, a 3% contrast allowance, a quarter of the depth of focus and a floor-vibration grade are the dossier's own choices; each derived requirement scales with them. Five vendor figures agree with the tree in scale (ledger B0), which is weak evidence given that many free choices. It is a reference design, explicitly not ASML's budget, and it covers only the first of the five levels a blueprint would need.</div>
+    <div class="body">Section 09 derives what each subsystem must achieve by sharing the overlay target equally among ten error sources. The number of sources, the equal split, a 1999 optical design standing in for the production optics, a 3% contrast allowance, a quarter of the depth of focus and a floor-vibration grade are the dossier's own choices; each derived requirement scales with them. Five vendor figures agree with the tree in scale (ledger B0), which is weak evidence given that many free choices. It is a reference design, explicitly not ASML's budget, and it covers only the first of the five levels a blueprint would need.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The small-field scanner is an untested design</summary>
     <div class="body">Section 10 conjectures that a two-mirror, small-field optic with scanning stages would reach leading-edge feature sizes with far lower demands on light, heat and acceleration, at a hundredth of the throughput (ledger C0). The supporting precedent is a research tool that prints stationary patches under synchrotron light. Unshown: that a two-mirror design gives a corrected field 0.2 mm wide at NA 0.33 with a scanning mask; that 130 seams per chip can be joined to 0.28 nm with a smooth dose; that a plasma under 90 micrometres delivers the light; that hour-long drift can be held. No search was made for earlier proposals of the same idea, and the alternative routes (multiple patterning, electron-beam writing, nanoimprint) are named but not analysed. The dossier's title and scope no longer quite cover this section; it may belong in a chapter of its own.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>An assumed one-metre lever arm was replaced by a ray trace</summary>
+    <div class="body">Section 09 first converted an overlay share into a mirror-tilt limit by assuming a one-metre distance. That assumption is gone. The dossier now traces rays through a published six-mirror prescription (US Patent 6,033,079, first embodiment) with its own code, committed under blueprint/optics/. The trace reproduces the patent's reduction (0.250000), numerical aperture (0.2500) and telecentric image, and gives tilt sensitivities of 0.25 to 0.97 nm per nanoradian; the per-mirror limit moved from 0.14 to 0.21 nanoradians.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The traced optical design is a stand-in, and one figure does not quite match</summary>
+    <div class="body">The traced design has a numerical aperture of 0.25; printing 13 nm lines needs 0.33, and no public prescription at that aperture has been traced yet. The prescription was transcribed by an automated reader, not checked by eye against the printed patent; one coefficient was printed without its decimal point. The trace's wavefront error (0.012 to 0.029 waves at three field points) is of the size the patent states (0.014 to 0.024 at five) but not identical; the difference may be the focus and reference convention or a transcription error in a high-order term. The patent's legal status was not checked. The research plan is in expedition/BLUEPRINT_PLAN.md.</div>
   </details>
 </section>
 
@@ -489,6 +499,11 @@ const cites = [
  [
   "naulleau2015",
   "Naulleau, Allezy, Anderson, Cork et al. (Lawrence Berkeley National Laboratory, 2015) — ‘Development of a high numerical aperture EUV lithography tool: the Berkeley MET5 platform’, 2015 International Symposium on EUV Lithography, poster P-LI-05, https://euvlsymposium.lbl.gov/pdf/2015/Posters/P-LI-05_Naulleau.pdf",
+  "V"
+ ],
+ [
+  "hudyma2000",
+  "Hudyma (University of California / Lawrence Livermore National Laboratory; patent filed 1999) — US Patent 6,033,079, ‘High numerical aperture ring field projection system for extreme ultraviolet lithography’, https://patents.google.com/patent/US6033079",
   "V"
  ],
  [

@@ -1,0 +1,14 @@
+{
+ "source": "US Patent 6,033,079 (Hudyma; University of California / LLNL), first embodiment, Table 1. Transcribed 2026-12-08 by an automated reader from the Google Patents text; one digit string (M3, D) was printed without a decimal point and is read as 0.560985E-23. Validated by independent ray trace (raytrace.py), not by eye against the printed patent.",
+ "units": "mm", "wavelength_nm": 13.4, "NA_image": 0.25, "NA_object": 0.0625, "reduction": 4,
+ "object_heights_mm": [116.0, 120.0, 124.0], "stop": "M2",
+ "object_to_M1": 787.392402,
+ "mirrors": [
+  {"name": "M1", "R": -3450.93589, "t": -630.155208, "K": -38.299224, "A": 0.0, "B": 0.282365e-15, "C": 0.730144e-20, "D": 0.544186e-25, "E": -0.247051e-29},
+  {"name": "M2", "R": 1532.71144,  "t": 630.310821,  "K": -15.017493, "A": 0.0, "B": -0.797760e-14, "C": -0.700433e-19, "D": -0.784265e-24, "E": 0.223019e-29},
+  {"name": "M3", "R": 653.21356,   "t": -702.980548, "K": 0.146559,   "A": 0.0, "B": 0.576140e-15, "C": -0.122689e-18, "D": 0.560985e-23, "E": -0.158267e-27},
+  {"name": "M4", "R": 1129.74922,  "t": 1368.678937, "K": 0.013731,   "A": 0.0, "B": 0.514091e-17, "C": -0.316462e-22, "D": 0.128041e-27, "E": -0.257739e-33},
+  {"name": "M5", "R": 469.71111,   "t": -441.069409, "K": 5.109912,   "A": 0.0, "B": -0.974662e-13, "C": -0.838936e-17, "D": -0.289808e-21, "E": -0.355934e-25},
+  {"name": "M6", "R": 535.82146,   "t": 487.822906,  "K": 0.126157,   "A": 0.0, "B": 0.141195e-15, "C": 0.954716e-21, "D": 0.595577e-26, "E": 0.743605e-32}
+ ]
+}

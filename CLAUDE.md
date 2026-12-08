@@ -170,7 +170,12 @@ verification script, and its claim ledger all live here.
   conjectures a two-mirror small-field scanner, ~1 wafer/hour; `C1`–`C4`
   OPEN-CAVEATED ratios; `C5` VERIFIED precedent (Berkeley MET5, excerpts only).
   This no longer fits the dossier's title — consider freezing Chapter 1 and
-  giving the design its own chapter. EXPLORATORY-CONJECTURE: `X1`, walled in
+  giving the design its own chapter. **The author then required comparable
+  speed (2026-12-08) and asked the drafter to proceed without hand-holding:
+  the staged plan is `expedition/BLUEPRINT_PLAN.md` — READ IT and continue
+  from its status table.** Stage 1 (optics) is started: `D1` (OPEN-CAVEATED)
+  is an independent ray trace of a public six-mirror prescription, code in
+  `blueprint/optics/`. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
   author's — adopt, change or delete each before any release.
 - REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and
@@ -179,7 +184,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 20 RESOLVED and 16 OPEN (including
+  `editions/dossier.source.html` publishes 21 RESOLVED and 17 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

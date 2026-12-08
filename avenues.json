@@ -1203,10 +1203,40 @@
     "hi": 19.5
    },
    {
-    "label": "Blueprint: 0.28 nm at one metre is a mirror tilt of 0.14 billionths of a radian",
-    "expr": "0.9 / sqrt(10) / 2 / 1.0",
-    "lo": 0.14,
-    "hi": 0.145
+    "label": "Blueprint: six traced tilt sensitivities (0.25–0.97 nm per nrad) combine to 1.35",
+    "expr": "sqrt(0.397 ** 2 + 0.570 ** 2 + 0.269 ** 2 + 0.517 ** 2 + 0.248 ** 2 + 0.973 ** 2)",
+    "lo": 1.34,
+    "hi": 1.36
+   },
+   {
+    "label": "Blueprint: so each mirror may tilt 0.21 billionths of a radian",
+    "expr": "0.9 / sqrt(10) / sqrt(0.397 ** 2 + 0.570 ** 2 + 0.269 ** 2 + 0.517 ** 2 + 0.248 ** 2 + 0.973 ** 2)",
+    "lo": 0.205,
+    "hi": 0.215
+   },
+   {
+    "label": "Blueprint: six traced sideways sensitivities combine to 2.03 nm per nm",
+    "expr": "sqrt(0.113 ** 2 + 0.372 ** 2 + 0.412 ** 2 + 0.458 ** 2 + 0.536 ** 2 + 1.816 ** 2)",
+    "lo": 2.02,
+    "hi": 2.04
+   },
+   {
+    "label": "Blueprint: so each mirror may shift 0.14 nm",
+    "expr": "0.9 / sqrt(10) / sqrt(0.113 ** 2 + 0.372 ** 2 + 0.412 ** 2 + 0.458 ** 2 + 0.536 ** 2 + 1.816 ** 2)",
+    "lo": 0.138,
+    "hi": 0.142
+   },
+   {
+    "label": "Blueprint: the traced 0.39 nm is 0.029 of the 13.4 nm design wavelength",
+    "expr": "0.393 / 13.4",
+    "lo": 0.029,
+    "hi": 0.0295
+   },
+   {
+    "label": "Blueprint: and the traced 0.16 nm is 0.012",
+    "expr": "0.161 / 13.4",
+    "lo": 0.0118,
+    "hi": 0.0122
    },
    {
     "label": "Blueprint: a 42.7 mm golf ball at 390,000 km is 0.11 billionths of a radian",
