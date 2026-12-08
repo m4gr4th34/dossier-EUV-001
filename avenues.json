@@ -1599,6 +1599,108 @@
     "hi": 130
    },
    {
+    "label": "First rung: 17 nm at NA 0.25 is a k1 of 0.32",
+    "expr": "17 * 0.25 / 13.5",
+    "lo": 0.31,
+    "hi": 0.32
+   },
+   {
+    "label": "First rung: a 27 µm tin droplet weighs 72 billionths of a gram",
+    "expr": "(4 / 3 * pi * (13.5e-6) ** 3 * 7000) * 1e12",
+    "lo": 71,
+    "hi": 73
+   },
+   {
+    "label": "First rung: about 3.7 × 10¹⁴ atoms",
+    "expr": "((4 / 3 * pi * (13.5e-6) ** 3 * 7000) / (118.71 * 1.66054e-27)) / 1e14",
+    "lo": 3.6,
+    "hi": 3.7
+   },
+   {
+    "label": "First rung: 0.43 J on them is 7 keV per atom",
+    "expr": "0.43 / ((4 / 3 * pi * (13.5e-6) ** 3 * 7000) / (118.71 * 1.66054e-27)) / 1.602177e-16",
+    "lo": 7.2,
+    "hi": 7.5
+   },
+   {
+    "label": "First rung: 6.0% of 0.43 J is 1.75 × 10¹⁵ in-band photons",
+    "expr": "(0.060 * 0.43 / (1239.842 / 13.5 * 1.602177e-19)) / 1e15",
+    "lo": 1.7,
+    "hi": 1.8
+   },
+   {
+    "label": "First rung: about five useful photons per atom",
+    "expr": "(0.060 * 0.43 / (1239.842 / 13.5 * 1.602177e-19)) / ((4 / 3 * pi * (13.5e-6) ** 3 * 7000) / (118.71 * 1.66054e-27))",
+    "lo": 4.7,
+    "hi": 4.9
+   },
+   {
+    "label": "First rung: of 21.5 kW, all but 0.25 kW ends as heat in the source",
+    "expr": "21.5 - 0.25",
+    "lo": 21.2,
+    "hi": 21.3
+   },
+   {
+    "label": "First rung: a 660 mm collector has an area of a third of a square metre",
+    "expr": "pi * 0.33 ** 2",
+    "lo": 0.34,
+    "hi": 0.345
+   },
+   {
+    "label": "First rung: one nanometre of tin on it weighs 2.4 mg",
+    "expr": "pi * 0.33 ** 2 * 1e-9 * 7000 * 1e6",
+    "lo": 2.35,
+    "hi": 2.45
+   },
+   {
+    "label": "First rung: eight millionths of a day’s 310 g",
+    "expr": "pi * 0.33 ** 2 * 1e-9 * 7000 * 1e3 / 310 * 1e6",
+    "lo": 7.5,
+    "hi": 7.9
+   },
+   {
+    "label": "First rung: 0.15% per billion pulses at 50,000 a second is 0.65% a day",
+    "expr": "0.15 * 50000 * 86400 / 1e9",
+    "lo": 0.64,
+    "hi": 0.66
+   },
+   {
+    "label": "First rung: a third of a 0.28 nm share is one part in 17,000 of a 1.6 µm signal",
+    "expr": "1600 / (0.9 / sqrt(10) / 3)",
+    "lo": 16800,
+    "hi": 16900
+   },
+   {
+    "label": "First rung: which needs about 7 million detected photons",
+    "expr": "(1600 / (2 * pi * 0.9 / sqrt(10) / 3)) ** 2 / 1e6",
+    "lo": 7.1,
+    "hi": 7.3
+   },
+   {
+    "label": "First rung: a quarter of the 216 nm depth of focus among six is 22 nm each",
+    "expr": "13.5 / 0.25 ** 2 / 4 / sqrt(6)",
+    "lo": 21.5,
+    "hi": 22.5
+   },
+   {
+    "label": "First rung: at 4° and 4× a 0.28 nm share allows 16 nm of mask height",
+    "expr": "0.9 / sqrt(10) / ((sin_deg(4) / sqrt(1 - sin_deg(4) ** 2)) / 4)",
+    "lo": 16,
+    "hi": 16.5
+   },
+   {
+    "label": "First rung: a fifth of 17 nm is 3.4 nm of overlay",
+    "expr": "17 / 5",
+    "lo": 3.4,
+    "hi": 3.4
+   },
+   {
+    "label": "First rung: nearly four times 0.9 nm",
+    "expr": "17 / 5 / 0.9",
+    "lo": 3.7,
+    "hi": 3.8
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

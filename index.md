@@ -266,9 +266,26 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Small-field: two mirrors may each be 71 pm wrong for 0.2 nm
 - [PASS] Small-field: six may each be 41 pm
 - [PASS] Small-field: 130 stripe seams cross a 26 mm chip
+- [PASS] First rung: 17 nm at NA 0.25 is a k1 of 0.32
+- [PASS] First rung: a 27 µm tin droplet weighs 72 billionths of a gram
+- [PASS] First rung: about 3.7 × 10¹⁴ atoms
+- [PASS] First rung: 0.43 J on them is 7 keV per atom
+- [PASS] First rung: 6.0% of 0.43 J is 1.75 × 10¹⁵ in-band photons
+- [PASS] First rung: about five useful photons per atom
+- [PASS] First rung: of 21.5 kW, all but 0.25 kW ends as heat in the source
+- [PASS] First rung: a 660 mm collector has an area of a third of a square metre
+- [PASS] First rung: one nanometre of tin on it weighs 2.4 mg
+- [PASS] First rung: eight millionths of a day’s 310 g
+- [PASS] First rung: 0.15% per billion pulses at 50,000 a second is 0.65% a day
+- [PASS] First rung: a third of a 0.28 nm share is one part in 17,000 of a 1.6 µm signal
+- [PASS] First rung: which needs about 7 million detected photons
+- [PASS] First rung: a quarter of the 216 nm depth of focus among six is 22 nm each
+- [PASS] First rung: at 4° and 4× a 0.28 nm share allows 16 nm of mask height
+- [PASS] First rung: a fifth of 17 nm is 3.4 nm of overlay
+- [PASS] First rung: nearly four times 0.9 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 235 checks · 235 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 252 checks · 252 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -583,6 +600,18 @@ Low-expansion glass has one temperature at which it does not expand at all. Near
 > **OPEN-CAVEATED** — **Verified within a stated scope:** each number above follows from its stated inputs and is recomputed by the console. The scope is narrow. The split into ten equal shares, the 1999 design standing in for the production optics, the 3 percent contrast allowance, the quarter of the depth of focus and the floor grade are this dossier's choices, and a different choice moves each answer in proportion. These are requirements a machine could be built to, claims `B1` to `B9` in the ledger. They are not ASML's requirements.
 
 > **OPEN-UNVERIFIED** — **Honest label:** we conjecture that ASML's real budget is of this scale. Five published figures sit where this tree puts them: a 1.1 nm stage requirement, settling in a few thousandths of a second, half-cycle air mounts, a sixty-fold cut in wafer heating, and a tenth of a billionth of a radian in mirror aim. All five are vendor figures, and with five free choices in the tree, agreement in scale is weak evidence. Claim `B0`, an open challenge: **the first person to check any branch against a published budget gets named credit in the next version.** This section was written after the adversarial review and has not been through one.
+
+### The first rung: a 17-nanometre machine
+
+At the author's direction the blueprint climbs in rungs: lines of 17 nanometres first, then 13, then 8. The first rung uses the traced six-mirror design at an aperture of 0.25. That prints 17 nm lines at the same difficulty factor, a k1 of 0.32, at which today's machines print 13. Its light comes from the one source whose operating point is published in full: 250 watts.
+
+What that source demands can be read off its own numbers. Each droplet is 72 billionths of a gram of tin, about 3.7 × 10¹⁴ atoms, and is hit with 0.43 joules: 7 thousand electron-volts for every atom, far more than it takes to strip and heat them. Each atom gives back about five useful photons. Nearly all of the 21.5 kilowatts ends as heat inside the source and must be carried away. The harder demand is cleanliness. The collecting mirror has an area of about a third of a square metre. A layer of tin one nanometre thick on it weighs 2.4 milligrams, eight millionths of the 310 grams fired past it each day. ASML reports losing 0.15 percent of reflectivity per billion pulses, which is about 0.65 percent a day [Fomenkov ’19]. So whatever keeps tin off that mirror must stop all but a few parts in a million.
+
+Measurement on this rung is not limited by light. Reading an alignment mark to a third of a 0.28 nm share means finding the phase of a 1.6-micrometre signal (an assumed mark) to one part in 17,000. That takes about 7 million detected photons, a trivial amount for a small laser. The limits are steady errors: a mark distorted by processing, a sensor that drifts. Focus is roomier than at higher apertures: 22 nanometres for each of six contributors. The mask's height share is 16 nanometres, because this design lights the mask at four degrees, not six.
+
+The overlay target itself could be loosened on this rung. A common rule of thumb, assumed here, asks for overlay of a fifth of the line width: 3.4 nm for 17 nm lines, nearly four times the 0.9 nm used above, and every share in this section would relax by the same factor. This dossier keeps the tighter number, because the higher rungs will need it.
+
+> **OPEN-UNVERIFIED** — **Honest label:** we conjecture that a machine built to the values in this section — the traced optics, the published 250-watt source, a table and a cooling plate as simulated and sized here — would print 17 nm lines at about 150 wafers an hour. Nothing here has been built or independently checked. Graded by evidence: the optical design is verified on paper; the source is demonstrated, but only by its maker; the table is near published practice; and making and testing the mirrors has no public route yet, which is the largest unknown. Claim `G3` in the ledger.
 
 ### What a blueprint still needs
 

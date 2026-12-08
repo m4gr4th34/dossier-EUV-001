@@ -182,7 +182,11 @@ verification script, and its claim ledger all live here.
   see the plan's resolution ladder. Stage 2 first pass: `E1` (OPEN-UNVERIFIED)
   conjectures the missing light is the mirrors' spectral filtering (x1.6-1.7).
   Stage 4 first pass: `E2` (OPEN-CAVEATED) is a simulated stage scan,
-  `blueprint/stage/servo.py`. EXPLORATORY-CONJECTURE: `X1`, walled in
+  `blueprint/stage/servo.py`. Stages 3, 5, 6 first pass: `E3` (cooling plate),
+  `G1` (source budget), `G2` (measurement budgets), all OPEN-CAVEATED; `G3`
+  (OPEN-UNVERIFIED) is the first-rung design conjecture with evidence classes.
+  A hostile-referee pass on sections 08-10 is OWED and needs the author's go-ahead
+  to spawn. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
   author's — adopt, change or delete each before any release.
 - REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and
