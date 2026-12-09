@@ -1,0 +1,378 @@
+{
+ "17 nm lines 25%": {
+  "per_mirror": {
+   "M1": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.0409,
+     "lines": 0.5712,
+     "lines_corr": 0.0115,
+     "wf": 0.022
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0274,
+     "lines": 0.5525,
+     "lines_corr": 0.0262,
+     "wf": 0.02
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0009,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M2": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.0,
+     "lines": 1.0513,
+     "lines_corr": 0.0,
+     "wf": 0.4851
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0,
+     "lines": 0.1159,
+     "lines_corr": 0.0,
+     "wf": 0.0137
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M3": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.0629,
+     "lines": 0.1955,
+     "lines_corr": 0.0076,
+     "wf": 0.0074
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0059,
+     "lines": 0.21,
+     "lines_corr": 0.0129,
+     "wf": 0.0065
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0002,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M4": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.0048,
+     "lines": 0.0073,
+     "lines_corr": 0.0002,
+     "wf": 0.0005
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0002,
+     "lines": 0.0088,
+     "lines_corr": 0.0012,
+     "wf": 0.0003
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0001,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M5": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.0279,
+     "lines": 0.1169,
+     "lines_corr": 0.001,
+     "wf": 0.0052
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.004,
+     "lines": 0.1014,
+     "lines_corr": 0.0062,
+     "wf": 0.0033
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0003,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M6": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.0005,
+     "lines": 0.0041,
+     "lines_corr": 0.0,
+     "wf": 0.0005
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0,
+     "lines": 0.0011,
+     "lines_corr": 0.0003,
+     "wf": 0.0003
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   }
+  },
+  "pole_ratio": 0.692,
+  "six": {
+   "one channel, best case for fine lines": {
+    "cross_shape": 0.08,
+    "lines": 1.218,
+    "lines_corr": 0.014,
+    "wf": 0.486
+   },
+   "one channel, total power restored": {
+    "cross_shape": 0.028,
+    "lines": 0.611,
+    "lines_corr": 0.03,
+    "wf": 0.025
+   },
+   "pointwise": {
+    "cross_shape": 0.0,
+    "lines": 0.0,
+    "lines_corr": 0.0,
+    "wf": 0.0
+   },
+   "two channels": {
+    "cross_shape": 0.0,
+    "lines": 0.001,
+    "lines_corr": 0.0,
+    "wf": 0.0
+   }
+  }
+ },
+ "coarse features 25%": {
+  "per_mirror": {
+   "M1": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 1.4834,
+     "lines": 2.2309,
+     "lines_corr": 0.022,
+     "wf": 0.1617
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0777,
+     "lines": 2.505,
+     "lines_corr": 0.1207,
+     "wf": 0.0886
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0003,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M2": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.0,
+     "lines": 0.5244,
+     "lines_corr": 0.0,
+     "wf": 0.0671
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0,
+     "lines": 0.5255,
+     "lines_corr": 0.0,
+     "wf": 0.0585
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M3": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.2691,
+     "lines": 0.8335,
+     "lines_corr": 0.0317,
+     "wf": 0.0415
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.02,
+     "lines": 0.9516,
+     "lines_corr": 0.0577,
+     "wf": 0.0295
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M4": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.0157,
+     "lines": 0.034,
+     "lines_corr": 0.0042,
+     "wf": 0.0022
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0006,
+     "lines": 0.0397,
+     "lines_corr": 0.0055,
+     "wf": 0.0016
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M5": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.3285,
+     "lines": 0.4268,
+     "lines_corr": 0.0098,
+     "wf": 0.0441
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0099,
+     "lines": 0.46,
+     "lines_corr": 0.0282,
+     "wf": 0.014
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0001,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   },
+   "M6": {
+    "one channel, best case for fine lines": {
+     "cross_shape": 0.0068,
+     "lines": 0.0177,
+     "lines_corr": 0.0003,
+     "wf": 0.0059
+    },
+    "one channel, total power restored": {
+     "cross_shape": 0.0001,
+     "lines": 0.0052,
+     "lines_corr": 0.0015,
+     "wf": 0.0014
+    },
+    "pointwise": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    },
+    "two channels": {
+     "cross_shape": 0.0,
+     "lines": 0.0,
+     "lines_corr": 0.0,
+     "wf": 0.0
+    }
+   }
+  },
+  "pole_ratio": 1.0,
+  "six": {
+   "one channel, best case for fine lines": {
+    "cross_shape": 1.543,
+    "lines": 2.476,
+    "lines_corr": 0.04,
+    "wf": 0.185
+   },
+   "one channel, total power restored": {
+    "cross_shape": 0.081,
+    "lines": 2.769,
+    "lines_corr": 0.137,
+    "wf": 0.111
+   },
+   "pointwise": {
+    "cross_shape": 0.0,
+    "lines": 0.0,
+    "lines_corr": 0.0,
+    "wf": 0.0
+   },
+   "two channels": {
+    "cross_shape": 0.0,
+    "lines": 0.0,
+    "lines_corr": 0.0,
+    "wf": 0.0
+   }
+  }
+ },
+ "reference_pole_ratio": 0.79,
+ "script_sha256": "5cb0994c03b7da6b7bf11bb91ab7c4cc4bb00371a8933cb90adeb062db2428a1"
+}

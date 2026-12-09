@@ -3621,6 +3621,48 @@
     "hi": 10
    },
    {
+    "label": "First rung: a fifth more heat takes the lens error from 0.23 nm to between 0.30 and 0.31",
+    "expr": "sqrt(0.234 ** 2 - 0.035 ** 2 + 0.202 ** 2)",
+    "lo": 0.3,
+    "hi": 0.31
+   },
+   {
+    "label": "First rung: the speed claim leaves 0.08 seconds per wafer",
+    "expr": "3600 / 130 - 3600 / 130.38",
+    "lo": 0.075,
+    "hi": 0.085
+   },
+   {
+    "label": "First rung: one second more per wafer means 126 wafers an hour",
+    "expr": "3600 / (3600 / 130.38 + 1)",
+    "lo": 125.5,
+    "hi": 126
+   },
+   {
+    "label": "First rung: fine lines over a coarse feature with shared causes, 1.17 nm at the least",
+    "expr": "sqrt(1.054 ** 2 + 0.50 ** 2)",
+    "lo": 1.165,
+    "hi": 1.17
+   },
+   {
+    "label": "First rung: and 1.20 nm at the most",
+    "expr": "sqrt(1.054 ** 2 + 0.58 ** 2)",
+    "lo": 1.2,
+    "hi": 1.205
+   },
+   {
+    "label": "First rung: 1.17 nm is 12 percent over the target",
+    "expr": "100 * (sqrt(1.054 ** 2 + 0.50 ** 2) / (0.8 * 17 / 13) - 1)",
+    "lo": 11.4,
+    "hi": 12
+   },
+   {
+    "label": "First rung: 1.20 nm is 15 percent over the target",
+    "expr": "100 * (sqrt(1.054 ** 2 + 0.58 ** 2) / (0.8 * 17 / 13) - 1)",
+    "lo": 14.9,
+    "hi": 15.1
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

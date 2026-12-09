@@ -1,0 +1,50 @@
+{
+ "overlay": {
+  "grouped": 1.054,
+  "over_percent": [
+   12,
+   15
+  ],
+  "room_for_one_row": 0.077,
+  "tables_grouped": 1.12,
+  "target": 1.046,
+  "unlike_a_tenth_more": [
+   0.995,
+   1.047
+  ],
+  "unlike_with_groups": [
+   1.17,
+   1.2
+  ]
+ },
+ "reserve": {
+  "quadrature": 0.202,
+  "settled": 0.189,
+  "speed_design": 0.25,
+  "speed_with_reserve": 0.3,
+  "step_nm": {
+   "M1": 0.145,
+   "M2": 0.127,
+   "M3": 0.047,
+   "M4": 0.006,
+   "M5": 0.036,
+   "M6": 0.009
+  },
+  "wavefront_total": 0.307,
+  "wavefront_total_settled": 0.298,
+  "wavefront_was": 0.234,
+  "wph_with_reserve": 142.6
+ },
+ "scale_time": {
+  "seconds_per_wafer": 27.612,
+  "spare_ms_per_field": 0.83,
+  "spare_s": 0.08,
+  "wph_with_extra": {
+   "0.1": 129.9,
+   "0.5": 128.1,
+   "1.0": 125.8,
+   "2.0": 121.6
+  }
+ },
+ "script_sha256": "2f8983e86564582e62d0ba3918f39de76702974bda0964f7a6034cc9b3854991"
+}

@@ -605,9 +605,16 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the one-machine target is 1.046 nm
 - [PASS] First rung: 130.4 wafers an hour is 0.3 percent above 130
 - [PASS] First rung: the reserve is worth about 10 percent in wafers an hour
+- [PASS] First rung: a fifth more heat takes the lens error from 0.23 nm to between 0.30 and 0.31
+- [PASS] First rung: the speed claim leaves 0.08 seconds per wafer
+- [PASS] First rung: one second more per wafer means 126 wafers an hour
+- [PASS] First rung: fine lines over a coarse feature with shared causes, 1.17 nm at the least
+- [PASS] First rung: and 1.20 nm at the most
+- [PASS] First rung: 1.17 nm is 12 percent over the target
+- [PASS] First rung: 1.20 nm is 15 percent over the target
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 576 checks · 576 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 583 checks · 583 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

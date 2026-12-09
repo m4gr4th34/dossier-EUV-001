@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>113 resolved · 56 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>113 resolved · 70 open</b></span>
   </div>
 
 <section>
@@ -876,6 +876,76 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Drafting catch, fifth run of the rework: shared causes come to a hair past the target, not to it</summary>
     <div class="body">The second run of this rework wrote that with errors sharing a cause added together the overlay along the scan is 1.05 nm, at the target. Both numbers had been rounded to the same digits. Stated exactly, the total is 1.054 nm and the target is 1.046 nm, so that case falls just outside the target, by under one percent. Across the scan it is 1.037 nm, just inside. The blueprint file, the chapter and the ledger now say so.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (verdict): the v1.2 candidate fails the proposal test as the author amended it; five of six conditions not met</summary>
+    <div class="body">A fresh AI session, briefed as a hostile referee, read-only, with code of its own, went through version 1.2 on 9 December 2026 and scored the six proposal conditions as the author had amended them (one-machine overlay; 130 wafers an hour). Conditions one to five: not met. Condition six, the stated limits: met. It rebuilt every figure of the claim and they agree, along with the scan length, the rigorous mask shares, the image steepness and the heat steadiness of three mirrors to within 15 percent. What it rejected is what the figures were taken to mean. Thirteen findings, four of them major; its verdict line says five major and its list has four. The drafter reran the four and confirms each. Nothing has been reworked. Claim E31.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (major): the source reserve cannot be the light margin, because spending it breaks the sharpness budget</summary>
+    <div class="body">The blueprint counted the fifth of source power held in reserve as a margin of 21 percent in watts. The referee showed from the dossier’s own per-watt figures that a fifth more load changes the wavefront by about 0.20 nm against a heat allowance of 0.035, and that the larger wafer count needs tables at 0.30 metres a second, which were never simulated. Confirmed by rerun: 0.202 nm at its largest, 0.189 settled; the wavefront budget then reads 0.307 nm, or 0.298 settled, of 0.30; the speed is 0.300 metres a second. One distinction the drafter adds: used only to make up a loss upstream of the mask, the reserve leaves the projection mirrors at their design loads, and prints no extra wafers. Either way the light budget has no margin. To resolve: design mirrors, heaters and tables for the 300 watt state, or state that light has no margin.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (major): the overlay claim across the scan and the speed claim exclude each other as written</summary>
+    <div class="body">The 29 percent across the scan depends on the image scale being measured through the optics at every wafer. The throughput model has a four second wafer exchange and no time for that measurement. Confirmed by rerun: a wafer takes 27.612 seconds where 130 an hour allows 27.692, so 0.080 seconds are spare; a tenth of a second more gives 129.9 wafers an hour and one second gives 125.8. Without the measurement the cross-scan figure is 0.96 nm, 8 percent to spare. To resolve: a time budget for the measurement inside the exchange, or a choice of which claim to keep.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (major): one-machine overlay keeps its fifth to spare only in a degenerate case</summary>
+    <div class="body">The margin holds for 17 nm lines over identical 17 nm lines with independent errors. The referee computed the case the blueprint had not stated, fine lines over a coarse feature with shared causes added together: 1.17 to 1.20 nm, 12 to 15 percent over the target. Confirmed by rerun, to the same digits. Also confirmed: with the two tables grouped as well, 1.12 nm; the margin has room for one omitted independent row of 0.077 nm, and vibration, in-plane distortion of the mask from clamping and the hand-over between tables have no row; and the unlike-pattern figure came from a model known to read a tenth low, which would put that case at 1.00 to 1.047 nm. The referee reads the author’s amendment as narrowing two machines to one, not unlike layers to like. To resolve: budget the pair of layers a real device uses, with the groups, and show the margin there.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (major): the heaters as described do not cover the family of masks claimed</summary>
+    <div class="body">The text says heaters with a fixed two-spot pattern cover 17 nm lines up to half clear and coarse features up to 28 percent clear. The model behind it tops the heat map up point by point, which is a heater able to add any amount anywhere. Confirmed by rerun with the dossier’s own heat functions: one heater channel in the reference pattern, restoring the total power, leaves 0.111 nm of wavefront over the six mirrors with a quarter-clear mask of coarse features, where 0.035 is allowed, and 0.137 nm of fine-line placement against a row of 0.11. On the second mirror alone the fine lines move 0.12 nm for a quarter-clear mask of lines and 0.53 for coarse features; the referee has 0.12 to 0.27 and 0.53 to 0.94. With two independently driven spots per mirror both masks are covered in the model. So the claim needs two driven spots per mirror and each mask’s split between the poles known. Neither was stated.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (moderate): the consistency script cannot fail on the claim’s most marginal figure</summary>
+    <div class="body">On a private copy the referee lengthened the table’s settling from 16 to 17 milliseconds. The design then prints 129.9 wafers an hour, under the requirement, and the script still reports all consistent. The headline tolerance is 1.28 wafers an hour against a margin of 0.38, and each saved result is checked against its top script only, so a change in a script it imports goes unnoticed. One check passes by default if its key is missing; some headline checks only test that a string occurs somewhere; the build tests and the chapter are not read at all; and the guard that every pass mark is a number accepts any digit. Confirmed by reading. Not repaired.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (moderate): the tolerance on each mirror’s zero-expansion temperature is sized on steadiness alone</summary>
+    <div class="body">One kelvin was allowed because that keeps the response to a change of heat small. Its static effect on the shape the mirror is figured for is, by the referee’s solver, 0.23 nm of wavefront per kelvin on the first mirror at the upper loads, against 0.07 nm allowed per mirror, and no budget row holds it. The best temperature moves 4 kelvin per watt, so it would have to be chosen knowing each load to about 7 percent, while the loads are bracketed fourfold. Not rerun by the drafter.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (moderate): eleven contradictions between the blueprint, the build tests, the ledger and the scripts</summary>
+    <div class="body">Among them: the build tests still predicted 0.87 nm across the scan, 1.27 and 1.29 nm for grouped causes and 1.18 nm for two machines, figures replaced since; the mask is lit at 3.86 degrees in one script and 4.0 in the image and heat models, which changes the imbalance between the poles from 27 percent to 24; a ledger row still says 148 wafers an hour where the file says 143; the file speaks of five budgets that close where it also says light has no margin; a pass mark of 0.43 nm fails a conforming machine at the lower loads; a superseded ledger row is still cited; and the mask-placement figure called on file is in no ledger row. The chapter’s abstract and its statement of where the design stands were found to agree with the claim figure for figure. The three stale figures in the build tests are corrected as plain errors of text. The rest is not repaired.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (moderate): unverified results worded as fact</summary>
+    <div class="body">The heaters fill in, keep and cover; the corrector sets both directions at once; 130.4 wafers an hour appears bare; and two sentences in the chapter’s record say the budget closes and delivers. One label is questioned: the row holding the mirror-heat figures is labelled as established within its scope, though its figures in watts hinge on absorbed powers nobody has verified. Confirmed by reading. Not repaired; the label is a ruling for a next round of work.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (moderate): no build test has an instrument on file, three called ordinary are not, and several marks cannot fail</summary>
+    <div class="body">The classing of the tests holds as far as it goes: no ledger row resolves a mark called a wall. But no test of the 26 has an instrument on file at all, so 15 is a floor set by the drafter’s judgement. Reading a table’s position outside its control loop to 0.06 nm at 20 kilohertz, the mask-table test with a height sensor the blueprint never specifies, and a mean line width read to 0.03 nm are not ordinary; that makes 18 of 26. And several marks cannot fail or cannot tell good from bad: the half-dose test of independence assumes mirror heat falls with dose, when the heaters hold it constant; a mark for the fourth mirror exceeds that mirror’s whole load; the placement test fails one conforming machine in ten with no stated power against a bad one; the flare test’s dark square does not capture all scattered light; no particles in 100 loads bounds the rate only below 3 percent a load. Accepted. Not repaired.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (minor): allowances derived backwards from the answer</summary>
+    <div class="body">Four overlay rows were tightened until a fifth to spare appeared; the mid-scale roughness comes from the focus budget; the illuminator’s 66 percent is what the rest of the light budget leaves; the sideways-shape allowance is the largest that keeps the margin. Admitted. The requirement of 130 wafers an hour equals what the model gives; that is the author’s ruling and is recorded as his.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (minor): the table’s settling error is still treated as random</summary>
+    <div class="body">Raised by the sixth review and not reworked: mass known to 0.03 percent is 6 grams against a wafer’s own tolerance of 3 to 4, and the error repeats from field to field and flips with scan direction, so it does not add as independent errors do. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (minor): the tightest heater figure belongs to one mask stack</summary>
+    <div class="body">The second mirror is bound by fine-line placement only because the mask sends more light to one pole. By the referee’s solver that imbalance is 9 percent for a 50 nm absorber, 26 percent at 70 nm and 51 percent at 6 degrees. With sharpness binding, the figure would be 2.6 percent, not 1.9. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Seventh referee pass (minor): the overlay rows mix kinds of statistic</summary>
+    <div class="body">Some rows are largest values and some are three standard deviations; the table rows are the largest of three random runs; and the unlike-pattern term is a figure for many machines applied to one. Not rerun.</div>
   </details>
 </section>
 

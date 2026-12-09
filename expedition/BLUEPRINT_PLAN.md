@@ -271,3 +271,37 @@ WHAT STANDS BETWEEN v1.1 AND A PROPOSED BLUEPRINT, in the order a chain would ta
 8. v1.2-candidate DONE (run 5); the SEVENTH hostile-referee pass is run 6, after which the chain STOPS and reports to the author.
 WALLS likely to remain whatever the chain does: whether mirrors exist to a banded figure specification that makes two machines match; metrology for the tightened allowances.
 
+## QUEUE 7 (after the SEVENTH referee pass, 2026-12-09; NOT started - waits for the author)
+
+CHAIN 5 ENDED with run 6. v1.2-candidate FAILED: P1-P5 NOT MET, P6 MET; 13 findings, 4 major, all four confirmed
+by rerun (E31). The referee reproduced the figures; it rejected their reading. BLUEPRINT.md is v1.2 AS REFEREED.
+
+For the AUTHOR to rule before any next chain:
+- Must P2's 20% hold for the layer pair a real device uses (fine over coarse) and with shared causes grouped? The
+  referee says yes; the author's ruling of 12:58 PT narrowed two machines to one and said nothing on this.
+- May a first-attempt blueprint say plainly "no light margin" (130.4 against 130), or must it find one?
+- Is another chain wanted at all, or is "a candidate with these stated failures" the place to stop the 17 nm rung?
+
+WHAT A NEXT CHAIN WOULD DO, in order (each a calculation or a reading; none started):
+1. Light and heat as ONE design point (finding 1). Either figure mirrors, size heaters and simulate tables for the
+   300 W / 0.30 m/s state and recompute every heat, stage and overlay row there, or drop the reserve as margin and
+   look for margin elsewhere (30 m/s2 tables re-simulated; a shorter exchange; a lower dose).
+2. A time budget for the per-wafer scale measurement inside the exchange (finding 2): positions, photons for
+   0.05 nm, table moves; then BT-20 with it. If it does not fit, choose between the cross-scan 29% and 130 wph.
+3. Overlay for the real case (finding 3): fine over coarse by the DIRECT method (not the 36-shape model), with
+   groups, plus the missing rows (vibration with a number, mask clamping distortion, table hand-over). Expect it
+   NOT to close; then say what would (tighter rows, per-layer corrections, a different target).
+4. Heaters (finding 5, and P1): a design choice with numbers - at least two independently driven spots per mirror,
+   how the mask's pole split is known to 2%, what happens along the strip for non-uniform masks - and rerun
+   mask17.py with that heater, not a pointwise one. Then the zero-expansion temperature's STATIC budget row
+   (finding 6) and the pole imbalance against absorber thickness and mask angle (finding 12; fix 3.86 vs 4.0 deg).
+5. Design choices with numbers for vibration isolation and the illuminator (P1): at least an isolation transfer
+   function against the assumed floor, and a ray-traced facet illuminator for the 66%.
+6. READ metrology sources for the seven walls (overlay and placement tools, picometre interferometry, absolute
+   figure tests, zero-crossing temperature, in-machine wavefront sensing, alignment-mark accuracy) and redo G12;
+   reclass BT-10, BT-11, BT-18; repair the marks that cannot fail (BT-03, 06, 09, 15, 17, 19, 21, 22).
+7. consistency.py (finding 4): tolerances tied to margins, results hashed against every imported script, no
+   default-pass, BUILD_TESTS.md and the chapter read; a mutation test in the script itself.
+8. Text: findings 7 and 8 (G7, G9 cites, 'five budgets', wording as fact), H10's label; the middle ripple band.
+9. v1.3-candidate, then an EIGHTH hostile-referee pass.
+WALLS unchanged: mirror making and absolute test at ~0.01 nm; a public light budget; real error budgets and spectra.

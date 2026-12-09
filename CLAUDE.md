@@ -459,6 +459,36 @@ verification script, and its claim ledger all live here.
   paragraphs reworded (finding 8). NAME CLASH: 'P1-P6' = the six PROPOSAL CONDITIONS; ledger
   rows `P1`-`P3` are Chapter 1 photon claims and are never cited in BLUEPRINT.md. Sixth-pass
   findings 7 and 8 closed on the drafter's reading; 4, 6, 10, 11 open. 576 checks (573 numeric).
+  **Chain 5 run 6, SEVENTH REFEREE PASS (2026-12-09): v1.2 FAILED - 13 findings, 4 major; the
+  referee scored P1-P5 NOT MET, P6 MET, as amended by the author. It is a CANDIDATE, NOT a
+  proposed blueprint; never say otherwise.** Rebuilt independently and found to AGREE: every
+  figure of the claim section, the scan length, the rigorous mask shares (to 8 digits), image
+  steepness, heat steadiness of M1/M2/M5 within 15%. What failed is the READING. All four
+  majors confirmed by the drafter's reruns (`E31`, OPEN-CAVEATED; `budget/seventh17.py`,
+  `heat/heater17.py`): (1) the source reserve CANNOT be the light margin - a fifth more load
+  is 0.202 nm of wavefront (total 0.307, 0.298 settled, of 0.30) and needs tables at 0.30 m/s;
+  light has NO margin; (2) the cross-scan claim needs the scale measured at every wafer and
+  the speed claim leaves 0.080 s per wafer for it (1 s more = 125.8 wph); (3) one-machine
+  overlay keeps 20% only for identical 17 nm layers with independent rows - fine over coarse
+  WITH shared causes is 1.17-1.20 nm, 12-15% OVER 1.046; room for one omitted row of 0.077 nm
+  (vibration, mask clamping, table hand-over have none); the referee reads the author's
+  amendment as two machines -> one, NOT unlike layers -> like; (5) 'one family of masks' was
+  computed with a POINTWISE top-up heater - one fixed channel leaves 0.111 nm on a
+  quarter-clear coarse mask (0.035 allowed); the claim needs TWO independently driven spots
+  per mirror. Moderate, NOT repaired: `consistency.py` cannot fail on 130.4 vs 130 (tolerance
+  1.28 wph; results hashed against the top script only); zero-expansion 1 K has no static
+  budget row; eleven contradictions (3.86 vs 4.0 degrees at the mask; G7's 148; 'five budgets
+  close'; three stale test figures were fixed as text errors); wording as fact; H10's label
+  questioned (watts hinge on H5) - a ruling for the next chain; no build test has an
+  instrument on file, BT-10/11/18 are not ordinary (18 of 26), several marks cannot fail
+  (BT-21's half-dose mark is wrong: heaters hold mirror heat constant). BLUEPRINT.md is v1.2
+  AS REFEREED with the findings stated above the claim, NOT reworked. **CHAIN 5 ENDED. No
+  chain is running: run 6 was set as the point to report to the author and wait. QUEUE 7 in
+  the plan lists what a next chain would do.** Author's decisions now pending: whether to run
+  another chain at all; whether P2's margin must hold for unlike layers and shared causes (the
+  referee says yes); whether a first-attempt blueprint may state 'no light margin'; plus the
+  older ones ('release chapter 1' + F1-F5; the REPORTED doctrine question). 583 checks (580
+  numeric).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -484,7 +514,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 113 RESOLVED and 56 OPEN (including
+  `editions/dossier.source.html` publishes 113 RESOLVED and 70 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
