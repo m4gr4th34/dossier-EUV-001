@@ -312,9 +312,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Second rung: so a 0.28 nm share allows 7 nm of mask height
 - [PASS] Second rung: a quarter of the 150 nm depth of focus among six is 15 nm each
 - [PASS] Second rung: 3.9% of a 28.8 nm pitch is 1.1 nm of blur
+- [PASS] Second rung: a 60 nm absorber at 6° shadows 3.2 nm at the wafer (both edges, 4×)
+- [PASS] Second rung: and 4.9 nm at 9.3°
+- [PASS] Second rung: half as large again
+- [PASS] Second rung: NA 0.30 at 4× is a cone of ±4.3° at the mask
+- [PASS] Second rung: NA 0.33 at 4× is ±4.7°
+- [PASS] Second rung: from 5.0° to 13.6° the coating’s best wavelength moves 2.5%
+- [PASS] Second rung: from 1.3° to 10.7° it moves 1.8%
+- [PASS] Second rung: with a 0.5 nm band the cone’s edge reflects at 73% of the centre
+- [PASS] Second rung: against 86% at 6°
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 281 checks · 281 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 290 checks · 290 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -653,6 +662,8 @@ The largest unknown is making and testing the mirrors. The public record shows i
 For the higher rungs the public record thins. A limited search of later patents found no readable six-mirror design at an aperture of 0.33 with an unblocked centre. The nearest is the Zeiss design at 0.30, now recovered and traced as described above. At 0.30, lines of 14.4 nm print at today's difficulty factor of 0.32, and 13 nm lines would need 0.29, which is harder but above the limit of 0.25. For the 8 nm rung, two Zeiss patents describe six-mirror designs at apertures of 0.5 and more, with freely shaped mirrors and a hole through one of them [US 8,208,200] [US 9,013,677]. This dossier's ray tracer handles only mirrors that are symmetric about an axis, and their tables were not reached, so none of these is checked.
 
 The recovered 0.30 design passes the checks the older one failed. No beam is blocked: the tightest gap between a beam and a mirror is 11 millimetres. Its mirrors must each hold their tilt to 0.31 billionths of a radian and their position to 0.14 nm for one overlay share, much as before. It has one drawback this dossier has not analysed. It lights the mask at 9.3 degrees, steeper than the 6 degrees of production machines. That tightens the mask-height share from 11 nm to 7, and it deepens the shadows cast by the mask's raised pattern. For lines of 14.4 nm, focus allows 15 nanometres for each contributor and blur 1.1.
+
+How much does the steeper angle cost? Two estimates. The mask's pattern is a raised absorber about 60 nanometres thick (assumed). Light that arrives and leaves at an angle is shadowed at each edge: by 3.2 nm at the wafer for 6 degrees, and 4.9 for 9.3. Mask makers correct for a known shadow, but here the correction is half as large again. Second, the mask's mirror coating reflects best at one angle. Across the cone of light the optics collect, the angle on the mask runs from 5.0 to 13.6 degrees in this design, against 1.3 to 10.7 in a production machine. That moves the coating's best wavelength by 2.5 percent across the cone instead of 1.8. With a coating band half a nanometre wide (assumed), the edge of the cone is reflected at 73 percent of the centre's strength instead of 86. Both effects are worse by about half, and neither forbids printing. We conjecture that the 13 nm rung stands on this design at a cost in contrast; a rigorous simulation of the mask has not been done.
 
 > **OPEN-UNVERIFIED** — **A first risk register — the drafter's judgment, not the author's.** Ranked by how likely each is to stop a builder. One: making the six mirrors to tens of picometres, the largest cut from a shape 0.72 metres across; shown near the needed quality by a second maker, confidence low. Two: measuring them well enough to know; a published method accurate to 0.04 nm that needs a synchrotron, confidence low to medium. Three: a 250-watt source that keeps all but parts per million of its tin off the collector; shown only by its maker, confidence low. Four: reliability over months; learned only by running, confidence low. Five: contamination and a defect-free mask; confidence medium to low. Six: the tables, in six axes with real flexing; near published practice, confidence medium. Seven: heat control; medium. Eight: sensors and their steady errors; medium. Nine: mirror coatings; demonstrated in open literature, confidence medium to high. The first experiment this ordering suggests is to polish and measure one mirror. Claim `H3`.
 

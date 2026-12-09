@@ -1875,6 +1875,60 @@
     "hi": 1.13
    },
    {
+    "label": "Second rung: a 60 nm absorber at 6° shadows 3.2 nm at the wafer (both edges, 4×)",
+    "expr": "2 * 60 * (sin_deg(6) / sqrt(1 - sin_deg(6) ** 2)) / 4",
+    "lo": 3.1,
+    "hi": 3.2
+   },
+   {
+    "label": "Second rung: and 4.9 nm at 9.3°",
+    "expr": "2 * 60 * (sin_deg(9.3) / sqrt(1 - sin_deg(9.3) ** 2)) / 4",
+    "lo": 4.85,
+    "hi": 4.95
+   },
+   {
+    "label": "Second rung: half as large again",
+    "expr": "(sin_deg(9.3) / sqrt(1 - sin_deg(9.3) ** 2)) / (sin_deg(6) / sqrt(1 - sin_deg(6) ** 2))",
+    "lo": 1.5,
+    "hi": 1.6
+   },
+   {
+    "label": "Second rung: NA 0.30 at 4× is a cone of ±4.3° at the mask",
+    "expr": "asin_deg(0.30 / 4)",
+    "lo": 4.25,
+    "hi": 4.35
+   },
+   {
+    "label": "Second rung: NA 0.33 at 4× is ±4.7°",
+    "expr": "asin_deg(0.33 / 4)",
+    "lo": 4.7,
+    "hi": 4.75
+   },
+   {
+    "label": "Second rung: from 5.0° to 13.6° the coating’s best wavelength moves 2.5%",
+    "expr": "100 * ((sqrt(1 - sin_deg(5.0) ** 2) / sqrt(1 - sin_deg(13.6) ** 2)) - 1)",
+    "lo": 2.45,
+    "hi": 2.55
+   },
+   {
+    "label": "Second rung: from 1.3° to 10.7° it moves 1.8%",
+    "expr": "100 * ((sqrt(1 - sin_deg(1.27) ** 2) / sqrt(1 - sin_deg(10.73) ** 2)) - 1)",
+    "lo": 1.7,
+    "hi": 1.8
+   },
+   {
+    "label": "Second rung: with a 0.5 nm band the cone’s edge reflects at 73% of the centre",
+    "expr": "100 * exp(-2.7726 * (13.5 * ((sqrt(1 - sin_deg(5.0) ** 2) / sqrt(1 - sin_deg(13.6) ** 2)) - 1) / 2 / 0.5) ** 2)",
+    "lo": 72,
+    "hi": 74
+   },
+   {
+    "label": "Second rung: against 86% at 6°",
+    "expr": "100 * exp(-2.7726 * (13.5 * ((sqrt(1 - sin_deg(1.27) ** 2) / sqrt(1 - sin_deg(10.73) ** 2)) - 1) / 2 / 0.5) ** 2)",
+    "lo": 85,
+    "hi": 87
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

@@ -86,6 +86,21 @@ trail, and this file's status table updated.
 
 Stage 9 runs after every stage, not only at the end.
 
+## Queue (author, 2026-12-08 evening: "keep going until you hit something undiscovered, stop waiting on me at every step")
+
+Work the top unfinished item, record the result, move on. Do not pause for the
+author between items. STOP and report only when an item cannot be advanced by
+public sources or by derivation ("undiscovered"), or for a release or forecast.
+
+1. DONE - mask-angle cost of the NA 0.30 design (D5).
+2. Source a single Mo/Si mirror's reflectivity bandwidth and the source spectrum; test conjecture E1 (the missing light).
+3. Read the public literature on figuring EUV mirrors (ion-beam figuring, computer-controlled polishing, substrate materials, single-asphere interferometry); grade it; update the risk register.
+4. Stage simulation: add a flexible mode near 1 kHz and the 4x mask stage; update E2.
+5. Thermoelastic model of a clamped wafer under a scanning slit with the cooling plate; test B6/E3.
+6. Close the overlay budget end to end for rungs 1 and 2 with the traced and simulated sensitivities.
+7. Free-form, decentred-surface support in the ray tracer; try to obtain and trace one NA 0.5+ design for the 8 nm rung. If the tables cannot be obtained, that is a wall: say so.
+8. Hostile-referee pass on sections 08-10 and both rungs by a fresh agent (the author's "stop waiting" covers the go-ahead); publish every finding.
+
 ## Rules for whoever continues this (human or AI)
 
 1. Read `CLAUDE.md` first. Its doctrine governs: every label true; vendor

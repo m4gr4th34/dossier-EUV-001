@@ -196,7 +196,11 @@ verification script, and its claim ledger all live here.
   the Zeiss NA 0.30 table was RECOVERED and verified by ray trace: `D3`
   (OPEN-CAVEATED; 0.21-0.25 nm after refocus; `blueprint/optics/zeiss_us7375798_table14_recovered.json`).
   `D4`: it is unobscured (10.7 mm clearance) and tolerances are like the 0.25 design's,
-  BUT it lights the mask at 9.3 degrees (production: 6) - imaging effect unmodelled.
+  BUT it lights the mask at 9.3 degrees (production: 6); `D5` (OPEN-UNVERIFIED) estimates
+  shadowing and coating fall-off ~1.5x worse and conjectures the rung still stands.
+  **Author 2026-12-08 evening: "keep going until you hit something undiscovered, stop
+  waiting on me at every step" - work the plan's QUEUE without pausing; stop only at
+  a genuine wall or for releases/forecasts.**
   A hostile-referee pass on sections 08-10 is OWED and needs the author's go-ahead
   to spawn. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
