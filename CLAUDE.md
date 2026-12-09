@@ -182,7 +182,7 @@ verification script, and its claim ledger all live here.
   see the plan's resolution ladder. Stage 2 first pass: `E1` (OPEN-UNVERIFIED)
   was REVISED after sourcing (Cymer US 7,394,083): spectral filtering over-counts by only x1.2-1.3; x1.1-1.9 of the missing light is still unexplained.
   Stage 4 first pass: `E2` (OPEN-CAVEATED) is a simulated stage scan,
-  `blueprint/stage/servo.py`; second pass `E4` (`blueprint/stage/flex.py`): one flexible mode and the mask stage - REVISED after the second referee pass: a 1 kHz mode works at 300 Hz with a narrow notch and snap feedforward but the notch fails if the mode is 3% low; steady error 0.04-0.09 nm; feedforward leads by 1.5 samples. Stage 5 second pass `E5` (`blueprint/heat/wafer.py`): in-slit movement 3-6 nm (11-20x the share, not B6's 56x); 10 mm plates cut only 2x, 2.5 mm plates 6x. Overlay roll-up `E6` (`blueprint/budget/overlay.py`): REVISED: 3 terms simulated, 2 sized (`E7`, OPEN-UNVERIFIED, `blueprint/budget/terms.py`), 5 still allowances; 0.73 nm in quadrature vs 0.9, 2.1 as a plain sum; this does NOT show the budget closes; the lower rungs are only ~1.3x looser. Throughput refit `H4` (OPEN-UNVERIFIED, `blueprint/throughput/fit.py`): 0.24-0.28 m/s, 1.2-1.45 W, 0.50-0.58% - supersedes K3's 0.60%. Image estimate `E8` (OPEN-CAVEATED, `blueprint/imaging/aerial.py`): lines print only with DIPOLE illumination (contrast 0.81 vs 0.14 evenly lit); a 0.49 nm wavefront shifts lines 0.9 nm, so mirrors must reach ~0.04 nm each and overlay needs an eleventh term. Illuminator outline `G4` (OPEN-UNVERIFIED, `blueprint/light/chain.py`): tiltable field facets + pupil facets, dipole by steering (plasma etendue fits 9x); reflection count 1.2-3.7% vs fitted 0.50-0.58%, a factor 1.2-5.8 unexplained (1.2-2.8 with the four illuminator mirrors stated in arXiv:2405.11717) - design adopts the fitted ~0.5%. Mask model `E10` (OPEN-UNVERIFIED, `blueprint/imaging/mask3d.py`): double-pass thick mask, 20% poles: rung 1 steepness 2.3; rung 2 at 9.3 degrees prints 14.4 nm (2.0) but NOT 13 nm (1.2) - the recovered NA 0.30 design is a 14 nm machine. Remaining overlay terms `E9` (OPEN-UNVERIFIED): 8 sized, 3 allowances with specs; 0.70 nm in quadrature, 2.0 plain sum. Stages 3, 5, 6 first pass: `E3` (cooling plate),
+  `blueprint/stage/servo.py`; second pass `E4` (`blueprint/stage/flex.py`): one flexible mode and the mask stage - REVISED after the second referee pass: a 1 kHz mode works at 300 Hz with a narrow notch and snap feedforward but the notch fails if the mode is 3% ABOVE the notch; steady error 0.04-0.09 nm; feedforward leads by 1.5 samples. Stage 5 second pass `E5` (`blueprint/heat/wafer.py`): in-slit movement 3-6 nm (11-20x the share, not B6's 56x); 10 mm plates cut only 2x, 2.5 mm plates 6x. Overlay roll-up `E6` (`blueprint/budget/overlay.py`): REVISED: 3 terms simulated, 2 sized (`E7`, OPEN-UNVERIFIED, `blueprint/budget/terms.py`), 5 still allowances; 0.73 nm in quadrature vs 0.9, 2.1 as a plain sum; this does NOT show the budget closes; the lower rungs are only ~1.3x looser. Throughput refit `H4` (OPEN-UNVERIFIED, `blueprint/throughput/fit.py`): 0.24-0.28 m/s, 1.2-1.45 W, 0.50-0.58% - supersedes K3's 0.60%. Image estimate `E8` (OPEN-CAVEATED, `blueprint/imaging/aerial.py`): lines print only with DIPOLE illumination (contrast 0.81 vs 0.14 evenly lit); a 0.49 nm wavefront shifts lines 0.9 nm, so mirrors must reach ~0.04 nm each and overlay needs an eleventh term. Illuminator outline `G4` (OPEN-UNVERIFIED, `blueprint/light/chain.py`): tiltable field facets + pupil facets, dipole by steering (plasma etendue fits 9x); reflection count 1.2-3.7% vs fitted 0.50-0.58%, a factor 1.2-5.8 unexplained (1.2-2.8 with the four illuminator mirrors stated in arXiv:2405.11717) - design adopts the fitted ~0.5%. Mask model `E10` (OPEN-UNVERIFIED, `blueprint/imaging/mask3d.py`): double-pass thick mask, 20% poles: rung 1 steepness 2.3; rung 2 at 9.3 degrees prints 14.4 nm (2.0) but NOT 13 nm (1.2) - the recovered NA 0.30 design is a 14 nm machine. Remaining overlay terms `E9` (OPEN-UNVERIFIED): 8 sized, 3 allowances with specs; 0.70 nm in quadrature, 2.0 plain sum. Stages 3, 5, 6 first pass: `E3` (cooling plate),
   `G1` (source budget), `G2` (measurement budgets), all OPEN-CAVEATED; `G3`
   (OPEN-UNVERIFIED) is the first-rung design conjecture with evidence classes.
   Stages 7, 8 first pass and a stage-10 draft: `H1` (vacuum, mask), `H2`
@@ -202,9 +202,18 @@ verification script, and its claim ledger all live here.
   waiting on me at every step" - work the plan's QUEUE without pausing; stop only at
   a genuine wall or for releases/forecasts.** **Author 2026-12-09: "Don't stop until
   ... you can say 'I have a blueprint!'" - the bar is the ACCEPTANCE TEST A1-A8 in
-  `blueprint/BLUEPRINT.md` (state: mostly FAIL/PARTLY); work QUEUE 2 in the plan
+  `blueprint/BLUEPRINT.md` (v0.2: A1-A12, NO criterion passes); work QUEUE 2 in the plan
   through self-scheduled runs; never declare a blueprint unless A1-A8 pass; whether
   a built machine would compete stays the author's FORECAST.**
+  A THIRD hostile-referee pass (fresh AI session, 2026-12-09) covered everything added
+  after the second: 18 findings, 9 major, 15 resolved, 3 open. WITHDRAWN as a result:
+  H4 superseding K3 (range is now 0.49-0.64%); E7's 190 Hz servo and 60 Pa mask figures;
+  E8's '0.04 nm mirrors' and 'eleventh term'; E9's 'eight sized terms' (overlay is 0.90 nm
+  vs 0.9: does NOT close); E10's 'a 14 nm machine'; G4's light gap (now 1.4-3, four
+  illuminator mirrors adopted). E5 and E8 lowered to OPEN-UNVERIFIED. NEW MAJOR, OPEN:
+  the traced designs' own residual (0.16-0.39 nm) exceeds the system budget assumed.
+  The Standing-context sentences above about E6-E10, G4 and H4 predate this pass: where
+  they differ, the ledger rows and BLUEPRINT.md v0.2 are right.
   A SECOND hostile-referee pass (fresh AI session, 2026-12-08, under the author's
   'stop waiting' instruction) covered sections 08-10 and all three rungs: 25 findings,
   13 resolved, 12 open (largest open: K3's light budget conflicts with the throughput
@@ -219,7 +228,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 44 RESOLVED and 40 OPEN (including
+  `editions/dossier.source.html` publishes 59 RESOLVED and 43 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

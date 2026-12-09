@@ -12,13 +12,13 @@ three results cannot miss by much: it is NOT evidence that the budget closes
 import math
 TARGET = 0.9; SHARE = TARGET / math.sqrt(10)
 rows = [  # name, value or None (None = allowance), basis, tolerance note for rung 1 / rung 2
-    ("wafer stage",      0.09, "simulated floor (E4)",              "", ""),
-    ("mask stage",       0.04, "simulated floor (E4), wafer level",  "", ""),
+    ("wafer stage",      0.19, "simulated, at the moment exposure starts (E4)",              "", ""),
+    ("mask stage",       0.19, "simulated, at the moment exposure starts (E4)",  "", ""),
     ("wafer alignment",  None, "allowance",                        "1 part in 17,000 of a 1.6 um signal (G2)", "same"),
     ("mask alignment",   None, "allowance",                        "", ""),
-    ("wafer heating",    0.30, "simulated (E5): 2.5 mm plates + six-term correction", "", ""),
-    ("mask heating",     0.07, "sized (E7): 1 K unevenness",       "about 60 Pa backside gas", "same"),
-    ("mirror steadiness",0.15, "sized (E7): 200 Hz servo, VC-D floor",    "0.12 nrad, 0.08 nm, 1.1 ppb per mirror (share split in three)", "0.18 nrad, 0.08 nm"),
+    ("wafer heating",    0.30, "simulated (E5), needs an undesigned cooling hood", "", ""),
+    ("mask heating",     None, "allowance (size withdrawn, third referee pass)", "", ""),
+    ("mirror steadiness",None, "allowance (size withdrawn, third referee pass)",    "0.12 nrad, 0.08 nm, 1.1 ppb per mirror (share split in three)", "0.18 nrad, 0.08 nm"),
     ("frame drift",      None, "allowance",                        "28 mK over 0.5 m at 20 ppb/K (B3)", "same"),
     ("wafer clamp",      None, "allowance",                        "", ""),
     ("mask height",      None, "allowance, traced angle",          "16 nm at 4 deg (G2)", "7 nm at 9.3 deg (D4)"),

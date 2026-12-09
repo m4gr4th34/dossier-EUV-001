@@ -143,3 +143,21 @@ unless every criterion passes.
 5. Rung 2 end to end on the recovered NA 0.30 design, with the same models.
 6. Third hostile-referee pass on everything since the second; fix; re-score A1-A8.
 
+## QUEUE 3 (after the third referee pass, 2026-12-09)
+
+The third pass (18 findings, 9 major) showed that fast hand estimates do not survive
+review: most of what chain 2 added was withdrawn or relabelled, and four criteria
+(A9-A12) were added. No criterion passes. Rule for the remaining runs of chain 2:
+fewer claims, each one checked against a known case before it is written down; no
+new "sizes" from one-line formulas.
+
+1. A better-corrected rung-1 prescription: re-optimise the six-mirror NA 0.25 design
+   over all aspheric terms and spacings with a proper merit function (field-weighted
+   RMS wavefront plus distortion and telecentricity), starting from D1. Earlier
+   shape-only attempts did not converge; if this one does not either, that is a wall
+   (a real design needs a lens designer or the unpublished modern prescriptions).
+2. A rigorous one-dimensional mask calculation (coupled-wave, with a real multilayer
+   stack) validated against a bare multilayer's known reflectivity curve; rerun E10.
+3. A focus budget (A9) and a mirror heat-load estimate (A11) - only from sourced inputs.
+4. A last referee pass in run 6, then a final plain statement of where the test stands.
+

@@ -1,83 +1,76 @@
-# Blueprint v0.1 — first rung: a full-field EUV scanner for 17 nm lines
+# Blueprint v0.2 — first rung: a full-field EUV scanner for 17 nm lines
 
-**Status: NOT YET A BLUEPRINT.** This is the consolidated state of a design study
-drafted by an AI system from public sources (patents, conference slides, vendor
-pages, one licensed paper) and its own calculations. The author has not reviewed
-it. It is a reference design of this dossier's own; nothing here is ASML's
-budget or ASML's design. Every number carries the label of its row in
-`claim_ledger.csv`; most are OPEN-CAVEATED or OPEN-UNVERIFIED.
+**Status: NOT A BLUEPRINT.** This is the consolidated state of a design study
+drafted by an AI system from public sources and its own calculations. The author
+has not reviewed it. It is this dossier's own reference design; nothing here is
+ASML's budget or ASML's design. Every number carries the label of its row in
+`claim_ledger.csv`; most are OPEN-UNVERIFIED. Three hostile-referee passes have
+been run on it; the third (2026-12-09) withdrew several conclusions of v0.1 and
+lowered its scores. No criterion below passes.
 
 A system blueprint specifies what each part must do and how to prove that it
-does. It does not contain the suppliers' shop recipes (how a mirror is polished,
-how a multilayer is deposited). Those are unpublished craft; this document
-stops at specification and acceptance test for each part, by design.
+does. It does not contain suppliers' shop recipes (how a mirror is polished or
+coated); this document stops at specification and acceptance test, by design.
+Out of scope altogether: software, reliability, cost, the factory.
 
-## The acceptance test (when may anyone say "this is a blueprint"?)
+## The acceptance test
 
 | # | Criterion | State 2026-12-09 |
 |---|---|---|
-| A1 | Every subsystem has a stated design with numbers | PARTLY — illuminator in outline only (G4): no facet count, no ray trace; sensors and source specified by requirement only |
-| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | PASS at estimate level only — prescription traced (D1); double-pass mask estimate with 20% dipole poles and 8.5% flare gives steepness 2.3 (E8, E10); absorber properties assumed; no rigorous electromagnetic or resist model |
-| A3 | Light: source-to-wafer budget closes with no unexplained factor above 1.2 | FAIL — 0.50-0.58% delivered (H4); a reflection count with four illuminator mirrors gives 1.2-1.8%; a factor of 1.2-2.8 is unexplained (G4). The design adopts the fitted value empirically |
-| A4 | Throughput: one model reproduces a real machine and gives the design 135 wph or more | PASS as conjecture (H2, H4) |
-| A5 | Overlay: every term modelled or sourced (no bare allowances); total within target with 20% margin | PARTLY — 3 simulated, 5 sized, 3 allowances that now carry hardware specifications; 0.70 nm vs 0.9 if independent (22% margin), 2.0 nm as a plain sum (E6-E9) |
-| A6 | Every critical part has public evidence that it has been made (D) or nearly (N); every unknown (X) is a named experiment | PARTLY — see table; mirrors are "reported by makers" |
-| A7 | A fresh hostile-referee pass leaves no major finding open | FAIL — second pass 2026-12-08: 12 open, one major (light budget) partly answered by H4 |
-| A8 | Each part has a specification and an acceptance test a supplier could be held to | PARTLY — mirrors, stages yes; source, illuminator, sensors no |
+| A1 | Every subsystem has a stated design with numbers | PARTLY — illuminator in outline only; source, sensors, cooling hood and mask cooling are requirements without designs |
+| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | PARTLY — first clause FAILS: the traced 1999 design's own residual (0.16-0.39 nm) exceeds the 0.20 nm assumed for the whole system (D1, E8). Second clause: estimates only (steepness 2.3 with a double-pass mask model, absorber assumed; E10) |
+| A3 | Light: source-to-wafer budget closes with no unexplained factor above 1.2 | FAIL — a reflection count gives 1.2-1.8%; the throughputs imply 0.49-0.64%; a factor of 1.4-3 is unexplained (G4, H4) |
+| A4 | Throughput: one model reproduces a real machine and gives the design 135 wph or more | PARTLY — two parameters fitted to two published numbers of a different machine; depends on A3 |
+| A5 | Overlay: every term modelled or sourced; total within target with 20% margin | FAIL — three terms simulated (two stages at 0.19 nm, wafer heat 0.30 nm with an undesigned hood), eight allowances; 0.90 nm against 0.9, no margin; static image shifts unbudgeted (E9) |
+| A6 | Every critical part has public evidence that it has been made, or nearly; every unknown is a named experiment | PARTLY — mirrors 'reported by makers', sizes unknown |
+| A7 | A fresh hostile-referee pass leaves no major finding open | FAIL — third pass: one major open (design residual); corrections to the other eight unreviewed |
+| A8 | Each part has a specification and an acceptance test a supplier could be held to | PARTLY — stages yes; mirrors no (the best published absolute test, 0.038 nm, equals the tolerance it would have to verify); source, illuminator, sensors no |
+| A9 | Focus: a budget for levelling, mask flatness and image tilt against the depth of focus | FAIL — not started |
+| A10 | Line-width uniformity and dose control: a budget from source noise, slit uniformity, flare and resist | FAIL — not started |
+| A11 | Heat in the mirrors, contamination and optics lifetime | FAIL — not started (about 3 W would be absorbed in the first mirrors) |
+| A12 | Measurement architecture: what is measured against what, how it is calibrated, with sourced disturbance spectra | FAIL — not started |
 
-"I have a blueprint" requires A1-A8 all PASS for a rung. Even then it would be a
-paper design: whether a machine built to it competes is a FORECAST that belongs
-to the author, with a dated signpost, not a result this document can contain.
+"I have a blueprint" requires every criterion to PASS for a rung. Even then it
+would be a paper design: whether a machine built to it competes is a FORECAST
+that belongs to the author, with a dated signpost.
 
 ## The design, subsystem by subsystem (rung 1)
 
-| Subsystem | Design value | Basis (ledger) | Evidence | What would close it |
-|---|---|---|---|---|
-| Projection optics | Six mirrors, ring field, NA 0.25, 4x; first embodiment of US 6,033,079; largest mirror cut from a 0.72 m parent | D1, D2 | prescription traced independently; hardware of this class reported by Nikon (J1) | image simulation; tolerance run with all six degrees of freedom |
-| Resolution | 17 nm lines at k1 = 0.31 | arithmetic | — | resist and mask model |
-| Mirror figure / finish | 0.04 nm RMS figure per mirror (0.20 nm system) — 0.10 nm moves lines by 0.9 nm (E8); mid-scale 0.13 nm (8.5% flare); fine roughness 0.10 nm | J3-J6, E8 | reported by two makers, sizes unknown | absolute-accuracy test of an off-axis asphere at size |
-| Mirror stability | tilt 0.12 nrad, position 0.08 nm, curvature 1.1 ppb each, during a scan | B5, D2, E6 | none public | mirror servo simulation with frame flexibility |
-| Sensor frame | glass-ceramic class (20 ppb/K), held to 5 mK; not metal | E9, B3 | hand formula | thermal model of the frame |
-| Mirror servo | 190 Hz or more, or acceleration feedforward; sensors below 5 pm/rtHz | E7 | assumed floor and mounts | sourced floor spectrum; six-axis model |
-| Source | tin laser-produced plasma, 250 W in band at the doorway | S-rows, G1 | REPORTED by its maker | independent source budget; collector lifetime |
-| Illuminator, collector | collector 5 sr, about 52% reflective; field-facet mirror with individually tiltable facets; pupil-facet mirror; at most one grazing mirror; dipole poles at 0.6-1.0 of the aperture formed by steering (plasma etendue fits 9 times over) | G4, E8 | architecture from patents; collector REPORTED by its maker | facet count and ray trace; a published transmission |
-| Light at wafer | 1.2-1.45 W (0.50-0.58% of 250 W) | H4 | fitted to two vendor throughputs | published transmission |
-| Wafer stage | 20 kg fine stage; 0.24-0.28 m/s; 15 m/s2 or more; 300 Hz loop at 20 kHz; feedforward 1.5 samples early; mass known to 0.01-0.1%; resonances known to 1-2%, none near 500 Hz | E2, E4 | one-axis simulation; architecture from Heertjes et al. 2020 | six axes, many modes, measured dynamics |
-| Mask stage | as wafer stage at 4x speed and acceleration | E4 | simulation only | motor force and heat (600 N class) |
-| Wafer heating | cooled plates a few mm long either side of the slit, local hydrogen near 400 Pa; per-field correction to cubic terms | E3, E5, K6 | one-field simulation; vendor reports 10x and 6x reductions | many fields, bending, real gas flow, clamp friction |
-| Mask heating | about 6 W absorbed; backside gas near 60 Pa | E7, H1 | hand formula | thermal model of a clamped mask |
-| Alignment | 0.09 nm per mark; photons are not the limit | G2, E7 | hand formula | model of process-induced mark asymmetry |
-| Vacuum | hydrogen at about 5 Pa | H1 | REPORTED practice | contamination and transmission model |
-| Throughput | 140-170 wafers/hour at 30-20 mJ/cm2 | H2, H4 | one fitted parameter | independent timing data |
-| Overlay roll-up | 0.70 nm (independent; eleven terms) vs 0.9 target; 2.0 nm as a plain sum; three terms are allowances with specifications: clamp burls matched to 3.7 nm over 5 mm, mask height to 16 nm, alignment to 0.28 nm | E6, E7 | mixed | models for alignment, frame drift, clamp, mask height |
-
-## Ranked unknowns (the drafter's ranking, H3)
-
-1. A full set of six mirrors at size, with a test of proven absolute accuracy.
-2. The illuminator and collector, and the light that goes missing (factor 1.2-2.1).
-3. Five overlay terms without models; the addition rule (M5).
-4. Many-field wafer heating with a real cooling hood.
-5. Stage dynamics in six axes.
-
-## Work still queued
-
-See `expedition/BLUEPRINT_PLAN.md`, "QUEUE 2".
-
-## Rung 2 (13-14 nm lines): what changes
-
-Same machine, different projection optics: the recovered six-mirror NA 0.30
-design of US 7,375,798 (D3, D4; traced, 0.21-0.25 nm after refocus). Only the
-differences are listed. Nothing here has been through the acceptance test.
-
-| Item | Rung 1 | Rung 2 | Basis |
+| Subsystem | Design value | Ledger | Standing |
 |---|---|---|---|
-| Lines and image steepness (thick mask, 20% poles, 8.5% flare) | 17 nm at 4 degrees: 2.3 | 14.4 nm at 9.3 degrees: 2.0; 13 nm: 1.2 (does not print well) — so this rung is a 14 nm machine | E10 |
-| Line shift from 0.20 nm of wavefront error | 0.34 nm | 0.31-0.33 nm | E8 |
-| Mirror tilt / position for a third of a share | 0.12 nrad / 0.08 nm | 0.18 nrad / 0.08 nm | D4, E6 |
-| Angle of light on the mask | 4 degrees | 9.3 degrees (production machines: 6) | D4 |
-| Mask height for one share | 16 nm | 7 nm | D4 |
-| Mask shadowing and coating fall-off | baseline | about 1.5 times worse | D5 (conjecture) |
-| Clearance between beams and mirrors | 7.5 mm | 9.6-10.7 mm | D2, D4 |
+| Projection optics | Six mirrors, ring field, NA 0.25, 4x; first embodiment of US 6,033,079; largest mirror from a 0.72 m parent | D1, D2 | traced; its residual error is too large — a better-corrected prescription is needed and not in hand |
+| Mirror figure and finish | figure of order 0.05 nm RMS per mirror or better (no firm number: E8's 0.04 was withdrawn); mid-scale 0.13 nm (8.5% flare); fine roughness 0.10 nm | J3-J6 | reported by two makers, sizes unknown; no test of proven absolute accuracy |
+| Mirror stability | tilt 0.12 nrad, position 0.08 nm, curvature 1.1 ppb each during a scan | B5, D2, E6 | derived requirement; no model of how to meet it |
+| Illuminator | collector 5 sr, about 52% reflective; field-facet mirror with tiltable facets; pupil-facet mirror; two transfer mirrors; dipole poles formed by steering | G4 | outline from patents and vendor reports; no ray trace |
+| Source | tin laser-produced plasma, 250 W in band at the doorway | G1 | REPORTED by its maker |
+| Light at wafer | about 0.5% of source power (1.2-1.6 W) | H4, G4 | empirical, from a real machine's throughputs; cannot be decomposed |
+| Wafer stage | 20 kg fine stage; 0.24-0.31 m/s; 15-30 m/s2; 300 Hz loop at 20 kHz; feedforward 1.5 samples early; mass known to 0.01-0.1%; resonances known to 1-2% | E2, E4 | one-axis simulation; sensitivity peak 2.7 is poor |
+| Mask stage | as wafer stage at 4x speed and acceleration | E4 | simulation only |
+| Wafer heating | cooled plates a few mm long either side of the slit, gas at several hundred Pa or more; per-field correction to cubic terms | E5 | one-field simulation; hood not designed |
+| Mask heating | must be cooled through its back; 6-25 W absorbed | E7, H1 | not designed; the two rows disagree |
+| Sensor frame | low-expansion material, temperature held to millikelvins between alignments | E9, B3 | requirement only |
+| Alignment | 0.09 nm per mark; photons are not the limit | G2, E7 | process effects unmodelled |
+| Vacuum | hydrogen at about 5 Pa | H1 | REPORTED practice |
+| Throughput | 135-170 wafers/hour at 30-20 mJ/cm2 | H2, H4 | fitted |
+| Overlay | 0.90 nm against 0.9: does not close | E9 | three simulated terms, eight allowances |
 
-The steep mask angle is this rung's own risk: no rigorous mask simulation has
-been done at 9.3 degrees.
+## Rung 2 (14 nm lines, perhaps 13): what changes
+
+Projection optics: the recovered six-mirror NA 0.30 design of US 7,375,798
+(D3, D4). Mask lit at 9.3 degrees (production machines: 6). In a double-pass
+mask estimate with 20% poles, 14.4 nm lines have a steepness of 2.0 and 13 nm
+lines 1.2; with poles matched to the pitch the 13 nm figure is 1.7, and all
+of it moves with assumed mask properties (E10). Mask height tolerance 7 nm
+(rung 1: 16 nm). Its own design residual is 0.21-0.25 nm, more at the slit edges.
+
+## What stands between this and something a team could build from
+
+(from the third referee pass)
+1. One imaging, focus and line-width budget from a rigorous mask and resist
+   calculation on a well-corrected prescription, with the mirrors' heat load.
+2. A ray-traced collector and illuminator with a light budget that closes;
+   throughput and every heat load scale from it.
+3. A measurement architecture with sourced disturbance spectra, six-axis
+   dynamics, and supplier tests more accurate than the tolerances they check.
+
+Work queue: `expedition/BLUEPRINT_PLAN.md`, "QUEUE 2" and "QUEUE 3".

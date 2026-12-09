@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>24 verified · 3 flagged · 56 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>44 resolved · 40 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>59 resolved · 43 open</b></span>
   </div>
 
 <section>
@@ -451,6 +451,96 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The mask model rests on assumed absorber properties</summary>
     <div class="body">The double-pass mask estimate (ledger E10) assumes a 60 nm absorber with a refractive index of 0.95 and an absorption index of 0.031, and a mirror plane 40 nm below the surface. None of these is sourced, and the result is sensitive to them. The model is scalar, treats the absorber as a thin screen, ignores the coating's fall-off with angle and looks only at best focus. Its conclusion that the second rung prints 14.4 nm lines but not 13 nm lines needs a rigorous electromagnetic simulation.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (major): The throughput refit overshot</summary>
+    <div class="body">The refit of the light budget (ledger H4) left out the 26 mm sideways step between fields, which takes about 83 ms regardless of dose and is longer than the scan reversal. With it the fit returns the older figures (0.31 m/s, 1.6 W, 0.64%). The paper now gives the range both models support, 0.49 to 0.64%, and withdraws the claims that the refit superseded the earlier estimate and that section 08 was high by a tenth.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Third referee pass (major): The traced design's own error exceeds the budget assumed for the whole optical system</summary>
+    <div class="body">The 1999 prescription traced for the first rung has a residual wavefront error of 0.16 to 0.39 nm on paper, and the recovered 0.30 design 0.21 to 0.25 nm (more at the slit's edges). The image estimate had assumed 0.20 nm for the finished system. The paper now says so and conjectures that a better-corrected design is needed; none is in hand. The blueprint's imaging criterion is scored down accordingly.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (major): Two conclusions of the image estimate did not follow</summary>
+    <div class="body">'Mirrors must reach 0.04 nm' and 'an eleventh overlay term of 0.34 nm' came from an invented aberration spectrum; with alignable coma-like terms removed the shift is about 0.19 nm. A static, known shift was booked as random while the mask's larger shift was waved off as correctable. Both conclusions are withdrawn, ledger E8 is now OPEN-UNVERIFIED, and the two shifts are treated alike.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (major): The light count was made for a layout the design did not adopt</summary>
+    <div class="body">The paper quoted an unexplained factor of 1.2 to 2.8 for a four-mirror illuminator while adopting a two- or three-mirror one (2.3 to 5.8), counted roughness as an explained loss although the reflectivities used are measured values, and argued that the design delivers half a percent 'because a real one does'. The design now adopts four illuminator mirrors, drops roughness, states a gap of 1.4 to 3, and says plainly that the light budget does not close.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (major): Overlay used the stage's best error while throughput used its fastest settling</summary>
+    <div class="body">The roll-up booked the stages at their floor (0.04 to 0.09 nm), reached about 25 ms after the settling time the throughput model allows (16 to 17 ms), when the error is still 0.19 nm. With 0.19 nm for both stages the margin fell below the blueprint's own 20%. The roll-up now uses 0.19 nm.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (major): The 190 Hz mirror-servo requirement was an artefact</summary>
+    <div class="body">78% of the floor-driven frame acceleration in the estimate came from a single band on the mounts' resonance; over 1 to 100 Hz the answer is 92 Hz, and with integral action the lag at 200 Hz is about 0.008 nm. Frame modes, flow noise and stage reactions were absent. The requirement and the sensor-noise figure are withdrawn and the term is marked not sized.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (major): The mask-heating figures contradicted the dossier and physics</summary>
+    <div class="body">The estimate absorbed 6 W where another row absorbs 25 W, and 'within 1 K at 60 Pa' is unreachable because the heat must cross 6.35 mm of glass, dropping 1.3 K or more. Withdrawn; mask heating is an allowance again and its cooling is listed as undesigned.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (major): Three acceptance scores were too generous</summary>
+    <div class="body">A2 was scored PASS on an unverified mask estimate and despite the design-residual finding; A4 was 'PASS as conjecture', which is not a true label, with two parameters fitted to two numbers; A8 said mirrors had an acceptance test when the test's own accuracy equals the tolerance. BLUEPRINT.md now scores A2 PARTLY, A4 PARTLY and A8 PARTLY without mirrors.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (major): The acceptance test left out what a builder needs</summary>
+    <div class="body">There was no criterion for focus, for line-width uniformity and dose control, for heat in the mirrors, contamination and optics lifetime, or for how the measurement grid is calibrated; static distortion of the optics had lost its budget term. BLUEPRINT.md now adds criteria A9 to A12 (all FAIL: nothing done) and lists software, reliability and cost as out of scope.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (moderate): 'Prints 14.4 nm but not 13 nm' was a pole-shape artefact</summary>
+    <div class="body">With poles matched to the pitch the 13 nm steepness is 1.7 at 9.3 degrees and 2.0 at 6; the mirror-plane depth moves the 14.4 nm figure between 2.3 and 1.6. The flat statement that the second rung is a 14 nm machine is withdrawn.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (moderate): The mask script did not print the numbers the paper quoted</summary>
+    <div class="body">mask3d.py ran 14% poles while the paper quoted the 20% case; the arithmetic checks test hand formulas, not script output. The script now prints the quoted case.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (moderate): The cooling-hood pressure was understated and the claim mislabelled</summary>
+    <div class="body">At 400 Pa the gap is in the transitional regime and carries about 900 W/m2K; 1,800 is the high-pressure limit. Ledger E5 is now OPEN-UNVERIFIED because its cooled figures hinge on hardware that is not designed.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (moderate): 'Fits nine times over' depended on an assumed plasma size</summary>
+    <div class="body">The etendue margin goes as the square of the plasma's diameter: 0.6 mm just fits. The paper now says the test is necessary, not sufficient.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (moderate): The notch-filter warning had its sign reversed</summary>
+    <div class="body">The loop loses its margin when the resonance is 3% above the notch, not below. Paper, ledger and constitution corrected. The adopted loop's sensitivity peak of 2.7 is above the value the script itself calls poor.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (moderate): 'Eight terms sized' overstated the roll-up</summary>
+    <div class="body">Mask alignment and frame drift were assumptions divided or multiplied by constants. The paper now counts three simulated terms and eight allowances.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Third referee pass (moderate): Unverified claims are still worded as fact in places</summary>
+    <div class="body">Several OPEN-UNVERIFIED statements in section 09 and in BLUEPRINT.md use the indicative. The paragraphs rewritten after the third referee pass were reworded; a full sweep of the section has not been done.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Third referee pass (minor): Stale and inconsistent numbers</summary>
+    <div class="body">overlay.py's docstring, a check label giving a difficulty factor of 0.32 where the text says 0.31, a throughput of 140 to 170 beside a stage speed from a different fit, and similar. Partly corrected.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Third referee pass (minor): The eight-mirror trace's ledger row still claimed to reproduce its aperture</summary>
+    <div class="body">Ledger D6 opened with a reproduced aperture although the aperture is an input. Removed.</div>
   </details>
 </section>
 

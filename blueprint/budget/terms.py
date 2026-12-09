@@ -56,6 +56,10 @@ print("5. mask alignment: an error at the mask counts one quarter; a mark found 
 slope = SHARE * 1e-9 / (775e-6 / 2)
 print("6. wafer clamp: a wafer bent to a slope s stretches its top surface by (thickness/2) x s; one share allows %.2f microradians, i.e. burl heights matched to %.1f nm over 5 mm (unless the error repeats from layer to layer)" % (slope * 1e6, slope * 5e-3 * 1e9))
 print("7. mask height: at 4 degrees a height error h moves the image h x tan(4 deg) / 4; one share allows %.0f nm" % (SHARE * 4 / math.tan(math.radians(4.0))))
-terms = [0.09, 0.04, 0.30, 0.15, 0.07, 0.34, drift, SHARE / 4]
-tot = math.sqrt(sum(t * t for t in terms) + 3 * SHARE ** 2)
-print("roll-up: eight terms with a size and three allowances (wafer alignment, clamp, mask height): %.2f nm in quadrature; plain sum %.2f nm" % (tot, sum(terms) + 3 * SHARE))
+# Third referee pass (2026-12-09): the servo figure of part 1 and the gas figure of part 3 are WITHDRAWN
+# (the floor estimate is dominated by the mounts' own resonance band and ignores integral action, frame
+# modes and reaction forces; the mask estimate ignores the 1.3 K drop through the glass itself and
+# disagrees with H1's absorbed power). Only three terms come from simulation; the rest are allowances.
+tot = math.sqrt(2 * 0.19 ** 2 + 0.30 ** 2 + 8 * SHARE ** 2)
+print("roll-up: stages 0.19 nm each (at the moment exposure starts), wafer heat 0.30 nm, eight allowances of %.2f nm: %.2f nm in quadrature - the 0.9 nm target itself, no margin" % (SHARE, tot))
+print("through-thickness drop in the mask at 6 W: %.1f K (6.35 mm of glass at 1.31 W/mK, assumed)" % (6.09 / (0.152 * 0.152) * 0.00635 / 1.31))

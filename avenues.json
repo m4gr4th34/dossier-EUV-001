@@ -2187,18 +2187,6 @@
     "hi": 23
    },
    {
-    "label": "First rung: 1,800 would need about 400 Pa",
-    "expr": "1800 / ((1.4 + 1) / (1.4 - 1) * sqrt(8.314 / (8 * pi * 0.002 * 295)))",
-    "lo": 395,
-    "hi": 405
-   },
-   {
-    "label": "First rung: eighty times the surrounding pressure",
-    "expr": "400 / 5",
-    "lo": 80,
-    "hi": 80
-   },
-   {
     "label": "First rung: one model fitted to both throughputs puts 1.33 W on the wafer",
     "expr": "200 * 0.255 * 0.026",
     "lo": 1.32,
@@ -2211,40 +2199,10 @@
     "hi": 0.54
    },
    {
-    "label": "First rung: a 200 Hz mirror servo lags a shaking frame by 0.07 nm",
-    "expr": "0.000113 / (2 * pi * 200) ** 2 * 1000000000",
-    "lo": 0.07,
-    "hi": 0.073
-   },
-   {
-    "label": "First rung: at 100 Hz the lag is 0.29 nm",
-    "expr": "0.000113 / (2 * pi * 100) ** 2 * 1000000000",
-    "lo": 0.28,
-    "hi": 0.29
-   },
-   {
-    "label": "First rung: the image then moves 0.09 nm if all mirrors lag alike",
-    "expr": "1.25 * 0.0716",
-    "lo": 0.089,
-    "hi": 0.09
-   },
-   {
-    "label": "First rung: or 0.15 nm if they lag independently",
-    "expr": "2.03 * 0.0716",
-    "lo": 0.14,
-    "hi": 0.15
-   },
-   {
     "label": "First rung: keeping each mirror within 0.08 nm needs about 190 Hz",
     "expr": "sqrt(0.000113 / (0.14 / sqrt(3) * 0.000000001)) / (2 * pi)",
     "lo": 185,
     "hi": 190
-   },
-   {
-    "label": "First rung: and sensors quieter than 5 pm per root-hertz",
-    "expr": "0.14 / sqrt(3) / sqrt(300) * 1000",
-    "lo": 4.6,
-    "hi": 4.7
    },
    {
     "label": "First rung: locating a mark to 0.09 nm takes under four million photons",
@@ -2271,18 +2229,6 @@
     "hi": 60
    },
    {
-    "label": "First rung: with two more terms sized the total is 0.73 nm in quadrature",
-    "expr": "sqrt(0.09 ** 2 + 0.04 ** 2 + 0.30 ** 2 + 0.15 ** 2 + 0.07 ** 2 + 5 * (0.9 / sqrt(10)) ** 2)",
-    "lo": 0.72,
-    "hi": 0.73
-   },
-   {
-    "label": "First rung: or 2.1 nm as a plain sum",
-    "expr": "0.09 + 0.04 + 0.30 + 0.15 + 0.07 + 5 * 0.9 / sqrt(10)",
-    "lo": 2.05,
-    "hi": 2.1
-   },
-   {
     "label": "First rung: the pattern's side beam sits 1.59 apertures from the centre, so one fits beside the main beam but not both",
     "expr": "13.5 / (34 * 0.25)",
     "lo": 1.58,
@@ -2305,12 +2251,6 @@
     "expr": "200 / 14.713 * 17 ** 2",
     "lo": 3900,
     "hi": 3950
-   },
-   {
-    "label": "First rung: with a wavefront term of 0.34 nm the overlay total is 0.80 nm",
-    "expr": "sqrt(0.7294 ** 2 + 0.34 ** 2)",
-    "lo": 0.8,
-    "hi": 0.81
    },
    {
     "label": "Second rung: 13 nm lines at an aperture of 0.30 have a difficulty factor of 0.29",
@@ -2349,48 +2289,6 @@
     "hi": 1.19
    },
    {
-    "label": "First rung: eight at 70% and a mask at 65% pass 3.7%",
-    "expr": "0.70 ** 8 * 0.65 * 100",
-    "lo": 3.7,
-    "hi": 3.8
-   },
-   {
-    "label": "First rung: 1.2% against a fitted 0.58% is twice too generous",
-    "expr": "1.185 / 0.58",
-    "lo": 2.0,
-    "hi": 2.1
-   },
-   {
-    "label": "First rung: 3.7% against 0.50% is seven times",
-    "expr": "3.747 / 0.50",
-    "lo": 7.4,
-    "hi": 7.5
-   },
-   {
-    "label": "First rung: colour, hydrogen and roughness explain 1.3-fold at least",
-    "expr": "1.2 * 1.03 * 1.05",
-    "lo": 1.29,
-    "hi": 1.3
-   },
-   {
-    "label": "First rung: and 1.7-fold at most",
-    "expr": "1.3 * 1.03 * 1.24",
-    "lo": 1.65,
-    "hi": 1.67
-   },
-   {
-    "label": "First rung: leaving a factor of 1.2 at least",
-    "expr": "1.185 / 0.58 / (1.3 * 1.03 * 1.24)",
-    "lo": 1.2,
-    "hi": 1.25
-   },
-   {
-    "label": "First rung: or 5.8 at most",
-    "expr": "3.747 / 0.50 / (1.2 * 1.03 * 1.05)",
-    "lo": 5.7,
-    "hi": 5.8
-   },
-   {
     "label": "First rung: half a metre of glass-ceramic at 20 ppb per degree moves 0.05 nm for 5 mK",
     "expr": "0.5 * 20 * 0.005",
     "lo": 0.049,
@@ -2421,34 +2319,10 @@
     "hi": 3.7
    },
    {
-    "label": "First rung: eight sized terms and three allowances total 0.70 nm",
-    "expr": "sqrt(0.09 ** 2 + 0.04 ** 2 + 0.30 ** 2 + 0.15 ** 2 + 0.07 ** 2 + 0.34 ** 2 + 0.05 ** 2 + 0.07 ** 2 + 3 * (0.9 / sqrt(10)) ** 2)",
-    "lo": 0.7,
-    "hi": 0.71
-   },
-   {
-    "label": "First rung: or 2.0 nm as a plain sum",
-    "expr": "0.09 + 0.04 + 0.30 + 0.15 + 0.07 + 0.34 + 0.05 + 0.07 + 3 * 0.9 / sqrt(10)",
-    "lo": 1.95,
-    "hi": 1.97
-   },
-   {
     "label": "First rung: with four illuminator mirrors the reflection count is at most 1.8%",
     "expr": "0.70 ** 10 * 0.65 * 100",
     "lo": 1.83,
     "hi": 1.84
-   },
-   {
-    "label": "First rung: which is 3.7 times the fitted 0.50%",
-    "expr": "0.70 ** 10 * 0.65 * 100 / 0.50",
-    "lo": 3.6,
-    "hi": 3.7
-   },
-   {
-    "label": "First rung: leaving at most a factor of 2.8 unexplained",
-    "expr": "0.70 ** 10 * 0.65 * 100 / 0.50 / (1.2 * 1.03 * 1.05)",
-    "lo": 2.8,
-    "hi": 2.85
    },
    {
     "label": "First rung: the poles sit 2.8 degrees either side of the mask's 4",
@@ -2497,6 +2371,84 @@
     "expr": "pi * 0.38",
     "lo": 1.18,
     "hi": 1.2
+   },
+   {
+    "label": "First rung: a 26 mm sideways step at 15 m/s² takes 83 ms",
+    "expr": "2 * sqrt(0.026 / 15) * 1000",
+    "lo": 83,
+    "hi": 84
+   },
+   {
+    "label": "First rung: longer than the 40 ms a reversal from 0.3 m/s takes",
+    "expr": "2 * 0.3 / 15 * 1000",
+    "lo": 40,
+    "hi": 40.1
+   },
+   {
+    "label": "First rung: with the step included the fit puts 1.6 W on the wafer",
+    "expr": "200 * 0.306 * 0.026",
+    "lo": 1.59,
+    "hi": 1.6
+   },
+   {
+    "label": "First rung: which is 0.64% of 250 W",
+    "expr": "200 * 0.306 * 0.026 / 250 * 100",
+    "lo": 0.63,
+    "hi": 0.64
+   },
+   {
+    "label": "First rung: 6 W crossing 6.35 mm of mask glass sets up 1.3 degrees",
+    "expr": "6.09 / (0.152 * 0.152) * 0.00635 / 1.31",
+    "lo": 1.2,
+    "hi": 1.3
+   },
+   {
+    "label": "First rung: the traced design's own residual is 0.16 nm at best",
+    "expr": "0.012 * 13.4",
+    "lo": 0.16,
+    "hi": 0.17
+   },
+   {
+    "label": "First rung: and 0.39 nm at worst",
+    "expr": "0.029 * 13.4",
+    "lo": 0.38,
+    "hi": 0.39
+   },
+   {
+    "label": "First rung: a 0.6 mm plasma would only just fit in the poles",
+    "expr": "1.43 / (pi * 0.3 ** 2 * 5)",
+    "lo": 1.0,
+    "hi": 1.02
+   },
+   {
+    "label": "First rung: colour and hydrogen explain 1.2-fold at least",
+    "expr": "1.2 * 1.03",
+    "lo": 1.23,
+    "hi": 1.24
+   },
+   {
+    "label": "First rung: and 1.3-fold at most",
+    "expr": "1.3 * 1.03",
+    "lo": 1.33,
+    "hi": 1.34
+   },
+   {
+    "label": "First rung: leaving a factor of 1.4 at least",
+    "expr": "1.185 / 0.64 / (1.3 * 1.03)",
+    "lo": 1.38,
+    "hi": 1.39
+   },
+   {
+    "label": "First rung: or 3 at most",
+    "expr": "1.836 / 0.49 / (1.2 * 1.03)",
+    "lo": 3.0,
+    "hi": 3.05
+   },
+   {
+    "label": "First rung: two tables at 0.19 nm, wafer heat at 0.30 and eight allowances total 0.90 nm",
+    "expr": "sqrt(2 * 0.19 ** 2 + 0.30 ** 2 + 8 * (0.9 / sqrt(10)) ** 2)",
+    "lo": 0.89,
+    "hi": 0.91
    },
    {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",

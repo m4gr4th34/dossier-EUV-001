@@ -58,6 +58,9 @@ if __name__ == "__main__":
             C, N, S, l, r = image(hp, NA, ang)
             pole = math.degrees(math.asin(0.79 * NA / 4))
             print("   thick, %4.1f deg:     contrast %.2f  steepness %.2f  lines displaced %+.2f nm  side-beam strength from the two poles %.2f / %.2f  (rays at %.1f and %.1f deg)" % (ang, C, N, S, l, r, ang - pole, ang + pole))
+        for ang in angles:
+            C, N, S, l, r = image(hp, NA, ang, kind="dipole20")
+            print("   thick, %4.1f deg, poles of 20%% fill (the case quoted in the paper): contrast %.2f  steepness %.2f  displaced %+.2f nm" % (ang, C, N, S))
         for h in (40.0, 80.0):
             C, N, S, l, r = image(hp, NA, angles[-1], h=h)
             print("   thick, %4.1f deg, absorber %2.0f nm: contrast %.2f  steepness %.2f  displaced %+.2f nm" % (angles[-1], h, C, N, S))
