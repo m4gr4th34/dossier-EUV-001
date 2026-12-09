@@ -34,10 +34,16 @@ def rot(a):                               # rotation about x by angle a
     c, s = math.cos(a), math.sin(a)
     return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
 
+def roty(b):                              # rotation about y by angle b
+    c, s = math.cos(b), math.sin(b)
+    return np.array([[c, 0, s], [0, 1, 0], [-s, 0, c]])
+
 def hit(i, p, d, pert):
-    """Intersect and reflect at mirror i. pert[i] = (tilt_x rad, dy mm, dz mm)."""
-    m = M[i]; a, dy, dz = pert.get(i, (0.0, 0.0, 0.0))
-    v = np.array([0.0, dy, zv[i] + dz]); R = rot(a)
+    """Intersect and reflect at mirror i. pert[i] = (tilt_x rad, dy mm, dz mm), or with the two
+    out-of-plane freedoms (tilt_x, dy, dz, tilt_y rad, dx mm). A three-number entry behaves exactly as before."""
+    m = M[i]; pr = pert.get(i, (0.0, 0.0, 0.0)); a, dy, dz = pr[0], pr[1], pr[2]
+    b, dx = (pr[3], pr[4]) if len(pr) > 3 else (0.0, 0.0)
+    v = np.array([dx, dy, zv[i] + dz]); R = rot(a) if b == 0.0 else rot(a) @ roty(b)
     pl, dl = R.T @ (p - v), R.T @ d
     t = -pl[2] / dl[2]
     for _ in range(50):

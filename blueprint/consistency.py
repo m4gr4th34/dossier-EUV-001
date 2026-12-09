@@ -16,9 +16,10 @@ w, sp = LB.wph(1.30, 200.0); w30, _ = LB.wph(1.30, 300.0); w_res, v_res = LB.wph
 wf = lambda fin, extra=(0.024, 0.05, 0.035, 0.035): math.sqrt(0.10 ** 2 + 6 * (2 * fin) ** 2 + sum(e * e for e in extra))   # fin: the finished mirror (substrate and coating in quadrature)
 foc = lambda terms=(20, 30, 15, 1, 10, 15, 15): math.sqrt(sum(t * t for t in terms))
 ovl = lambda **ch: math.sqrt(sum((ch.get(r[0], r[1])) ** 2 for r in OV.ROWS))
+one = lambda **ch: math.sqrt(2) * ovl(**ch)                    # two layers on one machine
 known = 0.67 ** 10 * 0.65 * 0.80 * 0.97 * 0.95 * 0.90
 H = {  # headline numbers: value, text that must appear in BLUEPRINT.md
- "overlay in quadrature": (q, "0.77"), "overlay target": (T, "1.18"), "overlay plain sum": (sum(v), "2.57"),
+ "overlay, one exposure": (q, "0.59"), "two-machine target": (T, "1.18"), "one-machine target": (OV.TARGET_ONE, "1.05"), "overlay plain sum": (sum(v), "1.96"), "two layers on one machine": (one(), "0.83"),
  "wafers/hour at 20 mJ/cm2": (w, "136"), "at 30 mJ/cm2": (w30, "109"), "scan speed": (sp, "0.25 m/s"), "wafers/hour with the source reserve": (w_res, "148"),
  "wavefront total": (wf(0.04), "0.23"), "focus total": (foc(), "46"), "geometry needed": (1.30 / 250 / known, "0.66"), "pulses per point": (1e-3 / sp * 5e4, "200"),
 }
@@ -37,7 +38,6 @@ def quoted(val, txt, what, tol=0.6):
     m = re.match(r"[0-9]+(?:\.([0-9]+))?", txt); num = float(m.group(0)); dec = len(m.group(1) or "")
     need(abs(val - num) <= tol * 10 ** (-dec) and txt in BT, "%s: %.4g, quoted as '%s'" % (what, val, txt))
 quoted(LB.wph(1.0, 200.0)[0], "118 wafers/hour", "1.0 W at the wafer")
-quoted(100 * 0.66 / 1.2, "55%", "geometry the 20% reserve absorbs")
 quoted(LB.wph(1.30 * 0.81, 200.0)[0], "122 wafers/hour", "a membrane with no reserve left")
 quoted(100 * (1 - wf(0.05) / 0.30), "8%", "sharpness margin at 0.05 nm mirrors")
 quoted(100 * (1 - wf(math.hypot(0.035, 0.04)) / 0.30), "4%", "sharpness margin with coatings of 0.04 nm")
@@ -45,8 +45,9 @@ quoted(0.04 * 1.68, "0.07 nm", "pattern position uncertainty with a 0.04 nm wave
 quoted(wf(0.06), "0.32 nm", "wavefront total at 0.06 nm mirrors")
 trap = [i / 30 for i in range(1, 31)] + [1.0] * 143 + [i / 30 for i in range(29, -1, -1)]
 quoted(math.sqrt((300 * LB.dose_noise(trap, 0.02)) ** 2 + 0.2 ** 2), "0.48%", "dose repeatability at 2% pulse noise")
-quoted(100 * (1 - ovl(**{"mirror drift between calibrations": 0.56}) / T), "23%", "overlay margin with mirror drift doubled", 1.0)
-quoted(100 * (1 - ovl(**{"mask height, 16 nm at the mask": 0.27 * 1.5}) / T), "30%", "overlay margin with 24 nm of mask height", 1.0)
+quoted(100 * (1 - one(**{"mirror drift between calibrations": 0.40}) / OV.TARGET_ONE), "8%", "one-machine margin with mirror drift doubled", 1.0)
+quoted(100 * (1 - one(**{"mask height, 11 nm at the mask": 0.27}) / OV.TARGET_ONE), "17%", "one-machine margin with 16 nm of mask height", 1.0)
+quoted(100 * (1 - one() / OV.TARGET_ONE), "21%", "one-machine margin", 1.0)
 quoted(w - 3600 / (3600 / w + 96 * 0.010), "5 wafers/hour", "10 ms more settling per field", 1.0)
 quoted(w - 3600 / (3600 / w + 1.0), "5 wafers/hour", "one second more per exchange", 1.0)
 quoted(100 * 0.92 / T, "78%", "uncooled wafer heating as a share of the target", 1.0)
@@ -83,7 +84,7 @@ def tables(text):
     m = re.search(r"half-range (\d+) nm: the 5th-percentile range of (\d+) nm", text)
     if not m: out.append("focus half-range line not found")
     else: cmp("focus / half-range", float(m.group(1)), BU.IMAGE["range_p5"] / 2, 0.01); cmp("focus / range", float(m.group(2)), BU.IMAGE["range_p5"], 0.01)
-    rows_against("Overlay between two machines", [(r[0], r[1]) for r in OV.ROWS], 1, 0.001, q, 0.006)
+    rows_against("Overlay, errors that change, one exposure", [(r[0], r[1]) for r in OV.ROWS], 1, 0.001, q, 0.006)
     rows_against("Light, doorway to wafer", BU.LIGHT, 1, 0.0011)
     lt = table_after(text, "Light, doorway to wafer"); cmp("light / geometry", num([r for r in lt if "geometry" in r[0]][0][1]), BU.geometry(), 0.006)
     cmp("light / at the wafer", num([r for r in lt if r[0].startswith("**")][0][1].split("=")[1]), BU.WAFER_W, 0.001)
@@ -103,7 +104,7 @@ probs = tables(B)
 for pr in probs: need(False, pr)
 need(not probs, "wavefront, focus, overlay, light, dose and line-width rows all agree with their owning data")
 # self-test: the check must FAIL on a copy that has been changed in four places
-changes = [("| **In quadrature** | **0.77**", "| **In quadrature** | **0.97**"), ("| **Total** | **46**", "| **Total** | **66**"), ("| Wafer height measurement | 20 |", "| Wafer height measurement | 50 |"), ("each, counted twice | 0.17 |", "each, counted twice | 0.27 |")]
+changes = [("| **In quadrature, one exposure** | **0.59**", "| **In quadrature, one exposure** | **0.79**"), ("| **Total** | **46**", "| **Total** | **66**"), ("| Wafer height measurement | 20 |", "| Wafer height measurement | 50 |"), ("each, counted twice | 0.17 |", "each, counted twice | 0.27 |")]
 for old, new in changes:
     need(B.count(old) == 1 and len(tables(B.replace(old, new))) >= 1, "self-test: changing '%s' to '%s' is caught" % (old[-12:].strip(), new[-12:].strip()))
 # ---------------- chain 4, run 3: figures from the slow models, read from the results each script last wrote ----------------
@@ -120,12 +121,8 @@ f2, f3 = SH["asbuilt_f2"], SH["asbuilt_f3"]
 inboth(SH["slope"]["Z10"], "6.5 nm", "pattern shift per nm of trefoil"); inboth(SH["coma"], "0.76 nm", "per nm of coma"); inboth(SH["equal_weights"], "1.68", "equal weights")
 inboth(SH["drift_extra_nm"], "0.0005 nm", "pattern-dependent shift from rigid drift"); need(SH["shapes_reached"] == 4 and "four shapes" in B, "mirror movements reach four shapes")
 inboth(SH["align_before"], "0.319", "pattern shift before alignment"); inboth(SH["align_after"], "0.316", "after alignment")
-lo_c, hi_c = sorted((f2["c"], f3["c"])); lo_r, hi_r = sorted((f2["res1"], f3["res1"])); two = lambda x: 3 * math.sqrt(2) * x
-need(abs(lo_c - 0.42) < 0.006 and abs(hi_c - 0.44) < 0.006 and "0.42-0.44 nm" in B, "as-built pattern shift per machine 0.42-0.44 nm")
-need(abs(lo_r - 0.21) < 0.006 and abs(hi_r - 0.23) < 0.006 and "0.21-0.23 nm" in B and "0.21-0.23 nm" in BT, "after an offset and a rotation 0.21-0.23 nm")
-need(abs(two(lo_r) - 0.9) < 0.06 and abs(two(hi_r) - 1.0) < 0.06 and "0.9 to 1.0 nm at 3 sigma" in B and "0.9 to 1.0 nm at 3 sigma" in BT, "two machines, 3 sigma, after offset and rotation: %.2f to %.2f nm, written as 0.9 to 1.0" % (two(lo_r), two(hi_r)))
-inboth(two(max(f2["res0"], f3["res0"])), "1.2 nm with", "with the offset alone, upper end")
-inboth(max(f2["mirror_needed"], f3["mirror_needed"]), "about 0.012 nm", "mirror figure that would fit one share")
+lo_r, hi_r = sorted((f2["res1"], f3["res1"])); two = lambda x: 3 * math.sqrt(2) * x
+need(abs(two(lo_r) - 0.9) < 0.06 and abs(two(hi_r) - 1.0) < 0.06 and "0.9 to 1.0 nm is superseded" in B, "run 3's two-machine figure (%.2f to %.2f nm) is quoted only as superseded" % (two(lo_r), two(hi_r)))
 need(abs(OV.RUN3["asbuilt_two_machines_3sigma"][0] - two(lo_r)) < 0.006 and abs(OV.RUN3["asbuilt_two_machines_3sigma"][1] - two(hi_r)) < 0.006 and abs(OV.RUN3["heat_pattern_shift"] - MI["pattern_shift"][1]) < 0.0006 and abs(OV.RUN3["heat_image_shift_along_strip"] - MI["image_shift_along_strip"][1]) < 0.0006, "overlay17.RUN3 carries the run-3 figures for run 4")
 m1h, m1l, m2h, m2l = (MI["mirrors"][k] for k in ("M1_high", "M1_low", "M2_high", "M2_low"))
 inboth(m1h["steady_W_1K"], "0.11 W", "first mirror, upper load: heat steady to"); inboth(m2h["steady_W_1K"], "0.06 W", "second mirror, upper load"); inboth(m1l["steady_W_1K"], "0.26 W", "first mirror, lower load", 0.7)
@@ -135,6 +132,28 @@ inboth(MI["pattern_shift"][1], "0.03 nm", "pattern shift from heat inside its al
 inboth(CO["nm_per_percent"], "2.4 nm", "surface movement per 1% of coating thickness"); inboth(CO["one_part_in"], "12,000", "coating evenness for 0.02 nm", 100); inboth(CO["grading_nm"][4], "13 nm", "grading of the fifth mirror's coating"); inboth(CO["polarisation_split"], "0.024", "polarisation row")
 need(abs(BU.WAVEFRONT[3][1] - CO["polarisation_split"]) < 0.0006, "the wavefront table's polarisation row is the computed one"); inboth(CO["one_part_in"], "12,000", "the same in the build tests", 100, where=BT)
 inboth(PL["h_400"], "890 W/m2.K", "gap conductance at 400 Pa", 5); inboth(PL["runs"]["400_1.0_100"]["plate_K"], "11", "plates below the wafer"); inboth(PL["runs"]["400_0.5_100"]["plate_K"], "22 K", "at half accommodation"); inboth(PL["runs"]["400_1.0_95"]["left_nm"], "0.20 nm left", "displacement left at 95% matching", where=BT)
-inboth(FR["sensor_pm"], "6 pm", "mirror sensor"); inboth(FR["mounts_pm"], "8 pm", "sensor mounts"); inboth(FR["frame_mK"], "0.8 mK", "frame temperature difference"); inboth(FR["lot_min"], "11 minutes", "calibration interval"); inboth(FR["sensor_pm"], "6 pm", "the same in the build tests", where=BT)
+inboth(FR["sensor_pm"], "4 pm", "mirror sensor"); inboth(FR["mounts_pm"], "5.6 pm", "sensor mounts"); inboth(FR["frame_mK"], "0.6 mK", "frame temperature difference"); inboth(FR["lot_min"], "11 minutes", "calibration interval"); inboth(FR["sensor_pm"], "4 pm", "the same in the build tests", where=BT); inboth(FR["mounts_pm"], "5.6 pm", "mounts in the build tests", where=BT)
+# ---------------- chain 4, run 4: the corrector study, the rebuilt overlay totals, the light margin ----------------
+print("\nRUN-4 FIGURES against the results the models last wrote")
+DI, TH = results('imaging/distort17.results.json'), results('light/throughput17.results.json')
+a2, a3, p2, p3 = (DI[k] for k in ("aperture_f2", "aperture_f3", "footprint_f2", "footprint_f3"))
+rng_ok = lambda vals, lo, hi, tol=0.006: abs(min(vals) - lo) < tol and abs(max(vals) - hi) < tol
+left = [a2["sweep"][0]["left17"], a3["sweep"][0]["left17"]]; leftp = [p2["sweep"][0]["left17"], p3["sweep"][0]["left17"]]
+need(rng_ok([a2["asbuilt17"], a3["asbuilt17"]], 0.51, 0.54) and "0.51-0.54 nm" in B, "17 nm lines as built 0.51-0.54 nm")
+need(rng_ok([a2["linear17"], a3["linear17"]], 0.27, 0.27) and "0.27 nm after an offset" in B, "after an offset and a rotation 0.27 nm")
+need(rng_ok(left, 0.18, 0.20) and "0.18-0.20 nm" in B and "0.18-0.20 nm" in BT, "after the bow as well 0.18-0.20 nm")
+need(rng_ok([3 * x for x in left], 0.55, 0.59) and "0.55-0.59 nm" in B and abs(OV.FIXED["used_area"][0] - 3 * min(left)) < 0.006 and abs(OV.FIXED["used_area"][1] - 3 * max(left)) < 0.006, "0.55-0.59 nm per machine at 3 sigma, and overlay17.FIXED carries it")
+need(rng_ok([a2["two_machines_moved"], a3["two_machines_moved"]], 0.77, 0.84) and "0.77-0.84 nm" in B, "0.77-0.84 nm between two machines")
+need(rng_ok(leftp, 0.26, 0.27) and rng_ok([p2["two_machines_moved"], p3["two_machines_moved"]], 1.09, 1.15) and "1.09-1.15 nm" in B and abs(OV.FIXED["every_footprint"][0] - 3 * min(leftp)) < 0.006 and abs(OV.FIXED["every_footprint"][1] - 3 * max(leftp)) < 0.006, "the harsher reading: 0.26-0.27 nm per machine, 1.09-1.15 nm between two")
+need(rng_ok([d_["lines_17_vs_34"] for d_ in (a2, a3, p2, p3)], 0.06, 0.08) and "0.06-0.08 nm" in B, "34 nm lines follow 17 nm lines to 0.06-0.08 nm")
+need(rng_ok([d_["lines_vs_mark"] for d_ in (a2, a3, p2, p3)], 0.38, 0.44) and "0.38-0.44 nm" in B, "a coarse mark sits 0.38-0.44 nm away")
+need(abs(a2["bow_fit"] - a2["sweep"][0]["left17"]) < 0.005 and abs(a3["bow_fit"] - a3["sweep"][0]["left17"]) < 0.005, "the mirror movements and a direct offset-rotation-bow fit leave the same residual")
+need(DI["singular_values"][2] > 5 and DI["singular_values"][3] < 0.1, "three shapes of placement are reached, the fourth is out of reach")
+lo2, hi2 = OV.two_machines(OV.FIXED["used_area"][0]), OV.two_machines(OV.FIXED["used_area"][1]); lo3, hi3 = OV.two_machines(OV.FIXED["every_footprint"][0]), OV.two_machines(OV.FIXED["every_footprint"][1])
+need(abs(lo2 - 1.14) < 0.006 and abs(hi2 - 1.18) < 0.006 and "1.14-1.18 nm of 1.18" in B, "two machines 1.14-1.18 nm of 1.18"); need(abs(lo3 - 1.37) < 0.006 and abs(hi3 - 1.41) < 0.006 and "1.37-1.41 nm" in B, "harsher reading 1.37-1.41 nm")
+inboth(math.sqrt(2) * math.sqrt(sum(OV.WAS.get(r[0], r[1]) ** 2 for r in OV.ROWS)), "0.97 nm", "one machine with the v1.0 allowances"); inboth(math.sqrt((0.8 * T) ** 2 / 2 - OV.FIXED["used_area"][1] ** 2), "0.31 nm", "changing errors that would close two machines")
+inboth(TH["out_of_sample"][0]["wph"], "195", "the model on a machine it was not fitted to"); inboth(-TH["out_of_sample"][0]["error_percent"], "11% low", "its error", 1.0); inboth(TH["power_needed"], "1.28 W", "power the requirement needs")
+inboth(TH["margin_percent"], "1.5%", "light margin without the reserve"); inboth(TH["margin_with_reserve"], "22%", "with the whole reserve", 1.0); inboth(TH["geometry_floor"], "54%", "illuminator efficiency at which the requirement is missed", 1.0); inboth(TH["geometry_floor"], "54%", "the same in the build tests", 1.0, where=BT)
+inboth(TH["design_wph_fitted_swap"], "155", "the design with the fitted exchange time", 1.0); inboth(TH["wph_with_reserve"], "148 wafers/hour", "with the reserve", 1.0)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

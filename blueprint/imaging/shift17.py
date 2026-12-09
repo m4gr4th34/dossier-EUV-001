@@ -38,6 +38,67 @@ def zfit(y0, pert=None, rings=8, spokes=20):
             W.append((opl + (Q - q) @ dd - (opl0 + (Q - p) @ d)) * 1e6); px.append(sg * (lm[1] - ch[1]) / NAo); py.append((lm[0] - ch[0]) / NAo)
     px, py = np.array(px), np.array(py); G = np.stack([SY.zern(j, px, py) for j in range(1, 37)], 1); c = np.zeros(NZ); c[:36] = np.linalg.lstsq(G, np.array(W), rcond=None)[0]
     return c, Q
+FMAX = 1.25      # finest ripple given to a mirror: 2.5 across one beam footprint. Finer ripple cannot be described by the 36 terms fitted here (it would alias into them); it belongs to mid-scale roughness and flare
+MID = 4          # index of the middle of the nine arc points
+def strip_geometry():
+    """Where the light of nine points along the 26 mm arc lands on each mirror, and the matrices that turn a surface map into Zernike terms."""
+    import tolerance_ring1mm as T
+    rt = T.rt; rt._cache.clear(); ch = rt.aim(120.0, 0, 0); NAo = rt.P["NA_object"]; sg = 1.0 if ch[1] > 0 else -1.0; chh = rt.trace(120.0, ch[0], ch[1])[3]
+    pm = []; hh = [[] for _ in range(6)]
+    for k in range(12):
+        r = T.RSTOP * math.sqrt((k + 0.5) / 12)
+        for j in range(32):
+            th = 2 * math.pi * (j + 0.5 * (k % 2)) / 32; lm = rt.aim(120.0, r * math.cos(th), r * math.sin(th), guess=ch); q = rt.trace(120.0, lm[0], lm[1])[3]
+            pm.append(((lm[0] - ch[0]) / NAo, (lm[1] - ch[1]) / NAo))
+            for i in range(6): hh[i].append((q[i][0], q[i][1]))
+    pm = np.array(pm); hh = [np.array(h) for h in hh]; rad = [np.abs(h - np.array(chh[i][:2])).max() for i, h in enumerate(hh)]
+    PHI = np.radians(np.linspace(-25.7, 25.7, 9)); xs = 30.0 * np.sin(PHI)
+    def rotm(p): return np.array([[math.cos(p), -math.sin(p)], [math.sin(p), math.cos(p)]])
+    geo = []
+    for p in PHI:
+        u = pm @ rotm(p).T; px, py = sg * u[:, 1], u[:, 0]; G = np.stack([SY.zern(j, px, py) for j in range(1, 37)], 1); geo.append((np.linalg.pinv(G), [h @ rotm(p).T for h in hh]))
+    return dict(geo=geo, rad=rad, chh=chh, xs=xs, PHI=PHI)
+def asbuilt(beta, n=200, G=None, seed=11, norm="footprint"):
+    """n random machines: Zernike terms 1-36 (nm of wavefront) at nine points along the arc, each mirror carrying 0.04 nm of smooth surface error
+    (spectrum falling as 1/f^beta). Returns (terms [n, 9, 36], each mirror's share of the variance, (M2 alone, M4 alone) for the first machine, mean wavefront).
+    norm="footprint" (part 4 above): the 0.04 nm is what ONE beam footprint sees after tilt and focus are removed, on every mirror - the harsher reading.
+    norm="aperture": the 0.04 nm is the mirror's figure over ALL the area the strip uses, after piston, tilt and power are removed over that area - how a
+    figure specification is normally written. On a mirror whose footprints wander (the field mirrors) one footprint then sees less than 0.04 nm."""
+    G = G or strip_geometry(); geo, rad = G["geo"], G["rad"]; scale = None
+    if norm == "aperture":
+        allh = [np.concatenate([hits[i] for _, hits in geo]) for i in range(6)]; cen = [h.mean(0) for h in allh]; rap = [np.hypot(*(h - c).T).max() for h, c in zip(allh, cen)]
+        Ap = [np.stack([np.ones(len(h)), h[:, 0] - c[0], h[:, 1] - c[1], ((h - c) ** 2).sum(1)], 1) for h, c in zip(allh, cen)]; Pinv = [np.linalg.pinv(a_) for a_ in Ap]; npt = len(geo[0][1][0])
+        rs = np.random.default_rng(seed); allcf = np.zeros((n, 9, 36)); acc = np.zeros(6); first = None
+        for t in range(n):
+            cf = np.zeros((9, 36)); pup = np.zeros((9, 36)); far = np.zeros((9, 36))
+            for i in range(6):
+                f = np.exp(rs.uniform(math.log(1 / (8 * rap[i])), math.log(FMAX / rad[i]), 300)); an = rs.uniform(0, 2 * math.pi, 300); amp = f ** ((2 - beta) / 2) * rs.normal(size=300); ph = rs.uniform(0, 2 * math.pi, 300)
+                kx, ky = 2 * math.pi * f * np.cos(an), 2 * math.pi * f * np.sin(an)
+                w = np.cos(np.outer(allh[i][:, 0], kx) + np.outer(allh[i][:, 1], ky) + ph) @ amp; w = w - Ap[i] @ (Pinv[i] @ w); w = w * (0.08 / math.sqrt((w ** 2).mean()))
+                for m, (Gi, hits) in enumerate(geo):
+                    c = Gi @ w[m * npt:(m + 1) * npt]; cf[m] += c
+                    if m == MID: acc[i] += (c[4:] ** 2).sum()
+                    if i == 1: pup[m] = c
+                    if i == 3: far[m] = c
+            allcf[t] = cf
+            if t == 0: first = (pup, far)
+        return allcf, acc / acc.sum(), first, float(np.mean(np.sqrt((allcf[:, MID, 4:] ** 2).sum(1))))
+    for pas in (0, 1):
+        rs = np.random.default_rng(seed); acc = np.zeros(6); m_ = 60 if pas == 0 else n; allcf = np.zeros((m_, 9, 36)); first = None
+        for t in range(m_):
+            cf = np.zeros((9, 36)); per = np.zeros((6, 36)); pup = np.zeros((9, 36)); far = np.zeros((9, 36))
+            for i in range(6):
+                f = np.exp(rs.uniform(math.log(1 / (8 * rad[i])), math.log(FMAX / rad[i]), 300)); an = rs.uniform(0, 2 * math.pi, 300); amp = f ** ((2 - beta) / 2) * rs.normal(size=300); ph = rs.uniform(0, 2 * math.pi, 300)
+                kx, ky = 2 * math.pi * f * np.cos(an), 2 * math.pi * f * np.sin(an)
+                for m, (Gi, hits) in enumerate(geo):
+                    w = (np.cos(np.outer(hits[i][:, 0], kx) + np.outer(hits[i][:, 1], ky) + ph) @ amp) * (1.0 if scale is None else scale[i]); c = Gi @ w; cf[m] += c
+                    if m == MID: per[i] = c
+                    if i == 1: pup[m] = c
+                    if i == 3: far[m] = c
+            acc += (per[:, 4:] ** 2).sum(1); allcf[t] = cf
+            if t == 0: first = (pup, far)
+        if pas == 0: scale = 0.08 / np.sqrt(acc / m_)
+    return allcf, acc / acc.sum(), first, float(np.mean(np.sqrt((allcf[:, MID, 4:] ** 2).sum(1))))
 if __name__ == "__main__":
     ok = SY.validate()[0]; print("VALIDATION of shift17.py")
     sx, sy, fill = MG.poles(81); S = SY.setup(HP, NA, ANG, (sx, sy)); a = slopes(S)
@@ -95,49 +156,21 @@ if __name__ == "__main__":
     # 4. how much of the as-built shift is common along the 26 mm strip (one offset per layer removes that part)
     print("\n4. ALONG THE STRIP. Each mirror given a random smooth surface error (0.04 nm RMS over one beam footprint after removing tilt and focus, ALL of it in shapes coarser than 2.5 ripples across the footprint); the beam for each point of the")
     print("   26 mm arc lands on a different part of each mirror (the design is symmetric about its axis, so the footprints turn with the field point); 200 machines, nine points on the arc")
-    import tolerance_ring1mm as T
-    rt = T.rt; rt._cache.clear(); ch = rt.aim(120.0, 0, 0); NAo = rt.P["NA_object"]; sg = 1.0 if ch[1] > 0 else -1.0; chh = rt.trace(120.0, ch[0], ch[1])[3]
-    pm = []; hh = [[] for _ in range(6)]
-    for k in range(12):
-        r = T.RSTOP * math.sqrt((k + 0.5) / 12)
-        for j in range(32):
-            th = 2 * math.pi * (j + 0.5 * (k % 2)) / 32; lm = rt.aim(120.0, r * math.cos(th), r * math.sin(th), guess=ch); q = rt.trace(120.0, lm[0], lm[1])[3]
-            pm.append(((lm[0] - ch[0]) / NAo, (lm[1] - ch[1]) / NAo))
-            for i in range(6): hh[i].append((q[i][0], q[i][1]))
-    pm = np.array(pm); hh = [np.array(h) for h in hh]; rad = [np.abs(h - np.array(chh[i][:2])).max() for i, h in enumerate(hh)]
-    print("   beam footprint radius / distance of its centre from the axis, mm: " + "; ".join("M%d %.0f / %.0f" % (i + 1, rad[i], abs(chh[i][1])) for i in range(6)))
-    PHI = np.radians(np.linspace(-25.7, 25.7, 9)); MID = 4; xs = 30.0 * np.sin(PHI)
-    def rotm(p): return np.array([[math.cos(p), -math.sin(p)], [math.sin(p), math.cos(p)]])
-    geo = []
-    for p in PHI:
-        u = pm @ rotm(p).T; px, py = sg * u[:, 1], u[:, 0]; G = np.stack([SY.zern(j, px, py) for j in range(1, 37)], 1); geo.append((np.linalg.pinv(G), [h @ rotm(p).T for h in hh]))
-    FMAX = 1.25      # finest ripple given to a mirror: 2.5 across one beam footprint. Finer ripple cannot be described by the 36 terms fitted here (it would alias into them); it belongs to mid-scale roughness and flare
+    G4 = strip_geometry()
+    print("   beam footprint radius / distance of its centre from the axis, mm: " + "; ".join("M%d %.0f / %.0f" % (i + 1, G4["rad"][i], abs(G4["chh"][i][1])) for i in range(6)))
+    xs = G4["xs"]
     for beta in (2.0, 3.0):
-        out = {"c": [], "mean": [], "res0": [], "res1": [], "res3": [], "rms": []}; share = np.zeros(6); scale = None
-        for pas in (0, 1):
-            rs = np.random.default_rng(11); acc = np.zeros(6); n = 60 if pas == 0 else 200
-            for t in range(n):
-                cf = np.zeros((9, 36)); per = np.zeros((6, 36)); pup = np.zeros((9, 36)); far = np.zeros((9, 36))
-                for i in range(6):
-                    f = np.exp(rs.uniform(math.log(1 / (8 * rad[i])), math.log(FMAX / rad[i]), 300)); an = rs.uniform(0, 2 * math.pi, 300); amp = f ** ((2 - beta) / 2) * rs.normal(size=300); ph = rs.uniform(0, 2 * math.pi, 300)
-                    kx, ky = 2 * math.pi * f * np.cos(an), 2 * math.pi * f * np.sin(an)
-                    for m, (Gi, hits) in enumerate(geo):
-                        w = (np.cos(np.outer(hits[i][:, 0], kx) + np.outer(hits[i][:, 1], ky) + ph) @ amp) * (1.0 if scale is None else scale[i]); c = Gi @ w; cf[m] += c
-                        if m == MID: per[i] = c
-                        if i == 1: pup[m] = c
-                        if i == 3: far[m] = c
-                acc += (per[:, 4:] ** 2).sum(1)
-                if pas == 1 and t == 0 and beta == 2.0:
-                    s2, s4 = pup[:, 3:36] @ a[3:36], far[:, 3:36] @ a[3:36]; okp = np.ptp(s2) < 0.05 * np.abs(s2).max() + 0.002 and np.ptp(s4) > 0.5 * np.abs(s4).max()
-                    print("   check on one machine: the mirror at the pupil (M2) alone moves the lines by the same amount at all nine points (spread %.1f%% of its size); the mirror farthest from it (M4) does not (spread %.0f%%) -> %s" % (100 * np.ptp(s2) / np.abs(s2).max(), 100 * np.ptp(s4) / np.abs(s4).max(), "PASS" if okp else "FAIL"))
-                    if not okp: sys.exit(1)
-                if pas == 1:
-                    sh = cf[:, 3:36] @ a[3:36]; out["c"].append(sh[MID]); out["mean"].append(sh.mean()); out["res3"].extend(sh - np.polyval(np.polyfit(xs, sh, 3), xs)); out["res0"].extend(sh - sh.mean()); out["res1"].extend(sh - np.polyval(np.polyfit(xs, sh, 1), xs)); out["rms"].append(math.sqrt((cf[MID, 4:] ** 2).sum()))
-            if pas == 0: scale = 0.08 / np.sqrt(acc / n)
-            else: share = acc / acc.sum()
-        e = {k: float(np.std(v)) for k, v in out.items() if k != "rms"}; RES["asbuilt_f%d" % beta] = {k: round(v, 3) for k, v in e.items()}; RES["asbuilt_f%d" % beta]["mirror_needed"] = round(0.04 * 0.28 / (3 * math.sqrt(2) * e["res1"]), 4)
+        cf, share, (pup, far), rms_wf = asbuilt(beta, G=G4)
+        if beta == 2.0:
+            s2, s4 = pup[:, 3:36] @ a[3:36], far[:, 3:36] @ a[3:36]; okp = np.ptp(s2) < 0.05 * np.abs(s2).max() + 0.002 and np.ptp(s4) > 0.5 * np.abs(s4).max()
+            print("   check on one machine: the mirror at the pupil (M2) alone moves the lines by the same amount at all nine points (spread %.1f%% of its size); the mirror farthest from it (M4) does not (spread %.0f%%) -> %s" % (100 * np.ptp(s2) / np.abs(s2).max(), 100 * np.ptp(s4) / np.abs(s4).max(), "PASS" if okp else "FAIL"))
+            if not okp: sys.exit(1)
+        out = {"c": [], "mean": [], "res0": [], "res1": [], "res3": []}
+        for t in range(cf.shape[0]):
+            sh = cf[t][:, 3:36] @ a[3:36]; out["c"].append(sh[MID]); out["mean"].append(sh.mean()); out["res3"].extend(sh - np.polyval(np.polyfit(xs, sh, 3), xs)); out["res0"].extend(sh - sh.mean()); out["res1"].extend(sh - np.polyval(np.polyfit(xs, sh, 1), xs))
+        e = {k: float(np.std(v)) for k, v in out.items()}; RES["asbuilt_f%d" % beta] = {k: round(v, 3) for k, v in e.items()}; RES["asbuilt_f%d" % beta]["mirror_needed"] = round(0.04 * 0.28 / (3 * math.sqrt(2) * e["res1"]), 4)
         print("   spectrum falling as 1/f^%d: wavefront %.3f nm; pattern shift at one point %.3f nm (1 sigma); the average along the strip %.3f; left after one offset %.3f; after an offset and a rotation %.3f; after a cubic along the strip %.3f"
-              % (beta, np.mean(out["rms"]), e["c"], e["mean"], e["res0"], e["res1"], e["res3"]))
+              % (beta, rms_wf, e["c"], e["mean"], e["res0"], e["res1"], e["res3"]))
         print("      share of the wavefront variance by mirror: " + " ".join("M%d %.0f%%" % (i + 1, 100 * share[i]) for i in range(6)))
         print("      between two machines, 3 sigma: %.2f nm uncorrected; %.2f nm after each layer's offset; %.2f nm after offset and rotation; %.2f nm if a cubic correction along the strip existed" % (3 * math.sqrt(2) * e["c"], 3 * math.sqrt(2) * e["res0"], 3 * math.sqrt(2) * e["res1"], 3 * math.sqrt(2) * e["res3"]))
         print("      to bring the offset-and-rotation figure inside one overlay row of 0.28 nm the finished mirrors would need %.4f nm instead of 0.04" % (0.04 * 0.28 / (3 * math.sqrt(2) * e["res1"])))

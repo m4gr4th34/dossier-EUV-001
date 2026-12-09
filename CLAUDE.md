@@ -303,8 +303,26 @@ verification script, and its claim ledger all live here.
   calibration per lot. `H9` (`heat/plates17.py`) plates 11-22 K below the wafer at 400 Pa.
   The slow models write `*.results.json`; `consistency.py` checks the text against them and
   fails if a script changed since it last ran - RE-RUN the script, never edit the JSON.
-  `overlay17.ROWS` is deliberately unchanged (row 4 superseded; `RUN3` holds the inputs) until
-  run 4 rebuilds the table on one convention.
+  Chain 4 run 4 - **OVERLAY REBUILT ON ONE CONVENTION.** `E25` (OPEN-UNVERIFIED,
+  `imaging/distort17.py`; the tracer now takes five movements per mirror): mirror movements
+  that add no wavefront error reach three shapes of placement along the strip - offset,
+  rotation and a BOW (new). A mirror's 0.04 nm is now DEFINED over all the area the strip
+  uses; with the image distortion run 3 left out, each machine places 17 nm lines to
+  0.55-0.59 nm (3 sigma) after the three corrections, 0.77-0.84 nm between two (run 3's
+  0.9-1.0 is SUPERSEDED; 1.09-1.15 under the harsher per-footprint reading). `E26`
+  (OPEN-UNVERIFIED, `budget/overlay17.py`, replaces E16's table): every row the largest
+  error of ONE exposure on ONE machine; 13 rows, 0.59 nm. **One machine: 0.83 of 1.05 nm,
+  21% - closes, but only after four allowances were tightened** (mirror drift and wafer
+  alignment 0.28 -> 0.20, mask height 16 -> 11 nm, frame 0.15 -> 0.10; so sensors 4 pm,
+  mounts 5.6 pm, 0.6 mK, and mirror tolerances are 0.70 of D8's). **Two machines:
+  1.14-1.18 of 1.18 nm - NO margin, fails the 20% rule.** Neither closes at 0.8/0.9 nm
+  (the 13 nm chapter's problem). `G9` (OPEN-UNVERIFIED, `light/throughput17.py`):
+  requirement 135 wph needs 1.28 W; 1.5% margin without the source reserve, 22% if the
+  whole reserve is counted ONCE as margin (then the illuminator has no cover; floor 54%);
+  the throughput model is 11% low on the one machine it was tried on unfitted (NXE:3800E,
+  REPORTED 220); 'reproduces 170' WITHDRAWN as a validation; 4 s exchange kept as a spec.
+  Fifth-pass findings left open: 13, 14, 18 (build-test pass marks, uncovered allowances,
+  minor) - run 5; then the sixth referee pass (run 6).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -330,7 +348,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 93 RESOLVED and 54 OPEN (including
+  `editions/dossier.source.html` publishes 97 RESOLVED and 51 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

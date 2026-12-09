@@ -518,9 +518,29 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: with the offset alone it would be up to 1.2 nm
 - [PASS] Blueprint: 50,000 pulses a second for 5 thousandths of a second is 250 pulses
 - [PASS] Blueprint: and for 6.6 thousandths, 330
+- [PASS] First rung: three standard deviations of 0.183 nm is 0.55 nm for each machine
+- [PASS] First rung: and of 0.198 nm, 0.59 nm
+- [PASS] First rung: between two machines that is 0.77 nm
+- [PASS] First rung: to 0.84 nm
+- [PASS] First rung: thirteen rows add up, as independent errors do, to 0.59 nm
+- [PASS] First rung: or to 1.96 nm if they simply added
+- [PASS] First rung: two layers on the same machine differ by 0.83 nm
+- [PASS] First rung: 0.8 nm scaled by line width is 1.05 nm
+- [PASS] First rung: so on one machine the budget closes with 21 percent to spare
+- [PASS] First rung: with the allowances as they stood it came to 0.97 nm
+- [PASS] First rung: mirror drift of 0.20 nm asks for sensors steady to 4 pm
+- [PASS] First rung: 11 nm of mask height is 0.19 nm at the wafer
+- [PASS] First rung: between two machines the total is 1.14 nm at the least
+- [PASS] First rung: and 1.18 nm at the most
+- [PASS] First rung: 1.30 watts against the 1.28 needed is a margin of 1.5 percent
+- [PASS] First rung: counted as margin the reserve puts 1.56 watts on the wafer
+- [PASS] First rung: 22 percent more than the requirement needs
+- [PASS] First rung: below 54 percent the requirement is missed
+- [PASS] First rung: 195 against a reported 220 is 11 percent low
+- [PASS] First rung: as wrong for this design, 121 wafers an hour, not 136
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 489 checks · 489 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 509 checks · 509 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

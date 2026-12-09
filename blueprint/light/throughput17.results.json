@@ -1,0 +1,32 @@
+{
+ "design_wph": 136.0,
+ "design_wph_fitted_swap": 154.8,
+ "fit_share": 0.64,
+ "fit_speed": 0.306,
+ "fit_swap": 0.78,
+ "geometry_floor": 54.2,
+ "margin_percent": 1.5,
+ "margin_with_reserve": 21.8,
+ "out_of_sample": [
+  {
+   "a": 20.0,
+   "error_percent": -11.2,
+   "wph": 195.3
+  },
+  {
+   "a": 40.0,
+   "error_percent": -0.2,
+   "wph": 219.5
+  },
+  {
+   "a": 80.0,
+   "error_percent": 9.3,
+   "wph": 240.5
+  }
+ ],
+ "power_needed": 1.281,
+ "reference_with_4s": 147.5,
+ "script_sha256": "092ae631f862bbff429a6e5726be0490d809122a08c7d0246e3d205a1848e1a4",
+ "wph_if_model_low": 120.7,
+ "wph_with_reserve": 148.2
+}

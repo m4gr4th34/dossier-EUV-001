@@ -8,11 +8,11 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-01  Illuminator geometric efficiency
 
-- **Settles:** ledger G5, G4, H4; budget rows: light - illuminator geometry 66%
+- **Settles:** ledger G5, G4, H4, G9; budget rows: light - illuminator geometry 66%; light - reserve counted once as margin
 - **Test article:** First a ray-traced model of a facet illuminator filling a 26 x 1 mm arc with two poles (13% of the pupil) from a 0.2 mm, 5 sr source; then a bench mock-up at a convenient wavelength.
 - **Measure:** Fraction of the light entering the illuminator that lands inside the arc and inside the poles, mirror reflectivity excluded.
 - **Pass:** At least 66% (at least 43% if the coatings reach 70%).
-- **If it fails:** Wafer power and speed fall in proportion (1.0 W gives 118 wafers/hour). The 20% source reserve (G7) absorbs a geometry of 55%; below that the throughput figure is lowered.
+- **If it fails:** Wafer power and speed fall in proportion (1.0 W gives 118 wafers/hour). The 20% source reserve is this budget's only margin and is counted once (G9): a geometry of 54% spends all of it and still gives 135 wafers/hour; below that the requirement is missed.
 
 ## BT-02  Mirror figure and a test accurate enough to prove it
 
@@ -24,7 +24,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-03  Mirror heat: a steady load and a hot figure
 
-- **Settles:** ledger H8, H6, H5; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure
+- **Settles:** ledger H8, H6, H5; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; overlay - mirror heating 0.11
 - **Test article:** A substrate of the mirror glass 50 mm thick, cooled at the back, in vacuum; a heater that lays down the two-spot pattern of the matched poles at 1 to 6 W, and a second set that fills in the same pattern when the first is switched off.
 - **Measure:** Surface shape by interferometry, tilt and focus removed, while the patterned load is switched on and off and changed by a known few percent; the surface temperature map; the glass's zero-expansion temperature.
 - **Pass:** With the fill-in heaters holding the absorbed pattern constant the surface changes by no more than the mirror's share of the 0.035 nm (first mirror: 0.010 nm of surface) while the light is switched. The model says this needs the absorbed power steady to 0.11 W of 5.9 on the first mirror and 0.06 W on the second at the upper loads, 0.26 W of 1.5 at the lower (heat/mirror.py). The shape frozen in at full load is measured and compared with the model's 0.27 to 4.1 nm of wavefront.
@@ -36,7 +36,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 - **Test article:** Coated witness samples for each mirror type at its angle of incidence; a mask blank; a gas cell.
 - **Measure:** Reflectivity across the source's band with a calibrated reflectometer; scatter outside the image cone; transmission of 5 m of hydrogen at 5 Pa.
 - **Pass:** Mirrors 67% each, mask clear area 65%, colour factor 0.80, scatter 0.95, gas 0.97: product without the illuminator's geometry at least 0.79%.
-- **If it fails:** Each point of shortfall is a point of wafer power. The source reserve is allotted to the illuminator (BT-01) and is not available here as well.
+- **If it fails:** Each point of shortfall is a point of wafer power. The source reserve is the budget's only margin and is counted once (G9): a shortfall here spends it too.
 
 ## BT-05  Source
 
@@ -46,13 +46,13 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 - **Pass:** 300 W in band available, 250 W used; 50 kHz; pulse noise 1.5% (1 sigma) or better; plasma no larger than 0.2 mm (0.4 mm still fits the poles).
 - **If it fails:** Below 250 W usable, throughput falls in proportion. Pulse noise of 2% takes dose repeatability from 0.39% to 0.48% of an allowed 0.5%.
 
-## BT-06  As-built pattern placement of the finest lines
+## BT-06  As-built placement of the finest lines, and the bow that corrects part of it
 
-- **Settles:** ledger E24, E14, E16; budget rows: placement - as-built pattern shift 0.9; wavefront - alignment residual 0.05
-- **Test article:** The first assembled projection optics with its wavefront sensor, and test masks with 17 nm lines beside coarse marks.
-- **Measure:** Wavefront in the machine at nine points along the strip, kind by kind; then the printed position of 17 nm lines against the coarse marks along the strip, compared with what blueprint/imaging/shift17.py predicts from that wavefront.
-- **Pass:** Prediction and print agree to 0.1 nm. After one offset and one rotation per layer, the position of 17 nm lines varies along the strip by no more than 0.23 nm (1 sigma) on one machine.
-- **If it fails:** This test does not rescue the design; it measures a shortfall the design already has. At 0.21 to 0.23 nm per machine two machines differ by 0.9 to 1.0 nm at 3 sigma, and the design cannot correct it: its mirror movements reach only four shapes of lens error. Overlay of the finest lines between two machines then needs masks written for one machine, layers kept on one machine, mirrors of about 0.012 nm, or a mirror whose shape can be adjusted in place, which this blueprint does not contain.
+- **Settles:** ledger E24, E26, E14; budget rows: placement - fixed 0.59 per machine; placement - bow by mirror movements; wavefront - alignment residual 0.05
+- **Test article:** The first assembled projection optics with its wavefront sensor and mirror adjusters, and test masks with 17 nm and 34 nm lines beside coarse marks.
+- **Measure:** Wavefront in the machine at nine points along the strip, kind by kind; the printed position of the lines against the coarse marks along the strip, compared with what blueprint/imaging/shift17.py predicts; then the same after the mirrors are moved to add a bow, with the wavefront measured again.
+- **Pass:** Prediction and print agree to 0.1 nm. After an offset, a rotation and a bow, 17 nm lines sit within 0.20 nm (1 sigma) along the strip on one machine, and 34 nm lines within 0.08 nm of them; the mirror movements (up to about 2 micro-radians and 2 micrometres) add no measurable wavefront error.
+- **If it fails:** This is the term that leaves two machines with no margin: 0.20 nm per machine is 0.59 nm at 3 sigma, and two machines then reach 1.18 of 1.18 nm. If the bow cannot be set, the figure is 0.27 nm per machine and two machines miss the target (1.4 nm). Nothing in this design corrects the rest: that needs masks written for one machine, mirrors about three times better, or a mirror whose shape can be adjusted in place.
 
 ## BT-07  In-machine wavefront sensor
 
@@ -64,18 +64,18 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-08  Mirror mounts and position sensors
 
-- **Settles:** ledger G6, G8, E16; budget rows: overlay - mirror drift 0.28; wavefront - drift 0.035; focus - mirror drift 10; frame - sensor 6 pm; frame - calibration every lot
+- **Settles:** ledger G6, G8, E26; budget rows: overlay - mirror drift 0.20; wavefront - drift 0.035; focus - mirror drift 10; frame - sensor 4 pm; frame - calibration every lot
 - **Test article:** A dummy of the last mirror on its real mount, with six-axis sensors, on a piece of the sensor frame, in vacuum.
 - **Measure:** Position against the frame over one lot, 11 minutes, under the floor vibration and table reaction forces of the real machine; each sensor's drift over the same time against an independent reference.
-- **Pass:** Sideways 0.03 nm and tilt 0.06 nrad held for one lot (the tightest mirror, D8); each sensor steady to 6 pm at the mirror's edge over that time.
-- **If it fails:** The mirror-drift row grows; it is one of the three largest in the overlay budget, so doubling it takes the margin from 35% to 23%. Calibrating every wafer instead of every lot loosens the drift part about 25 times, at a cost in throughput.
+- **Pass:** Sideways 0.02 nm and tilt 0.04 nrad held for one lot (the tightest mirror: 0.70 of D8's figures, since the overlay row is 0.20 nm); each sensor steady to 4 pm at the mirror's edge over that time.
+- **If it fails:** The mirror-drift row grows; doubling it takes the margin on one machine from 21% to 8%. Calibrating every wafer instead of every lot loosens the drift part about 25 times, at a cost in throughput.
 
 ## BT-09  Sensor frame
 
-- **Settles:** ledger G6, G8; budget rows: overlay - frame 0.15; frame - mounts 8 pm
+- **Settles:** ledger G6, G8; budget rows: overlay - frame 0.10; frame - mounts 5.6 pm
 - **Test article:** The frame, or a full-length section of it, with its temperature control.
 - **Measure:** Length change and temperature between alignments; movement of one mirror's sensor mounts against each other over one lot.
-- **Pass:** 0.15 nm over 0.5 m (mean temperature within 15 mK at 20 ppb/K); a mirror's sensor mounts steady against each other to 8 pm over one lot, which over 0.5 m at 20 ppb/K is a temperature difference steady to 0.8 mK.
+- **Pass:** 0.10 nm over 0.5 m (mean temperature within 10 mK at 20 ppb/K); a mirror's sensor mounts steady against each other to 5.6 pm over one lot, which over 0.5 m at 20 ppb/K is a temperature difference steady to 0.6 mK.
 - **If it fails:** A shorter interval between calibrations, at a cost in throughput, or a frame material of lower expansion.
 
 ## BT-10  Wafer table
@@ -88,11 +88,11 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-11  Mask table and mask height
 
-- **Settles:** ledger E16; budget rows: overlay - mask table 0.19; overlay - mask height 0.27; focus - mask 1
+- **Settles:** ledger E16; budget rows: overlay - mask table 0.19; overlay - mask height 0.19; focus - mask 1
 - **Test article:** The mask stage at four times the wafer's speed, with a clamped mask.
 - **Measure:** Position error at wafer scale; height of the patterned surface over the lit strip.
-- **Pass:** 0.19 nm at wafer scale; height within 16 nm.
-- **If it fails:** Mask height is the fourth-largest overlay row; at 24 nm overlay keeps 30%.
+- **Pass:** 0.19 nm at wafer scale; height of the patterned surface within 11 nm.
+- **If it fails:** At 16 nm, the earlier allowance, the margin on one machine falls from 21% to 17%.
 
 ## BT-12  Wafer heating and the cooling plates
 
@@ -120,10 +120,10 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-15  Alignment on real marks
 
-- **Settles:** ledger E16, G6; budget rows: overlay - wafer alignment 0.28; overlay - mask alignment 0.10
+- **Settles:** ledger E16, G6; budget rows: overlay - wafer alignment 0.20; overlay - mask alignment 0.10
 - **Test article:** The alignment sensor on wafers that have been through film deposition and polishing; the mask alignment sensor.
 - **Measure:** Mark position against an independent measurement.
-- **Pass:** 0.28 nm per wafer; 0.4 nm at the mask.
+- **Pass:** 0.20 nm per wafer; 0.4 nm at the mask.
 - **If it fails:** More marks per wafer, at a cost in time per wafer.
 
 ## BT-16  Height sensing and best focus
@@ -136,7 +136,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-17  Dose control and evenness
 
-- **Settles:** ledger E15; budget rows: dose - energy sensor 0.2%; linewidth - uniformity 0.5%; linewidth - flare 0.5%; image - flare 5%; image - pole balance 2%
+- **Settles:** ledger E15; budget rows: dose - energy sensor 0.2%; linewidth - uniformity 0.5%; linewidth - flare 0.5%; image - flare 5%; image - pole balance 2%; overlay - pole balance 0.054
 - **Test article:** The illuminator and projection optics with an energy sensor and a dose sensor at the wafer.
 - **Measure:** Dose repeatability point to point; evenness along the 26 mm strip; flare, measured with a dark test pattern of stated size; the brightness of the two poles.
 - **Pass:** Dose 0.5% (3 sigma); evenness 0.5%; flare 5% or less; the two poles equal to 2%.
@@ -152,15 +152,15 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-19  Focus sliding other line widths
 
-- **Settles:** ledger E16; budget rows: overlay - focus slide 0.23
+- **Settles:** ledger E16; budget rows: overlay - focus slide 0.03
 - **Test article:** Test masks with 17 to 34 nm lines, printed at set focus offsets.
 - **Measure:** Pattern position against focus for each line width.
-- **Pass:** No more than 5.1 thousandths of a nm per nm at 34 nm lines; 0.23 nm at 46 nm of focus error.
+- **Pass:** No more than 0.6 thousandths of a nm per nm for 17 nm lines (0.03 nm at 46 nm of focus error); no more than 5.1 thousandths for 34 nm lines (0.23 nm, which is stated outside the 17 nm lines' budget).
 - **If it fails:** Poles chosen for the layer's mix of line widths instead of one width, at some cost in steepness.
 
 ## BT-20  Throughput
 
-- **Settles:** ledger G5, G7; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms
+- **Settles:** ledger G5, G7, G9; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms
 - **Test article:** The two tables and the wafer handler.
 - **Measure:** Time per field and time to exchange wafers over a full lot.
 - **Pass:** 234 ms per field at 20 mJ/cm2 and 4 s per exchange: 136 wafers/hour at 1.30 W.
@@ -168,11 +168,11 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E16; budget rows: overlay - independence; overlay - wavefront change 0.28
+- **Settles:** ledger E16, E26; budget rows: overlay - independence
 - **Test article:** Two machines, or one machine against itself over days, with reference wafers.
 - **Measure:** Machine-to-machine overlay; and each row varied on purpose to see whether errors add in quadrature.
-- **Pass:** 1.18 nm or better; rows add as independent.
-- **If it fails:** If rows add partly in step the budget fails: its plain sum is 2.57 nm. The largest correlated pair must then be found and removed by design.
+- **Pass:** Two layers on one machine 0.83 nm or better (target 1.05); between two machines 1.18 nm or better; rows add as independent.
+- **If it fails:** If rows add partly in step the budget fails: the plain sum of one exposure is 1.96 nm. The largest correlated pair must then be found and removed by design.
 
 ## BT-22  Vacuum, hydrogen and particles on a mask with no membrane
 
@@ -180,7 +180,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 - **Test article:** The mask compartment and mask handling path.
 - **Measure:** Particles of 50 nm and larger added to a mask per load and per day of use.
 - **Pass:** None on the pattern area over an agreed number of loads; the number is the mask owner's to set.
-- **If it fails:** A protective membrane, which costs 19% of the light (H1). That needs 23% more source and does not fit inside the source reserve of 20%, which is already allotted to the illuminator (BT-01): throughput falls to 122 wafers/hour.
+- **If it fails:** A protective membrane, which costs 19% of the light (H1). That needs 23% more source and does not fit inside the source reserve of 20%, which is the light budget's only margin (G9): throughput falls to 122 wafers/hour.
 
 ## BT-23  Coatings as a source of figure error
 
@@ -198,9 +198,10 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 | E5 | OPEN-UNVERIFIED | BT-12 |
 | E14 | OPEN-UNVERIFIED | BT-02, BT-06, BT-07, BT-16, BT-18 |
 | E15 | OPEN-UNVERIFIED | BT-05, BT-12, BT-17, BT-18 |
-| E16 | OPEN-UNVERIFIED | BT-06, BT-08, BT-10, BT-11, BT-12, BT-13, BT-14, BT-15, BT-19, BT-21 |
+| E16 | OPEN-UNVERIFIED | BT-10, BT-11, BT-12, BT-13, BT-14, BT-15, BT-19, BT-21 |
 | E22 | OPEN-UNVERIFIED | BT-02 |
 | E24 | OPEN-UNVERIFIED | BT-06 |
+| E26 | OPEN-UNVERIFIED | BT-06, BT-08, BT-21 |
 | G1 | OPEN-CAVEATED | BT-05 |
 | G3 | OPEN-UNVERIFIED | BT-10, BT-22 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
@@ -208,6 +209,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16 |
 | G7 | OPEN-UNVERIFIED | BT-05, BT-20 |
 | G8 | OPEN-UNVERIFIED | BT-08, BT-09 |
+| G9 | OPEN-UNVERIFIED | BT-01, BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |
@@ -236,11 +238,12 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 | wavefront - drift 0.035 | BT-08 |
 | wavefront - heat 0.035 | BT-03 |
 | wavefront - sensor 0.02 | BT-07 |
-| placement - as-built pattern shift 0.9 | BT-06 |
+| placement - fixed 0.59 per machine | BT-06 |
+| placement - bow by mirror movements | BT-06 |
 | heat - load steady per mirror | BT-03 |
 | heat - hot figure | BT-03 |
-| frame - sensor 6 pm | BT-08 |
-| frame - mounts 8 pm | BT-09 |
+| frame - sensor 4 pm | BT-08 |
+| frame - mounts 5.6 pm | BT-09 |
 | frame - calibration every lot | BT-08 |
 | wafer heating - removal matched 5% | BT-12 |
 | focus - height 20 | BT-16 |
@@ -253,16 +256,18 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 | overlay - wafer table 0.19 | BT-10 |
 | overlay - mask table 0.19 | BT-11 |
 | overlay - wafer heating 0.20 | BT-12 |
-| overlay - wavefront change 0.28 | BT-21 |
-| overlay - focus slide 0.23 | BT-19 |
-| overlay - mirror drift 0.28 | BT-08 |
-| overlay - wafer alignment 0.28 | BT-15 |
-| overlay - mask height 0.27 | BT-11 |
+| overlay - mirror heating 0.11 | BT-03 |
+| overlay - focus slide 0.03 | BT-19 |
+| overlay - pole balance 0.054 | BT-17 |
+| overlay - mirror drift 0.20 | BT-08 |
+| overlay - wafer alignment 0.20 | BT-15 |
+| overlay - mask height 0.19 | BT-11 |
 | overlay - wafer clamp 0.20 | BT-14 |
 | overlay - mask heating 0.20 | BT-13 |
-| overlay - frame 0.15 | BT-09 |
+| overlay - frame 0.10 | BT-09 |
 | overlay - mask alignment 0.10 | BT-15 |
 | overlay - independence | BT-21 |
+| light - reserve counted once as margin | BT-01 |
 | dose - pulse noise 1.5% | BT-05 |
 | dose - energy sensor 0.2% | BT-17 |
 | linewidth - uniformity 0.5% | BT-17 |
