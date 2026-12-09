@@ -254,9 +254,11 @@ owns it, and the consistency check reads the tables' rows, not strings.
 ## QUEUE 6 = CHAIN 5 (started 2026-12-09 after the author's reply)
 
 AUTHOR, 2026-12-09 12:54 PT: "130 is acceptable, to get to a first attempt blueprint ... let's get into the
-same ballpark first." Requirement is now 130 wafers/hour. The one-machine / two-machine scope of P2 is still
-the author's to decide (explained to him in plain words; no answer yet): until he answers, carry BOTH figures
-and do not rewrite P2.
+same ballpark first." Requirement is now 130 wafers/hour. AUTHOR, 12:58 PT: "yes, let's do one machine now ... get into the lithography club ... and THEN we try to
+climb the ladder". P2's overlay condition is ONE-machine overlay for the first-attempt blueprint (his
+amendment, recorded above the P-table); two-machine overlay is reported beside it as a limit, not worked
+toward in this chain. Item 4 below is therefore DECIDED: one-machine scope. Items 2 and 3 still apply to the
+one-machine figure (both directions, shared causes, more than like-on-like lines).
 
 WHAT STANDS BETWEEN v1.1 AND A PROPOSED BLUEPRINT, in the order a chain would take it:
 1. Light and throughput at the true scan length (36.96 mm), in `light/budget.py` and `throughput17.py`, with the arc depth as a named input and a check of the scan length against the ray trace's own field geometry. Then a design position: 7% more light at the wafer, a faster table, a narrower arc, or the requirement restated (the requirement is the AUTHOR's). Propagate to BT-20 and the fit to the maker's machine.

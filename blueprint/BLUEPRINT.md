@@ -112,6 +112,18 @@ column is the DRAFTER's reading of v1.1 before review. The last column is the
 sixth referee's score of each condition as written (2026-12-09), and it, not
 the drafter's reading, decides. The drafter's reruns do not overturn any of it.
 
+**The author's ruling, 2026-12-09 (12:54 and 12:58 PT), on the scope of a FIRST-ATTEMPT
+blueprint.** "130 is acceptable, to get to a first attempt blueprint ... let's get into the
+same ballpark first", and "let's do one machine now ... a blueprint that CAN possibly do 17nm
+lithography, get into the lithography club ... and THEN we try to climb the ladder". So, by the
+author's decision and not the drafter's: (1) the throughput requirement is 130 wafers/hour;
+(2) the overlay condition in P2 is overlay between layers printed on ONE machine, and
+two-machine overlay is a stated limit to be improved in later iterations. The sixth referee
+scored P2 as originally written, and that score stands in the table below as the record; the
+next referee pass scores P2 as amended here. Everything else the sixth pass found about the
+one-machine figure (independent rows, like-on-like lines, the missing cross-scan budget) still
+has to be answered.
+
 | # | Condition | Drafter's reading of v1.1 (before review) | Sixth referee pass |
 |---|---|---|---|
 | P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | Ten sheets and 25 tests; every pass mark is now a number to measure against. Thin where the choice is only a requirement: mirror heaters (a choice and a test, no design; H8), the illuminator (an outline, no ray trace; G4), vibration isolation and light outside the band (allowances with tests, no design; G10) | **NOT MET.** Heaters, isolation and illuminator are requirements without a design choice; contamination has no number; several pass marks cannot be run (finding 9) |

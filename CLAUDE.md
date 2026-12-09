@@ -364,8 +364,15 @@ verification script, and its claim ledger all live here.
   first." So the throughput requirement for the first-attempt 17 nm blueprint is 130
   wafers/hour (was 135); record it as the AUTHOR's requirement, not a finding. He asked what
   'overlay' means and what was being asked of him: the one-machine / two-machine scope of P2
-  was explained in plain words and is STILL HIS TO DECIDE. CHAIN 5 (QUEUE 6 in the plan)
-  starts on the items that do not depend on that answer.**
+  was explained in plain words. **AUTHOR, 12:58 PT: "yes, let's do one machine now, let's at
+  least be able to claim that we have a blueprint that CAN possibly do 17nm lithography, get
+  into the lithography club, so to speak, and THEN we try to climb the ladder in the club".
+  DECIDED BY THE AUTHOR: for the first-attempt blueprint P2's overlay condition is ONE-machine
+  overlay; two-machine overlay is a stated limit for later iterations. This is the author's
+  amendment of P2 (recorded in BLUEPRINT.md above the P-table), not a drafter's redefinition;
+  the sixth referee's score against the original wording stays on record. Still to answer for
+  the one-machine figure: row independence, more than like-on-like lines, and a cross-scan
+  budget.** CHAIN 5 (QUEUE 6 in the plan) is running.**
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
