@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>22 verified · 3 flagged · 48 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>24 resolved · 18 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>24 resolved · 19 open</b></span>
   </div>
 
 <section>
@@ -241,6 +241,11 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>A scrambled patent table was recovered, with the ray trace as checksum</summary>
     <div class="body">The NA 0.30 design of US Patent 7,375,798 (Table 14) is unreadable as machine text: columns are interleaved and at least one exponent is corrupt. The dossier rebuilt the layout on the hypothesis that the table's extra rows are the planes of other mirrors (blueprint/optics/trace_table14.py), then searched exponent and sign changes, keeping only those that sharpened the image (repair_table14.py). The result has a reduction of 0.249999, a telecentric image at an object height of 104 mm, NA 0.2965, and 0.21 to 0.25 nm of RMS error after a 1.2 micrometre refocus; its computed mirror diameters (157, 67, 232, 614, 81, 270 mm) match the patent's diameter column to a millimetre. Two entries differ from the text as read. One exponent (S2, E) is not constrained by the test. Nobody has compared the result with the printed patent by eye.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The recovered 0.30 design lights the mask at 9.3 degrees</summary>
+    <div class="body">The traced chief ray of the recovered NA 0.30 design (ledger D3, D4) meets the mask at 9.3 degrees, against the 6 degrees of production EUV scanners. A steeper angle tightens the mask-height share (7 nm against 11), increases shadowing by the mask's absorber, and asks the mask's multilayer to reflect over a wider range of angles. None of those three effects on imaging has been modelled here, so whether this 1999-priority design can actually print 13 or 14 nm lines is open; later designs presumably moved to 6 degrees for these reasons.</div>
   </details>
 </section>
 

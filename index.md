@@ -304,9 +304,17 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: a focus term of 27 nm at NA 0.2965 is a refocus of 1.2 µm
 - [PASS] First rung: 0.21 nm is 0.016 of the 13 nm design wavelength
 - [PASS] First rung: and 0.25 nm is 0.019
+- [PASS] Second rung: six traced tilt sensitivities of the 0.30 design combine to 0.93 nm per nrad
+- [PASS] Second rung: so each mirror may tilt 0.31 billionths of a radian
+- [PASS] Second rung: sideways sensitivities combine to 2.07 nm per nm
+- [PASS] Second rung: so each mirror may shift 0.14 nm
+- [PASS] Second rung: at 9.3° and 4× the image moves 4.1% of a mask height error
+- [PASS] Second rung: so a 0.28 nm share allows 7 nm of mask height
+- [PASS] Second rung: a quarter of the 150 nm depth of focus among six is 15 nm each
+- [PASS] Second rung: 3.9% of a 28.8 nm pitch is 1.1 nm of blur
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 273 checks · 273 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 281 checks · 281 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -643,6 +651,8 @@ The largest unknown is making and testing the mirrors. The public record shows i
 > **OPEN-UNVERIFIED** — **Honest label:** we conjecture that a machine built to the values in this section — the traced optics, the published 250-watt source, a table and a cooling plate as simulated and sized here — would print 17 nm lines at about 150 wafers an hour. Nothing here has been built or independently checked. Graded by evidence: the optical design is verified on paper; the source is demonstrated, but only by its maker; the table is near published practice; and making and testing the mirrors has been shown only near the needed quality, by other makers, which is still the largest unknown. Claim `G3` in the ledger.
 
 For the higher rungs the public record thins. A limited search of later patents found no readable six-mirror design at an aperture of 0.33 with an unblocked centre. The nearest is the Zeiss design at 0.30, now recovered and traced as described above. At 0.30, lines of 14.4 nm print at today's difficulty factor of 0.32, and 13 nm lines would need 0.29, which is harder but above the limit of 0.25. For the 8 nm rung, two Zeiss patents describe six-mirror designs at apertures of 0.5 and more, with freely shaped mirrors and a hole through one of them [US 8,208,200] [US 9,013,677]. This dossier's ray tracer handles only mirrors that are symmetric about an axis, and their tables were not reached, so none of these is checked.
+
+The recovered 0.30 design passes the checks the older one failed. No beam is blocked: the tightest gap between a beam and a mirror is 11 millimetres. Its mirrors must each hold their tilt to 0.31 billionths of a radian and their position to 0.14 nm for one overlay share, much as before. It has one drawback this dossier has not analysed. It lights the mask at 9.3 degrees, steeper than the 6 degrees of production machines. That tightens the mask-height share from 11 nm to 7, and it deepens the shadows cast by the mask's raised pattern. For lines of 14.4 nm, focus allows 15 nanometres for each contributor and blur 1.1.
 
 > **OPEN-UNVERIFIED** — **A first risk register — the drafter's judgment, not the author's.** Ranked by how likely each is to stop a builder. One: making the six mirrors to tens of picometres, the largest cut from a shape 0.72 metres across; shown near the needed quality by a second maker, confidence low. Two: measuring them well enough to know; a published method accurate to 0.04 nm that needs a synchrotron, confidence low to medium. Three: a 250-watt source that keeps all but parts per million of its tin off the collector; shown only by its maker, confidence low. Four: reliability over months; learned only by running, confidence low. Five: contamination and a defect-free mask; confidence medium to low. Six: the tables, in six axes with real flexing; near published practice, confidence medium. Seven: heat control; medium. Eight: sensors and their steady errors; medium. Nine: mirror coatings; demonstrated in open literature, confidence medium to high. The first experiment this ordering suggests is to polish and measure one mirror. Claim `H3`.
 

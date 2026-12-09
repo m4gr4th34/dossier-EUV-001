@@ -195,6 +195,8 @@ verification script, and its claim ledger all live here.
   unattended chain of four runs ENDED 2026-12-08. Then, on the author's go-ahead,
   the Zeiss NA 0.30 table was RECOVERED and verified by ray trace: `D3`
   (OPEN-CAVEATED; 0.21-0.25 nm after refocus; `blueprint/optics/zeiss_us7375798_table14_recovered.json`).
+  `D4`: it is unobscured (10.7 mm clearance) and tolerances are like the 0.25 design's,
+  BUT it lights the mask at 9.3 degrees (production: 6) - imaging effect unmodelled.
   A hostile-referee pass on sections 08-10 is OWED and needs the author's go-ahead
   to spawn. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
@@ -205,7 +207,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 24 RESOLVED and 18 OPEN (including
+  `editions/dossier.source.html` publishes 24 RESOLVED and 19 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

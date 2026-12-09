@@ -1827,6 +1827,54 @@
     "hi": 0.0195
    },
    {
+    "label": "Second rung: six traced tilt sensitivities of the 0.30 design combine to 0.93 nm per nrad",
+    "expr": "sqrt(0.169 ** 2 + 0.221 ** 2 + 0.194 ** 2 + 0.370 ** 2 + 0.141 ** 2 + 0.766 ** 2)",
+    "lo": 0.92,
+    "hi": 0.935
+   },
+   {
+    "label": "Second rung: so each mirror may tilt 0.31 billionths of a radian",
+    "expr": "0.9 / sqrt(10) / sqrt(0.169 ** 2 + 0.221 ** 2 + 0.194 ** 2 + 0.370 ** 2 + 0.141 ** 2 + 0.766 ** 2)",
+    "lo": 0.3,
+    "hi": 0.315
+   },
+   {
+    "label": "Second rung: sideways sensitivities combine to 2.07 nm per nm",
+    "expr": "sqrt(0.128 ** 2 + 0.148 ** 2 + 0.257 ** 2 + 0.533 ** 2 + 0.588 ** 2 + 1.890 ** 2)",
+    "lo": 2.06,
+    "hi": 2.09
+   },
+   {
+    "label": "Second rung: so each mirror may shift 0.14 nm",
+    "expr": "0.9 / sqrt(10) / sqrt(0.128 ** 2 + 0.148 ** 2 + 0.257 ** 2 + 0.533 ** 2 + 0.588 ** 2 + 1.890 ** 2)",
+    "lo": 0.135,
+    "hi": 0.14
+   },
+   {
+    "label": "Second rung: at 9.3° and 4× the image moves 4.1% of a mask height error",
+    "expr": "100 * (sin_deg(9.3) / sqrt(1 - sin_deg(9.3) ** 2)) / 4",
+    "lo": 4.05,
+    "hi": 4.15
+   },
+   {
+    "label": "Second rung: so a 0.28 nm share allows 7 nm of mask height",
+    "expr": "0.9 / sqrt(10) / ((sin_deg(9.3) / sqrt(1 - sin_deg(9.3) ** 2)) / 4)",
+    "lo": 6.9,
+    "hi": 7.05
+   },
+   {
+    "label": "Second rung: a quarter of the 150 nm depth of focus among six is 15 nm each",
+    "expr": "13.5 / 0.30 ** 2 / 4 / sqrt(6)",
+    "lo": 15,
+    "hi": 15.5
+   },
+   {
+    "label": "Second rung: 3.9% of a 28.8 nm pitch is 1.1 nm of blur",
+    "expr": "0.039 * 28.8",
+    "lo": 1.1,
+    "hi": 1.13
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
