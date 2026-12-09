@@ -182,14 +182,14 @@ verification script, and its claim ledger all live here.
   see the plan's resolution ladder. Stage 2 first pass: `E1` (OPEN-UNVERIFIED)
   was REVISED after sourcing (Cymer US 7,394,083): spectral filtering over-counts by only x1.2-1.3; x1.1-1.9 of the missing light is still unexplained.
   Stage 4 first pass: `E2` (OPEN-CAVEATED) is a simulated stage scan,
-  `blueprint/stage/servo.py`; second pass `E4` (`blueprint/stage/flex.py`): one flexible mode and the mask stage - mode must sit at ~2 kHz or the loop slows to 200 Hz with 0.01% calibration; feedforward leads by 1.5 samples. Stage 5 second pass `E5` (`blueprint/heat/wafer.py`): in-slit movement 3-6 nm (11-20x the share, not B6's 56x); 10 mm plates cut only 2x, 2.5 mm plates 6x. Overlay roll-up `E6` (`blueprint/budget/overlay.py`): 3 of 10 terms simulated, 0.86 nm in quadrature vs 0.9, 2.7 as a plain sum; the 17 nm rung only needs ~3.4 nm. Stages 3, 5, 6 first pass: `E3` (cooling plate),
+  `blueprint/stage/servo.py`; second pass `E4` (`blueprint/stage/flex.py`): one flexible mode and the mask stage - REVISED after the second referee pass: a 1 kHz mode works at 300 Hz with a narrow notch and snap feedforward but the notch fails if the mode is 3% low; steady error 0.04-0.09 nm; feedforward leads by 1.5 samples. Stage 5 second pass `E5` (`blueprint/heat/wafer.py`): in-slit movement 3-6 nm (11-20x the share, not B6's 56x); 10 mm plates cut only 2x, 2.5 mm plates 6x. Overlay roll-up `E6` (`blueprint/budget/overlay.py`): REVISED: 3 terms simulated, 2 sized (`E7`, OPEN-UNVERIFIED, `blueprint/budget/terms.py`), 5 still allowances; 0.73 nm in quadrature vs 0.9, 2.1 as a plain sum; this does NOT show the budget closes; the lower rungs are only ~1.3x looser. Throughput refit `H4` (OPEN-UNVERIFIED, `blueprint/throughput/fit.py`): 0.24-0.28 m/s, 1.2-1.45 W, 0.50-0.58% - supersedes K3's 0.60%. Stages 3, 5, 6 first pass: `E3` (cooling plate),
   `G1` (source budget), `G2` (measurement budgets), all OPEN-CAVEATED; `G3`
   (OPEN-UNVERIFIED) is the first-rung design conjecture with evidence classes.
   Stages 7, 8 first pass and a stage-10 draft: `H1` (vacuum, mask), `H2`
   (throughput model reproduces 170/135 wph within 5%), `H3` (risk register,
   the DRAFTER's ranking - mirrors first). Mirror evidence moved X -> N: `J1`
   (Nikon EUV1, NA 0.25, 0.4 nm RMS, REPORTED, abstract only), `J2` (Berkeley
-  at-wavelength interferometry, 0.038 nm reference accuracy). Single-mirror making moved N -> D: `J3` (Zeiss 2007: 0.04/0.13/0.07 nm, test to 20 pm), `J4` (Zygo 2013: 0.10 nm on an NA 0.5 asphere), `J5` (LLNL 1998 targets), `J6` (OPEN-CAVEATED derived sizes); the RECIPE is unpublished craft - a wall reading cannot close. Higher rungs: `L1`
+  at-wavelength interferometry, 0.038 nm reference accuracy). Single-mirror making is 'reported by makers' (between N and D; NOT 'demonstrated' - second referee pass): `J3` (Zeiss 2007: 0.04/0.13/0.07 nm, test to 20 pm), `J4` (Zygo 2013: 0.10 nm on an NA 0.5 asphere), `J5` (LLNL 1998 targets), `J6` (OPEN-CAVEATED derived sizes); the RECIPE is unpublished craft - a wall reading cannot close. Higher rungs: `L1`
   (REPORTED) - no readable public unobscured NA 0.33 prescription found; leads are
   the NA 0.30 Zeiss table and obscured free-form Zeiss designs at NA 0.5+. The
   unattended chain of four runs ENDED 2026-12-08. Then, on the author's go-ahead,
@@ -197,10 +197,14 @@ verification script, and its claim ledger all live here.
   (OPEN-CAVEATED; 0.21-0.25 nm after refocus; `blueprint/optics/zeiss_us7375798_table14_recovered.json`).
   `D4`: it is unobscured (10.7 mm clearance) and tolerances are like the 0.25 design's,
   BUT it lights the mask at 9.3 degrees (production: 6); `D5` (OPEN-UNVERIFIED) estimates
-  shadowing and coating fall-off ~1.5x worse and conjectures the rung still stands. Third rung on paper: `D6` (OPEN-CAVEATED) traces an eight-mirror, rotationally symmetric, obscured NA 0.5 4x design (US 8,004,755 FIG. 11; `blueprint/optics/trace_obscured.py`): mag, NA, obscuration 35% vs 36% reproduced; wavefront 0.08 waves vs the patent's 0.044, a gap within the table's printed precision (re-rounding gives 0.05-0.20). NOT the anamorphic production design - free-form tracing is still unwritten.
+  shadowing and coating fall-off ~1.5x worse and conjectures the rung still stands. Third rung on paper: `D6` (now OPEN-UNVERIFIED: not reproduced at the field's inner edge, table unchecked) traces an eight-mirror, rotationally symmetric, obscured NA 0.5 4x design (US 8,004,755 FIG. 11; `blueprint/optics/trace_obscured.py`): mag, NA, obscuration 35% vs 36% reproduced; wavefront 0.08 waves vs the patent's 0.044, a gap within the table's printed precision (re-rounding gives 0.05-0.20). NOT the anamorphic production design - free-form tracing is still unwritten.
   **Author 2026-12-08 evening: "keep going until you hit something undiscovered, stop
   waiting on me at every step" - work the plan's QUEUE without pausing; stop only at
-  a genuine wall or for releases/forecasts.**
+  a genuine wall or for releases/forecasts.** **Author 2026-12-09: "Don't stop until
+  ... you can say 'I have a blueprint!'" - the bar is the ACCEPTANCE TEST A1-A8 in
+  `blueprint/BLUEPRINT.md` (state: mostly FAIL/PARTLY); work QUEUE 2 in the plan
+  through self-scheduled runs; never declare a blueprint unless A1-A8 pass; whether
+  a built machine would compete stays the author's FORECAST.**
   A SECOND hostile-referee pass (fresh AI session, 2026-12-08, under the author's
   'stop waiting' instruction) covered sections 08-10 and all three rungs: 25 findings,
   13 resolved, 12 open (largest open: K3's light budget conflicts with the throughput
@@ -215,7 +219,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 42 RESOLVED and 35 OPEN (including
+  `editions/dossier.source.html` publishes 42 RESOLVED and 36 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

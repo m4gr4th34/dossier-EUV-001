@@ -366,9 +366,23 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: thin hydrogen at 5 Pa carries about 22 W per square metre per degree across a narrow gap
 - [PASS] First rung: 1,800 would need about 400 Pa
 - [PASS] First rung: eighty times the surrounding pressure
+- [PASS] First rung: one model fitted to both throughputs puts 1.33 W on the wafer
+- [PASS] First rung: which is 0.53% of 250 W
+- [PASS] First rung: a 200 Hz mirror servo lags a shaking frame by 0.07 nm
+- [PASS] First rung: at 100 Hz the lag is 0.29 nm
+- [PASS] First rung: the image then moves 0.09 nm if all mirrors lag alike
+- [PASS] First rung: or 0.15 nm if they lag independently
+- [PASS] First rung: keeping each mirror within 0.08 nm needs about 190 Hz
+- [PASS] First rung: and sensors quieter than 5 pm per root-hertz
+- [PASS] First rung: locating a mark to 0.09 nm takes under four million photons
+- [PASS] First rung: about 6 W are absorbed in the mask
+- [PASS] First rung: uncooled, that warms the mask 88 degrees an hour
+- [PASS] First rung: holding it within a degree takes gas at about 60 Pa
+- [PASS] First rung: with two more terms sized the total is 0.73 nm in quadrature
+- [PASS] First rung: or 2.1 nm as a plain sum
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 335 checks · 335 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 349 checks · 349 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -596,7 +610,7 @@ At 0.3 metres a second under a slit 1.5 to 2 millimetres wide (the width is this
 
 ### The light budget: the mirror count looks too generous
 
-One caution first, from the second referee pass. The figures in this subsection assume that the machine spends the same time not exposing at both doses, and that light alone sets its speed at both. This dossier's own throughput sum in section 09 uses different turnaround times at the two doses; with those, the referee's recomputation gives 1.2 watts at the wafer and 0.49 percent, not 1.5 and 0.60. So read what follows as a conjecture about scale.
+One caution first, from the second referee pass. The figures in this subsection assume that the machine spends the same time not exposing at both doses, and that light alone sets its speed at both. This dossier's own throughput sum in section 09 uses different turnaround times at the two doses; fitting one model to both throughputs (claim `H4`) gives a scan speed of 0.24 to 0.28 metres a second, 1.2 to 1.45 watts at the wafer and 0.50 to 0.58 percent of the light, not 0.3, 1.5 and 0.60. So the figures that follow are high by about a tenth, and all of them are conjectures about scale.
 
 The same two throughputs measure something section 03 could only estimate. Ten more mJ/cm² on 96 fields is 8.2 joules; if it takes 5.5 seconds to deliver, the wafer receives 1.5 watts while the light is on. That is 0.60 percent of that generation's 250 watts at the doorway. The pulse trains agree: five thousand pulses of 5 millijoules, at 0.60 percent, put 0.15 joules on a field, and 20 mJ/cm² needs 0.17. Counting mirrors gave 0.85 to 1.4 percent. So the count of section 03 is too generous by a factor of 1.4 to 2.3, and if the machine cannot scan as fast as its light allows at the lower dose, by more. Something between the doorway and the wafer loses light that a list of mirrors and membranes does not show.
 
@@ -707,6 +721,8 @@ The mask also heats. To put 1.5 watts on the wafer, about 38 watts must strike a
 Do the pieces add up to the right speed? Put the numbers of this section together for the 2019 machine: 35 millimetres of scan at 0.3 metres a second, 50 thousandths of a second to turn around, 16 to settle, 96 fields, and 3.6 seconds to swap wafers. That gives 170 wafers an hour at 20 mJ/cm², ASML's figure, and 141 at 30, within 5 percent of its 135. The wafer-swap time is the one number chosen to fit; it comes out between 2 and 5 seconds depending on how fast the table settles, which is a believable range.
 
 Do the pieces add up to the right overlay? Not yet, and it is worth being exact about how far short the sum falls. Of the ten shares, three have a simulated value: the wafer table at 0.04 to 0.09 nm once settled, the mask table at 0.02 to 0.04, and the wafer's heat at 0.30 with short cooling plates and the usual per-field correction. The other seven (two alignments, the mask's heat, the mirrors' steadiness, the frame, the clamp and the mask's height) are still only allowances of 0.28 each. A sum made of seven allowances and three results cannot miss by much, so it is not evidence that the budget closes: it comes to 0.82 nm against 0.9 if the ten are independent, and 2.4 if they simply add. The referee pass found a second flaw. The mirrors' share had been spent three times over, once each on tilt, sideways position and curvature. Split among the three, each mirror must hold its tilt to 0.12 billionths of a radian, its position to 0.08 nm and its curvature to 1.1 parts in a billion. The lower rungs are easier, but by less than an earlier version of this section said: scaling the machine's own figure with the line width gives 1.2 nm for 17 nm lines and 1.0 for 14.4, looser by 1.3 and 1.1 times, not fourfold. Claim `E6`.
+
+Two of those allowances can now be given a size, and one a diagnosis. The mirrors' steadiness first. Take a floor that just meets a common standard for chip factories (assumed) and air mounts at half a cycle a second. The frame that carries the position sensors then shakes with an acceleration of about a ten-thousandth of a metre per second squared. A mirror servo that follows the frame at 200 cycles a second lags it by 0.07 nm, which moves the image by 0.09 to 0.15 nm. At 100 cycles the lag is 0.29 nm and the share is broken. So the mirror loops need about 190 cycles a second or more, or a measured acceleration fed forward, and sensors quieter than 5 picometres per root-hertz. The mask's heat second. On a light budget refitted to both published throughputs, about 6 watts are absorbed in the mask, which would warm it by 88 degrees an hour if nothing carried the heat away; holding it within a degree of its clamp takes gas at about 60 pascals behind it. A degree of unevenness moves the image by 0.07 nm at the field's edge. Alignment last. Finding a mark to a tenth of a nanometre takes under four million photons, about a microsecond of a microwatt of red light, so light is not what limits alignment. Marks are skewed by the processing a wafer goes through, and nothing in this dossier models that. With the two sized terms in place of their allowances the total is 0.73 nm if the ten are independent and 2.1 if they simply add. Five terms are still allowances. Claim `E7`.
 
 The largest unknown is making and testing the mirrors. The public record shows it has been done, nearly, by more than one group. Nikon built a full-field machine at this rung's aperture of 0.25 and reported its optics' combined error improved to 0.4 nm, printing 32 nm lines on whole wafers [Murakami ’09]. That is a maker's own report, read here only as an abstract, and 0.4 nm is about one and a half times this rung's traced design error of 0.27. On testing, Berkeley's interferometer, which measures with the EUV light itself, has a reference accuracy of 0.04 nm at a small aperture [Naulleau ’99], and it measured a two-mirror optic at an aperture of 0.3 as 0.55 nm in error [Goldberg ’04]. It takes its light from a synchrotron. So the grade for a whole set of mirrors moves from no public route to near: shown within a factor of two, at this aperture, by a second maker.
 

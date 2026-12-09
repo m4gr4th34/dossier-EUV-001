@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 53 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>42 resolved · 35 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>42 resolved · 36 open</b></span>
   </div>
 
 <section>
@@ -726,7 +726,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Second referee pass (major): The 0.60% light budget rests on an assumption the dossier's own throughput model contradicts</summary>
-    <div class="body">Claim K3 assumes equal non-exposing time at both doses; the throughput model H2 uses 50 and 37 ms turnarounds. With H2's numbers the referee finds 1.22 W, 0.49% and 0.235 m/s, and notes H2's 'within 5%' hides a 21% miss on its only unfitted quantity. K3 was lowered to OPEN-UNVERIFIED and the paper carries a caution, but the downstream numbers (C2, H1, H2, E1) have not been recomputed.</div>
+    <div class="body">Claim K3 assumes equal non-exposing time at both doses; the throughput model H2 uses 50 and 37 ms turnarounds. With H2's numbers the referee finds 1.22 W, 0.49% and 0.235 m/s, and notes H2's 'within 5%' hides a 21% miss on its only unfitted quantity. K3 was lowered to OPEN-UNVERIFIED and the paper carries a caution. A joint fit (ledger H4) now gives 0.50 to 0.58% and 0.24 to 0.28 m/s; the downstream numbers in section 08 (C2, H1, H2, E1) still use the older 0.60% and are high by about a tenth.</div>
   </details>
 
   <details class="finding resolved">
@@ -822,6 +822,11 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Second referee pass (minor): Stale items</summary>
     <div class="body">Claim G3 cites the superseded E2 and E3; '16.4 seconds' in section 08 should be 16.5; 188 half-fields against 96 fields.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Two overlay terms are sized from assumed surroundings</summary>
+    <div class="body">The sizes given to mirror steadiness and mask heating (ledger E7) are hand formulas, not simulations. They assume a floor at the VC-D criterion, air mounts at 0.5 Hz with a quality factor of 5, a simple servo without acceleration feedforward, and a mask that absorbs 35% with an expansion of 5 parts in a billion per degree. None of these is a sourced property of any machine. Frame bending and mirror tilt are left out.</div>
   </details>
 </section>
 
