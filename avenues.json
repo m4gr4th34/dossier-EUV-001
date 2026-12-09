@@ -2943,6 +2943,24 @@
     "hi": 0.086
    },
    {
+    "label": "First rung: 10 ms for the ramp and 16 ms of settling are the 26 ms the throughput budget books",
+    "expr": "10 + 16",
+    "lo": 26,
+    "hi": 26
+   },
+   {
+    "label": "First rung: 0.92 nm of uncooled wafer heating is 78% of the overlay target",
+    "expr": "0.92 / (0.9 * 17 / 13)",
+    "lo": 0.78,
+    "hi": 0.79
+   },
+   {
+    "label": "First rung: 0.1763 J found against 0.1820 J delivered is 3% short",
+    "expr": "1 - 0.1763 / 0.1820",
+    "lo": 0.03,
+    "hi": 0.04
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

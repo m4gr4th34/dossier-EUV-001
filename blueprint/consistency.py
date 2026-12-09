@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Chapter 2: one place that holds the proposed 17 nm design's headline numbers, recomputes them from the
-scripts that own them, and checks that BLUEPRINT.md says the same thing and does not still present older
-values as current. Also recomputes every 'if it fails' figure quoted in the build tests.
+"""Chapter 2: recomputes the 17 nm candidate's headline numbers from the scripts that own them, reads the budget
+TABLES of BLUEPRINT.md row by row against those scripts and data (and proves on a corrupted copy that it would
+notice a changed row), and checks that the file does not still present older values as current. Also recomputes every 'if it fails' figure quoted in the build tests.
 Exit status 1 on any disagreement."""
 import sys, math, re
 HERE = __file__.rsplit('/', 1)[0] if '/' in __file__ else '.'
@@ -50,11 +50,58 @@ quoted(100 * (1 - ovl(**{"mirror drift between calibrations": 0.56}) / T), "23%"
 quoted(100 * (1 - ovl(**{"mask height, 16 nm at the mask": 0.27 * 1.5}) / T), "30%", "overlay margin with 24 nm of mask height", 1.0)
 quoted(w - 3600 / (3600 / w + 96 * 0.010), "5 wafers/hour", "10 ms more settling per field", 1.0)
 quoted(w - 3600 / (3600 / w + 1.0), "5 wafers/hour", "one second more per exchange", 1.0)
-quoted(100 * 0.94 / T, "80%", "uncooled wafer heating as a share of the target", 1.0)
+quoted(100 * 0.92 / T, "78%", "uncooled wafer heating as a share of the target", 1.0)
 quoted(foc((20, 45, 15, 1, 10, 15, 15)), "57 nm", "focus with 45 nm of wafer flatness")
 quoted(2.46 * math.exp(-2 * math.pi ** 2 * 16 / 34.0 ** 2), "1.87", "steepness after a 4 nm blur")
 need(foc((40, 30, 15, 1, 10, 15, 15)) < 65 and foc((20, 30, 15, 1, 10, 15, 30)) < 65, "height sensing or best focus can each double and stay inside 65 nm")
 need(math.sqrt(3 * 0.162 ** 2 + 0.044 ** 2 + 0.014 ** 2) < 0.34, "dose, evenness and flare can all double and stay inside 0.34 nm")
 need(26 * math.pi * 0.0625 * 0.131 / (math.pi * 0.2 ** 2 * 5) > 1.0, "a 0.4 mm plasma still fits the poles (%.2f times)" % (26 * math.pi * 0.0625 * 0.131 / (math.pi * 0.2 ** 2 * 5)))
+# ---------------- tables of BLUEPRINT.md, row by row, against the scripts and data that own them ----------------
+import budgets17 as BU
+def num(cell):
+    m = re.search(r"[0-9]+(?:\.[0-9]+)?", cell.replace("**", "").replace(">=", "")); return float(m.group(0)) if m else None
+def table_after(text, marker):
+    i = text.index(marker); rows = []
+    for line in text[i:].split("\n")[1:]:
+        if line.startswith("|"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            if not set(cells[0]) <= set("-: "): rows.append(cells)
+        elif rows: break
+    return rows[1:]                                   # drop the header row
+def tables(text):
+    out = []
+    def cmp(what, got, want, tol):
+        if got is None or abs(got - want) > tol: out.append("%s: the file says %s, the owning data says %.4g" % (what, got, want))
+    def rows_against(marker, data, col, tol, total=None, ttol=None):
+        rows = table_after(text, marker); body = [r for r in rows if not r[0].startswith("**")]; tot = [r for r in rows if r[0].startswith("**")]
+        if len(body) != len(data): out.append("%s: %d rows in the file, %d in the owning data" % (marker, len(body), len(data))); return
+        for r, (name, val) in zip(body, data):
+            if val is not None: cmp("%s / %s" % (marker[:28], r[0][:40]), num(r[col]), val, tol)
+        if total is not None: cmp("%s / total" % marker[:28], num(tot[0][col]) if tot else None, total, ttol)
+    rows_against("Wavefront, for sharpness", BU.WAVEFRONT, 1, 0.006, BU.rss(BU.WAVEFRONT), 0.006)
+    rows_against("Focus (nm, added in quadrature", BU.FOCUS, 1, 0.01, BU.rss(BU.FOCUS), 0.6)
+    rows_against("Overlay between two machines", [(r[0], r[1]) for r in OV.ROWS], 1, 0.001, q, 0.006)
+    rows_against("Light, doorway to wafer", BU.LIGHT, 1, 0.0011)
+    lt = table_after(text, "Light, doorway to wafer"); cmp("light / geometry", num([r for r in lt if "geometry" in r[0]][0][1]), BU.geometry(), 0.006)
+    cmp("light / at the wafer", num([r for r in lt if r[0].startswith("**")][0][1].split("=")[1]), BU.WAFER_W, 0.001)
+    m = re.search(r"pulse noise ([0-9.]+)% -> ([0-9.]+)%; energy sensor\s+([0-9.]+)%; total ([0-9.]+)% of an allowed ([0-9.]+)%", text)
+    if not m: out.append("dose line not found")
+    else:
+        for what, got, want in (("pulse noise", m.group(1), BU.DOSE["pulse_noise"]), ("dose at a point", m.group(2), BU.DOSE["at_point"]), ("energy sensor", m.group(3), BU.DOSE["sensor"]), ("dose total", m.group(4), math.hypot(BU.DOSE["at_point"], BU.DOSE["sensor"])), ("dose allowed", m.group(5), BU.DOSE["allowed"])): cmp("dose / " + what, float(got), want, 0.006)
+    m = re.search(r"allowance ([0-9.]+) = 2%\): dose ([0-9.]+),\s+evenness along the strip ([0-9.]+), flare variation ([0-9.]+), focus ([0-9.]+), jitter\s+([0-9.]+) -> ([0-9.]+)", text)
+    if not m: out.append("line-width line not found")
+    else:
+        cmp("line width / allowance", float(m.group(1)), BU.LINEWIDTH_ALLOWED, 0.001)
+        for (name, val), got in zip(BU.LINEWIDTH, m.groups()[1:6]): cmp("line width / " + name, float(got), val, 0.0006)
+        cmp("line width / total", float(m.group(7)), BU.rss(BU.LINEWIDTH), 0.006)
+    return out
+print("\nTABLES of BLUEPRINT.md, row by row, against overlay17.py and budgets17.py")
+probs = tables(B)
+for pr in probs: need(False, pr)
+need(not probs, "wavefront, focus, overlay, light, dose and line-width rows all agree with their owning data")
+# self-test: the check must FAIL on a copy that has been changed in four places
+changes = [("| **In quadrature** | **0.77**", "| **In quadrature** | **0.97**"), ("| **Total** | **46**", "| **Total** | **66**"), ("| Wafer height measurement | 20 |", "| Wafer height measurement | 50 |"), ("counted twice | 0.20 |", "counted twice | 0.30 |")]
+for old, new in changes:
+    need(B.count(old) == 1 and len(tables(B.replace(old, new))) >= 1, "self-test: changing '%s' to '%s' is caught" % (old[-12:].strip(), new[-12:].strip()))
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

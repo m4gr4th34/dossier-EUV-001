@@ -37,7 +37,7 @@ document an engineer needs before hardware work is worth starting.
 |---|---|---|
 | P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | NOT MET (fifth pass) — no mechanism is named for the pattern-shift correction; no calibration interval is specified; coatings, vibration isolation and out-of-band light have no sheet; several pass marks cannot be run as written |
 | P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | NOT MET (fifth pass) — focus fails once the wavefront and jitter allowances are switched on (80-115 nm of range here, 40-100 in the referee's trials, against 92 needed); overlay as a two-machine difference is 1.08 of 1.18 nm (8%); the heat allowance was spent six times; the light margin is a specification pledged three times. Wavefront (23%) and dose (22%) do close as stated |
-| P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | NOT MET (fifth pass) — the stage rows were simulated at other parameters than the design's; overlay and throughput book different settling times; `consistency.py` checks only that a figure appears somewhere; the wafer-heating and stage simulations have no independent check |
+| P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | NOT MET — repaired since the fifth pass: the stage rows are now simulated at the design's parameters with one settling time (E19), the stage and wafer-heating models have independent checks (E19, E20), and `consistency.py` reads the tables row by row. Still open: the overlay convention, the cooling-plate conductance, and the other contradictions in the fifth-pass list |
 | P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | NOT MET (fifth pass) — some allowances have no test (jitter, dose offset, single-mirror roughness, axial and curvature tolerances, pole balance, isolation, coatings) and some tests cannot be acted on (BT-06 has no corrector; BT-17, BT-18, BT-22 have unmeasurable or missing pass marks) |
 | P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | FAILED — 18 findings, 5 major, all published in the audit trail; 1 resolved, 17 open |
 | P6 | Limits: not ASML's design; specification and test only; whether it competes is the author's FORECAST | met |
@@ -77,8 +77,8 @@ that belongs to the author, with a dated signpost.
 | Illuminator | field-facet mirror with tiltable facets; pupil-facet mirror; two transfer mirrors; two poles matched to the pattern (13% of the pupil); fills a 26 x 1 mm arc; geometric efficiency at least 66%; evenness along the strip 0.5%; pole balance 5% | G4, G5, E15 | outline plus specifications; no ray trace; whether 66% is achievable is unknown |
 | Source | tin laser-produced plasma; 300 W in band at the doorway available, 250 W used; 50 kHz; plasma no larger than 0.2 mm; pulse-to-pulse energy noise 1.5% (1 sigma); a tenth of the output held back for dose control | G1, G5, G7, E15 | power REPORTED by its maker; the rest are specifications |
 | Light at wafer | 1.30 W (0.52% of 250 W), allocated element by element; a fifth more source power held in reserve | G5, G7, H4 | an allocation, not an explanation: a real machine's throughputs imply 0.49-0.64% |
-| Wafer stage | 20 kg fine stage; 0.25 m/s at 20 mJ/cm2; 20 m/s2; 26 ms of jerk and settling; 300 Hz loop at 20 kHz; feedforward 1.5 samples early; mass known to 0.01-0.1%; resonances at 1 kHz or above known to 1% | E2, E4, G5 | one-axis simulation; sensitivity peak 2.7 is poor |
-| Mask stage | as wafer stage at 4x speed and acceleration | E4 | simulation only |
+| Wafer stage | 20 kg fine stage; 0.25 m/s at 20 mJ/cm2; 20 m/s2; 10 ms allowed for the ramp and 16 ms for settling; 300 Hz loop at 20 kHz; feedforward 1.5 samples early; moving mass known to 0.03%; resonances at 1 kHz or above known to 1% | E19, G5 | one-axis simulation at the design's parameters, checked against a second implementation; sensitivity peak 2.7 is poor |
+| Mask stage | as wafer stage at 4x speed and acceleration (1.0 m/s, 80 m/s2); simulated error 0.17 nm at wafer scale | E19 | simulation only |
 | Wafer heating | two cooled plates 2.5 mm long either side of the 1 mm strip, 5.6 K below the wafer, 0.1 mm gap with gas at several hundred Pa; per-field correction; residual 0.20 nm | E5, E15, H6 | one-field simulation; plates specified, not designed |
 | Mask heating | cooled through its back; 5-20 W on average; front 2-7 K warmer than back; substrate 5 ppb/K; a temperature model corrects the uniform part; residual 0.20 nm | H5, H6 | specification; no clamp or model designed |
 | Sensor frame | low-expansion material (20 ppb/K), 0.5 m, held to 15 mK between alignments; carries the optics' reference and every position sensor | G6, B3 | design choice; no dynamics modelled |
@@ -217,7 +217,7 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 ### Wafer table
 
 - **Design choice:** Coarse and fine stage, six axes, measured against the frame; two tables so that one is measured while the other is exposed.
-- **Numbers:** 0.25 m/s at 20 mJ/cm2, 20 m/s2, 26 ms of jerk and settling (G5); 0.19 nm in plane at the start of exposure (E4, E16); 15 nm vertically (E14); 300 Hz loop at 20 kHz, resonances at 1 kHz or above known to 1% (E4).
+- **Numbers:** 0.25 m/s at 20 mJ/cm2, 20 m/s2, 10 ms allowed for jerk and 16 ms for settling (G5); 0.19 nm in plane from 16 ms after the end of acceleration, with the moving mass known to 0.03% (E19; simulated: 0.18); 15 nm vertically (E14); 300 Hz loop at 20 kHz, resonances at 1 kHz or above known to 1% (E4).
 - **Acceptance test:** Error against the frame during a full wafer of scans.
 - **Build tests:** BT-10, BT-20
 
@@ -279,8 +279,9 @@ Not sound - each a calculation to redo, none a wall:
    a stated lower bar.
 2. Overlay with one convention (per exposure or two-machine difference), one
    confidence level, and closure shown at 0.9 nm as well as 1.18.
-3. The stage simulation at the design's own speed, acceleration and strip, read
-   at the settling time the throughput budget books; one settling time in both.
+3. DONE (E19): the stage simulation at the design's own speed, acceleration and
+   strip, read at a fixed time: 16 ms of settling and mass known to 0.03% give
+   0.18 nm (wafer) and 0.17 nm (mask); the same 16 ms is used by throughput.
 4. Pattern shift budgeted per kind of lens error (0.4 to 6.5 nm per nm), with a
    named corrector and its degrees of freedom, or without one.
 5. Mirror heat allocated per mirror, with a bound that respects the temperature

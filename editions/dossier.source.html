@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>80 resolved · 63 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>84 resolved · 60 open</b></span>
   </div>
 
 <section>
@@ -668,9 +668,9 @@ active: dossier.html
     <div class="body">The target, 1.18 nm, is a difference between two machines. The rows are errors of a single exposure on one machine. A difference of two independent exposures is larger by the square root of two: the same twelve rows come to 1.08 nm and leave 8 percent, not 35. The rows also mix kinds of number in one sum: a transient, a field maximum, a three-sigma figure. And the roll-up passes where the earlier one failed partly because the target moved from 0.9 to 1.18 and four allowances were cut without new evidence. Confirmed by arithmetic. The claim of 35 percent to spare is withdrawn. Not yet reworked.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (major): the 'simulated' stage rows were not simulations of this machine</summary>
-    <div class="body">The stage simulation behind the two 0.19 nm rows ran at 0.3 m/s, 15 m/s2 and a 2 mm strip; the design is 0.25 m/s, 20 m/s2 and 1 mm. The 0.19 nm is tied to an old threshold, not to the 16 ms the throughput budget books. Rerun here at the design's values: with the table's mass known to 0.1 percent it settles in 19.2 ms, not 16; with mass known to 0.01 percent, in 7.2 ms. The referee reads 0.54 nm at 16 ms in the first case. So the overlay and throughput budgets booked different settling times, and the design's 'mass known to 0.01 to 0.1 percent' straddles pass and fail. Not yet reworked.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (major): the 'simulated' stage rows were not simulations of this machine</summary>
+    <div class="body">The stage simulation behind the two 0.19 nm rows ran at 0.3 m/s, 15 m/s2 and a 2 mm strip; the design is 0.25 m/s, 20 m/s2 and 1 mm. The 0.19 nm is tied to an old threshold, not to the 16 ms the throughput budget books. Rerun here at the design's values: with the table's mass known to 0.1 percent it settles in 19.2 ms, not 16; with mass known to 0.01 percent, in 7.2 ms. The referee reads 0.54 nm at 16 ms in the first case. So the overlay and throughput budgets booked different settling times, and the design's 'mass known to 0.01 to 0.1 percent' straddles pass and fail. Not yet reworked. LATER (chain 4, run 1): rerun at the design's parameters and read at a fixed time (blueprint/stage/design17.py). With mass known to 0.1 percent the error 16 ms after acceleration ends is 0.55 nm, as the referee said; with 0.03 percent it is 0.18 nm (wafer) and 0.17 nm (mask). The design now fixes 16 ms of settling and mass known to 0.03 percent for both the overlay and the throughput budgets; the rows stay booked at 0.19.</div>
   </details>
 
   <details class="finding">
@@ -728,9 +728,9 @@ active: dossier.html
     <div class="body">Jitter of 1 nm and the 5 percent dose offset; roughness at the level of single mirrors; the axial and curvature tolerances and five of the six mirrors; pole balance; vibration isolation; light outside the band reaching the wafer; and a ledger row the overlay table cites.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (moderate): the consistency check does not detect contradictions</summary>
-    <div class="body">The script added in the previous step checks only that a figure such as 0.77 appears somewhere in the file. The referee changed four totals in a copy and it still reported consistency. Two of the five budgets have no script that owns them. The claim that the check enforces one set of numbers is withdrawn.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (moderate): the consistency check does not detect contradictions</summary>
+    <div class="body">The script added in the previous step checks only that a figure such as 0.77 appears somewhere in the file. The referee changed four totals in a copy and it still reported consistency. Two of the five budgets have no script that owns them. The claim that the check enforces one set of numbers is withdrawn. LATER (chain 4, run 1): rewritten. It now parses the wavefront, focus, overlay, light, dose and line-width tables row by row against the scripts and data that own them (a new data file owns the five that had no owner), and runs a self-test that alters a copy in four places and must fail each time. It still does not read the paper or the ledger.</div>
   </details>
 
   <details class="finding">
@@ -738,14 +738,19 @@ active: dossier.html
     <div class="body">Only the centre of the 26 mm arc is computed, and only lines in one direction. Its tracer-to-image test fixes sign and scale but would pass with the pupil's axes swapped; the referee checked the orientation separately and found it correct.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (moderate): two simulations under the overlay budget have no independent check</summary>
-    <div class="body">The wafer-heating and stage simulations are not checked against any independent answer, although three overlay rows rest on them.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (moderate): two simulations under the overlay budget have no independent check</summary>
+    <div class="body">The wafer-heating and stage simulations are not checked against any independent answer, although three overlay rows rest on them. LATER (chain 4, run 1): both now have one. The stage loop rebuilt as a single state-space system agrees to 0.003 nm in a 4 nm transient, and a continuous-time formula gives the same phase margin (31.0 degrees). The wafer model passes a strong-sink case, an equilibrium check by finite differences and a closed-form case; its energy check FAILED first and exposed a real defect (next finding). One of the new stage tests was itself wrong at first (it demanded exact proportionality where there is a fixed part) and was corrected.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Fifth referee pass (minor): smaller disagreements</summary>
     <div class="body">The focus slide ignores a second diffracted beam at 34 nm lines (4.5, not 5.1 thousandths: on the safe side). An earlier paragraph gives 4.5 times and 170 flashes at 0.3 m/s where the blueprint gives 4.3 and 200 at 0.25. The blueprint said '100 to 1,000 times' where the ledger has 75 to 2,800 (corrected). The prescription is for 13.4 nm and the image code uses 13.5. A plasma of 0.4 mm 'still fits' only by a factor of 1.06. Section 10, an older two-mirror machine, sits inside the chapter and was not reviewed.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch: the wafer-heating model delivered about 3 percent too little dose</summary>
+    <div class="body">An energy check added after the fifth referee pass found 0.1763 J in the wafer where 0.1820 J had been delivered. Each grid cell had been counted as wholly inside the lit strip or wholly outside, so a 1 mm strip was on average 0.96 mm wide. The source now covers each cell in proportion and the energy balances exactly. The heating figures quoted for the 17 nm design moved slightly: 0.87 and 0.94 nm became 0.86 and 0.92 without cooling; 0.20 and 0.17 became 0.20 and 0.18 with cooling plates. Earlier wafer-heating figures in this dossier (30 mJ/cm2, 2 mm strip) were computed with the same defect and are a percent or two low.</div>
   </details>
 </section>
 

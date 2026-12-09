@@ -10,8 +10,8 @@ import math
 import numpy as np
 TARGET = 0.9 * 17 / 13
 ROWS = [  # name, nm, kind, specification on, ledger
- ("wafer table, when exposure starts",            0.19, "SIMULATED", "wafer stage: 300 Hz loop, 16 ms settling",                       "E4"),
- ("mask table, at wafer scale",                   0.19, "SIMULATED", "mask stage: same loop at 4x speed",                              "E4"),
+ ("wafer table, when exposure starts",            0.19, "SIMULATED", "wafer stage: 300 Hz loop, 16 ms settling, mass to 0.03%",        "E4, E19"),
+ ("mask table, at wafer scale",                   0.19, "SIMULATED", "mask stage: same loop at 4x speed (simulated: 0.17)",            "E4, E19"),
  ("wafer heating left after per-field correction",0.20, "SIMULATED", "cooling plates 2.5 mm long either side of the strip",            "E5, E15"),
  ("pattern shift from lens errors that change",   0.28, "COMPUTED",  "drift 0.035, heat 0.035, wavefront sensor 0.02 nm",              "E13, E14"),
  ("focus error sliding other line widths",        0.23, "COMPUTED",  "46 nm of focus error x 5.1 thousandths (34 nm lines)",           "E13, E14"),

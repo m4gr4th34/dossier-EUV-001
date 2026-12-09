@@ -22,7 +22,7 @@ import numpy as np
 RHO_C, K_SI, ALPHA, E, NU, H = 2329 * 713.0, 148.0, 2.6e-6, 130e9, 0.28, 775e-6
 
 def run(ks=1e12, g_clamp=300.0, cool=0.0, dose=300.0, v=0.3, slit=2e-3, fw=26e-3, fl=33e-3,
-        gp=1800.0, lp=10e-3, Lx=0.104, Ly=0.160, d=0.25e-3, order=1):
+        gp=1800.0, lp=10e-3, Lx=0.104, Ly=0.160, d=0.25e-3, order=1, diag=False):
     nx, ny = int(round(Lx / d)), int(round(Ly / d))
     x = (np.arange(nx) - nx // 2) * d; y = (np.arange(ny) - ny // 2) * d
     X, Y = np.meshgrid(x, y, indexing="ij")
@@ -41,7 +41,9 @@ def run(ks=1e12, g_clamp=300.0, cool=0.0, dose=300.0, v=0.3, slit=2e-3, fw=26e-3
     ax = np.zeros((nx, ny)); ay = np.zeros((nx, ny)); cnt = np.zeros((nx, ny)); tmax = 0.0; umax_any = 0.0; shear = 0.0
     for n in range(nsteps):
         ys = y0 + v * dt * n
-        q = np.where(inx & (np.abs(Y - ys) <= slit / 2), flux, 0.0)
+        # the share of each cell that the strip covers, so that the dose delivered is exact whatever the grid
+        # (before the fifth referee pass this was an all-or-nothing test per cell and delivered about 3% too little)
+        q = flux * np.clip((slit / 2 + d / 2 - np.abs(Y - ys)) / d, 0.0, 1.0) * np.clip((fw / 2 + d / 2 - np.abs(X)) / d, 0.0, 1.0)
         if cool:
             plates = inx & (np.abs(Y - ys) > slit / 2) & (np.abs(Y - ys) <= slit / 2 + lp)
             q = q - np.where(plates, gp * (T - tp), 0.0)
@@ -51,6 +53,7 @@ def run(ks=1e12, g_clamp=300.0, cool=0.0, dose=300.0, v=0.3, slit=2e-3, fw=26e-3
         ins = inx & (np.abs(Y - ys) <= slit / 2) & (np.abs(Y) <= fl / 2)
         ax[ins] += ux[ins]; ay[ins] += uy[ins]; cnt[ins] += 1
         tmax = max(tmax, T.max()); shear = max(shear, ks * np.hypot(ux, uy).max())
+    if diag: return dict(T=T, ux=ux, uy=uy, d=d, cap=cap, ks=ks, tmax=tmax)   # final fields, for check_wafer.py
     m = cnt > 0
     ux, uy = ax[m] / cnt[m], ay[m] / cnt[m]; xs, ys_ = X[m], Y[m]
     raw = np.hypot(ux, uy)

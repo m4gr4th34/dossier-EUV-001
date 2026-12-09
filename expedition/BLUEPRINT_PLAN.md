@@ -230,8 +230,7 @@ instruction is to keep going until there is a proposed blueprint, so the work co
 One item per self-scheduled run; the list is "What must be redone" in `blueprint/BLUEPRINT.md`.
 Rule added: a budget is computed with EVERY allowance switched on at once, by a script that
 owns it, and the consistency check reads the tables' rows, not strings.
-1. Stage at the design's parameters; one settling time for overlay and throughput; an
-   independent check of flex.py and wafer.py against a closed-form case.
+1. DONE (run 1; E19, E20): stages at the design's parameters - 16 ms settling and mass to 0.03% give 0.18/0.17 nm; flex.py and wafer.py checked independently (wafer.py had a 3% dose defect, fixed); consistency.py now reads the tables row by row with a self-test; budgets17.py owns the tables that had no owner.
 2. Image margin: focus range with all allowances on; decide between more steepness (flare,
    poles, mask) and a stated lower bar; pole balance and the 26 mm arc through pitch.
 3. Pattern shift per Zernike term; name the corrector or drop the correction; mirror heat per

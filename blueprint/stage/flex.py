@@ -95,7 +95,8 @@ def run(m=20.0, split=0.5, fmode=1000.0, zeta=0.01, flexible=True, fbw=300.0, no
     j = min(i0 + int((settle + 0.002) * fs), len(ma) - 10)
     jf = len(ma) - int(0.1 * fs)                               # the last 100 ms: the floor once every transient has died
     return dict(stable=True, pm=pm, ms=ms, t_acc=t_acc, peak=np.abs(err[:i0 + 1]).max(), settle=settle,
-                ma_max=np.abs(ma[j:]).max(), msd_max=msd[j:].max(), ma_floor=np.abs(ma[jf:]).max(), msd_floor=msd[jf:].max())
+                ma_max=np.abs(ma[j:]).max(), msd_max=msd[j:].max(), ma_floor=np.abs(ma[jf:]).max(), msd_floor=msd[jf:].max(),
+                ma=ma, msd=msd, i0=i0, err=err, fs=fs)          # the series, so that a caller can read the error at a booked time
 
 def show(name, **kw):
     r = run(**kw)

@@ -263,6 +263,11 @@ verification script, and its claim ledger all live here.
   ENDED; **CHAIN 4 (QUEUE 5 in the plan) reworks the budgets** under the author's standing
   'keep going'. Still the author's: 'release chapter 1' + F1-F5; whether ~136 wafers/hour is
   'comparable'; releasing Chapter 2 once it is proposed.
+  Chain 4 run 1: `E19` (OPEN-CAVEATED, `stage/design17.py`, `check_flex.py`) tables at the
+  design's parameters: 16 ms settling + mass known to 0.03% -> 0.18 nm (wafer), 0.17 (mask);
+  jitter 0.1 nm. `E20` (OPEN-CAVEATED, `heat/check_wafer.py`) wafer model checked; a 3% dose
+  defect fixed. `budget/budgets17.py` owns the wavefront/focus/light/dose/line-width tables;
+  `consistency.py` now parses the tables row by row and self-tests. Budgets still do NOT close.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -288,7 +293,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 80 RESOLVED and 63 OPEN (including
+  `editions/dossier.source.html` publishes 84 RESOLVED and 60 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

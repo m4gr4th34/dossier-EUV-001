@@ -83,7 +83,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 - **Settles:** ledger E16, G3; budget rows: overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
 - **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.25 m/s with 20 m/s2 reversals.
-- **Pass:** 0.19 nm in plane and 15 nm vertically, 26 ms after the end of acceleration; resonances at 1 kHz or above, known to 1%.
+- **Pass:** 0.19 nm in plane and 15 nm vertically for every point that enters the strip 16 ms or more after the end of acceleration; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
 - **If it fails:** A longer settling time: each extra 10 ms per field costs about 5 wafers/hour.
 
 ## BT-11  Mask table and mask height
@@ -100,7 +100,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 - **Test article:** A wafer on the real table under a heat load equal to 20 mJ/cm2 at 0.25 m/s, with two cooled plates 2.5 mm long beside the strip.
 - **Measure:** In-plane movement of marks during and after a field, before and after the per-field correction.
 - **Pass:** 0.20 nm left after correction; plates 5.6 K below the wafer with gas at several hundred Pa in a 0.1 mm gap, without disturbing the vacuum elsewhere.
-- **If it fails:** Without plates the simulation leaves 0.94 nm, which by itself is 80% of the overlay target: the machine then needs a lower dose rate or a better model.
+- **If it fails:** Without plates the simulation leaves 0.92 nm, which by itself is 78% of the overlay target: the machine then needs a lower dose rate or a better model.
 
 ## BT-13  Mask heating and its correction
 
