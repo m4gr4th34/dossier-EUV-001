@@ -2073,6 +2073,66 @@
     "hi": 6.0
    },
    {
+    "label": "First rung: three simulated shares and seven allowances total 0.86 nm in quadrature",
+    "expr": "sqrt(0.20 ** 2 + 0.21 ** 2 + 0.30 ** 2 + 7 * (0.9 / sqrt(10)) ** 2)",
+    "lo": 0.86,
+    "hi": 0.87
+   },
+   {
+    "label": "First rung: or 2.7 nm if they simply add",
+    "expr": "0.20 + 0.21 + 0.30 + 7 * 0.9 / sqrt(10)",
+    "lo": 2.7,
+    "hi": 2.71
+   },
+   {
+    "label": "First rung: simulation covers about a fifth of the budget",
+    "expr": "(0.20 ** 2 + 0.21 ** 2 + 0.30 ** 2) / 0.9 ** 2",
+    "lo": 0.21,
+    "hi": 0.22
+   },
+   {
+    "label": "First rung: the slack against 0.9 nm is 0.26 nm",
+    "expr": "sqrt(0.9 ** 2 - (0.20 ** 2 + 0.21 ** 2 + 0.30 ** 2 + 7 * (0.9 / sqrt(10)) ** 2))",
+    "lo": 0.26,
+    "hi": 0.27
+   },
+   {
+    "label": "First rung: a 3.4 nm allowance is four times that total",
+    "expr": "(17 / 5) / sqrt(0.20 ** 2 + 0.21 ** 2 + 0.30 ** 2 + 7 * (0.9 / sqrt(10)) ** 2)",
+    "lo": 3.9,
+    "hi": 4.0
+   },
+   {
+    "label": "First rung: and tolerances loosen 3.8-fold",
+    "expr": "(17 / 5) / 0.9",
+    "lo": 3.7,
+    "hi": 3.8
+   },
+   {
+    "label": "First rung: mirror steadiness loosens to 0.8 nrad",
+    "expr": "0.21 * (17 / 5) / 0.9",
+    "lo": 0.79,
+    "hi": 0.8
+   },
+   {
+    "label": "First rung: and mask placement to 60 nm",
+    "expr": "16 * (17 / 5) / 0.9",
+    "lo": 60,
+    "hi": 61
+   },
+   {
+    "label": "Second rung: 14.4 nm lines allow 2.9 nm",
+    "expr": "14.4 / 5",
+    "lo": 2.87,
+    "hi": 2.89
+   },
+   {
+    "label": "Second rung: the 7 nm mask-height share loosens to 22 nm",
+    "expr": "7 * (14.4 / 5) / 0.9",
+    "lo": 22,
+    "hi": 23
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

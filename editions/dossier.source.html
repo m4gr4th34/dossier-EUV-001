@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 52 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>27 resolved · 22 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>27 resolved · 23 open</b></span>
   </div>
 
 <section>
@@ -276,6 +276,11 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The wafer-heating simulation assumes its clamp</summary>
     <div class="body">The thermoelastic model (ledger E5) ties the wafer to its clamp with a sideways stiffness spanning a hundredfold range that is this dossier's guess; no published burl stiffness or clamp pressure was found. It assumes no slip, though the shear it computes at the burls (3 to 11 kPa) may be of the size friction can hold. It has one isolated field, no bending from a temperature difference through the wafer, no infrared, and an invented plate geometry. The engineers' tenfold reduction is not reproduced by it.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The overlay budget is closed for three terms out of ten</summary>
+    <div class="body">The roll-up in section 09 (ledger E6) replaces three of ten allowances with simulated values and leaves seven as allowances: both alignments, mask heating, mirror steadiness, frame drift, the wafer clamp and mask height have no model here. It assumes the terms are independent, or else fully correlated; the real rule is unknown (ledger M5). The looser target for the lower rungs rests on an assumed rule of a fifth of the line width. 'Closes on paper' therefore means only that nothing simulated so far breaks its allowance by much.</div>
   </details>
 </section>
 

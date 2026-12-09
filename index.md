@@ -345,9 +345,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: which chills it by 0.12 of a degree
 - [PASS] First rung: plates 2.5 mm long must be 10 degrees colder
 - [PASS] First rung: 0.51 nm against 3.02 is a sixfold cut
+- [PASS] First rung: three simulated shares and seven allowances total 0.86 nm in quadrature
+- [PASS] First rung: or 2.7 nm if they simply add
+- [PASS] First rung: simulation covers about a fifth of the budget
+- [PASS] First rung: the slack against 0.9 nm is 0.26 nm
+- [PASS] First rung: a 3.4 nm allowance is four times that total
+- [PASS] First rung: and tolerances loosen 3.8-fold
+- [PASS] First rung: mirror steadiness loosens to 0.8 nrad
+- [PASS] First rung: and mask placement to 60 nm
+- [PASS] Second rung: 14.4 nm lines allow 2.9 nm
+- [PASS] Second rung: the 7 nm mask-height share loosens to 22 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 314 checks · 314 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 324 checks · 324 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
@@ -682,6 +692,8 @@ The machine's inside is thin hydrogen, and three sums say why it has to be so ca
 The mask also heats. To put 1.5 watts on the wafer, about 38 watts must strike a mask half-covered with absorbing pattern, and 25 of them stay in it. The mask's glass plate would warm by a tenth of a degree every second if nothing cooled it. With glass that expands 5 billionths per degree (assumed), each degree moves the image 0.13 nm at the wafer, so a few degrees would use the whole share. The mask needs a cooled clamp and a correction that follows its temperature, as the engineers describe.
 
 Do the pieces add up to the right speed? Put the numbers of this section together for the 2019 machine: 35 millimetres of scan at 0.3 metres a second, 50 thousandths of a second to turn around, 16 to settle, 96 fields, and 3.6 seconds to swap wafers. That gives 170 wafers an hour at 20 mJ/cm², ASML's figure, and 141 at 30, within 5 percent of its 135. The wafer-swap time is the one number chosen to fit; it comes out between 2 and 5 seconds depending on how fast the table settles, which is a believable range.
+
+Do the pieces add up to the right overlay? Only partly, and it is worth being exact about which part. Of the ten shares, three now have a simulated value: the wafer table at 0.20 nm, the mask table at 0.21, and the wafer's heat at 0.30 with short cooling plates and the usual per-field correction. The other seven (two alignments, the mask's heat, the mirrors' steadiness, the frame, the clamp and the mask's height) are still only allowances of 0.28 each, turned into hardware tolerances by the ray trace: a mirror steady to 0.21 billionths of a radian and 0.14 nm, a mask surface placed to 16 nm. Putting the three simulated values in place of their allowances gives 0.86 nm against the target of 0.9, if the ten are independent. If they simply added, the total would be 2.7. Simulation covers about a fifth of the budget, and the slack left is 0.26 nm. So for a machine held to today's 0.9 the budget closes on paper with no margin worth the name. But the first rung does not need 0.9. On the assumed rule that overlay should be a fifth of the line width, 17 nm lines allow 3.4 nm: four times the independent total, and more than the plain sum. Every tolerance in this section could then be 3.8 times looser: mirrors steady to 0.8 billionths of a radian, the mask placed to 60 nm. For the second rung, 14.4 nm lines allow 2.9 nm, still above the plain sum of 2.7, though its steeper mask angle cuts the mask-height tolerance to 7 nm, or 22 with the looser target. That is the best reason to climb the ladder from the bottom: the first machine can miss today's tolerances almost fourfold and still print its lines. Claim `E6`.
 
 The largest unknown is making and testing the mirrors. The public record shows it has been done, nearly, by more than one group. Nikon built a full-field machine at this rung's aperture of 0.25 and reported its optics' combined error improved to 0.4 nm, printing 32 nm lines on whole wafers [Murakami ’09]. That is a maker's own report, read here only as an abstract, and 0.4 nm is about one and a half times this rung's traced design error of 0.27. On testing, Berkeley's interferometer, which measures with the EUV light itself, has a reference accuracy of 0.04 nm at a small aperture [Naulleau ’99], and it measured a two-mirror optic at an aperture of 0.3 as 0.55 nm in error [Goldberg ’04]. It takes its light from a synchrotron. So the grade for a whole set of mirrors moves from no public route to near: shown within a factor of two, at this aperture, by a second maker.
 
