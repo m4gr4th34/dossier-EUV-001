@@ -6,7 +6,7 @@ Exit status 1 on any disagreement."""
 import sys, math, re
 HERE = __file__.rsplit('/', 1)[0] if '/' in __file__ else '.'
 for d in ('budget', 'light', 'throughput', 'imaging', 'optics', 'heat'): sys.path.insert(0, HERE + '/' + d)
-import overlay17 as OV, budget as LB
+import overlay17 as OV, budget as LB, budgets17 as BU
 bad = []
 def need(cond, msg):
     print(("ok   " if cond else "FAIL ") + msg)
@@ -56,9 +56,11 @@ quoted(2.46 * math.exp(-2 * math.pi ** 2 * 16 / 34.0 ** 2), "1.87", "steepness a
 need(foc((40, 30, 15, 1, 10, 15, 15)) < 70 and foc((20, 30, 15, 1, 10, 15, 30)) < 70, "height sensing or best focus can each double and stay inside 70 nm")
 quoted(100 * (1 - foc((20, 45, 15, 1, 10, 15, 15)) / 70), "19%", "focus margin with 45 nm of wafer flatness", 1.0)
 need(math.sqrt(3 * 0.162 ** 2 + 0.044 ** 2 + 0.014 ** 2) < 0.34, "dose, evenness and flare can all double and stay inside 0.34 nm")
-need(26 * math.pi * 0.0625 * 0.131 / (math.pi * 0.2 ** 2 * 5) > 1.0, "a 0.4 mm plasma still fits the poles (%.2f times)" % (26 * math.pi * 0.0625 * 0.131 / (math.pi * 0.2 ** 2 * 5)))
+fit = lambda d_mm: 26 * math.pi * 0.0625 * 0.131 / (math.pi * (d_mm / 2) ** 2 * 5)      # how many times the poles' acceptance holds a plasma of this diameter over 5 sr
+quoted(fit(0.2) / 1.0, "4.3 times", "a 0.2 mm plasma fits the poles", 0.6); quoted(fit(0.4), "1.06 times", "a 0.4 mm plasma fits the poles only just")
+quoted(2 * 0.01 * 17 / 2.0, "0.17 nm for each percent", "line width against dose at a steepness of 2.0"); quoted(2 * 0.01 * 17 / BU.IMAGE["in_focus"], "0.16 nm (steepness 2.16)", "line width against dose at best focus")
+quoted(BU.DOSE["at_point"], "0.33% at 3 sigma", "the 200-pulse sum the source must hold")
 # ---------------- tables of BLUEPRINT.md, row by row, against the scripts and data that own them ----------------
-import budgets17 as BU
 def num(cell):
     m = re.search(r"[0-9]+(?:\.[0-9]+)?", cell.replace("**", "").replace(">=", "")); return float(m.group(0)) if m else None
 def table_after(text, marker):
@@ -104,7 +106,8 @@ probs = tables(B)
 for pr in probs: need(False, pr)
 need(not probs, "wavefront, focus, overlay, light, dose and line-width rows all agree with their owning data")
 # self-test: the check must FAIL on a copy that has been changed in four places
-changes = [("| **In quadrature, one exposure** | **0.59**", "| **In quadrature, one exposure** | **0.79**"), ("| **Total** | **46**", "| **Total** | **66**"), ("| Wafer height measurement | 20 |", "| Wafer height measurement | 50 |"), ("each, counted twice | 0.17 |", "each, counted twice | 0.27 |")]
+changes = [("| **In quadrature, one exposure** | **0.59**", "| **In quadrature, one exposure** | **0.79**"), ("| **Total** | **46**", "| **Total** | **66**"), ("| Wafer height measurement | 20 |", "| Wafer height measurement | 50 |"), ("each, counted twice | 0.17 |", "each, counted twice | 0.27 |"), ("| Six coatings' thickness evenness, 0.02 nm of figure each, counted twice | 0.098 |", "| Six coatings' thickness evenness, 0.02 nm of figure each, counted twice | 0.198 |"),
+           ("| Wafer alignment | 0.20 |", "| Wafer alignment | 0.30 |"), ("| Mask, clear area | 0.65 |", "| Mask, clear area | 0.75 |"), ("| Heat | 15 |", "| Heat | 35 |")]
 for old, new in changes:
     need(B.count(old) == 1 and len(tables(B.replace(old, new))) >= 1, "self-test: changing '%s' to '%s' is caught" % (old[-12:].strip(), new[-12:].strip()))
 # ---------------- chain 4, run 3: figures from the slow models, read from the results each script last wrote ----------------
@@ -155,5 +158,17 @@ inboth(math.sqrt(2) * math.sqrt(sum(OV.WAS.get(r[0], r[1]) ** 2 for r in OV.ROWS
 inboth(TH["out_of_sample"][0]["wph"], "195", "the model on a machine it was not fitted to"); inboth(-TH["out_of_sample"][0]["error_percent"], "11% low", "its error", 1.0); inboth(TH["power_needed"], "1.28 W", "power the requirement needs")
 inboth(TH["margin_percent"], "1.5%", "light margin without the reserve"); inboth(TH["margin_with_reserve"], "22%", "with the whole reserve", 1.0); inboth(TH["geometry_floor"], "54%", "illuminator efficiency at which the requirement is missed", 1.0); inboth(TH["geometry_floor"], "54%", "the same in the build tests", 1.0, where=BT)
 inboth(TH["design_wph_fitted_swap"], "155", "the design with the fitted exchange time", 1.0); inboth(TH["wph_with_reserve"], "148 wafers/hour", "with the reserve", 1.0)
+# ---------------- chain 4, run 5: labels that carry a number, and the per-mirror figures quoted in the build tests ----------------
+print("\nRUN-5 CHECKS")
+mh = re.findall(r"Mask height[ ,(]+(\d+) nm at the mask", B); need(len(mh) >= 2 and all(float(x) == OV.MASK_HEIGHT_NM for x in mh) and ("(%d nm at the mask)" % OV.MASK_HEIGHT_NM) in BU.FOCUS[3][0], "mask height is %d nm in both tables and in the owning data" % OV.MASK_HEIGHT_NM)
+tol = FR["tolerances"]; quoted_tol = ["0.10 / 0.36 / 1.3", "0.07 / 0.11 / 4.0", "0.15 / 0.10 / 1.3", "0.08 / 0.09 / 0.36", "0.16 / 0.08 / 0.28", "0.04 / 0.02 / 0.44"]
+for i_, (t_, txt) in enumerate(zip(tol, quoted_tol)):
+    nums = [float(x) for x in txt.split(" / ")]; need(all(abs(a_ - b_) <= 0.06 * max(a_, 0.1) + 0.006 for a_, b_ in zip(t_, nums)) and txt in BT, "mirror %d tolerances %.3f nrad / %.3f nm / %.2f nm, quoted as '%s'" % (i_ + 1, t_[0], t_[1], t_[2], txt))
+heat_txt = ["0.11-0.26", "0.06-0.15", "0.18-0.29", "0.78-0.79", "0.05-0.10", "0.11-0.13"]
+for i_, txt in enumerate(heat_txt):
+    hi_, lo_ = MI["mirrors"]["M%d_high" % (i_ + 1)]["steady_W_1K"], MI["mirrors"]["M%d_low" % (i_ + 1)]["steady_W_1K"]; a_, b_ = (float(x) for x in txt.split("-"))
+    need(abs(hi_ - a_) < 0.006 and abs(lo_ - b_) < 0.006 and txt in BT, "mirror %d heat steadiness %.3f-%.3f W, quoted as '%s'" % (i_ + 1, hi_, lo_, txt))
+import build_tests as BTM
+need(len(BTM.BT) == 25 and "25 build tests" in B, "25 build tests, and BLUEPRINT.md says so"); need("v1.1-candidate" in B.split("\n")[0] and "proposed blueprint for" not in B.split("\n")[0], "the title says v1.1-candidate and does not call it a proposed blueprint")
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

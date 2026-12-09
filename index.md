@@ -538,9 +538,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: below 54 percent the requirement is missed
 - [PASS] First rung: 195 against a reported 220 is 11 percent low
 - [PASS] First rung: as wrong for this design, 121 wafers an hour, not 136
+- [PASS] First rung: a steepness of 2.0 means 0.17 nm of line width for each percent of dose
+- [PASS] First rung: sharpness uses 0.23 nm of 0.30, which leaves 22 percent
+- [PASS] First rung: focus uses 46 nm of 70, which leaves 35 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 509 checks · 509 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 512 checks · 512 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

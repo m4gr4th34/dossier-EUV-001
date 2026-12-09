@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>97 resolved · 51 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>101 resolved · 48 open</b></span>
   </div>
 
 <section>
@@ -718,14 +718,14 @@ active: dossier.html
     <div class="body">The blueprint said mirrors of this figure were reported by two makers. One maker reports 0.04 nm; the other reports 0.10 nm, which would fail this budget. And the 'best published absolute test, 0.038 nm' is the accuracy of a whole system's wavefront at a small aperture, not a test of one mirror's surface. The blueprint and the build test now say so.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (moderate): several build tests have pass marks that cannot be run</summary>
-    <div class="body">BT-18's pass mark is not measurable as written. BT-17's flare variation depends on the mask's pattern, not the machine. BT-22 has no number. BT-08 and BT-09 refer to an interval that is specified nowhere. BT-05 bounds single pulses, which does not bound the dose if the noise is correlated. The source sheet accepts at 250 W where the specification says 300.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (moderate): several build tests have pass marks that cannot be run</summary>
+    <div class="body">BT-18's pass mark is not measurable as written. BT-17's flare variation depends on the mask's pattern, not the machine. BT-22 has no number. BT-08 and BT-09 refer to an interval that is specified nowhere. BT-05 bounds single pulses, which does not bound the dose if the noise is correlated. The source sheet accepts at 250 W where the specification says 300. REWORKED (chain 4, run 5): BT-18 now judges the image by the change of line width with dose (0.17 nm per percent or less within 70 nm of best focus). BT-17 measures flare at a stated dark square and asks that it be even along the strip, which is the machine’s part of flare variation. BT-22 has a number (no added particle of 50 nm in 100 mask loads and 100 hours), labelled as this dossier’s proposal. BT-08 and BT-09 name their interval (one lot, 11 minutes). BT-05 puts its mark on the summed energy of 200 flashes, which bounds correlated noise, and both it and the source sheet accept at 300 W.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (moderate): allowances with no build test</summary>
-    <div class="body">Jitter of 1 nm and the 5 percent dose offset; roughness at the level of single mirrors; the axial and curvature tolerances and five of the six mirrors; pole balance; vibration isolation; light outside the band reaching the wafer; and a ledger row the overlay table cites.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (moderate): allowances with no build test</summary>
+    <div class="body">Jitter of 1 nm and the 5 percent dose offset; roughness at the level of single mirrors; the axial and curvature tolerances and five of the six mirrors; pole balance; vibration isolation; light outside the band reaching the wafer; and a ledger row the overlay table cites. REWORKED (chain 4, run 5): jitter (now 0.2 nm) is in BT-10; the 5 percent dose setting in BT-17; roughness on each of the six mirrors in BT-02; all six mirrors with their tilt, sideways and axial tolerances in BT-08 and their radius in BT-03; pole balance in BT-17; vibration in a new BT-24 and light outside the band in a new BT-25, both against allowances this dossier chose (ledger G10); the clamp row’s ledger entry in BT-14. The generator now reads the unverified rows from the blueprint itself, and on its first run it caught one the drafter had missed.</div>
   </details>
 
   <details class="finding resolved">
@@ -743,9 +743,9 @@ active: dossier.html
     <div class="body">The wafer-heating and stage simulations are not checked against any independent answer, although three overlay rows rest on them. LATER (chain 4, run 1): both now have one. The stage loop rebuilt as a single state-space system agrees to 0.003 nm in a 4 nm transient, and a continuous-time formula gives the same phase margin (31.0 degrees). The wafer model passes a strong-sink case, an equilibrium check by finite differences and a closed-form case; its energy check FAILED first and exposed a real defect (next finding). One of the new stage tests was itself wrong at first (it demanded exact proportionality where there is a fixed part) and was corrected.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (minor): smaller disagreements</summary>
-    <div class="body">The focus slide ignores a second diffracted beam at 34 nm lines (4.5, not 5.1 thousandths: on the safe side). An earlier paragraph gives 4.5 times and 170 flashes at 0.3 m/s where the blueprint gives 4.3 and 200 at 0.25. The blueprint said '100 to 1,000 times' where the ledger has 75 to 2,800 (corrected). The prescription is for 13.4 nm and the image code uses 13.5. A plasma of 0.4 mm 'still fits' only by a factor of 1.06. Section 10, an older two-mirror machine, sits inside the chapter and was not reviewed.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (minor): smaller disagreements</summary>
+    <div class="body">The focus slide ignores a second diffracted beam at 34 nm lines (4.5, not 5.1 thousandths: on the safe side). An earlier paragraph gives 4.5 times and 170 flashes at 0.3 m/s where the blueprint gives 4.3 and 200 at 0.25. The blueprint said '100 to 1,000 times' where the ledger has 75 to 2,800 (corrected). The prescription is for 13.4 nm and the image code uses 13.5. A plasma of 0.4 mm 'still fits' only by a factor of 1.06. Section 10, an older two-mirror machine, sits inside the chapter and was not reviewed. REWORKED (chain 4, run 5): the blueprint now says that 5.1 thousandths is the cautious figure and the referee’s 4.5 the one with the second beam counted, and that the row is outside the fine lines’ budget; the chapter states that 200 flashes at 0.25 metres a second supersede the earlier 170 at 0.3; the wavelength is 13.5 nm throughout, the patent’s 13.4 being used by the tracer only to turn nanometres into waves; the source test says a 0.4 mm plasma fits only 1.06 times and is not a fallback; and section 10 opens by saying it is older, describes another machine and has not been reviewed.</div>
   </details>
 
   <details class="finding resolved">
@@ -760,7 +760,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Rework, run 3 (major): glass and back-cooling alone miss the mirror-heat allowance 10 to 146 times, and no heater design exists</summary>
-    <div class="body">Found by the drafter. With poles matched to the pattern the light lands on each mirror in two small spots. Over the range of absorbed power this dossier brackets, the first mirror’s hottest point is 7 to 28 K above its cooled back and the shape frozen into its surface at full load is 0.27 to 4.1 nm of wavefront. If the light simply switched on and off, the six mirrors would swing by 0.34 to 5.1 nm against an allowance of 0.035. The design now asks for heaters that keep the same pattern on each mirror when the light is off, steady to 0.06 to 0.26 W on the first two mirrors, and for each mirror to be figured for its hot state. That is a requirement, not a design: no heater, no cooling layout and no evidence that a patterned load can be held to 2 percent. The absorbed powers themselves are a bracket of four. Ledger H7, H8.</div>
+    <div class="body">Found by the drafter. With poles matched to the pattern the light lands on each mirror in two small spots. Over the range of absorbed power this dossier brackets, the first mirror’s hottest point is 7 to 28 K above its cooled back and the shape frozen into its surface at full load is 0.27 to 4.1 nm of wavefront. If the light simply switched on and off, the six mirrors would swing by 0.34 to 5.1 nm against an allowance of 0.035. The design now asks for heaters that keep the same pattern on each mirror when the light is off, steady to 0.06 to 0.26 W on the first two mirrors, and for each mirror to be figured for its hot state. That is a requirement, not a design: no heater, no cooling layout and no evidence that a patterned load can be held to 2 percent. The absorbed powers themselves are a bracket of four. Ledger H7, H8. Run 5: unchanged and still OPEN. The requirement now has a pass mark for each of the six mirrors (BT-03) and the blueprint lists it as a condition on which the heat allowance closes, and one pole setting as a limit of the design. No heater has been designed.</div>
   </details>
 
   <details class="finding resolved">
@@ -771,6 +771,11 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Drafting catches, chain 4 run 4: an incomplete estimate, an over-eager corrector and a test set too fine</summary>
     <div class="body">One: run 3’s estimate of how far the finest lines are misplaced removed the tilt of each beam’s patch of mirror before counting, which threw away the image distortion that moves every pattern alike, and it gave every beam footprint the whole 0.04 nm. Run 4 counts the distortion and defines the 0.04 nm over all the area the strip uses; the earlier 0.9 to 1.0 nm between two machines is withdrawn for 0.77 to 0.84 nm after one more correction. Two: the first fit of mirror movements was allowed to add lens error, and it then ‘corrected’ the fine lines by tens of micro-radians while moving other patterns by nanometres; the corrector is now limited to movements that add no lens error, which reach three shapes and no more. Three: two numerical checks of the extended ray tracer were first set a thousand times finer than the tracer resolves and failed at a few parts in a million; they now state the agreement reached.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch, chain 4 run 5: an unverified row the build tests had missed</summary>
+    <div class="body">The list of unverified ledger rows that the build tests must settle was kept by hand. Run 5 made the generator read it from the blueprint itself, and on its first run it found that the row holding the mirror-movement corrector (E25), added one run earlier, had no test. It is now settled by BT-06. Rows the blueprint cites but which concern other machines or superseded estimates are exempted by name, with the reason printed in the list of build tests.</div>
   </details>
 </section>
 
