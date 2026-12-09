@@ -2,7 +2,7 @@
 """Chapter 2, chain 5 run 2: the CROSS-SCAN counterpart of each row of the overlay table (sixth referee pass, findings 2 and 4:
 every overlay figure was along the scan only). Each part below computes, or says it cannot compute, what one exposure on one
 machine adds to the position of a feature ACROSS the scan (x), on the same convention as overlay17.py (largest or 3-sigma).
-It also recomputes the mirror-drift row ALONG the scan with all five rigid movements per mirror (the tolerance work of D8 and
+Mirror heat is read from heat/mask17.py's results (run that first). It also recomputes the mirror-drift row ALONG the scan with all five rigid movements per mirror (the tolerance work of D8 and
 frame17.py had three). Run: python3 crossrows17.py (about ten minutes). Writes crossrows17.results.json; overlay17.py reads it.
 Scope: wafer table - one axis, the same loop and mass error as E19, a 26 mm step between fields; wafer heating - a straight
 strip, not an arc; mirror heat - the same model and loads as H7; mirror drift - linear ray-trace responses."""
@@ -55,28 +55,11 @@ if __name__ == "__main__":
         r = W.run(ks=1e12, dose=200.0, v=v, slit=1e-3, cool=cool, lp=2.5e-3, gp=1800.0)
         print("   %-22s: largest residual %.3f nm; across the scan %.3f, along it %.3f" % (label, 1e9 * r["lin_max"], 1e9 * r["lin_x"], 1e9 * r["lin_y"])); RES["wafer_heat"][label] = [round(1e9 * r[k], 3) for k in ("lin_max", "lin_x", "lin_y")]
 
-    print("\nC. MIRROR HEAT. The 36 fitted terms of H7 cannot follow a heat map with pole-sized ridges, so the shifts are taken directly on the mirror:")
-    print("   17 nm lines along the scan = the difference of the wavefront between the two pole spots x pitch / wavelength; a coarse feature = the mean slope of the wavefront under the poles / NA.")
-    import mirror as MH
-    PHI9 = np.radians(np.linspace(-25.7, 25.7, 9)); XS9 = 30 * np.sin(PHI9); lin = lambda v_: v_ - np.polyval(np.polyfit(XS9, v_, 1), XS9); tot = {}; chk = None
-    for name, a_s, h, Pl, Ph in MH.MIRRORS:
-        for tag, P0 in (("low", Pl), ("high", Ph)):
-            hh, aa = h * 1e-3, a_s * 1e-3; best = MH.mirror(hh, aa, P0); off = MH.mirror(hh, aa, P0, offset=1.0, tz=best["tz"]); load = sum(m[3] if tag == "low" else m[4] for m in MH.MIRRORS)
-            ao = MH.HEAT_WAVEFRONT * math.sqrt(P0 / load) / off["mid"]["wf"]; tz = best["tz"] + 1.0
-            L = 4 * (aa + 0.45 * hh) + 4 * 0.05; dxg = L / 192; Xg, Yg, q = MH.spots(192, dxg, hh, aa, "poles"); z, dzg, kk, Tm = MH.spectral(q, dxg, 0.05)
-            dU = 2e9 * MH.BETA * (P0 * MH.lift(Tm * Tm, z, dzg, kk) - tz * MH.lift(Tm, z, dzg, kk)); gx = np.gradient(dU, dxg, axis=0); gy = np.gradient(dU, dxg, axis=1); b = aa * math.sqrt(0.066); o = []
-            for p_ in PHI9:
-                cx, cy = hh * math.sin(p_), hh * math.cos(p_); mp = np.hypot(Xg - cx, Yg - cy - 0.79 * aa) < b; mm_ = np.hypot(Xg - cx, Yg - cy + 0.79 * aa) < b; m_ = mp | mm_
-                o.append((aa * gx[m_].mean() / 0.25, aa * gy[m_].mean() / 0.25, -(dU[mp].mean() - dU[mm_].mean()) * 34 / 13.5))
-            cxs, cys, l17 = np.array(o).T
-            if name == "M1" and tag == "high": chk = (abs(cxs[-1]), abs(off["end"]["move_x"]), abs(cxs[4]))
-            vals = dict(lines_scan=np.abs(l17).max(), coarse_scan=np.abs(cys).max(), coarse_cross=np.abs(cxs).max(), coarse_cross_scale_removed=np.abs(lin(cxs)).max(), coarse_cross_scale=np.abs(cxs - lin(cxs)).max())
-            for k_, v_ in vals.items(): tot[(tag, k_)] = tot.get((tag, k_), 0.0) + (ao * v_) ** 2
-            if tag == "high": print("   %s %.1f W held to %.3f W: 17 nm lines along the scan %.3f nm; coarse feature along %.3f, across %.3f (%.3f once an offset and a scale are removed)" % (name, P0, ao, ao * vals["lines_scan"], ao * vals["coarse_scan"], ao * vals["coarse_cross"], ao * vals["coarse_cross_scale_removed"]))
-    RES["mirror_heat"] = {k_: [round(math.sqrt(tot[("low", k_)]), 3), round(math.sqrt(tot[("high", k_)]), 3)] for k_ in ("lines_scan", "coarse_scan", "coarse_cross", "coarse_cross_scale_removed", "coarse_cross_scale")}
-    for k_, v_ in RES["mirror_heat"].items(): print("   six mirrors in quadrature, %-28s: %.3f nm (low loads), %.3f nm (high loads)" % (k_, v_[0], v_[1]))
-    print("   check: the first mirror's sideways shift at the arc's end by the mean slope under the poles is %.2f nm/W; H7's fitted tilt term gives %.2f; both vanish at mid-strip (%.1e)" % chk)
-    print("   The sideways shift is mostly a change of SCALE across the scan (magnification): it can be taken out only if the scale is measured after the heat has changed.")
+    print("\nC. MIRROR HEAT. Taken from heat/mask17.py (chain 5 run 3), which measures directly on the mirror, follows a step of heat in time, and holds each mirror to the steadiness its tightest requirement asks:")
+    MK = json.load(open(HERE + '/../heat/mask17.results.json')); assert MK["script_sha256"] == hashlib.sha256(open(HERE + '/../heat/mask17.py', 'rb').read()).hexdigest(), "re-run heat/mask17.py first"
+    r_ = MK["rows"]; RES["mirror_heat"] = dict(lines_scan=[r_["low"]["lines"], r_["high"]["lines"]], coarse_scan=[r_["low"]["coarse_scan"], r_["high"]["coarse_scan"]], coarse_cross_shape=[r_["low"]["cross_shape"], r_["high"]["cross_shape"]],
+                              coarse_cross_scale=[r_["low"]["cross_scale"], r_["high"]["cross_scale"]], scale_per_wafer=MK["scale_per_wafer"], scale_per_lot=MK["scale_between"]["690s"])
+    for k_, v_ in RES["mirror_heat"].items(): print("   %-20s %.3f nm (low loads), %.3f nm (high loads)" % (k_, v_[0], v_[1]))
 
     print("\nD. FOCUS across the scan: a focus error moves the image sideways by the slope of the central ray at the wafer")
     import distort17 as DT

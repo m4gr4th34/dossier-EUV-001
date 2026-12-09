@@ -9,28 +9,32 @@
  "mask_height_x": 0.08,
  "mask_table_x": 0.033,
  "mirror_heat": {
-  "coarse_cross": [
-   0.813,
-   1.104
-  ],
   "coarse_cross_scale": [
-   0.643,
-   0.811
+   0.508,
+   0.436
   ],
-  "coarse_cross_scale_removed": [
-   0.192,
-   0.372
+  "coarse_cross_shape": [
+   0.116,
+   0.212
   ],
   "coarse_scan": [
-   0.164,
-   0.233
+   0.143,
+   0.142
   ],
   "lines_scan": [
-   0.046,
-   0.079
+   0.03,
+   0.038
+  ],
+  "scale_per_lot": [
+   0.441,
+   0.37
+  ],
+  "scale_per_wafer": [
+   0.096,
+   0.056
   ]
  },
- "script_sha256": "593b47d922d6638465d1c69110b9124d295b57d2aefa88b936974bbb214cdb1c",
+ "script_sha256": "c5bb8694e5194b85cf185e8cfd5db6907b59352bae443cd92c2174a36622f5e0",
  "wafer_heat": {
   "10% short": [
    0.218,

@@ -583,9 +583,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: across the scan without the scale measured, 1.42 nm
 - [PASS] First rung: across the scan with the heat rows together, 1.27 nm
 - [PASS] First rung: a lot of 25 wafers at 130 an hour is 11.5 minutes
+- [PASS] First rung: a half-clear mask of lines keeps 35 percent of its light in the pupil
+- [PASS] First rung: that is 0.70 of the heat assumed for a mask passing half its light
+- [PASS] First rung: glass of 1.31 W/m.K, 2210 kg/m3 and 767 J/kg.K has a diffusivity of 0.77 mm2/s
+- [PASS] First rung: the first mirror's largest response is a fifth above its settled one
+- [PASS] First rung: the third mirror's largest response is half above its settled one
+- [PASS] First rung: 0.068 watts of 2.88 is 2.4 percent
+- [PASS] First rung: across the scan with the reworked heat rows, 0.74 nm on one machine
+- [PASS] First rung: 0.74 nm of 1.05 leaves 29 percent
+- [PASS] First rung: with the scale measured once a lot, 0.96 nm
+- [PASS] First rung: a step of 0.8 watts on the first mirror changes its surface by 0.08 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 554 checks · 554 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 564 checks · 564 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

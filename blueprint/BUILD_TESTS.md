@@ -32,11 +32,11 @@ found' in `BLUEPRINT.md`. Repaired since (chain 5, run 1): BT-20 at the true sca
 
 ## BT-03  Mirror heat: a steady load and a hot figure
 
-- **Settles:** ledger H8, H6, H5; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb
-- **Test article:** A substrate of the mirror glass 50 mm thick, cooled at the back, in vacuum; a heater that lays down the two-spot pattern of the matched poles at 1 to 6 W, and a second set that fills in the same pattern when the first is switched off.
-- **Measure:** Surface shape by interferometry, tilt and focus removed, while the patterned load is switched on and off and changed by a known few percent; the surface temperature map; the glass's zero-expansion temperature.
-- **Pass:** With the fill-in heaters holding the absorbed pattern constant the surface changes by no more than the mirror's share of the 0.035 nm (first mirror: 0.010 nm of surface) while the light is switched. The model says this needs the absorbed power steady to 0.11 W of 5.9 on the first mirror and 0.06 W on the second at the upper loads, 0.26 W of 1.5 at the lower; for the six mirrors in order, at the upper and lower loads: 0.11-0.26, 0.06-0.15, 0.18-0.29, 0.78-0.79, 0.05-0.10 and 0.11-0.13 W (heat/mirror.py). The shape frozen in at full load is measured and compared with the model's 0.27 to 4.1 nm of wavefront. The change of power in the same surface maps gives the radius of curvature, which must hold to the mirror's tolerance between calibrations (0.3 ppb on the tightest mirror, 5.4 on the loosest).
-- **If it fails:** Without heaters the model gives 0.34 to 5.1 nm of wavefront coming and going with the light, 10 to 146 times the allowance: glass and back-cooling alone do not meet it. If the heaters cannot hold the pattern, the choices are less absorbed power (lower throughput), cooling nearer the surface, or a larger heat allowance taken from the sharpness margin. A frozen-in shape of nanometres ties each mirror's figure to one pole setting.
+- **Settles:** ledger H8, H11, H6, H5; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - fixed heater pattern for the reference masks; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb
+- **Test article:** Stage A, on a bench: a substrate of the mirror glass 50 mm thick, cooled at the back, in vacuum, with one heater that lays down the two-spot pattern of the reference mask at the mirror's load and a second that fills in the same pattern when the first is switched off. Stage B, in the machine: the assembled optics with real light, their fill-in heaters, and the image sensor on the wafer table.
+- **Measure:** Stage A: the surface by interferometry while the patterned load is stepped by a fifth, a change large enough to measure, and followed for an hour; the heaters' power by their own meters; the glass's zero-expansion temperature. Stage B: the sideways position of the image at the two ends of the arc when the machine switches between light and fill-in heaters at the same nominal absorbed power, and when the mask is changed for another of the reference family.
+- **Pass:** Stage A: for a step of a fifth of the load the wavefront changes, at its largest over the hour, by no more than the model's figure per watt (first mirror 0.21 nm per watt, 0.17 nm for 0.8 W; second 0.25; third 0.14; fourth 0.02; fifth 0.22; last 0.07), and the heaters hold the absorbed power, for the six mirrors in order at the upper and lower loads, to 0.10-0.23, 0.07-0.15, 0.10-0.22, 0.51-0.65, 0.05-0.09 and 0.11-0.13 W (heat/mask17.py). The surface change for such a step is 0.08 nm on the first mirror, seven times the 0.012 nm repeatability one maker reports. Stage B: switching between light and heaters moves the image at the arc's ends by no more than 0.44 nm across the scan, the figure the model gives when every mirror is at its allowance; this is a test of the whole set and cannot say which mirror is off. The frozen-in shape is measured and compared with the model's 0.27 to 4.1 nm; the change of power in the surface maps gives the radius of curvature, which must hold to 0.3 ppb on the tightest mirror and 5.4 on the loosest.
+- **If it fails:** Without heaters the model gives 0.34 to 5.1 nm of wavefront coming and going with the light, 10 to 146 times the allowance. With heaters of a fixed pattern, a mask outside the reference family is not covered: 34 nm lines leave 0.5 to 1.9 nm of wavefront error, a mask half as bright again 0.6 nm or more. The choices are then heaters whose pattern follows the mask, less absorbed power (lower throughput), or cooling nearer the surface.
 
 ## BT-04  Light budget, element by element
 
@@ -216,11 +216,11 @@ found' in `BLUEPRINT.md`. Repaired since (chain 5, run 1): BT-20 at the true sca
 
 ## BT-26  Placement across the scan, and its scale
 
-- **Settles:** ledger E29, E28; budget rows: cross - scale between measurements 0.15; cross - mirror heating shape 0.37
+- **Settles:** ledger E29, E28, H11; budget rows: cross - scale between measurements 0.10; cross - mirror heating shape 0.21
 - **Test article:** The assembled optics with their heaters, the wafer table, and an image sensor on the table that reads the position of a coarse mark through the optics at the two ends and the middle of the arc.
 - **Measure:** The sideways position of the image at the three points, wafer after wafer, while the heat absorbed by each mirror is stepped by its allowance and while lots start and stop; the table's own sideways error after its 26 mm step.
-- **Pass:** Between two measurements one wafer apart (28 s) the scale across the scan changes the position at the arc's ends by no more than 0.15 nm. With offset and scale removed, a step of each mirror's heat by its allowance moves a coarse feature by no more than 0.37 nm at the arc's ends. The image sensor must repeat to 0.05 nm to show this; whether such a sensor exists is not established here.
-- **If it fails:** Unmeasured, the heat-driven change of scale is 0.64 to 0.81 nm at the arc's ends and two layers on one machine then differ by 1.42 nm across the scan, over the 1.05 nm target. With the shape row at 0.37 nm the cross-scan budget keeps 17% and not the 20% the rule asks; at 0.33 nm it would keep 20%.
+- **Pass:** Between two measurements one wafer apart (28 s) the scale across the scan changes the position at the arc's ends by no more than 0.10 nm, sensor included. With offset and scale removed, a step of each mirror's heat by its allowance moves a coarse feature by no more than 0.21 nm at the arc's ends. The image sensor must repeat to 0.05 nm to show this; whether such a sensor exists is not established here.
+- **If it fails:** Measured once a lot instead of at every wafer, the heat-driven change of scale is 0.37 to 0.44 nm at the arc's ends and two layers on one machine then differ by 0.96 nm across the scan, with 8% to spare and not 20. The shape row may grow from 0.21 to 0.34 nm before the 20% is lost.
 
 ## Coverage
 
@@ -248,6 +248,7 @@ found' in `BLUEPRINT.md`. Repaired since (chain 5, run 1): BT-20 at the true sca
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |
 | H8 | OPEN-UNVERIFIED | BT-03 |
+| H11 | OPEN-UNVERIFIED | BT-03, BT-26 |
 | J3 | REPORTED | BT-02 |
 | J4 | REPORTED | BT-02 |
 | J8 | OPEN-UNVERIFIED | BT-23 |
@@ -294,6 +295,7 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 | placement - bow by mirror movements | BT-06 |
 | heat - load steady per mirror | BT-03 |
 | heat - hot figure | BT-03 |
+| heat - fixed heater pattern for the reference masks | BT-03 |
 | frame - sensor 4 pm | BT-08 |
 | frame - mounts 5.6 pm | BT-09 |
 | frame - calibration every lot | BT-08 |
@@ -306,8 +308,8 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 | isolation - rows met on a VC-D floor | BT-24 |
 | light - outside the band at the wafer | BT-25 |
 | particles - none in 100 loads | BT-22 |
-| cross - scale between measurements 0.15 | BT-26 |
-| cross - mirror heating shape 0.37 | BT-26 |
+| cross - scale between measurements 0.10 | BT-26 |
+| cross - mirror heating shape 0.21 | BT-26 |
 | cross - wafer table after the step 0.19 | BT-10 |
 | cross - mirror drift 0.18 | BT-08 |
 | cross - allowances shared with the scan direction | BT-21 |

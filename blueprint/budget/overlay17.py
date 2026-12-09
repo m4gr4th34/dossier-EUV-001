@@ -38,13 +38,15 @@ ROWS = [  # name, nm, kind, specification on, ledger
 # ---- ACROSS THE SCAN (chain 5, run 2; sixth referee pass, findings 2 and 4). The same convention, for a feature whose position
 # across the scan matters (a coarse feature: the 17 nm lines run across the scan and have no position of their own in that direction).
 # Each row is the counterpart of the scan row of the same name; the numbers come from budget/crossrows17.py unless they are allowances.
-SCALE_ALLOWANCE = 0.15          # nm at the arc's ends: change of cross-scan scale from mirror heat left between two measurements of the scale
+SCALE_SENSOR = 0.05 / math.sqrt(2)   # nm at the arc's ends: an image sensor repeatable to 0.05 nm read at both ends of the arc gives the scale to 0.035 nm there
+SCALE_HEAT = 0.096                   # nm: what a step of every mirror's heat by its steadiness figure develops in the 28 s between two measurements (heat/mask17.py, the larger of the two load cases)
+SCALE_ROW = 0.10                     # the two in quadrature
 CROSS_ROWS = [
  ("wafer table, after the sideways step",          0.19, "SIMULATED", "26 mm step between fields at 20 m/s2, 16 ms settling, mass to 0.03% (simulated: 0.19)", "E19, E29"),
  ("mask table, standing error",                    0.04, "SIMULATED", "the mask table does not step sideways (simulated: 0.03)",                 "E19, E29"),
  ("wafer heating left after per-field correction", 0.07, "SIMULATED", "the cross-scan part of the same residual (simulated: 0.06-0.07; straight strip)", "E5, H9, E29"),
- ("mirror heating, shape left when scale is removed", 0.37, "COMPUTED", "heaters hold each mirror's load to its share (0.19 at the low loads)",   "H7, H8, E29"),
- ("mirror heating, scale between measurements",    0.15, "ALLOWANCE", "cross-scan scale measured through the optics at every wafer (unmeasured: 0.64-0.81)", "E29"),
+ ("mirror heating, shape left when scale is removed", 0.21, "COMPUTED", "each mirror's heat held to its steadiness figure (0.12 at the low loads)",   "H10, H11"),
+ ("mirror heating, scale between measurements",    0.10, "COMPUTED",  "scale measured through the optics at every wafer, sensor to 0.05 nm (measured once a lot: 0.37-0.44)", "H10, H11"),
  ("focus error",                                   0.00, "COMPUTED",  "central ray square to the wafer; the poles lie along the scan",           "E29"),
  ("mirror drift between calibrations",             0.18, "COMPUTED",  "the same per-mirror tolerances, all five movements of each mirror",       "D8, G8, E29"),
  ("wafer alignment",                               0.20, "ALLOWANCE", "alignment sensor and mark quality",                                      "G2"),
@@ -98,9 +100,10 @@ if __name__ == "__main__":
     CR = json.load(open(os.path.dirname(os.path.abspath(__file__)) + '/crossrows17.results.json')); cr = dict((r[0], r[1]) for r in CROSS_ROWS)
     assert abs(cr["wafer table, after the sideways step"] - CR["wafer_table_x"]) < 0.006 and cr["mask table, standing error"] >= CR["mask_table_x"] and abs(cr["mask table, standing error"] - CR["mask_table_x"]) < 0.011
     assert max(v_[1] for v_ in CR["wafer_heat"].values()) <= cr["wafer heating left after per-field correction"] + 0.004
-    assert abs(cr["mirror heating, shape left when scale is removed"] - CR["mirror_heat"]["coarse_cross_scale_removed"][1]) < 0.006 and abs(cr["mirror drift between calibrations"] - CR["drift_x_total"]) < 0.006
+    mh = CR["mirror_heat"]; assert abs(cr["mirror heating, shape left when scale is removed"] - max(mh["coarse_cross_shape"])) < 0.006 and abs(cr["mirror drift between calibrations"] - CR["drift_x_total"]) < 0.006
+    assert abs(SCALE_HEAT - max(mh["scale_per_wafer"])) < 0.0006 and abs(SCALE_ROW - math.hypot(SCALE_HEAT, SCALE_SENSOR)) < 0.006 and abs(cr["mirror heating, scale between measurements"] - SCALE_ROW) < 1e-9
     assert abs(cr["mask height, 11 nm at the mask"] - CR["mask_height_x"]) < 0.006 and CR["focus_x"] < 0.001 and abs(ROWS[6][1] - CR["drift_y_total"]) < 0.006
-    assert CR["mirror_heat"]["lines_scan"][1] <= ROWS[3][1]      # the direct figure for 17 nm lines along the scan is inside the row computed from the fitted terms
+    assert max(CR["mirror_heat"]["lines_scan"]) <= ROWS[3][1]      # the direct figure for 17 nm lines along the scan is inside the row computed from the fitted terms
     for kind in ("SIMULATED", "COMPUTED", "ALLOWANCE"):
         sel = np.array([r[2] == kind for r in ROWS]); print("   %-9s %d rows, %.0f%% of the variance" % (kind, sel.sum(), 100 * var[sel].sum() / var.sum()))
     print("\nTWO LAYERS ON ONE MACHINE: sqrt(2) x %.3f = %.2f nm" % (q1, same_machine()))
@@ -110,11 +113,11 @@ if __name__ == "__main__":
     print("\nACROSS THE SCAN, a feature whose sideways position matters; same convention, nm")
     for n_, x, k, s, l in CROSS_ROWS: print("   %-50s %-5s  %-9s  %-80s %s" % (n_, "%.2f" % x, k, s, l))
     print("   one exposure, in quadrature: %.2f nm; as a plain sum %.2f nm; two layers on one machine: %.2f nm, %+.1f%% against %.2f" % (qc, c.sum(), same_machine(CROSS_ROWS), margin(same_machine(CROSS_ROWS), TARGET_ONE), TARGET_ONE))
-    low = [(r[0], 0.19 if r[0].startswith("mirror heating, shape") else r[1]) + r[2:] for r in CROSS_ROWS]
-    print("   at the low end of the absorbed-power bracket (mirror-heat shape row 0.19): %.2f nm, %+.1f%%" % (same_machine(low), margin(same_machine(low), TARGET_ONE)))
-    raw = [(r[0], 0.81 if r[0].startswith("mirror heating, scale") else r[1]) + r[2:] for r in CROSS_ROWS]
-    print("   if the scale is NOT measured between changes of heat (scale row 0.81 instead of %.2f): %.2f nm, %+.1f%%" % (SCALE_ALLOWANCE, same_machine(raw), margin(same_machine(raw), TARGET_ONE)))
-    need_ = math.sqrt((0.8 * TARGET_ONE) ** 2 / 2 - (qc ** 2 - 0.37 ** 2)); print("   for 20%% to spare at the high loads the mirror-heat shape row would have to be %.2f nm instead of 0.37" % need_)
+    low = [(r[0], round(min(mh["coarse_cross_shape"]), 2) if r[0].startswith("mirror heating, shape") else r[1]) + r[2:] for r in CROSS_ROWS]
+    print("   at the low end of the absorbed-power bracket (mirror-heat shape row %.2f): %.2f nm, %+.1f%%" % (min(mh["coarse_cross_shape"]), same_machine(low), margin(same_machine(low), TARGET_ONE)))
+    lot = [(r[0], math.hypot(max(mh["scale_per_lot"]), SCALE_SENSOR) if r[0].startswith("mirror heating, scale") else r[1]) + r[2:] for r in CROSS_ROWS]
+    print("   if the scale is measured once a lot instead of at every wafer (scale row %.2f instead of %.2f): %.2f nm, %+.1f%%" % (math.hypot(max(mh["scale_per_lot"]), SCALE_SENSOR), SCALE_ROW, same_machine(lot), margin(same_machine(lot), TARGET_ONE)))
+    need_ = math.sqrt((0.8 * TARGET_ONE) ** 2 / 2 - (qc ** 2 - cr["mirror heating, shape left when scale is removed"] ** 2)); print("   the mirror-heat shape row could be as large as %.2f nm before the 20%% is lost" % need_)
     print("\nROWS THAT SHARE A CAUSE added linearly inside each group (two layers on one machine, nm; target %.2f)" % TARGET_ONE)
     for label, rows_ in (("along the scan", ROWS), ("across the scan", CROSS_ROWS)):
         ind = same_machine(rows_); print("   %s: independent %.2f (%+.0f%%)" % (label, ind, margin(ind, TARGET_ONE)))

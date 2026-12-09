@@ -108,7 +108,7 @@ for pr in probs: need(False, pr)
 need(not probs, "wavefront, focus, overlay, light, dose and line-width rows all agree with their owning data")
 # self-test: the check must FAIL on a copy that has been changed in four places
 changes = [("| **In quadrature, one exposure** | **0.59**", "| **In quadrature, one exposure** | **0.79**"), ("| **Total** | **46**", "| **Total** | **66**"), ("| Wafer height measurement | 20 |", "| Wafer height measurement | 50 |"), ("each, counted twice | 0.17 |", "each, counted twice | 0.27 |"), ("| Six coatings' thickness evenness, 0.02 nm of figure each, counted twice | 0.098 |", "| Six coatings' thickness evenness, 0.02 nm of figure each, counted twice | 0.198 |"),
-           ("| Wafer alignment | 0.20 |", "| Wafer alignment | 0.30 |"), ("| Mirror heating, shape left when scale is removed | 0.37 |", "| Mirror heating, shape left when scale is removed | 0.27 |"), ("| **In quadrature, one exposure, across** | **0.62**", "| **In quadrature, one exposure, across** | **0.52**"), ("| Mask, clear area | 0.65 |", "| Mask, clear area | 0.75 |"), ("| Heat | 15 |", "| Heat | 35 |")]
+           ("| Wafer alignment | 0.20 |", "| Wafer alignment | 0.30 |"), ("| Mirror heating, shape left when scale is removed | 0.21 |", "| Mirror heating, shape left when scale is removed | 0.31 |"), ("| **In quadrature, one exposure, across** | **0.52**", "| **In quadrature, one exposure, across** | **0.62**"), ("| Mask, clear area | 0.65 |", "| Mask, clear area | 0.75 |"), ("| Heat | 15 |", "| Heat | 35 |")]
 for old, new in changes:
     need(B.count(old) == 1 and len(tables(B.replace(old, new))) >= 1, "self-test: changing '%s' to '%s' is caught" % (old[-12:].strip(), new[-12:].strip()))
 # ---------------- chain 4, run 3: figures from the slow models, read from the results each script last wrote ----------------
@@ -129,9 +129,9 @@ lo_r, hi_r = sorted((f2["res1"], f3["res1"])); two = lambda x: 3 * math.sqrt(2) 
 need(abs(two(lo_r) - 0.9) < 0.06 and abs(two(hi_r) - 1.0) < 0.06 and "0.9 to 1.0 nm is superseded" in B, "run 3's two-machine figure (%.2f to %.2f nm) is quoted only as superseded" % (two(lo_r), two(hi_r)))
 need(abs(OV.RUN3["asbuilt_two_machines_3sigma"][0] - two(lo_r)) < 0.006 and abs(OV.RUN3["asbuilt_two_machines_3sigma"][1] - two(hi_r)) < 0.006 and abs(OV.RUN3["heat_pattern_shift"] - MI["pattern_shift"][1]) < 0.0006 and abs(OV.RUN3["heat_image_shift_along_strip"] - MI["image_shift_along_strip"][1]) < 0.0006, "overlay17.RUN3 carries the run-3 figures for run 4")
 m1h, m1l, m2h, m2l = (MI["mirrors"][k] for k in ("M1_high", "M1_low", "M2_high", "M2_low"))
-inboth(m1h["steady_W_1K"], "0.11 W", "first mirror, upper load: heat steady to"); inboth(m2h["steady_W_1K"], "0.06 W", "second mirror, upper load"); inboth(m1l["steady_W_1K"], "0.26 W", "first mirror, lower load", 0.7)
+need("0.11 W of 5.9" not in B and "0.06 W of 4.1" not in B, "H7's steadiness figures are no longer quoted as the requirement (superseded by H11; checked against mask17.py below)")
 inboth(m1h["frozen"], "4.1 nm", "first mirror's frozen-in shape, upper load"); inboth(m1l["frozen"], "0.27 to 4.1 nm", "lower load"); inboth(m1h["peak_K"], "28 K", "hottest point of the first mirror")
-inboth(MI["unheated_low"], "0.34 nm", "all six unheated, lower loads"); inboth(MI["unheated_high"], "5.1 nm", "upper loads"); inboth(MI["unheated_low"], "0.34", "the same in the build tests", where=BT); inboth(m1h["share"] / 2, "0.010 nm", "first mirror's share as surface", where=BT)
+inboth(MI["unheated_low"], "0.34 nm", "all six unheated, lower loads"); inboth(MI["unheated_high"], "5.1 nm", "upper loads"); inboth(MI["unheated_low"], "0.34", "the same in the build tests", where=BT); quoted(0.8 * 0.206 / 2, "0.08 nm", "surface change of the first mirror for a 0.8 W step", 0.6)
 inboth(MI["pattern_shift"][1], "0.03 nm", "pattern shift from heat inside its allowance"); inboth(MI["image_shift_along_strip"][1], "0.10 nm", "image shift differing along the strip", 0.7)
 inboth(CO["nm_per_percent"], "2.4 nm", "surface movement per 1% of coating thickness"); inboth(CO["one_part_in"], "12,000", "coating evenness for 0.02 nm", 100); inboth(CO["grading_nm"][4], "13 nm", "grading of the fifth mirror's coating"); inboth(CO["polarisation_split"], "0.024", "polarisation row")
 need(abs(BU.WAVEFRONT[3][1] - CO["polarisation_split"]) < 0.0006, "the wavefront table's polarisation row is the computed one"); inboth(CO["one_part_in"], "12,000", "the same in the build tests", 100, where=BT)
@@ -166,10 +166,17 @@ mh = re.findall(r"Mask height[ ,(]+(\d+) nm at the mask", B); need(len(mh) >= 2 
 tol = FR["tolerances"]; quoted_tol = ["0.10 / 0.36 / 1.3", "0.07 / 0.11 / 4.0", "0.15 / 0.10 / 1.3", "0.08 / 0.09 / 0.36", "0.16 / 0.08 / 0.28", "0.04 / 0.02 / 0.44"]
 for i_, (t_, txt) in enumerate(zip(tol, quoted_tol)):
     nums = [float(x) for x in txt.split(" / ")]; need(all(abs(a_ - b_) <= 0.06 * max(a_, 0.1) + 0.006 for a_, b_ in zip(t_, nums)) and txt in BT, "mirror %d tolerances %.3f nrad / %.3f nm / %.2f nm, quoted as '%s'" % (i_ + 1, t_[0], t_[1], t_[2], txt))
-heat_txt = ["0.11-0.26", "0.06-0.15", "0.18-0.29", "0.78-0.79", "0.05-0.10", "0.11-0.13"]
+MK = results('heat/mask17.results.json'); heat_txt = ["0.10-0.23", "0.07-0.15", "0.10-0.22", "0.51-0.65", "0.05-0.09", "0.11-0.13"]
 for i_, txt in enumerate(heat_txt):
-    hi_, lo_ = MI["mirrors"]["M%d_high" % (i_ + 1)]["steady_W_1K"], MI["mirrors"]["M%d_low" % (i_ + 1)]["steady_W_1K"]; a_, b_ = (float(x) for x in txt.split("-"))
-    need(abs(hi_ - a_) < 0.006 and abs(lo_ - b_) < 0.006 and txt in BT, "mirror %d heat steadiness %.3f-%.3f W, quoted as '%s'" % (i_ + 1, hi_, lo_, txt))
+    hi_, lo_ = MK["steadiness"]["M%d_high" % (i_ + 1)]["steady_W"], MK["steadiness"]["M%d_low" % (i_ + 1)]["steady_W"]; a_, b_ = (float(x) for x in txt.split("-"))
+    need(abs(hi_ - a_) < 0.006 and abs(lo_ - b_) < 0.006 and txt in BT and txt in B, "mirror %d heat steadiness %.3f-%.3f W (mask17.py), quoted as '%s'" % (i_ + 1, hi_, lo_, txt))
+need(all(v_["binds"] == "wf" for v_ in MK["steadiness"].values()) and "sharpness binds on every" in B, "sharpness binds on every mirror")
+need(abs(min(v_["percent"] for v_ in MK["steadiness"].values()) - 2.4) < 0.06 and "2.4% of its load" in B, "tightest steadiness 2.4% of the load")
+need(abs(MK["reference_power_factor"] - 0.70) < 0.006 and "0.70 of H5's" in B, "reference loads are 0.70 of H5's")
+rw_ = MK["rows"]; need(rng_ok([rw_["low"]["cross_shape"], rw_["high"]["cross_shape"]], 0.12, 0.21) and "0.12-0.21 nm" in B and rng_ok([rw_["low"]["lines"], rw_["high"]["lines"]], 0.03, 0.04) and "0.03-0.04 nm" in B and rng_ok([rw_["high"]["cross_scale"], rw_["low"]["cross_scale"]], 0.44, 0.51) and "0.44-0.51 nm" in B, "heat rows at the steadiness figures: lines 0.03-0.04, sideways shape 0.12-0.21, scale 0.44-0.51 nm")
+need(rng_ok(sorted(MK["scale_per_wafer"]), 0.06, 0.10) and "0.06-0.10 nm" in B and rng_ok(sorted(MK["scale_between"]["690s"]), 0.37, 0.44) and "0.37-0.44 nm" in B, "scale between measurements: 0.06-0.10 nm a wafer apart, 0.37-0.44 a lot apart")
+mk_ = MK["mask"]; need(mk_["17 nm lines 25%"]["fixed"] == [0.0, 0.0, 0.0] and mk_["coarse features 25%"]["fixed"] == [0.0, 0.0, 0.0] and min(mk_[k_]["fixed"][0] for k_ in mk_ if k_.startswith("34 nm")) > 0.5 and max(mk_[k_]["fixed"][0] for k_ in mk_ if k_.startswith("34 nm")) < 1.9 and "0.5 to 1.9 nm" in B, "fixed-pattern heaters cover the reference family and not 34 nm lines (0.5 to 1.9 nm)")
+need(abs(max(v_["peak"]["wf"] for k_, v_ in MK["per_watt"].items() if k_ == "M1_high") - 0.21) < 0.006 and "0.21 nm per watt" in BT, "first mirror: 0.21 nm of wavefront per watt at its largest")
 print("\nSIXTH-PASS RERUNS (cross17.py, direct17.py) against the text")
 CR, DR = results('imaging/cross17.results.json'), results('imaging/direct17.results.json')
 need(abs(CR["bow_cross_ratio"] - 4.47) < 0.02 and "4.47" in B and abs(CR["pure_magnification_ratio"] - 4.38) < 0.02 and "4.38" in B, "the bow moves the image %.2f nm across the scan per nm (pure magnification %.2f)" % (CR["bow_cross_ratio"], CR["pure_magnification_ratio"]))
@@ -182,11 +189,11 @@ need(abs(tot_(min(pub)) - 1.16) < 0.006 and abs(tot_(max(pub)) - 1.22) < 0.006 a
 print("\nCHAIN 5 RUN 2: the cross-scan rows, the groups and the unlike patterns against the results the models last wrote")
 XR, UL = results('budget/crossrows17.results.json'), results('imaging/unlike17.results.json'); cr_ = dict((r[0], r[1]) for r in OV.CROSS_ROWS)
 need(abs(XR["wafer_table_x"] - cr_["wafer table, after the sideways step"]) < 0.006 and abs(XR["drift_x_total"] - cr_["mirror drift between calibrations"]) < 0.006 and abs(XR["mask_height_x"] - cr_["mask height, 11 nm at the mask"]) < 0.006 and abs(XR["drift_y_total"] - 0.20) < 0.006, "cross-scan table, drift and mask-height rows are the computed ones; the scan drift row is confirmed with five movements per mirror")
-mh_ = XR["mirror_heat"]; need(abs(mh_["coarse_cross_scale_removed"][1] - 0.37) < 0.006 and abs(mh_["coarse_cross_scale_removed"][0] - 0.19) < 0.006 and "0.19 at the low loads" in B, "mirror-heat shape row 0.19-0.37 nm across the scan")
-need(rng_ok(mh_["coarse_cross"], 0.81, 1.10) and "0.81-1.10 nm" in B and rng_ok(mh_["coarse_cross_scale"], 0.64, 0.81) and "0.64-0.81 nm" in B, "heat moves a coarse feature 0.81-1.10 nm sideways, 0.64-0.81 of it scale")
-need(mh_["lines_scan"][1] <= 0.11 and XR["focus_x"] < 0.001, "direct mirror-heat figure for 17 nm lines along the scan is inside the 0.11 row; focus moves nothing sideways")
-one_x = OV.same_machine(OV.CROSS_ROWS); need(abs(one_x - 0.87) < 0.006 and "0.87 nm of 1.05, 17%" in B, "one machine across the scan: %.2f nm" % one_x)
-for rows_, txts in ((OV.ROWS, ("1.01 nm", "0.88 nm", "1.05 nm, at the target", "0.87 nm if each group")), (OV.CROSS_ROWS, ("1.27 nm", None, "1.29 nm", "0.99 nm if each group"))):
+mh_ = XR["mirror_heat"]; need(abs(max(mh_["coarse_cross_shape"]) - cr_["mirror heating, shape left when scale is removed"]) < 0.006 and abs(min(mh_["coarse_cross_shape"]) - 0.12) < 0.006 and "0.12 at the low loads" in B, "mirror-heat shape row 0.12-0.21 nm across the scan, from mask17.py through crossrows17.py")
+need(mh_["scale_per_wafer"] == MK["scale_per_wafer"] and abs(OV.SCALE_ROW - 0.10) < 1e-9, "the scale row is the computed step in 28 s with the sensor")
+need(max(mh_["lines_scan"]) <= 0.11 and XR["focus_x"] < 0.001, "direct mirror-heat figure for 17 nm lines along the scan is inside the 0.11 row; focus moves nothing sideways")
+one_x = OV.same_machine(OV.CROSS_ROWS); need(abs(one_x - 0.74) < 0.006 and "0.74 nm of 1.05, 29%" in B, "one machine across the scan: %.2f nm" % one_x)
+for rows_, txts in ((OV.ROWS, ("1.01 nm", "0.88 nm", "1.05 nm, at the target", "0.87 nm if each group")), (OV.CROSS_ROWS, ("heat rows together 1.01 nm", None, "1.05 nm, at the target; 0.83 nm", "0.83 nm if each group"))):
     vals_ = (OV.grouped(rows_, {k_: v_ for k_, v_ in OV.GROUPS.items() if k_.startswith("heat")}), OV.grouped(rows_, {k_: v_ for k_, v_ in OV.GROUPS.items() if k_.startswith("frame")}), OV.grouped(rows_), OV.grouped(rows_, between="same"))
     for v_, t_ in zip(vals_, txts):
         if t_: need(abs(v_ - float(re.search(r"[0-9.]+", t_).group(0))) < 0.006 and t_ in B, "shared causes: %.2f, written as '%s'" % (v_, t_))

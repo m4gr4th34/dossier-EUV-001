@@ -401,6 +401,22 @@ verification script, and its claim ledger all live here.
   model right to 0.0003 nm. Mirror drift row confirmed with five movements per mirror. Lot
   time 11.5 min at 130 wph. 26 build tests, 71 allowances. Sixth-pass finding 2 RESOLVED.
   554 checks (551 numeric).
+  Chain 5 run 3 - **MIRROR HEAT, DIRECTLY, IN TIME, AGAINST THE MASK.** `H10` (OPEN-CAVEATED,
+  `heat/mask17.py`, six validations) and `H11` (OPEN-UNVERIFIED design position; replaces
+  H8's steadiness figures). Measured on the mirror map, not through 36 fitted shapes. A step
+  of heat OVERSHOOTS on the way to its settled shape (by a fifth on M1, half on M3), so
+  steadiness is sized on the largest response: sharpness binds on every mirror; 0.10-0.23,
+  0.07-0.15, 0.10-0.22, 0.51-0.65, 0.05-0.09, 0.11-0.13 W (upper-lower loads), tightest 2.4%.
+  Reference loads are 0.70 of H5's (17 nm lines, half-clear mask: 35% of the light stays in
+  the pupil). Cross-scan rows now: shape 0.21 (0.12 low), scale between per-wafer
+  measurements 0.10 (computed 0.06-0.10 + sensor); **across the scan 0.74 of 1.05 nm, 29% -
+  CLOSES** (0.96 nm, 8%, if the scale is measured once a lot); groups 1.01 / 1.05 / 0.83.
+  **THE MASK: fixed two-spot heaters cover ONE FAMILY OF MASKS** - 17 nm lines and spaces up
+  to half clear, coarse features up to 35% clear; a brighter mask (0.6-3.6 nm of wavefront)
+  or 34 nm lines (0.5-1.9 nm; a third spot mid-pupil) are NOT covered - a stated limit and an
+  OPEN major finding. BT-03 redesigned (a step of a fifth; stage B tells heaters from light).
+  Rows flow mask17.py -> crossrows17.py -> overlay17.py; re-run in that order. Sixth-pass
+  finding 5 and run 2's cross-scan major RESOLVED on paper. 564 checks (561 numeric).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -426,7 +442,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 104 RESOLVED and 59 OPEN (including
+  `editions/dossier.source.html` publishes 107 RESOLVED and 58 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
