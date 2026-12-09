@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 53 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>43 resolved · 37 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 55 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>43 resolved · 39 open</b></span>
   </div>
 
 <section>
@@ -838,6 +838,16 @@
     <summary><span class="tag open">OPEN</span>The image estimate is a thin-mask, scalar sketch</summary>
     <div class="body">The estimate of contrast and line shift (ledger E8) ignores the thickness of the mask's absorber and the angle of the light on it, the resist, polarisation, and every pattern except equal lines and spaces. Its wavefront errors are random smooth maps, not the errors of a real set of mirrors, and some of the shift it finds could be corrected on the mask. Its conclusion that mirrors must reach 0.04 nm and that the budget needs an eleventh term should be tested with a rigorous mask and resist model.</div>
   </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The light that goes missing is less constrained than the paper had said</summary>
+    <div class="body">Section 08 put the unexplained optical loss at a factor of 1.1 to 1.9. The illuminator outline in section 09 (ledger G4) shows the figure depends on how many mirrors follow the pupil-facet mirror, which this dossier could not source for any real machine: with none, a reflection count is up to 7.5 times too generous; with two, 2 times. After the losses the dossier can estimate, a factor of 1.2 to 5.8 is unexplained. The design therefore adopts the throughput-fitted half a percent as an empirical value it cannot decompose. The illuminator patent it cites is identified only by number and title.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Three overlay terms are specifications, not results</summary>
+    <div class="body">Wafer alignment, the wafer clamp and mask height remain allowances in the roll-up (ledger E9). Each now has a hardware specification, but no model or published value shows the specification can be met; wafer alignment is limited by how processing distorts the marks, which nothing here models. The sizes given to frame drift and mask alignment are hand formulas with assumed inputs.</div>
+  </details>
 </section>
 
 <section>
@@ -1137,6 +1147,16 @@ const cites = [
   "mann2005",
   "Mann, Shafer &amp; Ulrich (Carl Zeiss SMT patent family; priority 2004–2005, this member granted 2011) — US Patent 8,004,755, ‘Catoptric objectives and systems using catoptric objectives’ (continuation of US 7,682,031), https://uspto.report/patent/grant/8004755",
   "RV"
+ ],
+ [
+  "brandt2011",
+  "Cymer (poster by D. Brandt, for I. Fomenkov and colleagues, 2011) — 2011 International Symposium on Extreme Ultraviolet Lithography, Miami, https://euvlsymposium.lbl.gov/pdf/2011/poster/David%20Brandt%20(Igor%20Fomenkov).pdf",
+  "RS"
+ ],
+ [
+  "illum9915875",
+  "Patent US 9,915,875 (inventors, assignee and year not read) — US Patent 9,915,875, ‘Illumination optical assembly for projection lithography’, https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9915875",
+  "RS"
  ],
  [
   "peters2022",

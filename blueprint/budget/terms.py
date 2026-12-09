@@ -48,3 +48,14 @@ print("   to hold it within 1 K of its clamp needs %.0f W/m2K across the back: h
 shift = 5e-9 * 0.052 / 4 * 1e9
 print("   image shift at the field edge: %.3f nm per K at 5 ppb/K (assumed); a uniform change is magnification, which the scanner corrects" % shift)
 print("   sized term: %.2f nm for a 1 K non-uniformity left uncorrected" % shift)
+
+# 4-7. second batch (chain 2, run 1): frame drift, mask alignment, wafer clamp, mask height
+drift = 0.5 * 20e-9 * 5e-3 * 1e9
+print("4. frame drift: 0.5 m of glass-ceramic at 20 ppb/K (as in B3) held to 5 mK (assumed) moves %.2f nm; the same length of aluminium moves %.1f nm per mK, so the sensor frame cannot be ordinary metal" % (drift, 0.5 * 23e-6 * 1e-3 * 1e9))
+print("5. mask alignment: an error at the mask counts one quarter; a mark found to one share (%.2f nm) at the mask costs %.2f nm at the wafer" % (SHARE, SHARE / 4))
+slope = SHARE * 1e-9 / (775e-6 / 2)
+print("6. wafer clamp: a wafer bent to a slope s stretches its top surface by (thickness/2) x s; one share allows %.2f microradians, i.e. burl heights matched to %.1f nm over 5 mm (unless the error repeats from layer to layer)" % (slope * 1e6, slope * 5e-3 * 1e9))
+print("7. mask height: at 4 degrees a height error h moves the image h x tan(4 deg) / 4; one share allows %.0f nm" % (SHARE * 4 / math.tan(math.radians(4.0))))
+terms = [0.09, 0.04, 0.30, 0.15, 0.07, 0.34, drift, SHARE / 4]
+tot = math.sqrt(sum(t * t for t in terms) + 3 * SHARE ** 2)
+print("roll-up: eight terms with a size and three allowances (wafer alignment, clamp, mask height): %.2f nm in quadrature; plain sum %.2f nm" % (tot, sum(terms) + 3 * SHARE))
