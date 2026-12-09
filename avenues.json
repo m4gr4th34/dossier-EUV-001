@@ -2685,6 +2685,96 @@
     "hi": 1
    },
    {
+    "label": "First rung: ten mirrors, mask, colour, gas, scatter and dose margin leave 0.79%",
+    "expr": "(0.67 ** 10 * 0.65 * 0.80 * 0.97 * 0.95 * 0.90) * 100",
+    "lo": 0.78,
+    "hi": 0.79
+   },
+   {
+    "label": "First rung: 1.3 W of 250 W is 0.52%",
+    "expr": "1.30 / 250 * 100",
+    "lo": 0.519,
+    "hi": 0.521
+   },
+   {
+    "label": "First rung: so the illuminator's geometry must pass 66%",
+    "expr": "1.30 / 250 / (0.67 ** 10 * 0.65 * 0.80 * 0.97 * 0.95 * 0.90)",
+    "lo": 0.66,
+    "hi": 0.67
+   },
+   {
+    "label": "First rung: 1.3 W at 20 mJ/cm2 across 26 mm is 0.25 m/s",
+    "expr": "1.30 / (200 * 0.026)",
+    "lo": 0.2499,
+    "hi": 0.2501
+   },
+   {
+    "label": "First rung: a field takes 234 thousandths of a second",
+    "expr": "(0.034 / 0.25 + 2 * sqrt(0.026 / 20) + 0.026) * 1000",
+    "lo": 234,
+    "hi": 235
+   },
+   {
+    "label": "First rung: 96 fields and a 4 s exchange give 136 wafers an hour",
+    "expr": "3600 / (96 * (0.034 / 0.25 + 2 * sqrt(0.026 / 20) + 0.026) + 4)",
+    "lo": 135,
+    "hi": 137
+   },
+   {
+    "label": "First rung: 136 is four fifths of 170",
+    "expr": "136 / 170",
+    "lo": 0.79,
+    "hi": 0.81
+   },
+   {
+    "label": "First rung: a 1 mm strip at 0.25 m/s and 50,000 flashes a second gives 200 flashes",
+    "expr": "0.001 / 0.25 * 50000",
+    "lo": 199,
+    "hi": 201
+   },
+   {
+    "label": "First rung: the plasma fits the matched poles of a 1 mm strip 4.3 times",
+    "expr": "26 * pi * 0.25 ** 2 * 0.131 / (pi * 0.1 ** 2 * 5)",
+    "lo": 4.2,
+    "hi": 4.3
+   },
+   {
+    "label": "First rung: 1.5% per flash over 200 flashes is about 0.3% at three standard deviations",
+    "expr": "1.5 / sqrt(200) * 3",
+    "lo": 0.31,
+    "hi": 0.33
+   },
+   {
+    "label": "First rung: with 0.2% for the meter, dose repeats to 0.39%",
+    "expr": "sqrt(0.33 ** 2 + 0.2 ** 2)",
+    "lo": 0.38,
+    "hi": 0.39
+   },
+   {
+    "label": "First rung: 1% more dose widens a 17 nm space by 0.16 nm",
+    "expr": "2 * 17 / 2.11 * 0.01",
+    "lo": 0.16,
+    "hi": 0.17
+   },
+   {
+    "label": "First rung: the line-width terms add up to 0.15 nm",
+    "expr": "sqrt(3 * 0.081 ** 2 + 0.044 ** 2 + 0.014 ** 2)",
+    "lo": 0.14,
+    "hi": 0.15
+   },
+   {
+    "label": "First rung: which is 43% of 0.34 nm",
+    "expr": "0.148 / 0.34",
+    "lo": 0.43,
+    "hi": 0.44
+   },
+   {
+    "label": "First rung: 786 absorbed photons move 17 nm of edge by 0.3 nm",
+    "expr": "17 / 2.11 / sqrt(786)",
+    "lo": 0.28,
+    "hi": 0.29
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

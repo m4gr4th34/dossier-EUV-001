@@ -184,7 +184,7 @@ verification script, and its claim ledger all live here.
   **AUTHOR, 2026-12-09 MORNING: one CHAPTER per machine - Chapter 2 is the 17 nm blueprint,
   kept open until it is a PROPOSED blueprint engineers can build against and report back on;
   then a 13 nm chapter, then 8 nm. The bar for "proposed" is the proposal test P1-P6 in
-  `blueprint/BLUEPRINT.md` (v0.5); A1-A12 stays as the higher, verification bar. CHAIN 3 of
+  `blueprint/BLUEPRINT.md` (v0.6); A1-A12 stays as the higher, verification bar. CHAIN 3 of
   self-scheduled runs is working QUEUE 4 in the plan; continue it without pausing. Say "I have
   a proposed blueprint for the 17 nm machine" only when P1-P6 pass after a fresh referee pass.
   Chapter 1 is NOT released: tagging it needs the author's explicit "release chapter 1" and a
@@ -235,6 +235,11 @@ verification script, and its claim ledger all live here.
   with the design's own wavefront; a pattern moves 1.7 nm per nm of wavefront error.
   `E14` (OPEN-UNVERIFIED) PROPOSED budgets: wavefront 0.23 of 0.30 nm with 0.04 nm
   mirrors; static pattern shift must be calibrated out (conjecture); focus 46 nm.
+  Chain 3 run 3: `G5` (OPEN-UNVERIFIED, `light/budget.py`) PROPOSED light budget: 1.30 W
+  at the wafer if the illuminator's geometry passes 66% (an allocation, not an explanation);
+  136 wafers/hour at 20 mJ/cm2, 80% of the NXE:3400C's published 170 - whether that is
+  'comparable' is the AUTHOR's call. `E15` (OPEN-UNVERIFIED) dose 0.39 of 0.5%, line width
+  0.15 of 0.34 nm.
   Overlay: `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design

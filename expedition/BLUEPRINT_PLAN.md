@@ -208,7 +208,7 @@ QUEUE 4 (one item per self-scheduled run; each run ends by scheduling the next):
 1. DONE (run 1): chapter marker, proposal test, first-order tolerances of the 1 mm prescription (D8).
 2. DONE (run 2; E13, E14; rcwa.py now TE and TM, system.py): unpolarised steepness 2.46 with matched poles, 250 nm of focus; wavefront budget 0.23 of 0.30 nm with 0.04 nm mirrors; pattern moves 1.7 nm per nm of wavefront, so the static part must be calibrated out (conjecture); focus allowances 46 nm. Original item: Imaging and focus budget: the traced design's own aberrations, the second polarisation and a
    resist blur in the image; a wavefront budget table and a focus budget table with allocations.
-3. Light, dose and line width: the light budget written as an allocation per element that
+3. DONE (run 3; G5, E15; light/budget.py): light allocated element by element - illuminator geometry must pass 66%; 1.30 W gives 136 wafers/hour at 20 mJ/cm2 (80% of the 2019 machine's published figure); dose 0.39 of 0.5%; line width 0.15 of 0.34 nm; a 1 mm strip does not worsen wafer heating. Original item: Light, dose and line width: the light budget written as an allocation per element that
    multiplies to the adopted 0.5%; illuminator and source design values with tests; pulses per
    point and a dose budget; wafer heating rerun for a 1 mm strip.
 4. Overlay at the rung's own target (1.2 nm: the same share of the line width as the 0.9 nm

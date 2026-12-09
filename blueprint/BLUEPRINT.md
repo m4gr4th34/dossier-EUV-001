@@ -1,4 +1,4 @@
-# Chapter 2 (draft) — a proposed blueprint for a 17 nm EUV scanner — v0.5
+# Chapter 2 (draft) — a proposed blueprint for a 17 nm EUV scanner — v0.6
 
 **Status: NOT YET A PROPOSED BLUEPRINT.** This is the working document of the
 dossier's second chapter. The author's direction (2026-12-09): one chapter per
@@ -24,7 +24,7 @@ document an engineer needs before hardware work is worth starting.
 | # | Condition | State 2026-12-09 |
 |---|---|---|
 | P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | FAIL — source, illuminator, sensors, cooling hood, mask cooling have requirements but no design values or tests |
-| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | PARTLY — wavefront (0.23 of 0.30 nm) and focus (46 of 65-125 nm) budgets are written and close (E14); overlay 0.90 against 0.9; light and dose not yet written as budgets |
+| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | PARTLY — wavefront, focus (E14), light and throughput (G5), dose and line width (E15) are written and close as allocations; overlay is 0.90 against 0.9 and has two terms missing |
 | P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | PARTLY |
 | P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | FAIL — not started |
 | P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | FAIL — not yet run on a complete draft |
@@ -47,7 +47,7 @@ for the word "proposed". No A criterion passes.
 | A7 | A fresh hostile-referee pass leaves no major finding open | FAIL — fourth pass: 14 findings, 5 major; one major stays open (focus feeds overlay through pitch and the budget has no term); the corrections to the others are unreviewed |
 | A8 | Each part has a specification and an acceptance test a supplier could be held to | PARTLY — stages yes; mirrors no (the best published absolute test, 0.038 nm, equals the tolerance it would have to verify); source, illuminator, sensors no |
 | A9 | Focus: a budget for levelling, mask flatness and image tilt against the depth of focus | PARTLY — a budget of seven allowances (46 nm) closes against the computed range (E13, E14), but every term is an allowance: none is sourced or modelled |
-| A10 | Line-width uniformity and dose control: a budget from source noise, slit uniformity, flare and resist | FAIL — not started |
+| A10 | Line-width uniformity and dose control: a budget from source noise, slit uniformity, flare and resist | PARTLY — a budget of allowances closes (0.15 of 0.34 nm, E15) with its two formulas checked; no resist model; other pitches not computed |
 | A11 | Heat in the mirrors, contamination and optics lifetime | FAIL — in-band power absorbed per element is counted two ways (H5: first projection mirror 3-12 W, mask 5.5-41 W, first illuminator mirror 20-83 W), and those ranges hold only if the unexplained light is lost elsewhere (155-206 W on the first illuminator mirror if it is lost there); no thermal or deformation model; contamination and lifetime not started |
 | A12 | Measurement architecture: what is measured against what, how it is calibrated, with sourced disturbance spectra | FAIL — not started |
 
@@ -62,9 +62,9 @@ that belongs to the author, with a dated signpost.
 | Projection optics | Six mirrors, ring field, NA 0.25, 4x; re-optimised from the first embodiment of US 6,033,079 for a strip 1 mm wide at the wafer (hudyma_reopt_na025_ring1mm.json): design residual 0.04-0.10 nm; largest mirror from a 0.72 m parent | D1, D2, D7, D8 | traced by two independent tracers; first-order tolerances done (D8); no statistical roll-up |
 | Mirror figure and finish | figure of order 0.05 nm RMS per mirror or better (no firm number: E8's 0.04 was withdrawn); mid-scale 0.13 nm (8.5% flare); fine roughness 0.10 nm | J3-J6 | reported by two makers, sizes unknown; no test of proven absolute accuracy |
 | Mirror stability | between calibrations, per mirror: tilt 0.06-0.23 nrad, sideways 0.03-0.5 nm, along the axis 0.4-5.6 nm, radius 0.4-7.7 ppb (set by overlay; image sharpness alone would allow about 100 to 1,000 times more) | D8, B5 | derived requirement; no mount or sensor designed |
-| Illuminator | collector 5 sr, about 52% reflective; field-facet mirror with tiltable facets; pupil-facet mirror; two transfer mirrors; dipole poles formed by steering | G4 | outline from patents and vendor reports; no ray trace |
-| Source | tin laser-produced plasma, 250 W in band at the doorway | G1 | REPORTED by its maker |
-| Light at wafer | about 0.5% of source power (1.2-1.6 W) | H4, G4 | empirical, from a real machine's throughputs; cannot be decomposed |
+| Illuminator | field-facet mirror with tiltable facets; pupil-facet mirror; two transfer mirrors; two poles matched to the pattern (13% of the pupil); fills a 26 x 1 mm arc; geometric efficiency at least 66%; evenness along the strip 0.5%; pole balance 5% | G4, G5, E15 | outline plus specifications; no ray trace; whether 66% is achievable is unknown |
+| Source | tin laser-produced plasma, 250 W in band at the doorway, 50 kHz, plasma no larger than 0.2 mm, pulse-to-pulse energy noise 1.5% (1 sigma), a tenth of the output held back for dose control | G1, G5, E15 | power REPORTED by its maker; the rest are specifications |
+| Light at wafer | 1.30 W (0.52% of source power), allocated element by element | G5, H4 | an allocation, not an explanation: a real machine's throughputs imply 0.49-0.64% |
 | Wafer stage | 20 kg fine stage; 0.24-0.31 m/s; 15-30 m/s2; 300 Hz loop at 20 kHz; feedforward 1.5 samples early; mass known to 0.01-0.1%; resonances known to 1-2% | E2, E4 | one-axis simulation; sensitivity peak 2.7 is poor |
 | Mask stage | as wafer stage at 4x speed and acceleration | E4 | simulation only |
 | Wafer heating | cooled plates a few mm long either side of the slit, gas at several hundred Pa or more; per-field correction to cubic terms | E5 | one-field simulation; hood not designed |
@@ -72,7 +72,7 @@ that belongs to the author, with a dated signpost.
 | Sensor frame | low-expansion material, temperature held to millikelvins between alignments | E9, B3 | requirement only |
 | Alignment | 0.09 nm per mark; photons are not the limit | G2, E7 | process effects unmodelled |
 | Vacuum | hydrogen at about 5 Pa | H1 | REPORTED practice |
-| Throughput | 135-170 wafers/hour at 30-20 mJ/cm2 | H2, H4 | fitted |
+| Throughput | 136 wafers/hour at 20 mJ/cm2 (0.25 m/s), 109 at 30; 150 if 0.64% of the light arrived | G5, H2 | conjecture; 80% of the published figure for ASML's 2019 machine |
 | Overlay | 0.90 nm against 0.9: does not close | E9 | three simulated terms, eight allowances |
 
 ## Budgets (rung 1), as proposed
@@ -110,6 +110,29 @@ after a 3 nm resist blur):
 | Heat | 15 | mirror and mask cooling |
 | Setting best focus | 15 | image sensor and calibration |
 | **Total** | **46** (36% of 125; 70% of 65) | |
+
+Light, doorway to wafer (fractions multiply; source 250 W in band):
+
+| Element | Fraction | Basis |
+|---|---|---|
+| Four illuminator mirrors, 67% each | 0.202 | typical coating |
+| Illuminator geometry (facet gaps, fill, strip overfill) | >= 0.66 | **the specification**; unverified |
+| Mask, clear area | 0.65 | H5 |
+| Six projection mirrors, 67% each | 0.090 | typical coating |
+| Colour mismatch | 0.80 | E1 |
+| Hydrogen | 0.97 | H1 |
+| Scatter out of the image | 0.95 | allowance |
+| Held back for dose control | 0.90 | allowance |
+| **At the wafer** | **0.52% = 1.30 W** | 136 wafers/hour at 20 mJ/cm2 |
+
+Dose (3 sigma): 200 pulses per point; pulse noise 1.5% -> 0.33%; energy sensor
+0.2%; total 0.39% of an allowed 0.5%.
+
+Line width of 17 nm lines (3 sigma, nm; allowance 0.34 = 2%): dose 0.081,
+evenness along the strip 0.081, flare variation 0.081, focus 0.044, jitter
+0.014 -> 0.15 (43% used). Outside the machine's budget: mask line-width errors
+and photon counting (0.29 nm per 17 nm of edge, 1 sigma, if a fifth of the
+light is absorbed).
 
 ## Rung 2 (14 nm lines, perhaps 13): what changes
 
