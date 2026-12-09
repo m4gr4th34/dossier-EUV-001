@@ -2463,6 +2463,60 @@
     "hi": 5.9
    },
    {
+    "label": "First rung: the textbook depth of focus at this aperture is 216 nm",
+    "expr": "13.5 / 0.25 ** 2",
+    "lo": 216,
+    "hi": 216
+   },
+   {
+    "label": "First rung: a 150 nm focus range is two and a half times a 60 nm control figure",
+    "expr": "150 / 60",
+    "lo": 2.5,
+    "hi": 2.5
+   },
+   {
+    "label": "First rung: and 290 nm is nearly five times",
+    "expr": "290 / 60",
+    "lo": 4.8,
+    "hi": 4.9
+   },
+   {
+    "label": "First rung: a mask-height error counts one sixteenth at the wafer",
+    "expr": "1 / 4 ** 2",
+    "lo": 0.0625,
+    "hi": 0.0625
+   },
+   {
+    "label": "First rung: counted forward, the first illuminator mirror absorbs up to 83 W",
+    "expr": "250 * (1 - 0.67)",
+    "lo": 82,
+    "hi": 83
+   },
+   {
+    "label": "First rung: a clear mask up to 21 W",
+    "expr": "250 * 0.70 ** 4 * 0.35",
+    "lo": 20.9,
+    "hi": 21.1
+   },
+   {
+    "label": "First rung: and the count delivers up to 4.6 W to the wafer",
+    "expr": "250 * 0.70 ** 10 * 0.65",
+    "lo": 4.5,
+    "hi": 4.6
+   },
+   {
+    "label": "First rung: counted backward, a clear mask absorbs at least 5.5 W",
+    "expr": "1.2 / (0.70 ** 6 * 0.65) * 0.35",
+    "lo": 5.4,
+    "hi": 5.5
+   },
+   {
+    "label": "First rung: and the first projection mirror at least 3 W",
+    "expr": "1.2 / 0.70 ** 6 * (1 - 0.70)",
+    "lo": 3.0,
+    "hi": 3.1
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

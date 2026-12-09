@@ -220,6 +220,9 @@ verification script, and its claim ledger all live here.
   OPEN-CAVEATED; validated: 74% bare mirror, thin-film identity, energy, convergence, published 1.29%/156 deg
   absorber reference). Rung 1 at 4 deg: steepness 2.2-2.6. Rung 2 at 9.3 deg: 14.4 nm 1.8-2.0, 13 nm 0.8-1.3
   (the steep pole sits where the mirror reflects poorly); at 6 deg both would be fine.
+  Chain 2 run 5: `E11` (OPEN-CAVEATED, `blueprint/imaging/focus.py`) - rung-1 depth of focus 150-290 nm for
+  steepness above 2, against a REPORTED 60 nm focus control; not a focus budget. `H5` (OPEN-UNVERIFIED,
+  `blueprint/light/heat.py`) - absorbed in-band power per element, bracketed backward/forward (mask 5.5-41 W).
   The Standing-context sentences above about E6-E10, G4 and H4 predate this pass: where
   they differ, the ledger rows and BLUEPRINT.md v0.2 are right.
   A SECOND hostile-referee pass (fresh AI session, 2026-12-08, under the author's
@@ -236,7 +239,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 62 RESOLVED and 43 OPEN (including
+  `editions/dossier.source.html` publishes 63 RESOLVED and 44 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

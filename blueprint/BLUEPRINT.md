@@ -25,9 +25,9 @@ Out of scope altogether: software, reliability, cost, the factory.
 | A6 | Every critical part has public evidence that it has been made, or nearly; every unknown is a named experiment | PARTLY — mirrors 'reported by makers', sizes unknown |
 | A7 | A fresh hostile-referee pass leaves no major finding open | FAIL — third pass: one major open (design residual); corrections to the other eight unreviewed |
 | A8 | Each part has a specification and an acceptance test a supplier could be held to | PARTLY — stages yes; mirrors no (the best published absolute test, 0.038 nm, equals the tolerance it would have to verify); source, illuminator, sensors no |
-| A9 | Focus: a budget for levelling, mask flatness and image tilt against the depth of focus | FAIL — not started |
+| A9 | Focus: a budget for levelling, mask flatness and image tilt against the depth of focus | PARTLY — depth of focus computed for an ideal image: 150-290 nm with steepness above 2, against a reported focus control of under 60 nm (E11); wafer flatness, levelling and mask flatness unsourced; the design's aberrations absent |
 | A10 | Line-width uniformity and dose control: a budget from source noise, slit uniformity, flare and resist | FAIL — not started |
-| A11 | Heat in the mirrors, contamination and optics lifetime | FAIL — not started (about 3 W would be absorbed in the first mirrors) |
+| A11 | Heat in the mirrors, contamination and optics lifetime | FAIL — in-band power absorbed per element is bracketed (H5: first projection mirror 3-12 W, mask 5.5-41 W, first illuminator mirror 20-83 W); no thermal or deformation model; contamination and lifetime not started |
 | A12 | Measurement architecture: what is measured against what, how it is calibrated, with sourced disturbance spectra | FAIL — not started |
 
 "I have a blueprint" requires every criterion to PASS for a rung. Even then it
@@ -47,7 +47,7 @@ that belongs to the author, with a dated signpost.
 | Wafer stage | 20 kg fine stage; 0.24-0.31 m/s; 15-30 m/s2; 300 Hz loop at 20 kHz; feedforward 1.5 samples early; mass known to 0.01-0.1%; resonances known to 1-2% | E2, E4 | one-axis simulation; sensitivity peak 2.7 is poor |
 | Mask stage | as wafer stage at 4x speed and acceleration | E4 | simulation only |
 | Wafer heating | cooled plates a few mm long either side of the slit, gas at several hundred Pa or more; per-field correction to cubic terms | E5 | one-field simulation; hood not designed |
-| Mask heating | must be cooled through its back; 6-25 W absorbed | E7, H1 | not designed; the two rows disagree |
+| Mask heating | must be cooled through its back; 5.5-41 W absorbed depending on pattern and on where the unexplained light is lost | H5, E7, H1 | not designed |
 | Sensor frame | low-expansion material, temperature held to millikelvins between alignments | E9, B3 | requirement only |
 | Alignment | 0.09 nm per mark; photons are not the limit | G2, E7 | process effects unmodelled |
 | Vacuum | hydrogen at about 5 Pa | H1 | REPORTED practice |

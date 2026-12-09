@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 57 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>62 resolved · 43 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>63 resolved · 44 open</b></span>
   </div>
 
 <section>
@@ -963,6 +963,16 @@
     <summary><span class="tag open">OPEN</span>The rigorous mask calculation is for one polarisation and an ideal coating</summary>
     <div class="body">The coupled-wave calculation (ledger E10) covers light polarised along the lines only, a multilayer with perfectly sharp interfaces (74% peak; real coatings reach 67 to 70% and have a slightly different angular width), silicon, molybdenum and ruthenium constants recalled from the standard tables, not re-read, best focus, and equal lines and spaces. Focus behaviour, the other polarisation, contact holes and a resist model are not done.</div>
   </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Two figures for the heat absorbed in the mask disagreed</summary>
+    <div class="body">The third referee pass found the mask absorbing 6 W in one row of the blueprint and 25 W in another. A bookkeeping of the whole light path (ledger H5) shows both are ends of one bracket: 5.5 to 9.5 W if the unexplained light is lost before the first mirror and the mask is clear, 34 to 41 W if it is lost at the end and the mask is half covered. A first version of that bookkeeping mis-scaled the half-covered case (dose is defined in the bright parts of the image) and was corrected before use.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Depth of focus is computed; a focus budget is not</summary>
+    <div class="body">The focus calculation (ledger E11) gives the range over which an ideal image of one pattern stays steep, with perfect optics and no resist. The only published number it is set against is a vendor's focus-control figure of under 60 nm. Wafer flatness, levelling accuracy, mask flatness and the tilt of the image field are not sourced, and the traced design's own aberrations are absent. The heat bookkeeping (ledger H5) counts in-band light only and estimates no deformation.</div>
+  </details>
 </section>
 
 <section>
@@ -1291,6 +1301,11 @@ const cites = [
  [
   "blank12038685",
   "Patent US 12,038,685 (inventors, assignee and year not read) — US Patent 12,038,685, ‘Reflective mask blank for EUV lithography’, https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12038685",
+  "RS"
+ ],
+ [
+  "asml2018sw",
+  "ASML (slides, 2018 Source Workshop, Prague, 7 November 2018; presenter not read) — ‘EUV Source for Lithography’, 2018 Source Workshop, https://www.euvlitho.com/2018/S1.pdf",
   "RS"
  ],
  [
