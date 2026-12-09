@@ -41,3 +41,7 @@ if __name__ == "__main__":
         else: h = [lo_b, hi_b, lo_f, hi_f]
         print("%-30s                  %5.1f - %-5.1f        %5.1f - %-5.1f   |          %5.1f - %-5.1f  %5.1f - %-5.1f" % (n, lo_b, hi_b, lo_f, hi_f, h[0], h[1], h[2], h[3]))
     print("delivered to the wafer (clear mask): forward %.2f-%.2f W against 1.2-1.6 W implied by the throughputs; the backward count needs only %.0f-%.0f W at the doorway" % (wa, wb, ia, ib))
+    # Fourth referee pass: the brackets above are bounds only for an element on which the missing light is NOT lost.
+    lo, hi = wa / 1.6, wb / 1.2
+    print("the missing light is a factor of %.2f-%.2f; if it were all lost on the first illuminator mirror (for example in gaps between facets), that mirror would absorb %.0f-%.0f W" % (lo, hi, 250 - 250 * 0.70 / lo, 250 - 250 * 0.67 / hi))
+

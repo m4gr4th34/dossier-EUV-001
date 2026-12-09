@@ -2469,18 +2469,6 @@
     "hi": 216
    },
    {
-    "label": "First rung: a 150 nm focus range is two and a half times a 60 nm control figure",
-    "expr": "150 / 60",
-    "lo": 2.5,
-    "hi": 2.5
-   },
-   {
-    "label": "First rung: and 290 nm is nearly five times",
-    "expr": "290 / 60",
-    "lo": 4.8,
-    "hi": 4.9
-   },
-   {
     "label": "First rung: a mask-height error counts one sixteenth at the wafer",
     "expr": "1 / 4 ** 2",
     "lo": 0.0625,
@@ -2515,6 +2503,66 @@
     "expr": "1.2 / 0.70 ** 6 * (1 - 0.70)",
     "lo": 3.0,
     "hi": 3.1
+   },
+   {
+    "label": "First rung: object heights 118 to 122 mm are a strip 1 mm wide at the wafer",
+    "expr": "(122 - 118) / 4",
+    "lo": 1,
+    "hi": 1
+   },
+   {
+    "label": "First rung: 0.104 nm at that strip's edge is 4% over the 0.1 nm target",
+    "expr": "0.104 / 0.1",
+    "lo": 1.03,
+    "hi": 1.05
+   },
+   {
+    "label": "Second rung: Bragg's law alone asks for films 0.8% thicker at 9.3 degrees than at 6",
+    "expr": "sqrt(1 - sin_deg(6) ** 2) / sqrt(1 - sin_deg(9.3) ** 2)",
+    "lo": 1.007,
+    "hi": 1.009
+   },
+   {
+    "label": "First rung: 4.6 thousandths at 60 nm of focus error is 0.28 nm",
+    "expr": "0.0046 * 60",
+    "lo": 0.27,
+    "hi": 0.28
+   },
+   {
+    "label": "First rung: and 1.5 thousandths is 0.09 nm",
+    "expr": "0.0015 * 60",
+    "lo": 0.089,
+    "hi": 0.091
+   },
+   {
+    "label": "First rung: if the missing light is all lost at the first illuminator mirror it absorbs at least 155 W",
+    "expr": "250 - 250 * 0.70 / 1.85",
+    "lo": 155,
+    "hi": 156
+   },
+   {
+    "label": "First rung: and at most 206 W",
+    "expr": "250 - 250 * 0.67 / 3.83",
+    "lo": 206,
+    "hi": 207
+   },
+   {
+    "label": "First rung: counted backward, a half-covered mask absorbs at least 11 W",
+    "expr": "1.2 / (0.70 ** 6 * 0.65) * (1 - 0.65 / 2)",
+    "lo": 10.5,
+    "hi": 10.7
+   },
+   {
+    "label": "First rung: at 11 W instead of 25 the mask warms 0.04 of a degree a second",
+    "expr": "0.1 * 11 / 25",
+    "lo": 0.04,
+    "hi": 0.05
+   },
+   {
+    "label": "First rung: and at 18 W, 0.07",
+    "expr": "0.1 * 18 / 25",
+    "lo": 0.07,
+    "hi": 0.08
    },
    {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",

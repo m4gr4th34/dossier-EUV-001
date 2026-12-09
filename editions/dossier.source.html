@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>63 resolved · 44 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>74 resolved · 47 open</b></span>
   </div>
 
 <section>
@@ -560,12 +560,82 @@ active: dossier.html
 
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Two figures for the heat absorbed in the mask disagreed</summary>
-    <div class="body">The third referee pass found the mask absorbing 6 W in one row of the blueprint and 25 W in another. A bookkeeping of the whole light path (ledger H5) shows both are ends of one bracket: 5.5 to 9.5 W if the unexplained light is lost before the first mirror and the mask is clear, 34 to 41 W if it is lost at the end and the mask is half covered. A first version of that bookkeeping mis-scaled the half-covered case (dose is defined in the bright parts of the image) and was corrected before use.</div>
+    <div class="body">The third referee pass found the mask absorbing 6 W in one row of the blueprint and 25 W in another. A bookkeeping of the whole light path (ledger H5) shows both are ends of one bracket: 5.5 to 9.5 W if the unexplained light is lost before the first mirror and the mask is clear, 34 to 41 W if it is lost at the end and the mask is half covered. A first version of that bookkeeping mis-scaled the half-covered case (dose is defined in the bright parts of the image) and was corrected before use. CORRECTED by the fourth referee pass: that reading was false. Both figures were counts backward from the wafer under different assumptions about how much of the mask is covered, and the 25 W wrongly held the wafer's power fixed; it is superseded by 11 to 18 W. See the fourth-pass finding on the mask's heat.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Depth of focus is computed; a focus budget is not</summary>
     <div class="body">The focus calculation (ledger E11) gives the range over which an ideal image of one pattern stays steep, with perfect optics and no resist. The only published number it is set against is a vendor's focus-control figure of under 60 nm. Wafer flatness, levelling accuracy, mask flatness and the tilt of the image field are not sourced, and the traced design's own aberrations are absent. The heat bookkeeping (ledger H5) counts in-band light only and estimates no deformation.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (major): 'a well-corrected prescription is a wall' did not follow</summary>
+    <div class="body">The dossier had said that because its search stalled at 0.17 nm over the 2 mm strip, a well-corrected first-rung prescription was beyond reading and calculation. The referee reran the same 49 variables on a strip narrowed to 1 mm and reached 0.04 to 0.10 nm. Checked here independently (blueprint/optics/reopt_narrow.py): 0.037 to 0.104 nm over 1 mm (mean 0.056) on 513 rays the search never saw, and 0.038 to 0.103 nm in the second ray tracer; 0.050 to 0.209 nm over 1.5 mm; 0.064 to 0.360 nm over 2 mm. The 'wall' is withdrawn in the paper, ledger D7, the blueprint and the plan. What replaces it is a trade of strip width against image quality. Still open under D7's scope: the narrow-strip prescription is not toleranced, and the cost of a 1 mm strip in wafers per hour is not budgeted.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (major): the search was said to have 'stalled', and two other solvers to agree, without evidence</summary>
+    <div class="body">The 300 iterations quoted were the loop's cap; neither stopping test had fired, so 'stalled' was not shown. The ledger also said two scipy solvers reached the same level, with no code in the repository. Both statements are withdrawn. The ledger now says the search ended at its iteration cap, and the committed script reopt_narrow.py runs a trust-region least-squares solver on the full 2 mm strip (mean 0.172 nm, against 0.17 from the first search) as well as on the narrower ones.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (major): the second rung's 'mask angle problem' was an artefact of the wrong mask</summary>
+    <div class="body">The mask calculation lit a mirror made for 6 degrees at 9.3 degrees and concluded that the second rung needs a design with a gentler mask angle. A machine lit at 9.3 degrees would use a mirror with slightly thicker films. Checked here (rcwa.py, 'MASK BLANK TUNED FOR THE ANGLE'): with the period 1.0 to 1.5 percent thicker the bare mirror reflects 68 to 74 percent from 5.9 to 13.0 degrees, and the steepness at 9.3 degrees becomes 2.07-2.08 / 2.31-2.33 for 14.4 nm lines and 1.24-1.26 / 1.84-1.90 for 13 nm lines, close to the 6-degree values. The conclusion is withdrawn from the paper, ledger E10 and the blueprint. A new row E12 (OPEN-UNVERIFIED) carries the replacement as a conjecture, because shadowing in the other direction, other patterns and the second polarisation are not computed.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Fourth referee pass (major): 'focus errors do not feed overlay' was true only for one line width</summary>
+    <div class="body">The half-thousandth sideways slide per nanometre of focus error holds only for the lines the light poles are matched to. Recomputed here (focus.py, 'THROUGH PITCH'): lines of 20 to 34 nm printed with the same poles slide by 1.5 to 4.6 thousandths, which is 0.09 to 0.28 nm at 60 nm of focus error, as large as one whole overlay share. The sentence is deleted and the ledger row E11 corrected. OPEN because the overlay budget (E9) still has no term for it.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (major): the depth of focus was compared with a machine's focus control, and the comparison was an artefact</summary>
+    <div class="body">The paper said the computed focus ranges were two and a half to five times ASML's reported 60 nm and that focus was unlikely to be the tightest constraint. The 150 nm range rests on a bar of 2.0 against an in-focus value of 2.16: recomputed here it is 200 nm at 1.9, 90 nm at 2.1 and nothing at 2.2. The referee adds that unpolarised light cuts it to about 110 nm and a 3 nm resist blur leaves no range at all for the broad poles (not recomputed here), and that 60 nm is a whole machine's figure at a different aperture. The comparison and the conclusion are withdrawn; the two numeric checks that supported them are removed.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (moderate): the mask's 6 W and 25 W were not 'two ends of one bracket'</summary>
+    <div class="body">Both figures were counts backward from the wafer. They differed in how much of the mask was taken to be covered, and the 25 W kept the wafer's power fixed while covering half the mask, which double-counts. It lies in none of the ranges heat.py prints. The sentence is withdrawn in the paper and ledger H5; H1's 25 W is marked superseded by 11 to 18 W; the earlier finding that announced the reconciliation carries a correction.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (moderate): 'forward count = upper bound for each part' was wrong</summary>
+    <div class="body">The two counts bracket a part only if the unexplained light is lost somewhere else. If it is lost on the part itself, that part absorbs far more: the first illuminator mirror up to 155 to 206 W, against the 75 to 83 W the paper gave as its upper figure. heat.py now prints that case, the paper states it, and ledger H5's conjecture is restricted accordingly.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Fourth referee pass (moderate): 'reproduces a published reference' overstated what was checked</summary>
+    <div class="body">The 1.25 percent and 155 degrees come from the thin-film function, not from the coupled-wave code; the absolute reflectance is 0.92 percent and 1.25 is its ratio to the bare mirror; the figure is steeply sensitive to thickness; and the published 1.29 percent and 156 degrees may be defined differently. The paper and ledger now call it a film-stack comparison, not a test of the pattern calculation. OPEN because the published definition has not been checked against the paper.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (moderate): no validation tested how the mask code couples beams against an independent answer</summary>
+    <div class="body">The uniform-film test has no coupling, the energy test passes for any symmetric matrix, and convergence is a self-test. A fifth test is added to rcwa.py: a weak grating in vacuum against first-order (Born) scattering theory, including the phase integral through the layer's depth. It agrees to 1e-4, the same level the referee found independently. A first version of this test used the thin-layer formula for a layer that is not thin and failed by 83 percent; the formula was wrong, not the code, and it was corrected before use.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (moderate): the blueprint scored imaging and focus too kindly</summary>
+    <div class="body">A2's second clause asks for an image with the specified flare, aberration and vibration; the calculation has flare only, one polarisation and perfect optics. A9 asks for a focus budget; there is a depth of focus for an ideal image and no budget. Both are now FAIL in blueprint/BLUEPRINT.md v0.3. No criterion passes.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (moderate): three conclusions wore labels their evidence did not earn</summary>
+    <div class="body">The second rung's conclusion sat in an OPEN-CAVEATED row; it is withdrawn and its replacement is a separate OPEN-UNVERIFIED row, E12. 'A wall' was an unverified conclusion inside the OPEN-CAVEATED row D7; it is withdrawn. E11's focus ranges are within its stated scope; the comparison with a machine and the overlay sentence were not, and are withdrawn.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Fourth referee pass (minor): the light-source sampling, the poles' size and the single polarisation matter more than the quoted convergence</summary>
+    <div class="body">Recomputed here: 161 instead of 41 source points across the aperture moves the steepness from 2.16 to 2.22 and from 0.84 to 0.88, far more than the 4e-6 convergence in diffracted orders. The '20% poles' fill 21.7 percent of the aperture and the matched poles 13.1 and 10.8 percent. These are now stated in the paper and ledger. OPEN because the second polarisation is still not computed; the referee estimates that leaving it out flatters contrast by 4 to 7 percent.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (minor): the simpler mask estimate 'agrees within a twentieth' only in contrast</summary>
+    <div class="body">Its displacement of the pattern differs from the rigorous one: 1.14 against 1.97 nm at 4 degrees and 2.00 against 2.59 nm at 6. The paper and ledger now say so.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (minor): a focus validation ignored sign, and a citation card lacked year and identifier</summary>
+    <div class="body">focus.py's second validation compared magnitudes only; it now compares signed values and prints the sign convention. Its first validation still tests only that a symmetric pair does not change with focus, which is all it claims. The Thakare et al. card now carries journal, year and DOI (J. Micro/Nanopatterning, Materials, and Metrology 22(2), 024403, 2023), taken from imec's publication record; the copy read was the repository manuscript.</div>
   </details>
 </section>
 
@@ -933,7 +1003,7 @@ const cites = [
  ],
  [
   "thakare",
-  "Thakare, Wu, Opsomer, Saadeh, Soltwisch, Naujok, Detavernier, Dattilo, Foltin, Goodyear, Cooke, Delabie &amp; Philipsen (imec, KU Leuven, PTB and others; journal and year not shown in the copy read) — ‘Evaluation of Ta-Co alloys as novel high-k EUV mask absorber’, repository copy at https://lirias.kuleuven.be/retrieve/753795",
+  "Thakare, Wu, Opsomer, Saadeh, Soltwisch, Naujok, Detavernier, Dattilo, Foltin, Goodyear, Cooke, Delabie &amp; Philipsen (imec, KU Leuven, PTB and others), Journal of Micro/Nanopatterning, Materials, and Metrology 22(2), 024403 (2023), doi:10.1117/1.JMM.22.2.024403. Journal, year and DOI are taken from imec’s publication record; the copy read was the repository manuscript — ‘Evaluation of Ta-Co alloys as novel high-k EUV mask absorber’, repository copy at https://lirias.kuleuven.be/retrieve/753795",
   "V"
  ],
  [

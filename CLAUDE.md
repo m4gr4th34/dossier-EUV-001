@@ -155,7 +155,7 @@ verification script, and its claim ledger all live here.
   sits badly with eight mirrors); `M5` (the machine's
   share of on-product overlay is 41% or 64% depending on an unknown addition
   rule). OPEN-CAVEATED: `O5`, `P2`, `Q1b`, and the section-08 plausibility
-  estimates `K1`–`K5` (each is "the size physics allows", never "right"; scan
+  estimates `K1`, `K2`, `K4`, `K5` (`K3` is OPEN-UNVERIFIED since the second referee pass) (each is "the size physics allows", never "right"; scan
   speed ~0.3 m/s at 20 mJ/cm² and 0.60% doorway-to-wafer transmission are
   inferred from the NXE:3400C's two throughputs, slit width and mirror properties
   assumed). `K6` is
@@ -168,69 +168,76 @@ verification script, and its claim ledger all live here.
   simulation. Section 10 changes the aim, at the author's direction
   (2026-12-08): reproduce the RESULT, not ASML's machine. `C0` (OPEN-UNVERIFIED)
   conjectures a two-mirror small-field scanner, ~1 wafer/hour; `C1`–`C4`
-  OPEN-CAVEATED ratios; `C5` VERIFIED precedent (Berkeley MET5, excerpts only).
+  OPEN-CAVEATED ratios; `C5` OPEN-CAVEATED precedent (Berkeley MET5, excerpts only).
   This no longer fits the dossier's title — consider freezing Chapter 1 and
   giving the design its own chapter. **The author then required comparable
   speed (2026-12-08) and asked the drafter to proceed without hand-holding:
   the staged plan is `expedition/BLUEPRINT_PLAN.md` — READ IT and continue
-  from its status table.** Stage 1 (optics) is started: `D1` (OPEN-CAVEATED)
-  is an independent ray trace of a public six-mirror prescription (NA 0.25), code in
-  `blueprint/optics/`; `D2` explores it (cannot be opened to NA 0.33: beams hit M6 by 27 mm;
-  ~2 ppb curvature stability per mirror). A public NA 0.30 table (US 7,375,798)
-  is OCR-corrupt and untraced. **Author's ladder (2026-12-08): do 17 nm
-  (NA 0.25, the verified design) end to end first, then 13 nm, then 8 nm** —
-  see the plan's resolution ladder. Stage 2 first pass: `E1` (OPEN-UNVERIFIED)
-  was REVISED after sourcing (Cymer US 7,394,083): spectral filtering over-counts by only x1.2-1.3; x1.1-1.9 of the missing light is still unexplained.
-  Stage 4 first pass: `E2` (OPEN-CAVEATED) is a simulated stage scan,
-  `blueprint/stage/servo.py`; second pass `E4` (`blueprint/stage/flex.py`): one flexible mode and the mask stage - REVISED after the second referee pass: a 1 kHz mode works at 300 Hz with a narrow notch and snap feedforward but the notch fails if the mode is 3% ABOVE the notch; steady error 0.04-0.09 nm; feedforward leads by 1.5 samples. Stage 5 second pass `E5` (`blueprint/heat/wafer.py`): in-slit movement 3-6 nm (11-20x the share, not B6's 56x); 10 mm plates cut only 2x, 2.5 mm plates 6x. Overlay roll-up `E6` (`blueprint/budget/overlay.py`): REVISED: 3 terms simulated, 2 sized (`E7`, OPEN-UNVERIFIED, `blueprint/budget/terms.py`), 5 still allowances; 0.73 nm in quadrature vs 0.9, 2.1 as a plain sum; this does NOT show the budget closes; the lower rungs are only ~1.3x looser. Throughput refit `H4` (OPEN-UNVERIFIED, `blueprint/throughput/fit.py`): 0.24-0.28 m/s, 1.2-1.45 W, 0.50-0.58% - supersedes K3's 0.60%. Image estimate `E8` (OPEN-CAVEATED, `blueprint/imaging/aerial.py`): lines print only with DIPOLE illumination (contrast 0.81 vs 0.14 evenly lit); a 0.49 nm wavefront shifts lines 0.9 nm, so mirrors must reach ~0.04 nm each and overlay needs an eleventh term. Illuminator outline `G4` (OPEN-UNVERIFIED, `blueprint/light/chain.py`): tiltable field facets + pupil facets, dipole by steering (plasma etendue fits 9x); reflection count 1.2-3.7% vs fitted 0.50-0.58%, a factor 1.2-5.8 unexplained (1.2-2.8 with the four illuminator mirrors stated in arXiv:2405.11717) - design adopts the fitted ~0.5%. Mask model `E10` (OPEN-UNVERIFIED, `blueprint/imaging/mask3d.py`): double-pass thick mask, 20% poles: rung 1 steepness 2.3; rung 2 at 9.3 degrees prints 14.4 nm (2.0) but NOT 13 nm (1.2) - the recovered NA 0.30 design is a 14 nm machine. Remaining overlay terms `E9` (OPEN-UNVERIFIED): 8 sized, 3 allowances with specs; 0.70 nm in quadrature, 2.0 plain sum. Stages 3, 5, 6 first pass: `E3` (cooling plate),
-  `G1` (source budget), `G2` (measurement budgets), all OPEN-CAVEATED; `G3`
-  (OPEN-UNVERIFIED) is the first-rung design conjecture with evidence classes.
-  Stages 7, 8 first pass and a stage-10 draft: `H1` (vacuum, mask), `H2`
-  (throughput model reproduces 170/135 wph within 5%), `H3` (risk register,
-  the DRAFTER's ranking - mirrors first). Mirror evidence moved X -> N: `J1`
-  (Nikon EUV1, NA 0.25, 0.4 nm RMS, REPORTED, abstract only), `J2` (Berkeley
-  at-wavelength interferometry, 0.038 nm reference accuracy). Single-mirror making is 'reported by makers' (between N and D; NOT 'demonstrated' - second referee pass): `J3` (Zeiss 2007: 0.04/0.13/0.07 nm, test to 20 pm), `J4` (Zygo 2013: 0.10 nm on an NA 0.5 asphere), `J5` (LLNL 1998 targets), `J6` (OPEN-CAVEATED derived sizes); the RECIPE is unpublished craft - a wall reading cannot close. Higher rungs: `L1`
-  (REPORTED) - no readable public unobscured NA 0.33 prescription found; leads are
-  the NA 0.30 Zeiss table and obscured free-form Zeiss designs at NA 0.5+. The
-  unattended chain of four runs ENDED 2026-12-08. Then, on the author's go-ahead,
-  the Zeiss NA 0.30 table was RECOVERED and verified by ray trace: `D3`
-  (OPEN-CAVEATED; 0.21-0.25 nm after refocus; `blueprint/optics/zeiss_us7375798_table14_recovered.json`).
-  `D4`: it is unobscured (10.7 mm clearance) and tolerances are like the 0.25 design's,
-  BUT it lights the mask at 9.3 degrees (production: 6); `D5` (OPEN-UNVERIFIED) estimates
-  shadowing and coating fall-off ~1.5x worse and conjectures the rung still stands. Third rung on paper: `D6` (now OPEN-UNVERIFIED: not reproduced at the field's inner edge, table unchecked) traces an eight-mirror, rotationally symmetric, obscured NA 0.5 4x design (US 8,004,755 FIG. 11; `blueprint/optics/trace_obscured.py`): mag, NA, obscuration 35% vs 36% reproduced; wavefront 0.08 waves vs the patent's 0.044, a gap within the table's printed precision (re-rounding gives 0.05-0.20). NOT the anamorphic production design - free-form tracing is still unwritten.
-  **Author 2026-12-08 evening: "keep going until you hit something undiscovered, stop
-  waiting on me at every step" - work the plan's QUEUE without pausing; stop only at
-  a genuine wall or for releases/forecasts.** **Author 2026-12-09: "Don't stop until
-  ... you can say 'I have a blueprint!'" - the bar is the ACCEPTANCE TEST A1-A8 in
-  `blueprint/BLUEPRINT.md` (v0.2: A1-A12, NO criterion passes); work QUEUE 2 in the plan
-  through self-scheduled runs; never declare a blueprint unless A1-A8 pass; whether
-  a built machine would compete stays the author's FORECAST.**
-  A THIRD hostile-referee pass (fresh AI session, 2026-12-09) covered everything added
-  after the second: 18 findings, 9 major, 15 resolved, 3 open. WITHDRAWN as a result:
-  H4 superseding K3 (range is now 0.49-0.64%); E7's 190 Hz servo and 60 Pa mask figures;
-  E8's '0.04 nm mirrors' and 'eleventh term'; E9's 'eight sized terms' (overlay is 0.90 nm
-  vs 0.9: does NOT close); E10's 'a 14 nm machine'; G4's light gap (now 1.4-3, four
-  illuminator mirrors adopted). E5 and E8 lowered to OPEN-UNVERIFIED. NEW MAJOR, OPEN:
-  the traced designs' own residual (0.16-0.39 nm) exceeds the system budget assumed.
-  Chain 2 run 3: `D7` (OPEN-CAVEATED, `blueprint/optics/reopt025.py`) - local re-optimisation of
-  the NA 0.25 design improves the mean residual only 0.27 -> 0.17 nm (0.31 at field edges) and
-  stalls: a well-corrected prescription is a WALL (needs lens-design methods or unpublished
-  modern prescriptions). A first run overfitted its ray sampling and was caught by raytrace.py.
-  Chain 2 run 4: `E10` REPLACED by a rigorous coupled-wave mask calculation (`blueprint/imaging/rcwa.py`,
-  OPEN-CAVEATED; validated: 74% bare mirror, thin-film identity, energy, convergence, published 1.29%/156 deg
-  absorber reference). Rung 1 at 4 deg: steepness 2.2-2.6. Rung 2 at 9.3 deg: 14.4 nm 1.8-2.0, 13 nm 0.8-1.3
-  (the steep pole sits where the mirror reflects poorly); at 6 deg both would be fine.
-  Chain 2 run 5: `E11` (OPEN-CAVEATED, `blueprint/imaging/focus.py`) - rung-1 depth of focus 150-290 nm for
-  steepness above 2, against a REPORTED 60 nm focus control; not a focus budget. `H5` (OPEN-UNVERIFIED,
-  `blueprint/light/heat.py`) - absorbed in-band power per element, bracketed backward/forward (mask 5.5-41 W).
-  The Standing-context sentences above about E6-E10, G4 and H4 predate this pass: where
-  they differ, the ledger rows and BLUEPRINT.md v0.2 are right.
-  A SECOND hostile-referee pass (fresh AI session, 2026-12-08, under the author's
-  'stop waiting' instruction) covered sections 08-10 and all three rungs: 25 findings,
-  13 resolved, 12 open (largest open: K3's light budget conflicts with the throughput
-  model H2; K3 and D6 lowered to OPEN-UNVERIFIED; C5, J2, J5 lowered to OPEN-CAVEATED;
-  E4's 2 kHz requirement and the 'fourfold looser' ladder claim WITHDRAWN). The
-  corrections themselves are unreviewed. EXPLORATORY-CONJECTURE: `X1`, walled in
+  from its status table.** **CURRENT STATE (2026-12-09, after CHAIN 2; where this
+  summary and the ledger differ, the ledger is right).** Two self-scheduled chains of
+  runs have ENDED (four runs on 2026-12-08, six on 2026-12-09). NOTHING IS SCHEDULED.
+  `blueprint/BLUEPRINT.md` v0.3 is the consolidated design with an acceptance test
+  A1-A12: A1, A4, A6, A8 PARTLY; A2, A3, A5, A7, A9-A12 FAIL. **It is NOT a blueprint.
+  Never write "I have a blueprint" unless every criterion passes; whether a built
+  machine would compete stays the author's FORECAST.** What is left, and which of it
+  is a wall, is in the plan under "LEFT AFTER CHAIN 2".
+  Author's instructions on record: ladder (2026-12-08) - do 17 nm (NA 0.25) end to
+  end first, then 13 nm, then 8 nm; "keep going until you hit something undiscovered,
+  stop waiting on me at every step" (2026-12-08 evening); "Don't stop until ... you
+  can say 'I have a blueprint!'" (2026-12-09) - answered with the acceptance test,
+  which is not met.
+  Optics (`blueprint/optics/`): `D1` (OPEN-CAVEATED) independent ray trace of a public
+  six-mirror NA 0.25 prescription (US 6,033,079); `D2` it cannot be opened to NA 0.33;
+  `D3`/`D4` (OPEN-CAVEATED) the Zeiss NA 0.30 table of US 7,375,798, recovered from
+  corrupt OCR and traced (0.21-0.25 nm, unobscured, mask lit at 9.3 degrees); `D5`
+  (OPEN-UNVERIFIED) shadowing estimate; `D6` (OPEN-UNVERIFIED) obscured eight-mirror
+  NA 0.5 design of US 8,004,755 - first-order properties reproduced, wavefront not,
+  and NOT the anamorphic production form; `D7` (OPEN-CAVEATED; `reopt025.py`,
+  `reopt_narrow.py`) re-optimisation: 0.17 nm mean over the 2 mm strip, but
+  0.04-0.10 nm over a 1 mm strip, two tracers agreeing - the earlier "a
+  well-corrected prescription is a WALL" is WITHDRAWN (fourth pass); the new
+  prescription is untoleranced and the narrower strip's throughput cost unbudgeted.
+  `L1` (REPORTED): no readable public unobscured NA 0.33 prescription found.
+  Mirrors: `J1` (Nikon, REPORTED, abstract only), `J2` (Berkeley interferometry,
+  0.038 nm, OPEN-CAVEATED), `J3`/`J4` single-mirror results 'reported by makers'
+  (NOT 'demonstrated'), `J5`/`J6` targets and derived sizes; the recipe is
+  unpublished craft.
+  Light: `E1` (spectral filtering), `G1` (source budget), `G4` (OPEN-UNVERIFIED
+  illuminator outline; reflection count against delivered light leaves a factor
+  1.4-3 unexplained), `H2` (throughput model), `H4` (OPEN-UNVERIFIED refit:
+  0.49-0.64% of doorway power reaches the wafer; it does NOT supersede K3), `H5`
+  (OPEN-UNVERIFIED absorbed-power count; its ranges hold only if the missing light
+  is lost elsewhere; H1's 25 W mask figure is superseded).
+  Stages: `E2`, `E4` (OPEN-CAVEATED one-axis simulations: 300 Hz loop, narrow notch,
+  snap feedforward leading 1.5 samples; steady error 0.04-0.09 nm; the notch fails
+  if the mode is 3% above it; the 2 kHz requirement is WITHDRAWN).
+  Heat: `E3` (cooling plate), `E5` (OPEN-UNVERIFIED wafer model, 3-6 nm in-slit).
+  Imaging (`blueprint/imaging/`): `E8` (OPEN-UNVERIFIED thin-mask estimate; its
+  '0.04 nm mirrors' and 'eleventh term' are WITHDRAWN); `E10` (OPEN-CAVEATED rigorous
+  one-polarisation coupled-wave mask solver, five validations; rung 1 steepness
+  2.2-2.6); `E12` (OPEN-UNVERIFIED: with the mask tuned for 9.3 degrees rung 2 gives
+  2.1-2.3 at 14.4 nm and 1.2-1.9 at 13 nm - 'rung 2 needs a gentler mask angle' and
+  'a 14 nm machine' are both WITHDRAWN); `E11` (OPEN-CAVEATED depth of focus of an
+  ideal image: 290 nm with matched poles, 90-200 nm with broad poles; focus DOES
+  feed overlay through pitch, 0.09-0.28 nm at 60 nm; the comparison with ASML's
+  60 nm is WITHDRAWN).
+  Overlay: `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
+  0.9 - does NOT close.
+  Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
+  conjecture), `H1` (vacuum, mask), `H3` (risk register, the DRAFTER's ranking).
+  Referee passes on the blueprint work (fresh AI sessions; every finding published;
+  the corrections themselves are unreviewed): SECOND (2026-12-08; 25 findings; K3
+  and D6 lowered to OPEN-UNVERIFIED; C5, J2, J5 to OPEN-CAVEATED; the 'fourfold
+  looser' ladder claim withdrawn); THIRD (2026-12-09; 18 findings, 9 major; most of
+  chain 2's hand estimates withdrawn; A9-A12 added); FOURTH (2026-12-09; 14 findings,
+  5 major, 11 resolved, 3 open; withdrew the 'wall', rung 2's mask-angle verdict and
+  'focus does not feed overlay'; A2 and A9 lowered to FAIL).
+  WALLS (need people or data, not more reading): how mirrors are made and absolutely
+  tested at ~0.05 nm; a public end-to-end light budget; an anamorphic high-NA
+  prescription (and a free-form tracer); a real machine's error budgets and
+  disturbance spectra. Lesson recorded three times: quick estimates, and 'walls'
+  declared from one failed attempt, do not survive review - check each claim against
+  an independent answer before writing it down. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
   author's — adopt, change or delete each before any release.
 - REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and
@@ -239,7 +246,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 63 RESOLVED and 44 OPEN (including
+  `editions/dossier.source.html` publishes 74 RESOLVED and 47 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

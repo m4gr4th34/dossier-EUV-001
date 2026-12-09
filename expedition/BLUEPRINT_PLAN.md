@@ -151,13 +151,37 @@ review: most of what chain 2 added was withdrawn or relabelled, and four criteri
 fewer claims, each one checked against a known case before it is written down; no
 new "sizes" from one-line formulas.
 
-1. DONE, WALL (chain 2 run 3, D7): damped least squares over 49 variables improved the mean residual 0.27 -> 0.17 nm and stalled (0.31 nm at field edges; target 0.1). A first run overfitted 41 rays and was caught by the independent tracer. Closing this needs global search / a different design form (lens-design expertise) or a modern published prescription. Original item: A better-corrected rung-1 prescription: re-optimise the six-mirror NA 0.25 design
+1. DONE, and NOT A WALL (chain 2 runs 3 and 6, D7): over the full 2 mm strip the search reaches a mean of 0.17 nm (0.31 at the edges), stopped at its iteration cap. The fourth referee showed, and reopt_narrow.py confirms, that over a 1 mm strip the same variables reach 0.04-0.10 nm (two tracers agree). The "wall" recorded here in run 3 is WITHDRAWN: it is a trade of strip width against image quality. Left: tolerance the 1 mm prescription; budget the narrower strip in the throughput model. Original item: A better-corrected rung-1 prescription: re-optimise the six-mirror NA 0.25 design
    over all aspheric terms and spacings with a proper merit function (field-weighted
    RMS wavefront plus distortion and telecentricity), starting from D1. Earlier
    shape-only attempts did not converge; if this one does not either, that is a wall
    (a real design needs a lens designer or the unpublished modern prescriptions).
-2. DONE (chain 2 run 4, E10): `blueprint/imaging/rcwa.py`, validated five ways. Rung 1 steepness 2.2-2.6 at 4 degrees; rung 2 at 9.3 degrees marginal for 14.4 nm (1.8-2.0) and poor for 13 nm (0.8-1.3). Original item: A rigorous one-dimensional mask calculation (coupled-wave, with a real multilayer
+2. DONE (chain 2 runs 4 and 6, E10, E12): `blueprint/imaging/rcwa.py`, five validations (the fifth, a weak-grating limit, added after the fourth referee pass). Rung 1 steepness 2.2-2.6 at 4 degrees. Rung 2 at 9.3 degrees: the poor figures of run 4 came from a mask made for 6 degrees and are WITHDRAWN as a conclusion; with the mask tuned for the angle, 14.4 nm lines 2.1-2.3 and 13 nm lines 1.2-1.9. Original item: A rigorous one-dimensional mask calculation (coupled-wave, with a real multilayer
    stack) validated against a bare multilayer's known reflectivity curve; rerun E10.
-3. FIRST STEP DONE (chain 2 run 5): depth of focus through the validated mask calculation (E11: 150-290 nm vs a reported 60 nm control) and a per-element power bookkeeping (H5). NOT a focus budget (no sourced wafer/levelling/mask flatness) and NOT a thermal model. Original item: a focus budget (A9) and a mirror heat-load estimate (A11) - only from sourced inputs.
-4. A last referee pass in run 6, then a final plain statement of where the test stands.
+3. FIRST STEP DONE (chain 2 runs 5 and 6): depth of focus through the validated mask calculation (E11: 290 nm with matched poles, 90-200 nm with broad poles depending on the bar; the comparison with a reported 60 nm control is WITHDRAWN; focus feeds overlay through pitch, 0.09-0.28 nm at 60 nm) and a per-element power bookkeeping (H5; its ranges hold only if the missing light is lost elsewhere). NOT a focus budget (no sourced wafer/levelling/mask flatness) and NOT a thermal model. Original item: a focus budget (A9) and a mirror heat-load estimate (A11) - only from sourced inputs.
+4. DONE (chain 2 run 6): fourth referee pass, 14 findings (5 major), 11 resolved, 3 open; BLUEPRINT.md is v0.3; no criterion passes.
+
+## CHAIN 2 ENDED (2026-12-09). Nothing further is scheduled.
+
+Six self-scheduled runs. The acceptance test stands at: A1, A4, A6, A8 PARTLY; A2, A3,
+A5, A7, A9, A10, A11, A12 FAIL. "I have a blueprint" cannot be said.
+
+## LEFT AFTER CHAIN 2 (for whoever continues; none of it is started)
+
+Doable by calculation from here:
+1. Tolerance the 1 mm-strip prescription (D7) and put the narrower strip into the throughput model (H2, H4).
+2. Feed the traced design's own aberrations, the second polarisation and a resist blur into the image and focus calculations (A2 second clause, A9).
+3. Add a through-pitch focus term to the overlay budget (E9, E11).
+4. Re-optimise the NA 0.30 design the same way and rerun rung 2 with a tuned mask (E12).
+5. A thermal and deformation model of the first mirrors and the mask from H5's loads (A11).
+6. Line-width and dose budget (A10); measurement architecture (A12).
+
+Walls (need people or data, not more reading):
+- mirror making and absolute testing at 0.05 nm (a maker's craft and metrology);
+- a published end-to-end light budget or collector/illuminator prescription (factor 1.4-3 unexplained);
+- an anamorphic high-NA prescription and a free-form ray tracer for rung 3;
+- a real machine's error budgets and disturbance spectra.
+
+Author's decisions, untouched: forecasts F1-F5; any release; freezing Chapter 1 and giving the
+design its own chapter; the REPORTED-label doctrine question.
 
