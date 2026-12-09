@@ -206,7 +206,7 @@ and rules on forecasts F1-F5. Do NOT tag anything without that.
 
 QUEUE 4 (one item per self-scheduled run; each run ends by scheduling the next):
 1. DONE (run 1): chapter marker, proposal test, first-order tolerances of the 1 mm prescription (D8).
-2. Imaging and focus budget: the traced design's own aberrations, the second polarisation and a
+2. DONE (run 2; E13, E14; rcwa.py now TE and TM, system.py): unpolarised steepness 2.46 with matched poles, 250 nm of focus; wavefront budget 0.23 of 0.30 nm with 0.04 nm mirrors; pattern moves 1.7 nm per nm of wavefront, so the static part must be calibrated out (conjecture); focus allowances 46 nm. Original item: Imaging and focus budget: the traced design's own aberrations, the second polarisation and a
    resist blur in the image; a wavefront budget table and a focus budget table with allocations.
 3. Light, dose and line width: the light budget written as an allocation per element that
    multiplies to the adopted 0.5%; illuminator and source design values with tests; pulses per

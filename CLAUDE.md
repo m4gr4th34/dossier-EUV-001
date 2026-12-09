@@ -184,7 +184,7 @@ verification script, and its claim ledger all live here.
   **AUTHOR, 2026-12-09 MORNING: one CHAPTER per machine - Chapter 2 is the 17 nm blueprint,
   kept open until it is a PROPOSED blueprint engineers can build against and report back on;
   then a 13 nm chapter, then 8 nm. The bar for "proposed" is the proposal test P1-P6 in
-  `blueprint/BLUEPRINT.md` (v0.4); A1-A12 stays as the higher, verification bar. CHAIN 3 of
+  `blueprint/BLUEPRINT.md` (v0.5); A1-A12 stays as the higher, verification bar. CHAIN 3 of
   self-scheduled runs is working QUEUE 4 in the plan; continue it without pausing. Say "I have
   a proposed blueprint for the 17 nm machine" only when P1-P6 pass after a fresh referee pass.
   Chapter 1 is NOT released: tagging it needs the author's explicit "release chapter 1" and a
@@ -230,6 +230,11 @@ verification script, and its claim ledger all live here.
   ideal image: 290 nm with matched poles, 90-200 nm with broad poles; focus DOES
   feed overlay through pitch, 0.09-0.28 nm at 60 nm; the comparison with ASML's
   60 nm is WITHDRAWN).
+  Chain 3 run 2: `E13` (OPEN-CAVEATED, `imaging/system.py`; mask solver now TE and TM,
+  14 validations in all) - unpolarised steepness 2.46 with matched poles, 250 nm of focus
+  with the design's own wavefront; a pattern moves 1.7 nm per nm of wavefront error.
+  `E14` (OPEN-UNVERIFIED) PROPOSED budgets: wavefront 0.23 of 0.30 nm with 0.04 nm
+  mirrors; static pattern shift must be calibrated out (conjecture); focus 46 nm.
   Overlay: `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -255,7 +260,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 75 RESOLVED and 47 OPEN (including
+  `editions/dossier.source.html` publishes 77 RESOLVED and 46 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

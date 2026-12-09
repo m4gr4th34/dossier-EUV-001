@@ -1,4 +1,4 @@
-# Chapter 2 (draft) — a proposed blueprint for a 17 nm EUV scanner — v0.4
+# Chapter 2 (draft) — a proposed blueprint for a 17 nm EUV scanner — v0.5
 
 **Status: NOT YET A PROPOSED BLUEPRINT.** This is the working document of the
 dossier's second chapter. The author's direction (2026-12-09): one chapter per
@@ -24,7 +24,7 @@ document an engineer needs before hardware work is worth starting.
 | # | Condition | State 2026-12-09 |
 |---|---|---|
 | P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | FAIL — source, illuminator, sensors, cooling hood, mask cooling have requirements but no design values or tests |
-| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | FAIL — overlay 0.90 against 0.9; no focus, dose or wavefront budget written as a table |
+| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | PARTLY — wavefront (0.23 of 0.30 nm) and focus (46 of 65-125 nm) budgets are written and close (E14); overlay 0.90 against 0.9; light and dose not yet written as budgets |
 | P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | PARTLY |
 | P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | FAIL — not started |
 | P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | FAIL — not yet run on a complete draft |
@@ -39,14 +39,14 @@ for the word "proposed". No A criterion passes.
 | # | Criterion | State 2026-12-09 |
 |---|---|---|
 | A1 | Every subsystem has a stated design with numbers | PARTLY — illuminator in outline only; source, sensors, cooling hood and mask cooling are requirements without designs |
-| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | FAIL — first clause: the published 1999 design's residual (0.16-0.39 nm) is too large over its 2 mm strip, but re-optimised for a 1 mm strip it reaches 0.04-0.10 nm, confirmed by two ray tracers (D7); that prescription is untoleranced and the narrower strip's cost in throughput is unbudgeted. Second clause NOT met: the validated mask calculation gives a steepness of 2.2-2.6 at 4 degrees (E10) with flare only — one polarisation, perfect optics, no vibration, no resist |
+| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | PARTLY — a prescription re-optimised for a 1 mm strip reaches 0.04-0.10 nm (D7, two tracers; first-order tolerances D8). The image with both polarisations, that design's own wavefront and flare has a steepness of 2.46 with matched poles and stays above 2 over 250 nm of focus (E13); vibration not folded in (1 nm of jitter costs 1.7%); resist is an assumed blur; one pattern only |
 | A3 | Light: source-to-wafer budget closes with no unexplained factor above 1.2 | FAIL — a reflection count gives 1.2-1.8%; the throughputs imply 0.49-0.64%; a factor of 1.4-3 is unexplained (G4, H4) |
 | A4 | Throughput: one model reproduces a real machine and gives the design 135 wph or more | PARTLY — two parameters fitted to two published numbers of a different machine; depends on A3 |
 | A5 | Overlay: every term modelled or sourced; total within target with 20% margin | FAIL — three terms simulated (two stages at 0.19 nm, wafer heat 0.30 nm with an undesigned hood), eight allowances; 0.90 nm against 0.9, no margin; static image shifts unbudgeted (E9) |
 | A6 | Every critical part has public evidence that it has been made, or nearly; every unknown is a named experiment | PARTLY — mirrors 'reported by makers', sizes unknown |
 | A7 | A fresh hostile-referee pass leaves no major finding open | FAIL — fourth pass: 14 findings, 5 major; one major stays open (focus feeds overlay through pitch and the budget has no term); the corrections to the others are unreviewed |
 | A8 | Each part has a specification and an acceptance test a supplier could be held to | PARTLY — stages yes; mirrors no (the best published absolute test, 0.038 nm, equals the tolerance it would have to verify); source, illuminator, sensors no |
-| A9 | Focus: a budget for levelling, mask flatness and image tilt against the depth of focus | FAIL — no budget. A depth of focus for an ideal image exists (E11: 290 nm with matched poles; 150 nm with broad poles, but 90-200 nm depending on where the bar is set); it is not comparable with a machine's focus control. Wafer flatness, levelling and mask flatness unsourced; the design's aberrations, the second polarisation and resist absent |
+| A9 | Focus: a budget for levelling, mask flatness and image tilt against the depth of focus | PARTLY — a budget of seven allowances (46 nm) closes against the computed range (E13, E14), but every term is an allowance: none is sourced or modelled |
 | A10 | Line-width uniformity and dose control: a budget from source noise, slit uniformity, flare and resist | FAIL — not started |
 | A11 | Heat in the mirrors, contamination and optics lifetime | FAIL — in-band power absorbed per element is counted two ways (H5: first projection mirror 3-12 W, mask 5.5-41 W, first illuminator mirror 20-83 W), and those ranges hold only if the unexplained light is lost elsewhere (155-206 W on the first illuminator mirror if it is lost there); no thermal or deformation model; contamination and lifetime not started |
 | A12 | Measurement architecture: what is measured against what, how it is calibrated, with sourced disturbance spectra | FAIL — not started |
@@ -74,6 +74,42 @@ that belongs to the author, with a dated signpost.
 | Vacuum | hydrogen at about 5 Pa | H1 | REPORTED practice |
 | Throughput | 135-170 wafers/hour at 30-20 mJ/cm2 | H2, H4 | fitted |
 | Overlay | 0.90 nm against 0.9: does not close | E9 | three simulated terms, eight allowances |
+
+## Budgets (rung 1), as proposed
+
+Illumination: two poles matched to the pattern (about 13% of the pupil). Poles
+filling a fifth of the pupil do not leave a usable focus range once resist blur
+is counted (E13).
+
+Wavefront, for sharpness (nm RMS, added in quadrature; target 0.30):
+
+| Term | Allowance | Specification on |
+|---|---|---|
+| Design residual, worst field point | 0.10 | the prescription (D7) - computed |
+| Six mirrors' figure, 0.04 nm surface each, counted twice | 0.20 | mirror maker |
+| Residual after alignment in the machine | 0.05 | assembly and in-machine wavefront sensor |
+| Drift between calibrations | 0.035 | mirror mounts and frame (D8) |
+| Heat | 0.035 | mirror substrate and cooling |
+| **Total** | **0.23** (23% inside) | |
+
+Wavefront, for pattern position: 1.7 nm of shift per nm of wavefront (1 sigma).
+The static part is assumed measured and corrected per machine and pattern
+(a conjecture, to be a build test). Uncorrectable: drift 0.035, heat 0.035,
+wavefront-sensor error 0.02 nm -> 0.28 nm at 3 sigma, one overlay share.
+
+Focus (nm, added in quadrature; half-range 125 nm for the aerial image, 65 nm
+after a 3 nm resist blur):
+
+| Term | Allowance | Specification on |
+|---|---|---|
+| Wafer height measurement | 20 | level sensor |
+| Wafer flatness on its table within the 26 x 1 mm strip | 30 | wafer table and clamp |
+| Table vertical following | 15 | wafer stage |
+| Mask height (16 nm at the mask) | 1 | mask clamp and stage |
+| Mirror drift | 10 | mirror mounts |
+| Heat | 15 | mirror and mask cooling |
+| Setting best focus | 15 | image sensor and calibration |
+| **Total** | **46** (36% of 125; 70% of 65) | |
 
 ## Rung 2 (14 nm lines, perhaps 13): what changes
 

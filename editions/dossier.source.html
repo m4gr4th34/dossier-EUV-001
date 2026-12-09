@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>75 resolved · 47 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>77 resolved · 46 open</b></span>
   </div>
 
 <section>
@@ -623,9 +623,9 @@ active: dossier.html
     <div class="body">The second rung's conclusion sat in an OPEN-CAVEATED row; it is withdrawn and its replacement is a separate OPEN-UNVERIFIED row, E12. 'A wall' was an unverified conclusion inside the OPEN-CAVEATED row D7; it is withdrawn. E11's focus ranges are within its stated scope; the comparison with a machine and the overlay sentence were not, and are withdrawn.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fourth referee pass (minor): the light-source sampling, the poles' size and the single polarisation matter more than the quoted convergence</summary>
-    <div class="body">Recomputed here: 161 instead of 41 source points across the aperture moves the steepness from 2.16 to 2.22 and from 0.84 to 0.88, far more than the 4e-6 convergence in diffracted orders. The '20% poles' fill 21.7 percent of the aperture and the matched poles 13.1 and 10.8 percent. These are now stated in the paper and ledger. OPEN because the second polarisation is still not computed; the referee estimates that leaving it out flatters contrast by 4 to 7 percent.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fourth referee pass (minor): the light-source sampling, the poles' size and the single polarisation matter more than the quoted convergence</summary>
+    <div class="body">Recomputed here: 161 instead of 41 source points across the aperture moves the steepness from 2.16 to 2.22 and from 0.84 to 0.88, far more than the 4e-6 convergence in diffracted orders. The '20% poles' fill 21.7 percent of the aperture and the matched poles 13.1 and 10.8 percent. These are now stated in the paper and ledger. OPEN because the second polarisation is still not computed; the referee estimates that leaving it out flatters contrast by 4 to 7 percent. LATER (chain 3, run 2): the second polarisation is now computed, with four validations of its own (uniform film, energy, weak-grating limit, convergence). For the first rung, unpolarised steepness is 2.46 with matched poles and 2.08 with the broad poles; the single polarisation had overstated it by 3.9 percent, just under the referee's estimate. The second- and third-rung figures are still single-polarisation.</div>
   </details>
 
   <details class="finding resolved">
@@ -641,6 +641,11 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Drafting catch: a tolerance test assumed the image was upside down</summary>
     <div class="body">The tolerance script for the narrow-strip prescription (ledger D8) checks itself by moving all six mirrors together and comparing the image's movement with what a rigid system must give. The first version expected 1.25 times the shift, the figure for an inverting fourfold reduction, and failed: the tracer gave 0.75. The design forms an intermediate image, so its final image is upright and 0.75 is correct. The test now reads the magnification from the nominal trace instead of assuming it. The test was wrong, not the tracer.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch: two imaging self-checks used a point of the source whose beams miss the lens</summary>
+    <div class="body">The combined imaging script (ledger E13) tests itself on a single point of the light source. The first version put that point where neither diffracted beam enters the aperture, so there was nothing to interfere: the test reported no pattern movement against a formula that predicted 30 nm, and the trial-against-formula test failed the same way. The point was moved to where one beam passes; both tests then agree (to nine decimal places, and to 0.6 percent for the random trial). The tests were wrong, not the calculation.</div>
   </details>
 </section>
 
