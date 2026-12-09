@@ -211,7 +211,7 @@ QUEUE 4 (one item per self-scheduled run; each run ends by scheduling the next):
 3. DONE (run 3; G5, E15; light/budget.py): light allocated element by element - illuminator geometry must pass 66%; 1.30 W gives 136 wafers/hour at 20 mJ/cm2 (80% of the 2019 machine's published figure); dose 0.39 of 0.5%; line width 0.15 of 0.34 nm; a 1 mm strip does not worsen wafer heating. Original item: Light, dose and line width: the light budget written as an allocation per element that
    multiplies to the adopted 0.5%; illuminator and source design values with tests; pulses per
    point and a dose budget; wafer heating rerun for a 1 mm strip.
-4. Overlay at the rung's own target (1.2 nm: the same share of the line width as the 0.9 nm
+4. DONE (run 4; E16, G6, H6; budget/overlay17.py): twelve rows, 0.77 nm in quadrature against 1.18 (35% to spare; 2.57 as a plain sum; 58% of the variance is allowance); measurement architecture chosen; mask front 2-7 K warmer than its back; cooling plates 5.6 K below the wafer; mirror heat must be balanced to 0.06-0.6 W - the tightest thermal requirement, no design. Original item: Overlay at the rung's own target (1.2 nm: the same share of the line width as the 0.9 nm
    machine), with a through-pitch focus term; measurement architecture; sensor, hood and
    mask-cooling design values; mirror heat as a requirement on the coating and cooling.
 5. Build tests BT-n for every OPEN-UNVERIFIED row and every allowance; a specification sheet

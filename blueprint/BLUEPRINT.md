@@ -1,4 +1,4 @@
-# Chapter 2 (draft) — a proposed blueprint for a 17 nm EUV scanner — v0.6
+# Chapter 2 (draft) — a proposed blueprint for a 17 nm EUV scanner — v0.7
 
 **Status: NOT YET A PROPOSED BLUEPRINT.** This is the working document of the
 dossier's second chapter. The author's direction (2026-12-09): one chapter per
@@ -23,8 +23,8 @@ document an engineer needs before hardware work is worth starting.
 
 | # | Condition | State 2026-12-09 |
 |---|---|---|
-| P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | FAIL — source, illuminator, sensors, cooling hood, mask cooling have requirements but no design values or tests |
-| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | PARTLY — wavefront, focus (E14), light and throughput (G5), dose and line width (E15) are written and close as allocations; overlay is 0.90 against 0.9 and has two terms missing |
+| P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | PARTLY — every subsystem now has design values or specifications (source, illuminator, sensors, cooling plates, mask cooling included); the acceptance tests are not yet written |
+| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | PARTLY — wavefront 23%, focus 30-64%, overlay 35% (E16, in quadrature, at the rung's own 1.18 nm), dose 22%, line width 57% to spare; light and throughput have NO margin (136 wafers/hour against a floor of 135, and only if the illuminator's geometry passes 66%) |
 | P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | PARTLY |
 | P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | FAIL — not started |
 | P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | FAIL — not yet run on a complete draft |
@@ -42,14 +42,14 @@ for the word "proposed". No A criterion passes.
 | A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | PARTLY — a prescription re-optimised for a 1 mm strip reaches 0.04-0.10 nm (D7, two tracers; first-order tolerances D8). The image with both polarisations, that design's own wavefront and flare has a steepness of 2.46 with matched poles and stays above 2 over 250 nm of focus (E13); vibration not folded in (1 nm of jitter costs 1.7%); resist is an assumed blur; one pattern only |
 | A3 | Light: source-to-wafer budget closes with no unexplained factor above 1.2 | FAIL — a reflection count gives 1.2-1.8%; the throughputs imply 0.49-0.64%; a factor of 1.4-3 is unexplained (G4, H4) |
 | A4 | Throughput: one model reproduces a real machine and gives the design 135 wph or more | PARTLY — two parameters fitted to two published numbers of a different machine; depends on A3 |
-| A5 | Overlay: every term modelled or sourced; total within target with 20% margin | FAIL — three terms simulated (two stages at 0.19 nm, wafer heat 0.30 nm with an undesigned hood), eight allowances; 0.90 nm against 0.9, no margin; static image shifts unbudgeted (E9) |
+| A5 | Overlay: every term modelled or sourced; total within target with 20% margin | PARTLY — at the rung's own 1.18 nm target twelve rows give 0.77 nm in quadrature, 35% to spare (E16); but only three rows are simulated and two computed; seven are allowances (58% of the variance); a plain sum is 2.2 times the target |
 | A6 | Every critical part has public evidence that it has been made, or nearly; every unknown is a named experiment | PARTLY — mirrors 'reported by makers', sizes unknown |
 | A7 | A fresh hostile-referee pass leaves no major finding open | FAIL — fourth pass: 14 findings, 5 major; one major stays open (focus feeds overlay through pitch and the budget has no term); the corrections to the others are unreviewed |
 | A8 | Each part has a specification and an acceptance test a supplier could be held to | PARTLY — stages yes; mirrors no (the best published absolute test, 0.038 nm, equals the tolerance it would have to verify); source, illuminator, sensors no |
 | A9 | Focus: a budget for levelling, mask flatness and image tilt against the depth of focus | PARTLY — a budget of seven allowances (46 nm) closes against the computed range (E13, E14), but every term is an allowance: none is sourced or modelled |
 | A10 | Line-width uniformity and dose control: a budget from source noise, slit uniformity, flare and resist | PARTLY — a budget of allowances closes (0.15 of 0.34 nm, E15) with its two formulas checked; no resist model; other pitches not computed |
 | A11 | Heat in the mirrors, contamination and optics lifetime | FAIL — in-band power absorbed per element is counted two ways (H5: first projection mirror 3-12 W, mask 5.5-41 W, first illuminator mirror 20-83 W), and those ranges hold only if the unexplained light is lost elsewhere (155-206 W on the first illuminator mirror if it is lost there); no thermal or deformation model; contamination and lifetime not started |
-| A12 | Measurement architecture: what is measured against what, how it is calibrated, with sourced disturbance spectra | FAIL — not started |
+| A12 | Measurement architecture: what is measured against what, how it is calibrated, with sourced disturbance spectra | PARTLY — an architecture is chosen with resolutions and rates (G6); no disturbance spectra, no six-axis dynamics, no evidence the sensor figures are achievable |
 
 "I have a blueprint" requires every criterion to PASS for a rung. Even then it
 would be a paper design: whether a machine built to it competes is a FORECAST
@@ -67,13 +67,13 @@ that belongs to the author, with a dated signpost.
 | Light at wafer | 1.30 W (0.52% of source power), allocated element by element | G5, H4 | an allocation, not an explanation: a real machine's throughputs imply 0.49-0.64% |
 | Wafer stage | 20 kg fine stage; 0.24-0.31 m/s; 15-30 m/s2; 300 Hz loop at 20 kHz; feedforward 1.5 samples early; mass known to 0.01-0.1%; resonances known to 1-2% | E2, E4 | one-axis simulation; sensitivity peak 2.7 is poor |
 | Mask stage | as wafer stage at 4x speed and acceleration | E4 | simulation only |
-| Wafer heating | cooled plates a few mm long either side of the slit, gas at several hundred Pa or more; per-field correction to cubic terms | E5 | one-field simulation; hood not designed |
-| Mask heating | must be cooled through its back; 5.5-41 W absorbed depending on pattern and on where the unexplained light is lost | H5 | not designed |
-| Sensor frame | low-expansion material, temperature held to millikelvins between alignments | E9, B3 | requirement only |
-| Alignment | 0.09 nm per mark; photons are not the limit | G2, E7 | process effects unmodelled |
+| Wafer heating | two cooled plates 2.5 mm long either side of the 1 mm strip, 5.6 K below the wafer, 0.1 mm gap with gas at several hundred Pa; per-field correction; residual 0.20 nm | E5, E15, H6 | one-field simulation; plates specified, not designed |
+| Mask heating | cooled through its back; 5-20 W on average; front 2-7 K warmer than back; substrate 5 ppb/K; a temperature model corrects the uniform part; residual 0.20 nm | H5, H6 | specification; no clamp or model designed |
+| Sensor frame | low-expansion material (20 ppb/K), 0.5 m, held to 15 mK between alignments; carries the optics' reference and every position sensor | G6, B3 | design choice; no dynamics modelled |
+| Alignment and sensors | tables to 0.06 nm at 20 kHz; mirrors to 0.01 nm in six axes; alignment 0.28 nm; mask alignment 0.4 nm at the mask; level sensor 20 nm; in-machine wavefront sensor repeatable to 0.02 nm | G2, G6 | specifications; process effects on marks unmodelled |
 | Vacuum | hydrogen at about 5 Pa | H1 | REPORTED practice |
 | Throughput | 136 wafers/hour at 20 mJ/cm2 (0.25 m/s), 109 at 30; 150 if 0.64% of the light arrived | G5, H2 | conjecture; 80% of the published figure for ASML's 2019 machine |
-| Overlay | 0.90 nm against 0.9: does not close | E9 | three simulated terms, eight allowances |
+| Overlay | 0.77 nm in quadrature against 1.18 (35% to spare); 2.57 nm as a plain sum | E16 | three rows simulated, two computed, seven allowances |
 
 ## Budgets (rung 1), as proposed
 
@@ -110,6 +110,29 @@ after a 3 nm resist blur):
 | Heat | 15 | mirror and mask cooling |
 | Setting best focus | 15 | image sensor and calibration |
 | **Total** | **46** (36% of 125; 70% of 65) | |
+
+Overlay between two machines (nm; target 1.18 = 0.9 x 17/13, this dossier's choice):
+
+| Row | nm | Kind | Specification on |
+|---|---|---|---|
+| Wafer table when exposure starts | 0.19 | simulated | wafer stage (E4) |
+| Mask table, at wafer scale | 0.19 | simulated | mask stage (E4) |
+| Wafer heating after per-field correction | 0.20 | simulated | cooling plates (E5, E15) |
+| Pattern shift from wavefront change | 0.28 | computed | mounts, cooling, wavefront sensor (E14) |
+| Focus error sliding other line widths | 0.23 | computed | focus budget (E13) |
+| Mirror drift between calibrations | 0.28 | allowance | mirror mounts and sensors (D8) |
+| Wafer alignment | 0.28 | allowance | alignment sensor, mark quality |
+| Mask height, 16 nm at the mask | 0.27 | allowance | mask clamp and stage |
+| Wafer clamp | 0.20 | allowance | burl heights to 2.6 nm over 5 mm |
+| Mask heating after correction | 0.20 | allowance | mask cooling and model (H6) |
+| Frame drift | 0.15 | allowance | frame temperature to 15 mK (G6) |
+| Mask alignment, at wafer scale | 0.10 | allowance | image sensor |
+| **In quadrature** | **0.77** (35% to spare) | | plain sum 2.57 |
+
+Mirror heat (order of magnitude): unbalanced heat on a projection mirror must
+stay under 0.06-0.6 W of the 1.5-6 W it absorbs, and its surface within 0.6 K
+of the zero-expansion temperature (H6). The tightest thermal requirement here;
+no heater or cooling design exists.
 
 Light, doorway to wafer (fractions multiply; source 250 W in band):
 

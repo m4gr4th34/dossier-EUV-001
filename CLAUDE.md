@@ -184,7 +184,7 @@ verification script, and its claim ledger all live here.
   **AUTHOR, 2026-12-09 MORNING: one CHAPTER per machine - Chapter 2 is the 17 nm blueprint,
   kept open until it is a PROPOSED blueprint engineers can build against and report back on;
   then a 13 nm chapter, then 8 nm. The bar for "proposed" is the proposal test P1-P6 in
-  `blueprint/BLUEPRINT.md` (v0.6); A1-A12 stays as the higher, verification bar. CHAIN 3 of
+  `blueprint/BLUEPRINT.md` (v0.7); A1-A12 stays as the higher, verification bar. CHAIN 3 of
   self-scheduled runs is working QUEUE 4 in the plan; continue it without pausing. Say "I have
   a proposed blueprint for the 17 nm machine" only when P1-P6 pass after a fresh referee pass.
   Chapter 1 is NOT released: tagging it needs the author's explicit "release chapter 1" and a
@@ -240,7 +240,12 @@ verification script, and its claim ledger all live here.
   136 wafers/hour at 20 mJ/cm2, 80% of the NXE:3400C's published 170 - whether that is
   'comparable' is the AUTHOR's call. `E15` (OPEN-UNVERIFIED) dose 0.39 of 0.5%, line width
   0.15 of 0.34 nm.
-  Overlay: `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
+  Chain 3 run 4: `E16` (OPEN-UNVERIFIED, `budget/overlay17.py`) PROPOSED overlay for rung 1
+  at the dossier's own 1.18 nm target: twelve rows, 0.77 nm in quadrature (35% to spare),
+  2.57 as a plain sum, 58% of the variance allowance. `G6` measurement architecture (choices,
+  not models). `H6` heat: mask front 2-7 K warmer than its back; mirror heat must be
+  balanced to 0.06-0.6 W (order of magnitude) - the tightest thermal requirement, no design.
+  Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
   conjecture), `H1` (vacuum, mask), `H3` (risk register, the DRAFTER's ranking).
@@ -265,7 +270,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 77 RESOLVED and 46 OPEN (including
+  `editions/dossier.source.html` publishes 78 RESOLVED and 46 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

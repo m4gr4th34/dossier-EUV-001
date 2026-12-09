@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>77 resolved · 46 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>78 resolved · 46 open</b></span>
   </div>
 
 <section>
@@ -646,6 +646,11 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Drafting catch: two imaging self-checks used a point of the source whose beams miss the lens</summary>
     <div class="body">The combined imaging script (ledger E13) tests itself on a single point of the light source. The first version put that point where neither diffracted beam enters the aperture, so there was nothing to interfere: the test reported no pattern movement against a formula that predicted 30 nm, and the trial-against-formula test failed the same way. The point was moved to where one beam passes; both tests then agree (to nine decimal places, and to 0.6 percent for the random trial). The tests were wrong, not the calculation.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch: the mask's temperature drop was computed over the whole plate</summary>
+    <div class="body">An earlier passage said 6 W crossing the mask's 6.35 mm of glass sets up 1.3 degrees between its faces. That spread the heat over the whole 152 mm plate. The light falls on the 104 by 132 mm pattern area, so the figure is 2.1 degrees for 6 W. The overlay script for the 17 nm machine reproduces the old figure (1.26) before computing the new one; the paper carries both, and ledger H6 uses the pattern area.</div>
   </details>
 </section>
 
