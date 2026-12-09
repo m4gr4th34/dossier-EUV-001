@@ -38,6 +38,7 @@ def quoted(val, txt, what, tol=0.6):
     need(abs(val - num) <= tol * 10 ** (-dec) and txt in BT, "%s: %.4g, quoted as '%s'" % (what, val, txt))
 quoted(LB.wph(1.0, 200.0)[0], "118 wafers/hour", "1.0 W at the wafer")
 quoted(100 * 0.66 / 1.2, "55%", "geometry the 20% reserve absorbs")
+quoted(LB.wph(1.30 * 0.81, 200.0)[0], "122 wafers/hour", "a membrane with no reserve left")
 quoted(100 * (1 - wf(0.05) / 0.30), "9%", "sharpness margin at 0.05 nm mirrors")
 quoted(wf(0.06), "0.32 nm", "wavefront total at 0.06 nm mirrors")
 quoted(0.28 / (3 * 1.72), "0.054 nm", "uncorrected wavefront an overlay share allows")

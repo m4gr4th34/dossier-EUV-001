@@ -1,8 +1,12 @@
 # Chapter 2 (draft) — a proposed blueprint for a 17 nm EUV scanner — v1.0-candidate
 
-**Status: CANDIDATE. Not yet a proposed blueprint: the fifth referee pass (P5)
-has not been run on it.** This is the working document of the dossier's second
-chapter. The author's direction (2026-12-09): one chapter per machine - 17 nm
+**Status: CANDIDATE THAT FAILED ITS FIFTH REFEREE PASS (2026-12-09). Not a
+proposed blueprint.** The referee found five major faults in the budgets and
+judged P1-P4 not met; the drafter's reruns confirm the majors (ledger E18). The
+calculations underneath (mask, image, ray trace, prescription) were rebuilt
+independently by the referee and agree. The budget tables below are printed as
+they stood BEFORE that pass: the focus and overlay budgets do NOT close as
+stated. This is the working document of the dossier's second chapter. The author's direction (2026-12-09): one chapter per machine - 17 nm
 lines first, kept open until it is a proposed blueprint that engineers can
 build against and report back on; then 13 nm; then 8 nm.
 
@@ -31,11 +35,11 @@ document an engineer needs before hardware work is worth starting.
 
 | # | Condition | State 2026-12-09 |
 |---|---|---|
-| P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | MET, pending the referee — ten specification sheets below; the thinnest is vacuum and cleanliness, where no contamination rate or optics lifetime is specified |
-| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | MET, pending the referee — wavefront 23%, focus 30-64%, overlay 35% (in quadrature, at the rung's own 1.18 nm), dose 22%, line width 57%; light 20% by specifying a source with a fifth more power than the budget uses (G7). The overlay budget does NOT close as a plain sum |
-| P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | MET, pending the referee — `consistency.py` recomputes the headline numbers and the build tests' failure figures and scans this file for older values; the paper keeps its history, with one paragraph stating the current design |
-| P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | MET, pending the referee — 22 build tests cover 16 ledger rows and 44 allowances; `build_tests.py` refuses to write the file if one is uncovered |
-| P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | NOT YET RUN on this candidate |
+| P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | NOT MET (fifth pass) — no mechanism is named for the pattern-shift correction; no calibration interval is specified; coatings, vibration isolation and out-of-band light have no sheet; several pass marks cannot be run as written |
+| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | NOT MET (fifth pass) — focus fails once the wavefront and jitter allowances are switched on (80-115 nm of range here, 40-100 in the referee's trials, against 92 needed); overlay as a two-machine difference is 1.08 of 1.18 nm (8%); the heat allowance was spent six times; the light margin is a specification pledged three times. Wavefront (23%) and dose (22%) do close as stated |
+| P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | NOT MET (fifth pass) — the stage rows were simulated at other parameters than the design's; overlay and throughput book different settling times; `consistency.py` checks only that a figure appears somewhere; the wafer-heating and stage simulations have no independent check |
+| P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | NOT MET (fifth pass) — some allowances have no test (jitter, dose offset, single-mirror roughness, axial and curvature tolerances, pole balance, isolation, coatings) and some tests cannot be acted on (BT-06 has no corrector; BT-17, BT-18, BT-22 have unmeasurable or missing pass marks) |
+| P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | FAILED — 18 findings, 5 major, all published in the audit trail; 1 resolved, 17 open |
 | P6 | Limits: not ASML's design; specification and test only; whether it competes is the author's FORECAST | met |
 
 **The verification test (A1-A12)** below is the higher bar: the design shown
@@ -68,8 +72,8 @@ that belongs to the author, with a dated signpost.
 | Subsystem | Design value | Ledger | Standing |
 |---|---|---|---|
 | Projection optics | Six mirrors, ring field, NA 0.25, 4x; re-optimised from the first embodiment of US 6,033,079 for a strip 1 mm wide at the wafer (hudyma_reopt_na025_ring1mm.json): design residual 0.04-0.10 nm; largest mirror from a 0.72 m parent | D1, D2, D7, D8 | traced by two independent tracers; first-order tolerances done (D8); no statistical roll-up |
-| Mirror figure and finish | figure 0.04 nm RMS per mirror (E14: 0.05 leaves too little margin); mid-scale roughness 0.13 nm (8.5% flare); fine roughness 0.10 nm | E14, J3-J6 | figure of this order is reported by two makers, at sizes not stated; no published test of proven absolute accuracy at this level (BT-02) |
-| Mirror stability | between calibrations, per mirror: tilt 0.06-0.23 nrad, sideways 0.03-0.5 nm, along the axis 0.4-5.6 nm, radius 0.4-7.7 ppb (set by overlay; image sharpness alone would allow about 100 to 1,000 times more) | D8, B5 | derived requirement; no mount or sensor designed |
+| Mirror figure and finish | figure 0.04 nm RMS per mirror (E14: 0.05 leaves too little margin); mid-scale roughness 0.13 nm (8.5% flare); fine roughness 0.10 nm; coatings are NOT yet in the budget | E14, J3-J6 | 0.04 nm is reported by ONE maker (J3); another reports 0.10 nm (J4), which would fail this budget; no single-mirror test of proven absolute accuracy at this level is published (BT-02) |
+| Mirror stability | between calibrations, per mirror: tilt 0.06-0.23 nrad, sideways 0.03-0.5 nm, along the axis 0.4-5.6 nm, radius 0.4-7.7 ppb (set by overlay; image sharpness alone would allow 75 to 2,800 times more) | D8, B5 | derived requirement; no mount or sensor designed |
 | Illuminator | field-facet mirror with tiltable facets; pupil-facet mirror; two transfer mirrors; two poles matched to the pattern (13% of the pupil); fills a 26 x 1 mm arc; geometric efficiency at least 66%; evenness along the strip 0.5%; pole balance 5% | G4, G5, E15 | outline plus specifications; no ray trace; whether 66% is achievable is unknown |
 | Source | tin laser-produced plasma; 300 W in band at the doorway available, 250 W used; 50 kHz; plasma no larger than 0.2 mm; pulse-to-pulse energy noise 1.5% (1 sigma); a tenth of the output held back for dose control | G1, G5, G7, E15 | power REPORTED by its maker; the rest are specifications |
 | Light at wafer | 1.30 W (0.52% of 250 W), allocated element by element; a fifth more source power held in reserve | G5, G7, H4 | an allocation, not an explanation: a real machine's throughputs imply 0.49-0.64% |
@@ -260,6 +264,34 @@ angle. Whether the steeper angle costs more in ways not computed (shadowing in
 the other direction, other patterns, the second polarisation) is a conjecture
 (E12, OPEN-UNVERIFIED). Mask height tolerance 7 nm (rung 1: 16 nm). Design
 residual 0.21-0.25 nm, not re-optimised.
+
+## What the fifth referee pass found (2026-12-09), and what must be redone
+
+Sound, rebuilt independently by the referee: the mask solver (both
+polarisations), the image calculation, the ray trace and its mapping into the
+image, the 1 mm prescription, and the arithmetic of every table.
+
+Not sound - each a calculation to redo, none a wall:
+
+1. Focus with every allowance switched on at once (the budgeted wavefront, the
+   jitter, the blur). The image's steepness after blur is 2.11 against a bar
+   of 2.0: that 5% carries the whole budget. Expect to need more steepness or
+   a stated lower bar.
+2. Overlay with one convention (per exposure or two-machine difference), one
+   confidence level, and closure shown at 0.9 nm as well as 1.18.
+3. The stage simulation at the design's own speed, acceleration and strip, read
+   at the settling time the throughput budget books; one settling time in both.
+4. Pattern shift budgeted per kind of lens error (0.4 to 6.5 nm per nm), with a
+   named corrector and its degrees of freedom, or without one.
+5. Mirror heat allocated per mirror, with a bound that respects the temperature
+   gradient in the glass.
+6. Light and throughput margin stated against a requirement, the reserve
+   allotted once; the throughput model checked on something it was not fitted to.
+7. Frame and sensor specifications derived from the mirror tolerances; coatings
+   in the wavefront budget; pole balance through pitch; cooling-plate
+   conductance made consistent with E3.
+8. Build tests: pass marks that can be measured; a test for every allowance;
+   a consistency check that reads the tables.
 
 ## What this candidate is, and is not
 

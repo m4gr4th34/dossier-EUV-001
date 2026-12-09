@@ -27,7 +27,7 @@ BT = [  # title, settles (rows), allowances, test article, measure, pass, if it 
   "Wafer power and speed fall in proportion (1.0 W gives 118 wafers/hour). The 20% source reserve (G7) absorbs a geometry of 55%; below that the throughput figure is lowered."),
  ("Mirror figure and a test accurate enough to prove it", ["E14", "J3", "J4"], ["wavefront:mirror figure 0.04"],
   "One off-axis aspheric mirror of the largest size in the prescription (cut from a 0.72 m parent), in the real substrate material.",
-  "Surface figure by two independent interferometric methods, each with a stated absolute accuracy.",
+  "Surface figure by two independent interferometric methods, each with a stated absolute accuracy. No such single-mirror test at this level is published: the 0.038 nm figure in this dossier (J2) is the accuracy of a whole system's wavefront at a small aperture.",
   "Figure 0.04 nm RMS or better; the two methods agree to 0.02 nm.",
   "At 0.05 nm the sharpness budget keeps 9% instead of 23%. Pattern position already relies on correction (BT-06). At 0.06 nm the total is 0.32 nm and the 0.30 nm target is missed: the design must then add an adjustable mirror or relax the target."),
  ("Mirror heat balance", ["H6", "H5"], ["wavefront:heat 0.035", "focus:heat 15"],
@@ -39,7 +39,7 @@ BT = [  # title, settles (rows), allowances, test article, measure, pass, if it 
   "Coated witness samples for each mirror type at its angle of incidence; a mask blank; a gas cell.",
   "Reflectivity across the source's band with a calibrated reflectometer; scatter outside the image cone; transmission of 5 m of hydrogen at 5 Pa.",
   "Mirrors 67% each, mask clear area 65%, colour factor 0.80, scatter 0.95, gas 0.97: product without the illuminator's geometry at least 0.79%.",
-  "Each point of shortfall is a point of wafer power; the source reserve covers 20% in all."),
+  "Each point of shortfall is a point of wafer power. The source reserve is allotted to the illuminator (BT-01) and is not available here as well."),
  ("Source", ["G1", "G7", "E15", "G5"], ["light:source 300 W", "light:dose margin 0.90", "dose:pulse noise 1.5%"],
   "The source itself, at its maker's acceptance test.",
   "In-band power at the doorway; repetition rate; pulse-to-pulse energy; plasma size; all over hours, not minutes.",
@@ -129,7 +129,7 @@ BT = [  # title, settles (rows), allowances, test article, measure, pass, if it 
   "The mask compartment and mask handling path.",
   "Particles of 50 nm and larger added to a mask per load and per day of use.",
   "None on the pattern area over an agreed number of loads; the number is the mask owner's to set.",
-  "A protective membrane, which costs 19% of the light (H1): the source reserve covers it, with nothing left for anything else."),
+  "A protective membrane, which costs 19% of the light (H1). That needs 23% more source and does not fit inside the source reserve of 20%, which is already allotted to the illuminator (BT-01): throughput falls to 122 wafers/hour."),
 ]
 SHEETS = [  # subsystem, design choice, numbers (with ledger ids), acceptance test, BT numbers
  ("Source", "Tin laser-produced plasma, light collected over 5 sr to a doorway.", "300 W in band at the doorway available, 250 W used (G1, G7); 50 kHz; pulse noise 1.5%, 1 sigma (E15); plasma no larger than 0.2 mm (G5); a tenth held back for dose control (G5).", "Maker's acceptance run of several hours at 250 W with the pulse statistics recorded.", [5]),

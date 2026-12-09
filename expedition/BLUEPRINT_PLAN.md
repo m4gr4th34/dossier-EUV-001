@@ -216,7 +216,30 @@ QUEUE 4 (one item per self-scheduled run; each run ends by scheduling the next):
    mask-cooling design values; mirror heat as a requirement on the coating and cooling.
 5. DONE (run 5; G7, E17; build_tests.py -> BUILD_TESTS.md, consistency.py): 22 build tests covering 16 ledger rows and 44 allowances; ten specification sheets; source specified at 300 W with 250 used (the light budget's 20%); BLUEPRINT.md is v1.0-candidate with P1-P4 judged met by the drafter, P5 not run. Original item: Build tests BT-n for every OPEN-UNVERIFIED row and every allowance; a specification sheet
    with an acceptance test per subsystem; BLUEPRINT.md as a v1.0 candidate.
-6. Fifth hostile-referee pass on the candidate; fix; score P1-P6; final statement. If P1-P6
+6. DONE (run 6): fifth referee pass - 18 findings, 5 major; the candidate FAILED (P1-P5 not met). Mask, image, ray trace and arithmetic were rebuilt independently and agree; the focus, overlay, heat and light budgets do not stand as stated (E18). Original item: Fifth hostile-referee pass on the candidate; fix; score P1-P6; final statement. If P1-P6
    pass: say so, and ask the author for the release that seals Chapter 2 and opens the 13 nm
    chapter. If not: say exactly which condition fails and why.
+
+## CHAIN 3 ENDED (2026-12-09) - verdict: CANDIDATE, NOT PROPOSED
+
+The candidate failed its fifth referee pass. No wall was found. The author's standing
+instruction is to keep going until there is a proposed blueprint, so the work continues as:
+
+## CHAIN 4: rework the budgets the fifth pass broke (QUEUE 5)
+
+One item per self-scheduled run; the list is "What must be redone" in `blueprint/BLUEPRINT.md`.
+Rule added: a budget is computed with EVERY allowance switched on at once, by a script that
+owns it, and the consistency check reads the tables' rows, not strings.
+1. Stage at the design's parameters; one settling time for overlay and throughput; an
+   independent check of flex.py and wafer.py against a closed-form case.
+2. Image margin: focus range with all allowances on; decide between more steepness (flare,
+   poles, mask) and a stated lower bar; pole balance and the 26 mm arc through pitch.
+3. Pattern shift per Zernike term; name the corrector or drop the correction; mirror heat per
+   mirror with a gradient-aware bound; coatings in the wavefront budget; frame and sensor
+   specifications from the mirror tolerances.
+4. Overlay with one convention and confidence level, at 1.18 and at 0.9; light and throughput
+   margin against a requirement; throughput model checked out of sample.
+5. Build tests and consistency check rebuilt on the new budgets (measurable pass marks, every
+   allowance covered, row-level checks); BLUEPRINT.md v1.1-candidate.
+6. Sixth hostile-referee pass; verdict. Do not schedule beyond 6 without reporting to the author.
 

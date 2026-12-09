@@ -251,6 +251,18 @@ verification script, and its claim ledger all live here.
   ten specification sheets; `blueprint/consistency.py` recomputes headline numbers and must
   exit 0 before any commit that touches the blueprint. `G7` (OPEN-UNVERIFIED) source 300 W,
   250 used. `E17` (OPEN-CAVEATED) the tests' failure figures.
+  **Chain 3 run 6, FIFTH REFEREE PASS (2026-12-09): the candidate FAILED - 18 findings,
+  5 major, P1-P5 NOT met. It is a CANDIDATE, NOT a proposed blueprint; never say otherwise.**
+  Sound (rebuilt independently by the referee): mask solver, image, ray trace, prescription,
+  table arithmetic. Broken: focus with all allowances on (80-115 nm vs 92 needed); overlay as
+  a two-machine difference (1.08 of 1.18, 8%); stage rows simulated at the wrong parameters
+  (19 ms settling, not 16, unless mass is known to 0.01%); pattern shift per term 0.4-6.5 nm
+  per nm with no named corrector; heat allowance spent six times; `consistency.py` only checks
+  that strings appear. `E18` (OPEN-CAVEATED) holds the drafter's confirming reruns. E14, E16,
+  E17, G7, H6 carry 'FIFTH REFEREE PASS' notes: their stated margins are WITHDRAWN. CHAIN 3
+  ENDED; **CHAIN 4 (QUEUE 5 in the plan) reworks the budgets** under the author's standing
+  'keep going'. Still the author's: 'release chapter 1' + F1-F5; whether ~136 wafers/hour is
+  'comparable'; releasing Chapter 2 once it is proposed.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -276,7 +288,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 79 RESOLVED and 46 OPEN (including
+  `editions/dossier.source.html` publishes 80 RESOLVED and 63 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

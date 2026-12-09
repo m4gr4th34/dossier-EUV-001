@@ -2919,6 +2919,30 @@
     "hi": 0.09
    },
    {
+    "label": "First rung: counted as a difference between two machines the overlay rows come to 1.08 nm",
+    "expr": "0.765 * sqrt(2)",
+    "lo": 1.08,
+    "hi": 1.09
+   },
+   {
+    "label": "First rung: which leaves 8% of 1.18 nm",
+    "expr": "1 - 0.765 * sqrt(2) / (0.9 * 17 / 13)",
+    "lo": 0.08,
+    "hi": 0.09
+   },
+   {
+    "label": "First rung: focus errors of 46 nm either way need a range of 92 nm",
+    "expr": "2 * 46",
+    "lo": 92,
+    "hi": 92
+   },
+   {
+    "label": "First rung: six mirrors each given the whole heat allowance add up to 0.086 nm",
+    "expr": "sqrt(6) * 0.035",
+    "lo": 0.085,
+    "hi": 0.086
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
