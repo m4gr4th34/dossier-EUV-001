@@ -10,14 +10,14 @@ import csv, sys, re
 HERE = __file__.rsplit('/', 1)[0] if '/' in __file__ else '.'
 
 # every unverified or merely reported ledger row the 17 nm design rests on
-NEED_ROWS = ["E1", "E5", "E14", "E15", "E16", "G1", "G3", "G4", "G5", "G6", "G7", "H4", "H5", "H6", "J3", "J4"]
+NEED_ROWS = ["E1", "E5", "E14", "E15", "E16", "E22", "G1", "G3", "G4", "G5", "G6", "G7", "H4", "H5", "H6", "J3", "J4"]
 # every allowance in the budget tables of BLUEPRINT.md
 NEED_ALLOW = ["light:illuminator mirrors 67%", "light:illuminator geometry 66%", "light:mask 65%", "light:projection mirrors 67%", "light:colour 0.80", "light:hydrogen 0.97", "light:scatter 0.95", "light:dose margin 0.90", "light:source 300 W",
   "throughput:exchange 4 s", "throughput:20 m/s2 and 26 ms",
   "wavefront:mirror figure 0.04", "wavefront:alignment residual 0.05", "wavefront:drift 0.035", "wavefront:heat 0.035", "wavefront:sensor 0.02", "wavefront:static correction",
   "focus:height 20", "focus:flatness 30", "focus:table 15", "focus:mask 1", "focus:mirror drift 10", "focus:heat 15", "focus:best focus 15",
   "overlay:wafer table 0.19", "overlay:mask table 0.19", "overlay:wafer heating 0.20", "overlay:wavefront change 0.28", "overlay:focus slide 0.23", "overlay:mirror drift 0.28", "overlay:wafer alignment 0.28", "overlay:mask height 0.27", "overlay:wafer clamp 0.20", "overlay:mask heating 0.20", "overlay:frame 0.15", "overlay:mask alignment 0.10", "overlay:independence",
-  "dose:pulse noise 1.5%", "dose:energy sensor 0.2%", "linewidth:uniformity 0.5%", "linewidth:flare 0.5%", "linewidth:blur 3 nm", "image:steepness 2.46", "vacuum:particles without a membrane"]
+  "dose:pulse noise 1.5%", "dose:energy sensor 0.2%", "linewidth:uniformity 0.5%", "linewidth:flare 0.5%", "linewidth:blur 3 nm", "image:steepness 2.46", "image:flare 5%", "image:mid-scale roughness 0.10", "image:pole balance 2%", "image:jitter 0.2", "vacuum:particles without a membrane"]
 
 BT = [  # title, settles (rows), allowances, test article, measure, pass, if it fails
  ("Illuminator geometric efficiency", ["G5", "G4", "H4"], ["light:illuminator geometry 66%"],
@@ -25,10 +25,10 @@ BT = [  # title, settles (rows), allowances, test article, measure, pass, if it 
   "Fraction of the light entering the illuminator that lands inside the arc and inside the poles, mirror reflectivity excluded.",
   "At least 66% (at least 43% if the coatings reach 70%).",
   "Wafer power and speed fall in proportion (1.0 W gives 118 wafers/hour). The 20% source reserve (G7) absorbs a geometry of 55%; below that the throughput figure is lowered."),
- ("Mirror figure and a test accurate enough to prove it", ["E14", "J3", "J4"], ["wavefront:mirror figure 0.04"],
+ ("Mirror figure and a test accurate enough to prove it", ["E14", "E22", "J3", "J4"], ["wavefront:mirror figure 0.04", "image:mid-scale roughness 0.10"],
   "One off-axis aspheric mirror of the largest size in the prescription (cut from a 0.72 m parent), in the real substrate material.",
   "Surface figure by two independent interferometric methods, each with a stated absolute accuracy. No such single-mirror test at this level is published: the 0.038 nm figure in this dossier (J2) is the accuracy of a whole system's wavefront at a small aperture.",
-  "Figure 0.04 nm RMS or better; the two methods agree to 0.02 nm.",
+  "Figure 0.04 nm RMS or better; the two methods agree to 0.02 nm. Mid-scale roughness 0.10 nm RMS or better, measured on the same mirror (the one maker's report on file gives 0.13).",
   "At 0.05 nm the sharpness budget keeps 9% instead of 23%. Pattern position already relies on correction (BT-06). At 0.06 nm the total is 0.32 nm and the 0.30 nm target is missed: the design must then add an adjustable mirror or relax the target."),
  ("Mirror heat balance", ["H6", "H5"], ["wavefront:heat 0.035", "focus:heat 15"],
   "A mirror-glass substrate with a controllable heater pattern and a patterned heat load standing in for the light, in vacuum.",
@@ -65,10 +65,10 @@ BT = [  # title, settles (rows), allowances, test article, measure, pass, if it 
   "Length change and temperature between alignments.",
   "15 mK and 0.15 nm over 0.5 m.",
   "A shorter interval between alignments, at a cost in throughput."),
- ("Wafer table", ["E16", "G3"], ["overlay:wafer table 0.19", "focus:table 15", "throughput:20 m/s2 and 26 ms"],
+ ("Wafer table", ["E16", "G3"], ["overlay:wafer table 0.19", "focus:table 15", "throughput:20 m/s2 and 26 ms", "image:jitter 0.2"],
   "The wafer stage with its real mass, motors and sensors, in six axes.",
   "Position error against the frame from the moment exposure starts, during scans at 0.25 m/s with 20 m/s2 reversals.",
-  "0.19 nm in plane and 15 nm vertically for every point that enters the strip 16 ms or more after the end of acceleration; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.",
+  "0.19 nm in plane, 0.2 nm of jitter and 15 nm vertically for every point that enters the strip 16 ms or more after the end of acceleration; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.",
   "A longer settling time: each extra 10 ms per field costs about 5 wafers/hour."),
  ("Mask table and mask height", ["E16"], ["overlay:mask table 0.19", "overlay:mask height 0.27", "focus:mask 1"],
   "The mask stage at four times the wafer's speed, with a clamped mask.",
@@ -89,7 +89,7 @@ BT = [  # title, settles (rows), allowances, test article, measure, pass, if it 
   "The wafer table's clamp with real wafers, loaded repeatedly.",
   "Clamped wafer shape; in-plane distortion between loads.",
   "Burl heights matched to 2.6 nm over 5 mm or repeatable to that; flatness within the 26 x 1 mm strip 30 nm.",
-  "Flatness of 45 nm takes focus from 46 to 57 nm, still inside 65."),
+  "Flatness of 45 nm takes focus from 46 to 57 nm, still inside 70 but with 19% to spare instead of 35%."),
  ("Alignment on real marks", ["E16", "G6"], ["overlay:wafer alignment 0.28", "overlay:mask alignment 0.10"],
   "The alignment sensor on wafers that have been through film deposition and polishing; the mask alignment sensor.",
   "Mark position against an independent measurement.",
@@ -99,12 +99,12 @@ BT = [  # title, settles (rows), allowances, test article, measure, pass, if it 
   "The level sensor on product-like wafers; the image sensor.",
   "Measured height against an independent height map; repeatability of the best-focus setting.",
   "20 nm and 15 nm.",
-  "The focus budget has 30% to spare after blur; each can double once."),
- ("Dose control and evenness", ["E15"], ["dose:energy sensor 0.2%", "linewidth:uniformity 0.5%", "linewidth:flare 0.5%"],
+  "The focus budget has 35% to spare with every allowance on; either can double and the total stays inside 70 nm."),
+ ("Dose control and evenness", ["E15"], ["dose:energy sensor 0.2%", "linewidth:uniformity 0.5%", "linewidth:flare 0.5%", "image:flare 5%", "image:pole balance 2%"],
   "The illuminator and projection optics with an energy sensor and a dose sensor at the wafer.",
-  "Dose repeatability point to point; evenness along the 26 mm strip; flare and how it varies with pattern density.",
-  "Dose 0.5% (3 sigma), evenness 0.5%, flare variation 0.5% of dose; flare itself 8.5% or less.",
-  "The line-width budget uses 43% of its allowance, so each of these can roughly double."),
+  "Dose repeatability point to point; evenness along the 26 mm strip; flare, measured with a dark test pattern of stated size; the brightness of the two poles.",
+  "Dose 0.5% (3 sigma); evenness 0.5%; flare 5% or less; the two poles equal to 2%.",
+  "The line-width budget uses 43% of its allowance, so dose and evenness can roughly double. Flare is different: at 8.5% the focus range falls from 140 to 90 nm and the focus budget no longer closes."),
  ("The image itself", ["E15", "E14"], ["image:steepness 2.46", "linewidth:blur 3 nm"],
   "The assembled optics, a test mask and a resist.",
   "17 nm lines and spaces printed through focus with matched poles; resist blur measured separately.",
@@ -133,15 +133,15 @@ BT = [  # title, settles (rows), allowances, test article, measure, pass, if it 
 ]
 SHEETS = [  # subsystem, design choice, numbers (with ledger ids), acceptance test, BT numbers
  ("Source", "Tin laser-produced plasma, light collected over 5 sr to a doorway.", "300 W in band at the doorway available, 250 W used (G1, G7); 50 kHz; pulse noise 1.5%, 1 sigma (E15); plasma no larger than 0.2 mm (G5); a tenth held back for dose control (G5).", "Maker's acceptance run of several hours at 250 W with the pulse statistics recorded.", [5]),
- ("Illuminator", "Field-facet mirror with tiltable facets, pupil-facet mirror, two transfer mirrors; two poles matched to the pattern.", "Fills a 26 x 1 mm arc at the wafer; poles 13% of the pupil; geometric efficiency 66% or more (G5); mirrors 67% (G5); evenness along the strip 0.5%; pole balance 5% (E15).", "Efficiency, evenness and pupil shape measured at the mask plane.", [1, 4, 17]),
+ ("Illuminator", "Field-facet mirror with tiltable facets, pupil-facet mirror, two transfer mirrors; two poles matched to the pattern.", "Fills a 26 x 1 mm arc at the wafer; poles 13% of the pupil; geometric efficiency 66% or more (G5); mirrors 67% (G5); evenness along the strip 0.5% (E15); the two poles equal to 2% (E22).", "Efficiency, evenness and pupil shape measured at the mask plane.", [1, 4, 17]),
  ("Mask and mask table", "Reflective mask lit at 3.86 degrees, no membrane; table at four times wafer speed; mask cooled through its back.", "Clear-area reflectivity 65% (G5); pattern height within 16 nm (E16); table error 0.19 nm at wafer scale (E4, E16); substrate 5 ppb/K, front no more than 7 K above back, 0.20 nm after correction (H6); alignment 0.4 nm at the mask (G6).", "Table error and mask height measured under scan; heated-mask pattern movement before and after correction.", [4, 11, 13, 15, 22]),
- ("Projection optics", "Six mirrors, ring field, NA 0.25, fourfold reduction: the prescription in optics/hudyma_reopt_na025_ring1mm.json.", "Design residual 0.04-0.10 nm over a 1 mm strip (D7); six mirrors at 0.04 nm figure (E14); total wavefront 0.23 of an allowed 0.30 nm (E14); flare 8.5% (E13); reflectivity 67% each (G5).", "Wavefront of the assembled optics at wavelength across the strip: 0.30 nm RMS or better, static part mapped for correction.", [2, 4, 6, 18]),
+ ("Projection optics", "Six mirrors, ring field, NA 0.25, fourfold reduction: the prescription in optics/hudyma_reopt_na025_ring1mm.json.", "Design residual 0.04-0.10 nm over a 1 mm strip (D7); six mirrors at 0.04 nm figure (E14); total wavefront 0.23 of an allowed 0.30 nm (E14); flare 5%, which asks for mid-scale roughness of 0.10 nm (E22); reflectivity 67% each (G5).", "Wavefront of the assembled optics at wavelength across the strip: 0.30 nm RMS or better, static part mapped for correction.", [2, 4, 6, 18]),
  ("Mirror mounts, sensors and heat", "Each mirror held and measured against the sensor frame in six axes; heaters keep the heat on each mirror constant and even.", "Per mirror between calibrations: sideways 0.03-0.5 nm, tilt 0.06-0.23 nrad, along the axis 0.4-5.6 nm (D8); sensor noise 0.01 nm (G6); wavefront drift 0.035 nm and heat 0.035 nm (E14); unbalanced heat under 0.06-0.6 W, surface within 0.6 K of zero expansion (H6).", "Mirror dummy held to its tolerance for a calibration interval under real disturbances; heated-substrate shape change.", [3, 7, 8]),
  ("Wafer table", "Coarse and fine stage, six axes, measured against the frame; two tables so that one is measured while the other is exposed.", "0.25 m/s at 20 mJ/cm2, 20 m/s2, 10 ms allowed for jerk and 16 ms for settling (G5); 0.19 nm in plane from 16 ms after the end of acceleration, with the moving mass known to 0.03% (E19; simulated: 0.18); 15 nm vertically (E14); 300 Hz loop at 20 kHz, resonances at 1 kHz or above known to 1% (E4).", "Error against the frame during a full wafer of scans.", [10, 20]),
  ("Wafer clamp and cooling plates", "Burl clamp; two cooled plates either side of the lit strip with gas in the gap.", "Burl heights to 2.6 nm over 5 mm (E16); flatness in the strip 30 nm (E14); plates 2.5 mm long, 5.6 K below the wafer, several hundred Pa in a 0.1 mm gap (H6, E3); 0.20 nm left after per-field correction (E15, E16).", "Mark movement on a heated wafer before and after correction; clamped-wafer shape.", [12, 14]),
  ("Sensor frame and measurement", "One low-expansion frame carrying the optics' reference and every sensor.", "0.5 m at 20 ppb/K held to 15 mK, 0.15 nm (G6); tables to 0.06 nm at 20 kHz (G6); alignment 0.28 nm (E16); level sensor 20 nm, best focus 15 nm (E14); wavefront sensor repeatable to 0.02 nm (E14, G6).", "Each sensor against an independent reference; frame length against temperature.", [7, 9, 15, 16]),
  ("Vacuum and cleanliness", "Hydrogen at about 5 Pa around the optics; a mask without a membrane.", "Hydrogen transmits 97% over 5 m (H1, G5); a 50 nm particle on the mask prints (H1). Contamination rate and optics lifetime are NOT specified here: no number for them exists in this dossier.", "Gas transmission; particles added per mask load.", [4, 22]),
- ("Dose, image and overlay as a system", "Dose set by pulse count through a graded strip; image and overlay verified on wafers.", "200 pulses per point; dose 0.39% of an allowed 0.5% (E15); line width 0.15 of 0.34 nm (E15); steepness 2.46 in the aerial image, 2.11 after a 3 nm blur, 130-250 nm of focus (E13); focus errors 46 nm (E14); overlay 0.77 of 1.18 nm in quadrature (E16); 136 wafers/hour (G5).", "Printed 17 nm lines through focus and dose; machine-to-machine overlay on reference wafers.", [17, 18, 19, 21]),
+ ("Dose, image and overlay as a system", "Dose set by pulse count through a graded strip; image and overlay verified on wafers.", "200 pulses per point; dose 0.39% of an allowed 0.5% (E15); line width 0.15 of 0.34 nm (E15); with every allowance on, steepness 2.16 in focus and above 2.0 over 140 nm of focus (5th percentile; E21, E22), provided the resist's blur is 3 nm or less; focus errors 46 nm (E14); overlay 0.77 of 1.18 nm in quadrature (E16); 136 wafers/hour (G5).", "Printed 17 nm lines through focus and dose; machine-to-machine overlay on reference wafers.", [17, 18, 19, 21]),
 ]
 def main(write=True):
     rows = {r[0]: r for r in csv.reader(open(HERE + '/../claim_ledger.csv', encoding='utf-8', newline=''))}

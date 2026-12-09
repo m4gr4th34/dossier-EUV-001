@@ -31,13 +31,13 @@ def zsum(coef, j0=1):
     return lambda x, y: sum(c * zern(j0 + i, x, y) for i, c in enumerate(coef))
 
 # ---------------- image ----------------
-def setup(hp, NA, chief_deg, src, pols=("TE", "TM")):
+def setup(hp, NA, chief_deg, src, pols=("TE", "TM"), h=60.0):
     p = 2 * hp; d = LAM / (p * NA); sx, sy = np.asarray(src[0], float), np.asarray(src[1], float); out = []
     for pol in pols:
         cache = {}; A = np.zeros((3, len(sx)), complex)
         for i, x in enumerate(sx):
             key = round(float(x), 6)
-            if key not in cache: cache[key] = rcwa.rigorous(math.sin(math.radians(chief_deg)) + x * NA / 4, 4 * p, pol=pol)
+            if key not in cache: cache[key] = rcwa.rigorous(math.sin(math.radians(chief_deg)) + x * NA / 4, 4 * p, h=h, pol=pol)
             A[0, i], A[1, i], A[2, i] = cache[key][0], cache[key][1], cache[key][-1]
         out.append((pol, A))
     return dict(p=p, d=d, NA=NA, sx=sx, sy=sy, pols=out, inp=np.hypot(sx + d, sy) <= 1.0, inm=np.hypot(sx - d, sy) <= 1.0)

@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>84 resolved · 60 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>87 resolved · 57 open</b></span>
   </div>
 
 <section>
@@ -1064,9 +1064,9 @@
     <div class="body">A script that recomputes the 17 nm design's headline numbers and scans the blueprint file for older values (blueprint/consistency.py) found four rows still current in form: a scan speed of 0.24-0.31 m/s and accelerations of 15-30 m/s2 (the design now fixes 0.25 m/s and 20 m/s2), a mirror figure 'of order 0.05 nm' (the wavefront budget needs 0.04), and two status lines saying the illuminator and other parts had no specifications. All four are corrected. The same script checks twenty figures quoted in the build tests; four first-draft figures there were wrong or loosely rounded and were corrected before publication (for example a mirror-drift doubling was said to cost 15 points of overlay margin; it costs 12).</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (major): the focus budget does not close once the design's own allowances are switched on</summary>
-    <div class="body">The 130 nm focus range was computed with only the design's own lens errors. The referee added the 0.21 nm of mirror, alignment, drift and heat error that the wavefront budget allows, and the 1 nm of jitter the line-width budget allows: the range fell to 100 nm on average (70 at worst), then to 72 (40), against the 92 nm the focus budget needs. Rerun here with 20 trials: 115 (100), then 91 (80). The two runs differ in size but agree that the budget's 30 percent margin is gone and that the worst cases fail. The claim of 30 to 64 percent to spare is withdrawn. Not yet reworked.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (major): the focus budget does not close once the design's own allowances are switched on</summary>
+    <div class="body">The 130 nm focus range was computed with only the design's own lens errors. The referee added the 0.21 nm of mirror, alignment, drift and heat error that the wavefront budget allows, and the 1 nm of jitter the line-width budget allows: the range fell to 100 nm on average (70 at worst), then to 72 (40), against the 92 nm the focus budget needs. Rerun here with 20 trials: 115 (100), then 91 (80). The two runs differ in size but agree that the budget's 30 percent margin is gone and that the worst cases fail. The claim of 30 to 64 percent to spare is withdrawn. Not yet reworked. LATER (chain 4, run 2): recomputed by a script that owns the image budget (blueprint/imaging/margin17.py), with every allowance on at once, a finer source grid, five field heights and 100 trials. As budgeted at 8.5 percent flare the range is 104 nm on average and 90 at the 5th percentile: the budget fails, as the referee said. The design now specifies 5 percent flare (mid-scale mirror roughness 0.10 nm, beyond the one maker report on file), which gives 150 and 140 nm: focus errors of 46 nm use 65 percent of a half-range of 70. The bar stays at 2.0. It holds only for a resist blur of 3 nm or less (60 nm of range at 3.5).</div>
   </details>
 
   <details class="finding">
@@ -1104,9 +1104,9 @@
     <div class="body">A tilt tolerance of 0.06 nrad on the last mirror, measured by two 0.01 nm sensors about 0.3 m apart, has 0.047 nrad of sensor noise: four fifths of the tolerance, not a third. A frame held to 15 mK is specified only in length; a change of about 1 mK across part of it already tilts the reference by that much.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (moderate): pole balance was specified from one line width only</summary>
-    <div class="body">A 5 percent imbalance between the poles does nothing at the line width they are matched to, as the paper says, but at 34 nm lines it adds 0.125 nm of pattern movement over 46 nm of focus error.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (moderate): pole balance was specified from one line width only</summary>
+    <div class="body">A 5 percent imbalance between the poles does nothing at the line width they are matched to, as the paper says, but at 34 nm lines it adds 0.125 nm of pattern movement over 46 nm of focus error. LATER (chain 4, run 2): recomputed through line width. A 5 percent imbalance moves 34 nm lines by 0.134 nm over 46 nm of focus error (the referee had 0.125); 2 percent moves them 0.054 nm. The specification is now 2 percent, and the 0.054 nm goes into the overlay rework.</div>
   </details>
 
   <details class="finding">
@@ -1139,9 +1139,9 @@
     <div class="body">The script added in the previous step checks only that a figure such as 0.77 appears somewhere in the file. The referee changed four totals in a copy and it still reported consistency. Two of the five budgets have no script that owns them. The claim that the check enforces one set of numbers is withdrawn. LATER (chain 4, run 1): rewritten. It now parses the wavefront, focus, overlay, light, dose and line-width tables row by row against the scripts and data that own them (a new data file owns the five that had no owner), and runs a self-test that alters a copy in four places and must fail each time. It still does not read the paper or the ledger.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (moderate): the image calculation's stated scope leaves out two limits</summary>
-    <div class="body">Only the centre of the 26 mm arc is computed, and only lines in one direction. Its tracer-to-image test fixes sign and scale but would pass with the pupil's axes swapped; the referee checked the orientation separately and found it correct.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (moderate): the image calculation's stated scope leaves out two limits</summary>
+    <div class="body">Only the centre of the 26 mm arc is computed, and only lines in one direction. Its tracer-to-image test fixes sign and scale but would pass with the pupil's axes swapped; the referee checked the orientation separately and found it correct. LATER (chain 4, run 2): both limits are now in the ledger row's scope. A first estimate of the arc was added, using the component of the chief ray along the pattern's repeat direction: steepness is unchanged (2.42 to 2.44), but the pattern's displacement varies from 0 to 1.9 nm with position along the arc and line direction. That shift is static; the dossier conjectures it is removed in the mask's data and budgets nothing for what remains. Conical incidence itself is still not computed.</div>
   </details>
 
   <details class="finding resolved">

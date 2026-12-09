@@ -16,10 +16,10 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-02  Mirror figure and a test accurate enough to prove it
 
-- **Settles:** ledger E14, J3, J4; budget rows: wavefront - mirror figure 0.04
+- **Settles:** ledger E14, E22, J3, J4; budget rows: wavefront - mirror figure 0.04; image - mid-scale roughness 0.10
 - **Test article:** One off-axis aspheric mirror of the largest size in the prescription (cut from a 0.72 m parent), in the real substrate material.
 - **Measure:** Surface figure by two independent interferometric methods, each with a stated absolute accuracy. No such single-mirror test at this level is published: the 0.038 nm figure in this dossier (J2) is the accuracy of a whole system's wavefront at a small aperture.
-- **Pass:** Figure 0.04 nm RMS or better; the two methods agree to 0.02 nm.
+- **Pass:** Figure 0.04 nm RMS or better; the two methods agree to 0.02 nm. Mid-scale roughness 0.10 nm RMS or better, measured on the same mirror (the one maker's report on file gives 0.13).
 - **If it fails:** At 0.05 nm the sharpness budget keeps 9% instead of 23%. Pattern position already relies on correction (BT-06). At 0.06 nm the total is 0.32 nm and the 0.30 nm target is missed: the design must then add an adjustable mirror or relax the target.
 
 ## BT-03  Mirror heat balance
@@ -80,10 +80,10 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-10  Wafer table
 
-- **Settles:** ledger E16, G3; budget rows: overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms
+- **Settles:** ledger E16, G3; budget rows: overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
 - **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.25 m/s with 20 m/s2 reversals.
-- **Pass:** 0.19 nm in plane and 15 nm vertically for every point that enters the strip 16 ms or more after the end of acceleration; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
+- **Pass:** 0.19 nm in plane, 0.2 nm of jitter and 15 nm vertically for every point that enters the strip 16 ms or more after the end of acceleration; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
 - **If it fails:** A longer settling time: each extra 10 ms per field costs about 5 wafers/hour.
 
 ## BT-11  Mask table and mask height
@@ -116,7 +116,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 - **Test article:** The wafer table's clamp with real wafers, loaded repeatedly.
 - **Measure:** Clamped wafer shape; in-plane distortion between loads.
 - **Pass:** Burl heights matched to 2.6 nm over 5 mm or repeatable to that; flatness within the 26 x 1 mm strip 30 nm.
-- **If it fails:** Flatness of 45 nm takes focus from 46 to 57 nm, still inside 65.
+- **If it fails:** Flatness of 45 nm takes focus from 46 to 57 nm, still inside 70 but with 19% to spare instead of 35%.
 
 ## BT-15  Alignment on real marks
 
@@ -132,15 +132,15 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 - **Test article:** The level sensor on product-like wafers; the image sensor.
 - **Measure:** Measured height against an independent height map; repeatability of the best-focus setting.
 - **Pass:** 20 nm and 15 nm.
-- **If it fails:** The focus budget has 30% to spare after blur; each can double once.
+- **If it fails:** The focus budget has 35% to spare with every allowance on; either can double and the total stays inside 70 nm.
 
 ## BT-17  Dose control and evenness
 
-- **Settles:** ledger E15; budget rows: dose - energy sensor 0.2%; linewidth - uniformity 0.5%; linewidth - flare 0.5%
+- **Settles:** ledger E15; budget rows: dose - energy sensor 0.2%; linewidth - uniformity 0.5%; linewidth - flare 0.5%; image - flare 5%; image - pole balance 2%
 - **Test article:** The illuminator and projection optics with an energy sensor and a dose sensor at the wafer.
-- **Measure:** Dose repeatability point to point; evenness along the 26 mm strip; flare and how it varies with pattern density.
-- **Pass:** Dose 0.5% (3 sigma), evenness 0.5%, flare variation 0.5% of dose; flare itself 8.5% or less.
-- **If it fails:** The line-width budget uses 43% of its allowance, so each of these can roughly double.
+- **Measure:** Dose repeatability point to point; evenness along the 26 mm strip; flare, measured with a dark test pattern of stated size; the brightness of the two poles.
+- **Pass:** Dose 0.5% (3 sigma); evenness 0.5%; flare 5% or less; the two poles equal to 2%.
+- **If it fails:** The line-width budget uses 43% of its allowance, so dose and evenness can roughly double. Flare is different: at 8.5% the focus range falls from 140 to 90 nm and the focus budget no longer closes.
 
 ## BT-18  The image itself
 
@@ -191,6 +191,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 | E14 | OPEN-UNVERIFIED | BT-02, BT-06, BT-07, BT-16, BT-18 |
 | E15 | OPEN-UNVERIFIED | BT-05, BT-12, BT-17, BT-18 |
 | E16 | OPEN-UNVERIFIED | BT-06, BT-08, BT-10, BT-11, BT-12, BT-13, BT-14, BT-15, BT-19, BT-21 |
+| E22 | OPEN-UNVERIFIED | BT-02 |
 | G1 | OPEN-CAVEATED | BT-05 |
 | G3 | OPEN-UNVERIFIED | BT-10, BT-22 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
@@ -248,4 +249,8 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 | linewidth - flare 0.5% | BT-17 |
 | linewidth - blur 3 nm | BT-18 |
 | image - steepness 2.46 | BT-18 |
+| image - flare 5% | BT-17 |
+| image - mid-scale roughness 0.10 | BT-02 |
+| image - pole balance 2% | BT-17 |
+| image - jitter 0.2 | BT-10 |
 | vacuum - particles without a membrane | BT-22 |

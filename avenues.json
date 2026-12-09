@@ -2961,6 +2961,48 @@
     "hi": 0.04
    },
    {
+    "label": "First rung: six mirrors with 0.13 nm of mid-scale roughness scatter 8.8% of the light",
+    "expr": "6 * (4 * pi * 0.13 / 13.5) ** 2 * 100",
+    "lo": 8.7,
+    "hi": 8.9
+   },
+   {
+    "label": "First rung: with 0.10 nm they scatter 5.2%",
+    "expr": "6 * (4 * pi * 0.10 / 13.5) ** 2 * 100",
+    "lo": 5.1,
+    "hi": 5.3
+   },
+   {
+    "label": "First rung: a range of 140 nm is a half-range of 70",
+    "expr": "140 / 2",
+    "lo": 70,
+    "hi": 70
+   },
+   {
+    "label": "First rung: focus errors of 46 nm use 65% of it",
+    "expr": "45.6 / 70",
+    "lo": 0.65,
+    "hi": 0.66
+   },
+   {
+    "label": "First rung: a range of 90 nm is less than the 92 the focus budget needs",
+    "expr": "90 / 92",
+    "lo": 0.97,
+    "hi": 0.98
+   },
+   {
+    "label": "First rung: 1.18 thousandths of slide over 46 nm of focus is 0.054 nm",
+    "expr": "1.18 * 46 / 1000",
+    "lo": 0.054,
+    "hi": 0.055
+   },
+   {
+    "label": "First rung: the ends of a 26 mm arc of radius 30 mm are turned by 26 degrees",
+    "expr": "asin_deg(13 / 30)",
+    "lo": 25.6,
+    "hi": 25.7
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
