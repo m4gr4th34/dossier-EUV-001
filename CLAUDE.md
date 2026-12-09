@@ -180,7 +180,7 @@ verification script, and its claim ledger all live here.
   is OCR-corrupt and untraced. **Author's ladder (2026-12-08): do 17 nm
   (NA 0.25, the verified design) end to end first, then 13 nm, then 8 nm** —
   see the plan's resolution ladder. Stage 2 first pass: `E1` (OPEN-UNVERIFIED)
-  conjectures the missing light is the mirrors' spectral filtering (x1.6-1.7).
+  was REVISED after sourcing (Cymer US 7,394,083): spectral filtering over-counts by only x1.2-1.3; x1.1-1.9 of the missing light is still unexplained.
   Stage 4 first pass: `E2` (OPEN-CAVEATED) is a simulated stage scan,
   `blueprint/stage/servo.py`. Stages 3, 5, 6 first pass: `E3` (cooling plate),
   `G1` (source budget), `G2` (measurement budgets), all OPEN-CAVEATED; `G3`
@@ -211,7 +211,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 24 RESOLVED and 19 OPEN (including
+  `editions/dossier.source.html` publishes 25 RESOLVED and 19 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

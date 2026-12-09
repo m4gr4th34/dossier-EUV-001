@@ -93,7 +93,7 @@ author between items. STOP and report only when an item cannot be advanced by
 public sources or by derivation ("undiscovered"), or for a release or forecast.
 
 1. DONE - mask-angle cost of the NA 0.30 design (D5).
-2. Source a single Mo/Si mirror's reflectivity bandwidth and the source spectrum; test conjecture E1 (the missing light).
+2. DONE - sourced (Cymer US 7,394,083: single mirror 0.6-0.7 nm, ten mirrors 0.27 nm). E1 revised: colour over-count is only 1.2-1.3; a factor of 1.1-1.9 of the missing light is still unexplained (candidates not yet examined: illuminator fill, gas absorption, grazing mirrors, margins).
 3. Read the public literature on figuring EUV mirrors (ion-beam figuring, computer-controlled polishing, substrate materials, single-asphere interferometry); grade it; update the risk register.
 4. Stage simulation: add a flexible mode near 1 kHz and the 4x mask stage; update E2.
 5. Thermoelastic model of a clamped wafer under a scanning slit with the cooling plate; test B6/E3.

@@ -897,22 +897,22 @@
     "hi": 1.65
    },
    {
-    "label": "Reality check: eleven mirrors each 0.50 nm wide pass a band of 0.15 nm",
-    "expr": "0.50 / sqrt(11)",
-    "lo": 0.15,
-    "hi": 0.152
-   },
-   {
-    "label": "Reality check: or 0.17 nm if each is 0.55 nm wide",
-    "expr": "0.55 / sqrt(11)",
-    "lo": 0.165,
-    "hi": 0.167
-   },
-   {
-    "label": "Reality check: against the 0.27 nm (2%) band in which source power is quoted",
+    "label": "Reality check: source power is quoted in a 2% band, 0.27 nm wide",
     "expr": "0.02 * 13.5",
     "lo": 0.27,
     "hi": 0.27
+   },
+   {
+    "label": "Reality check: after a 1.26-fold colour over-count, 1.4 leaves 1.1 unexplained",
+    "expr": "1.4 / 1.26",
+    "lo": 1.1,
+    "hi": 1.12
+   },
+   {
+    "label": "Reality check: and after 1.23-fold, 2.3 leaves 1.9",
+    "expr": "2.3 / 1.23",
+    "lo": 1.85,
+    "hi": 1.9
    },
    {
     "label": "Reality check: 0.60% of 500 W is 3.0 W",
