@@ -3591,6 +3591,36 @@
     "hi": 0.58
    },
    {
+    "label": "First rung: shared causes together along the scan give 1.054 nm",
+    "expr": "sqrt(2 * ((0.20 + 0.11 + 0.20) ** 2 + (0.20 + 0.10) ** 2 + (0.03 + 0.054) ** 2 + 0.19 ** 2 + 0.19 ** 2 + 0.20 ** 2 + 0.19 ** 2 + 0.20 ** 2 + 0.10 ** 2))",
+    "lo": 1.0535,
+    "hi": 1.0545
+   },
+   {
+    "label": "First rung: shared causes together across the scan give 1.037 nm",
+    "expr": "sqrt(2 * ((0.07 + 0.21 + 0.09 + 0.20) ** 2 + (0.18 + 0.10) ** 2 + 0.19 ** 2 + 0.04 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.10 ** 2))",
+    "lo": 1.0365,
+    "hi": 1.0375
+   },
+   {
+    "label": "First rung: the one-machine target is 1.046 nm",
+    "expr": "0.8 * 17 / 13",
+    "lo": 1.0455,
+    "hi": 1.0465
+   },
+   {
+    "label": "First rung: 130.4 wafers an hour is 0.3 percent above 130",
+    "expr": "100 * (130.4 / 130 - 1)",
+    "lo": 0.25,
+    "hi": 0.35
+   },
+   {
+    "label": "First rung: the reserve is worth about 10 percent in wafers an hour",
+    "expr": "100 * (142.6 / 130 - 1)",
+    "lo": 9.5,
+    "hi": 10
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

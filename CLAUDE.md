@@ -440,6 +440,25 @@ verification script, and its claim ledger all live here.
   OPEN: ripples between the figure band (longer than 1/2.5 of a footprint) and the flare band
   are in neither model. 26 build tests, 73 allowances. 571 checks (568 numeric). Next: run 5
   (v1.2-candidate, one current document), run 6 (seventh referee pass), then stop and report.
+  Chain 5 run 5 - **`blueprint/BLUEPRINT.md` is v1.2-CANDIDATE: ONE CURRENT DOCUMENT**, NOT
+  yet reviewed (seventh pass = run 6). Layout: status; 'What v1.2 claims, and where the claim
+  stops' (the ONLY place the claim is stated); the proposal table (the DRAFTER's reading of
+  v1.2 beside the sixth referee's score of v1.1, kept as the record); A-table; design; budgets;
+  sheets and metrology walls (generated); walls; rung 2; and LAST a 'History' section holding
+  every withdrawn figure. `consistency.py` treats everything before '## History' as current
+  and refuses withdrawn figures there; it checks each figure of the claim section against a
+  table or a results file. The drafter's reading (NOT a verdict): P1 NOT MET (heaters,
+  isolation, illuminator are requirements without designs; 15 tests not runnable); P2 met
+  ONLY in the narrow overlay scope and for light only in watts with the reserve counted once;
+  P3 closer, not claimed; P4 in form yes, in substance no; P5 not run; P6 stated. Choices
+  stated for the referee and author to overrule: 20 m/s2 tables kept (30 m/s2 = 137 wph, not
+  adopted); claim worded for fine lines over fine lines; reserve counted once; mask family a
+  limit. Drafting catch: shared causes along the scan are 1.054 nm against a target of 1.046
+  - a hair OUTSIDE, not 'at the target' (1.037 across). The chapter now opens its 17 nm part
+  with 'where the design stands' (current figures) and marks the rest as the record; older
+  paragraphs reworded (finding 8). NAME CLASH: 'P1-P6' = the six PROPOSAL CONDITIONS; ledger
+  rows `P1`-`P3` are Chapter 1 photon claims and are never cited in BLUEPRINT.md. Sixth-pass
+  findings 7 and 8 closed on the drafter's reading; 4, 6, 10, 11 open. 576 checks (573 numeric).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -465,7 +484,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 110 RESOLVED and 58 OPEN (including
+  `editions/dossier.source.html` publishes 113 RESOLVED and 56 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

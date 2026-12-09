@@ -600,9 +600,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: an aperture of 0.082 is a third of 0.25
 - [PASS] First rung: 15 tests at a wall and 11 on ordinary instruments are the 26
 - [PASS] First rung: 15 of 26 is more than half
+- [PASS] First rung: shared causes together along the scan give 1.054 nm
+- [PASS] First rung: shared causes together across the scan give 1.037 nm
+- [PASS] First rung: the one-machine target is 1.046 nm
+- [PASS] First rung: 130.4 wafers an hour is 0.3 percent above 130
+- [PASS] First rung: the reserve is worth about 10 percent in wafers an hour
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 571 checks · 571 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 576 checks · 576 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
