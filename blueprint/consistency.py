@@ -87,6 +87,7 @@ def tables(text):
     if not m: out.append("focus half-range line not found")
     else: cmp("focus / half-range", float(m.group(1)), BU.IMAGE["range_p5"] / 2, 0.01); cmp("focus / range", float(m.group(2)), BU.IMAGE["range_p5"], 0.01)
     rows_against("Overlay, errors that change, one exposure", [(r[0], r[1]) for r in OV.ROWS], 1, 0.001, q, 0.006)
+    rows_against("Overlay across the scan, one exposure", [(r[0], r[1]) for r in OV.CROSS_ROWS], 1, 0.001, OV.one_exposure(OV.CROSS_ROWS), 0.006)
     rows_against("Light, doorway to wafer", BU.LIGHT, 1, 0.0011)
     lt = table_after(text, "Light, doorway to wafer"); cmp("light / geometry", num([r for r in lt if "geometry" in r[0]][0][1]), BU.geometry(), 0.006)
     cmp("light / at the wafer", num([r for r in lt if r[0].startswith("**")][0][1].split("=")[1]), BU.WAFER_W, 0.001)
@@ -107,7 +108,7 @@ for pr in probs: need(False, pr)
 need(not probs, "wavefront, focus, overlay, light, dose and line-width rows all agree with their owning data")
 # self-test: the check must FAIL on a copy that has been changed in four places
 changes = [("| **In quadrature, one exposure** | **0.59**", "| **In quadrature, one exposure** | **0.79**"), ("| **Total** | **46**", "| **Total** | **66**"), ("| Wafer height measurement | 20 |", "| Wafer height measurement | 50 |"), ("each, counted twice | 0.17 |", "each, counted twice | 0.27 |"), ("| Six coatings' thickness evenness, 0.02 nm of figure each, counted twice | 0.098 |", "| Six coatings' thickness evenness, 0.02 nm of figure each, counted twice | 0.198 |"),
-           ("| Wafer alignment | 0.20 |", "| Wafer alignment | 0.30 |"), ("| Mask, clear area | 0.65 |", "| Mask, clear area | 0.75 |"), ("| Heat | 15 |", "| Heat | 35 |")]
+           ("| Wafer alignment | 0.20 |", "| Wafer alignment | 0.30 |"), ("| Mirror heating, shape left when scale is removed | 0.37 |", "| Mirror heating, shape left when scale is removed | 0.27 |"), ("| **In quadrature, one exposure, across** | **0.62**", "| **In quadrature, one exposure, across** | **0.52**"), ("| Mask, clear area | 0.65 |", "| Mask, clear area | 0.75 |"), ("| Heat | 15 |", "| Heat | 35 |")]
 for old, new in changes:
     need(B.count(old) == 1 and len(tables(B.replace(old, new))) >= 1, "self-test: changing '%s' to '%s' is caught" % (old[-12:].strip(), new[-12:].strip()))
 # ---------------- chain 4, run 3: figures from the slow models, read from the results each script last wrote ----------------
@@ -135,7 +136,7 @@ inboth(MI["pattern_shift"][1], "0.03 nm", "pattern shift from heat inside its al
 inboth(CO["nm_per_percent"], "2.4 nm", "surface movement per 1% of coating thickness"); inboth(CO["one_part_in"], "12,000", "coating evenness for 0.02 nm", 100); inboth(CO["grading_nm"][4], "13 nm", "grading of the fifth mirror's coating"); inboth(CO["polarisation_split"], "0.024", "polarisation row")
 need(abs(BU.WAVEFRONT[3][1] - CO["polarisation_split"]) < 0.0006, "the wavefront table's polarisation row is the computed one"); inboth(CO["one_part_in"], "12,000", "the same in the build tests", 100, where=BT)
 inboth(PL["h_400"], "890 W/m2.K", "gap conductance at 400 Pa", 5); inboth(PL["runs"]["400_1.0_100"]["plate_K"], "11", "plates below the wafer"); inboth(PL["runs"]["400_0.5_100"]["plate_K"], "22 K", "at half accommodation"); inboth(PL["runs"]["400_1.0_95"]["left_nm"], "0.20 nm left", "displacement left at 95% matching", where=BT)
-inboth(FR["sensor_pm"], "4 pm", "mirror sensor"); inboth(FR["mounts_pm"], "5.6 pm", "sensor mounts"); inboth(FR["frame_mK"], "0.6 mK", "frame temperature difference"); inboth(FR["lot_min"], "11 minutes", "calibration interval"); inboth(FR["sensor_pm"], "4 pm", "the same in the build tests", where=BT); inboth(FR["mounts_pm"], "5.6 pm", "mounts in the build tests", where=BT)
+inboth(FR["sensor_pm"], "4 pm", "mirror sensor"); inboth(FR["mounts_pm"], "5.6 pm", "sensor mounts"); inboth(FR["frame_mK"], "0.6 mK", "frame temperature difference"); inboth(FR["lot_min"], "11.5 minutes", "calibration interval"); inboth(FR["sensor_pm"], "4 pm", "the same in the build tests", where=BT); inboth(FR["mounts_pm"], "5.6 pm", "mounts in the build tests", where=BT)
 # ---------------- chain 4, run 4: the corrector study, the rebuilt overlay totals, the light margin ----------------
 print("\nRUN-4 FIGURES against the results the models last wrote")
 DI, TH = results('imaging/distort17.results.json'), results('light/throughput17.results.json')
@@ -178,7 +179,23 @@ xf_ = [CR[k]["both"]["two_cross_fixed"] for k in ("f2", "f3")]; need(rng_ok(xf_,
 tot_ = lambda b_: math.hypot(0.83, math.sqrt(2) * 3 * b_); allb = [v_[1] for k_, v_ in DR.items() if isinstance(v_, list)]; pub = [DR[k_][1] for k_ in ("seed21", "seed22", "seed23", "b2_f1.25", "b3_f1.25")]
 need(abs(tot_(min(allb)) - 0.89) < 0.006 and abs(tot_(max(allb)) - 1.26) < 0.006 and "0.89-1.26 nm" in B, "two machines over the spectra tried: %.2f-%.2f nm" % (tot_(min(allb)), tot_(max(allb))))
 need(abs(tot_(min(pub)) - 1.16) < 0.006 and abs(tot_(max(pub)) - 1.22) < 0.006 and "1.16-1.22 nm" in B, "two machines at the published spectra without the 36-term fit: %.2f-%.2f nm" % (tot_(min(pub)), tot_(max(pub))))
+print("\nCHAIN 5 RUN 2: the cross-scan rows, the groups and the unlike patterns against the results the models last wrote")
+XR, UL = results('budget/crossrows17.results.json'), results('imaging/unlike17.results.json'); cr_ = dict((r[0], r[1]) for r in OV.CROSS_ROWS)
+need(abs(XR["wafer_table_x"] - cr_["wafer table, after the sideways step"]) < 0.006 and abs(XR["drift_x_total"] - cr_["mirror drift between calibrations"]) < 0.006 and abs(XR["mask_height_x"] - cr_["mask height, 11 nm at the mask"]) < 0.006 and abs(XR["drift_y_total"] - 0.20) < 0.006, "cross-scan table, drift and mask-height rows are the computed ones; the scan drift row is confirmed with five movements per mirror")
+mh_ = XR["mirror_heat"]; need(abs(mh_["coarse_cross_scale_removed"][1] - 0.37) < 0.006 and abs(mh_["coarse_cross_scale_removed"][0] - 0.19) < 0.006 and "0.19 at the low loads" in B, "mirror-heat shape row 0.19-0.37 nm across the scan")
+need(rng_ok(mh_["coarse_cross"], 0.81, 1.10) and "0.81-1.10 nm" in B and rng_ok(mh_["coarse_cross_scale"], 0.64, 0.81) and "0.64-0.81 nm" in B, "heat moves a coarse feature 0.81-1.10 nm sideways, 0.64-0.81 of it scale")
+need(mh_["lines_scan"][1] <= 0.11 and XR["focus_x"] < 0.001, "direct mirror-heat figure for 17 nm lines along the scan is inside the 0.11 row; focus moves nothing sideways")
+one_x = OV.same_machine(OV.CROSS_ROWS); need(abs(one_x - 0.87) < 0.006 and "0.87 nm of 1.05, 17%" in B, "one machine across the scan: %.2f nm" % one_x)
+for rows_, txts in ((OV.ROWS, ("1.01 nm", "0.88 nm", "1.05 nm, at the target", "0.87 nm if each group")), (OV.CROSS_ROWS, ("1.27 nm", None, "1.29 nm", "0.99 nm if each group"))):
+    vals_ = (OV.grouped(rows_, {k_: v_ for k_, v_ in OV.GROUPS.items() if k_.startswith("heat")}), OV.grouped(rows_, {k_: v_ for k_, v_ in OV.GROUPS.items() if k_.startswith("frame")}), OV.grouped(rows_), OV.grouped(rows_, between="same"))
+    for v_, t_ in zip(vals_, txts):
+        if t_: need(abs(v_ - float(re.search(r"[0-9.]+", t_).group(0))) < 0.006 and t_ in B, "shared causes: %.2f, written as '%s'" % (v_, t_))
+u2, u3 = UL["f2"], UL["f3"]; k1, k2 = "17 nm lines over a coarse feature", "17 nm lines over 34 nm lines"
+need(rng_ok([u2[k1]["lin3"], u3[k1]["lin3"]], 0.50, 0.58) and abs(OV.UNLIKE[k1][0] - 0.50) < 1e-9 and abs(OV.UNLIKE[k1][1] - 0.58) < 1e-9 and "0.50-0.58 nm" in B, "17 nm lines over a coarse feature: fixed 0.50-0.58 nm")
+need(rng_ok([u2[k2]["lin3"], u3[k2]["lin3"]], 0.06, 0.07) and "0.06-0.07 nm" in B, "17 nm lines over 34 nm lines: fixed 0.06-0.07 nm")
+need(abs(OV.with_fixed(OV.same_machine(), 0.50) - 0.97) < 0.006 and abs(OV.with_fixed(OV.same_machine(), 0.58) - 1.01) < 0.006 and "0.97-1.01 nm" in B, "unlike patterns in all: 0.97-1.01 nm")
+need(UL["linearity"]["holds"] and UL["linearity"]["worst_cross_nm"] <= 0.0003 and "0.0003 nm" in B and abs(UL["linearity"]["largest_move"] - 3.1) < 0.06 and "3.1 micro" in B, "the both-axes corrector holds in the real ray trace to 0.0003 nm at 3.1 micro-units")
 import build_tests as BTM
-need(len(BTM.BT) == 25 and "25 build tests" in B, "25 build tests, and BLUEPRINT.md says so"); need("v1.1-candidate" in B.split("\n")[0] and "proposed blueprint for" not in B.split("\n")[0], "the title says v1.1-candidate and does not call it a proposed blueprint")
+need(len(BTM.BT) == 26 and "26 build tests" in B, "26 build tests, and BLUEPRINT.md says so"); need("v1.1-candidate" in B.split("\n")[0] and "proposed blueprint for" not in B.split("\n")[0], "the title says v1.1-candidate and does not call it a proposed blueprint")
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

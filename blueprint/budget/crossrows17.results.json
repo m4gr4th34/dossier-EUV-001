@@ -1,0 +1,73 @@
+{
+ "drift_x_5dof": 0.146,
+ "drift_x_total": 0.177,
+ "drift_y_3dof": 0.171,
+ "drift_y_5dof": 0.171,
+ "drift_y_total": 0.198,
+ "focus_x": 0.0,
+ "focus_y_chief": 0.0,
+ "mask_height_x": 0.08,
+ "mask_table_x": 0.033,
+ "mirror_heat": {
+  "coarse_cross": [
+   0.813,
+   1.104
+  ],
+  "coarse_cross_scale": [
+   0.643,
+   0.811
+  ],
+  "coarse_cross_scale_removed": [
+   0.192,
+   0.372
+  ],
+  "coarse_scan": [
+   0.164,
+   0.233
+  ],
+  "lines_scan": [
+   0.046,
+   0.079
+  ]
+ },
+ "script_sha256": "593b47d922d6638465d1c69110b9124d295b57d2aefa88b936974bbb214cdb1c",
+ "wafer_heat": {
+  "10% short": [
+   0.218,
+   0.065,
+   0.217
+  ],
+  "5% short": [
+   0.198,
+   0.057,
+   0.197
+  ],
+  "heat removal matched": [
+   0.184,
+   0.064,
+   0.177
+  ]
+ },
+ "wafer_table_floor": 0.072,
+ "wafer_table_x": 0.193,
+ "wafer_table_x_by_mass": {
+  "0.0001": [
+   0.223,
+   0.08,
+   0.076,
+   0.076
+  ],
+  "0.0003": [
+   0.574,
+   0.193,
+   0.118,
+   0.076
+  ],
+  "0.001": [
+   1.804,
+   0.609,
+   0.32,
+   0.133
+  ]
+ }
+}

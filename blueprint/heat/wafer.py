@@ -63,9 +63,10 @@ def run(ks=1e12, g_clamp=300.0, cool=0.0, dose=300.0, v=0.3, slit=2e-3, fw=26e-3
             for i in range(o + 1): cols.append((xs / fw) ** (o - i) * (ys_ / fl) ** i)
         A = np.stack(cols, 1)
         rx = ux - A @ np.linalg.lstsq(A, ux, rcond=None)[0]; ry = uy - A @ np.linalg.lstsq(A, uy, rcond=None)[0]
+        comp[order] = (np.abs(rx).max(), np.abs(ry).max())        # the same residual, across the scan (x) and along it (y)
         return np.hypot(rx, ry)
-    r1, r3 = resid(1), resid(3)
-    return dict(tmax=tmax, raw_max=raw.max(), raw_x=np.abs(ux).max(), raw_y=np.abs(uy).max(),
+    comp = {}; r1, r3 = resid(1), resid(3)
+    return dict(tmax=tmax, raw_max=raw.max(), raw_x=np.abs(ux).max(), raw_y=np.abs(uy).max(), lin_x=comp[1][0], lin_y=comp[1][1],
                 lin_max=r1.max(), lin_rms=math.sqrt((r1 ** 2).mean()), cub_max=r3.max(), shear=shear, tp=tp)
 
 def show(name, **kw):

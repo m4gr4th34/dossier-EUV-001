@@ -383,6 +383,24 @@ verification script, and its claim ledger all live here.
   by mirror, 1.4% of load at the tightest); BT-18 at 2.16, 1.92 for a 4 nm blur; mid-scale
   roughness 0.098 nm for 5% flare; tests cite E26. `consistency.py` now reads
   `cross17.results.json` and `direct17.results.json`. 543 checks (540 numeric).
+  Chain 5 run 2 - **THE ONE-MACHINE CLAIM'S SCOPE, BOTH DIRECTIONS.** `E29` (OPEN-UNVERIFIED,
+  `budget/overlay17.py`: CROSS_ROWS, GROUPS, UNLIKE) and `E30` (OPEN-CAVEATED,
+  `budget/crossrows17.py`, `imaging/unlike17.py`). Along the scan, 17 nm lines over 17 nm
+  lines, rows independent: 0.83 of 1.05 nm (21%) - the ONLY combination that closes with 20%.
+  17 over 34 nm lines +0.06-0.07 nm fixed (0.83); 17 nm lines over a coarse feature +0.50-0.58
+  -> 0.97-1.01 nm (3-7%). Shared causes added linearly in groups: heat rows 1.01, drift with
+  frame 0.88, all three groups 1.05 (at the target); tables argued independent; BT-21 now
+  tests it with a number (half dose in the second layer: repeating part <= 0.15 nm). ACROSS
+  the scan (13 counterpart rows, 0.62 nm): 0.87 nm on one machine, 17% at the high heat loads
+  (NOT 20%), 0.75 at the low; needs the cross-scan SCALE measured through the optics at EVERY
+  WAFER (0.15 nm allowed; BT-26, sensor to 0.05 nm not shown to exist) - unmeasured 1.42 nm;
+  heat rows together 1.27. NEW MAJOR FINDING (open): mirror heat moves a coarse feature
+  0.81-1.10 nm sideways at the arc's ends (0.64-0.81 scale, 0.19-0.37 not removable). Heat by
+  the direct method (36 fitted terms understate it sixfold for the sideways shape; along the
+  scan the 0.11 row stands). Both-axes corrector (E28) CHECKED through the real tracer: linear
+  model right to 0.0003 nm. Mirror drift row confirmed with five movements per mirror. Lot
+  time 11.5 min at 130 wph. 26 build tests, 71 allowances. Sixth-pass finding 2 RESOLVED.
+  554 checks (551 numeric).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -408,7 +426,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 102 RESOLVED and 59 OPEN (including
+  `editions/dossier.source.html` publishes 104 RESOLVED and 59 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

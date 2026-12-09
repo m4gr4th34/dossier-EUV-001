@@ -1,9 +1,9 @@
 {
  "frame_mK": 0.56,
- "frame_mK_per_hour": 3.0,
- "lot_min": 11.0,
+ "frame_mK_per_hour": 2.9,
+ "lot_min": 11.5,
  "mounts_pm": 5.6,
- "script_sha256": "65cfc818f54d44a323bc96e7cc661a87794eb55598c9322379119d11c9c07334",
+ "script_sha256": "3d82b1d7e6525f759565c372331d8763808db2a5b5c48745a5ed415c307d4fdd",
  "sensor_pm": 3.9,
  "sensor_pm_per_hour": 21,
  "tolerances": [

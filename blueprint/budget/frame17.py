@@ -17,7 +17,8 @@ D8_SHARE = 0.9 / math.sqrt(10) / math.sqrt(24)       # nm of image shift each mo
 ROW = dict((r[0], r[1]) for r in OV.ROWS)["mirror drift between calibrations"]   # the overlay table's row, tightened to 0.20 nm in run 4
 SHARE = ROW / math.sqrt(24)
 FOOT = [47, 68, 34, 67, 30, 117]                     # mm, beam footprint radius of one field point on each mirror (ray trace: the outermost ring of rays, 0.97 of the marginal ray)
-FRAME_PPB, FRAME_PATH, LOT_MIN = 20.0, 0.5, 25 / 136.0 * 60
+WPH = 130.4                                          # wafers/hour of the reworked light budget (G11)
+FRAME_PPB, FRAME_PATH, LOT_MIN = 20.0, 0.5, 25 / WPH * 60
 def save(name, res):
     """Write the headline results beside the script, with the script's own hash, so blueprint/consistency.py can check the text against them without re-running the model."""
     import json, hashlib
@@ -49,7 +50,7 @@ if __name__ == "__main__":
     print("\nSENSORS: %.1f pm at each mirror's edge, held over a calibration interval (drift included), on every mirror - not the 10 pm stated before the fifth referee pass" % worst_s)
     print("FRAME: %.1f pm between a mirror's sensor mounts; over %.1f m of frame at %.0f ppb/K that is a temperature difference steady to %.2f mK (%.2f mK at 10 ppb/K) - not the 15 mK stated before, which is a limit on the frame's mean temperature for a different row"
           % (worst_f, FRAME_PATH, FRAME_PPB, dT, 2 * dT))
-    print("CALIBRATION: the image position is re-measured through the optics once per lot of 25 wafers, every %.1f minutes at 136 wafers/hour; temperature differences in the frame may then wander at up to %.1f mK per hour, and each sensor may drift %.0f pm per hour"
+    print("CALIBRATION: the image position is re-measured through the optics once per lot of 25 wafers, every %.1f minutes at 130 wafers/hour; temperature differences in the frame may then wander at up to %.1f mK per hour, and each sensor may drift %.0f pm per hour"
           % (LOT_MIN, dT / (LOT_MIN / 60), worst_s / (LOT_MIN / 60)))
-    print("   per wafer instead (%.0f s): %.0f mK per hour and %.0f pm per hour" % (3600 / 136.0, dT / (1 / 136.0), worst_s / (1 / 136.0)))
+    print("   per wafer instead (%.0f s): %.0f mK per hour and %.0f pm per hour" % (3600 / WPH, dT / (1 / WPH), worst_s / (1 / WPH)))
     save("frame17.results.json", dict(sensor_pm=round(worst_s, 1), mounts_pm=round(worst_f, 1), frame_mK=round(dT, 2), lot_min=round(LOT_MIN, 1), frame_mK_per_hour=round(dT / (LOT_MIN / 60), 1), sensor_pm_per_hour=round(worst_s / (LOT_MIN / 60)), tolerances=[[round(x, 4) for x in t] for t in tol]))

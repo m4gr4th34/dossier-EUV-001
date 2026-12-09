@@ -72,10 +72,10 @@ found' in `BLUEPRINT.md`. Repaired since (chain 5, run 1): BT-20 at the true sca
 
 ## BT-08  Mirror mounts and position sensors
 
-- **Settles:** ledger G6, G8, E26; budget rows: overlay - mirror drift 0.20; wavefront - drift 0.035; focus - mirror drift 10; frame - sensor 4 pm; frame - calibration every lot; mirror - all six mirrors, tilt and sideways; mirror - along the axis 0.3-4.0 nm
+- **Settles:** ledger G6, G8, E26; budget rows: cross - mirror drift 0.18; overlay - mirror drift 0.20; wavefront - drift 0.035; focus - mirror drift 10; frame - sensor 4 pm; frame - calibration every lot; mirror - all six mirrors, tilt and sideways; mirror - along the axis 0.3-4.0 nm
 - **Test article:** First a dummy of the last mirror on its real mount, with six-axis sensors, on a piece of the sensor frame, in vacuum; then each of the six mirrors in the assembled optics.
-- **Measure:** Position against the frame over one lot, 11 minutes, under the floor vibration and table reaction forces of the real machine; each sensor's drift over the same time against an independent reference.
-- **Pass:** Held for one lot of 11 minutes, mirror by mirror (tilt in nrad / sideways in nm / along the axis in nm): first 0.10 / 0.36 / 1.3; second 0.07 / 0.11 / 4.0; third 0.15 / 0.10 / 1.3; fourth 0.08 / 0.09 / 0.36; fifth 0.16 / 0.08 / 0.28; last 0.04 / 0.02 / 0.44 (0.70 of D8's figures, since the overlay row is 0.20 nm). Each sensor steady to 4 pm at the mirror's edge over that time.
+- **Measure:** Position against the frame over one lot, 11.5 minutes, under the floor vibration and table reaction forces of the real machine; each sensor's drift over the same time against an independent reference.
+- **Pass:** Held for one lot of 11.5 minutes, mirror by mirror (tilt in nrad / sideways in nm / along the axis in nm): first 0.10 / 0.36 / 1.3; second 0.07 / 0.11 / 4.0; third 0.15 / 0.10 / 1.3; fourth 0.08 / 0.09 / 0.36; fifth 0.16 / 0.08 / 0.28; last 0.04 / 0.02 / 0.44 (0.70 of D8's figures, since the overlay row is 0.20 nm). Each sensor steady to 4 pm at the mirror's edge over that time.
 - **If it fails:** The mirror-drift row grows; doubling it takes the margin on one machine from 21% to 8%. Calibrating every wafer instead of every lot loosens the drift part about 25 times, at a cost in throughput.
 
 ## BT-09  Sensor frame
@@ -88,7 +88,7 @@ found' in `BLUEPRINT.md`. Repaired since (chain 5, run 1): BT-20 at the true sca
 
 ## BT-10  Wafer table
 
-- **Settles:** ledger E26, G3; budget rows: overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2
+- **Settles:** ledger E26, G3; budget rows: cross - wafer table after the step 0.19; overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
 - **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.25 m/s with 20 m/s2 reversals.
 - **Pass:** 0.19 nm in plane, 0.2 nm of jitter and 15 nm vertically for every point that enters the strip 16 ms or more after the end of acceleration; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
@@ -176,11 +176,11 @@ found' in `BLUEPRINT.md`. Repaired since (chain 5, run 1): BT-20 at the true sca
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E26; budget rows: overlay - independence
-- **Test article:** Two machines, or one machine against itself over days, with reference wafers.
-- **Measure:** Machine-to-machine overlay; and each row varied on purpose to see whether errors add in quadrature.
-- **Pass:** Two layers on one machine 0.83 nm or better (target 1.05); between two machines 1.18 nm or better; rows add as independent.
-- **If it fails:** If rows add partly in step the budget fails: the plain sum of one exposure is 1.96 nm. The largest correlated pair must then be found and removed by design.
+- **Settles:** ledger E26, E29; budget rows: overlay - independence; cross - allowances shared with the scan direction
+- **Test article:** One machine against itself over days, with reference wafers carrying 17 nm lines and coarse marks. A second machine only to report the two-machine figure, which is a stated limit of this design and not a pass mark.
+- **Measure:** Overlay of a second layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 nm lines, and 17 nm lines over a coarse feature. Then the same with the second layer given half the dose, so that the heat in wafer, mask and mirrors differs between the layers, and the overlay averaged over the wafers to leave the part that repeats.
+- **Pass:** Mean plus three standard deviations, 17 nm lines over 17 nm lines on one machine: 1.05 nm or less along the scan and across it (the budget predicts 0.83 and 0.87). Independence of the heat rows: with half the dose in the second layer the repeating part of the overlay is no larger than 0.15 nm anywhere in the field along the scan (half of the three heat rows in quadrature); 0.26 nm, half their plain sum, means they act together.
+- **If it fails:** If the heat rows act together the one-machine figure is 1.01 nm along the scan and 1.27 nm across it; with the frame rows in step as well, 1.05 and 1.29, at or over the 1.05 nm target. The largest correlated pair must then be found and removed by design. 17 nm lines over a coarse feature are expected at 0.97 to 1.01 nm, inside the target without the margin.
 
 ## BT-22  Vacuum, hydrogen and particles on a mask with no membrane
 
@@ -214,6 +214,14 @@ found' in `BLUEPRINT.md`. Repaired since (chain 5, run 1): BT-20 at the true sca
 - **Pass:** Resist-active ultraviolet no more than 0.5% of the in-band dose; infrared no more than 5% of the in-band power.
 - **If it fails:** A spectral filter, which costs in-band light and has no room in the light budget; or the flare and wafer-heating rows grow.
 
+## BT-26  Placement across the scan, and its scale
+
+- **Settles:** ledger E29, E28; budget rows: cross - scale between measurements 0.15; cross - mirror heating shape 0.37
+- **Test article:** The assembled optics with their heaters, the wafer table, and an image sensor on the table that reads the position of a coarse mark through the optics at the two ends and the middle of the arc.
+- **Measure:** The sideways position of the image at the three points, wafer after wafer, while the heat absorbed by each mirror is stepped by its allowance and while lots start and stop; the table's own sideways error after its 26 mm step.
+- **Pass:** Between two measurements one wafer apart (28 s) the scale across the scan changes the position at the arc's ends by no more than 0.15 nm. With offset and scale removed, a step of each mirror's heat by its allowance moves a coarse feature by no more than 0.37 nm at the arc's ends. The image sensor must repeat to 0.05 nm to show this; whether such a sensor exists is not established here.
+- **If it fails:** Unmeasured, the heat-driven change of scale is 0.64 to 0.81 nm at the arc's ends and two layers on one machine then differ by 1.42 nm across the scan, over the 1.05 nm target. With the shape row at 0.37 nm the cross-scan budget keeps 17% and not the 20% the rule asks; at 0.33 nm it would keep 20%.
+
 ## Coverage
 
 | Ledger row | Label | Build tests |
@@ -226,7 +234,8 @@ found' in `BLUEPRINT.md`. Repaired since (chain 5, run 1): BT-20 at the true sca
 | E24 | OPEN-UNVERIFIED | BT-06 |
 | E25 | OPEN-UNVERIFIED | BT-06 |
 | E26 | OPEN-UNVERIFIED | BT-06, BT-08, BT-10, BT-11, BT-12, BT-13, BT-14, BT-15, BT-19, BT-21 |
-| E28 | OPEN-UNVERIFIED | BT-06 |
+| E28 | OPEN-UNVERIFIED | BT-06, BT-26 |
+| E29 | OPEN-UNVERIFIED | BT-21, BT-26 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16, BT-24 |
@@ -297,6 +306,11 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 | isolation - rows met on a VC-D floor | BT-24 |
 | light - outside the band at the wafer | BT-25 |
 | particles - none in 100 loads | BT-22 |
+| cross - scale between measurements 0.15 | BT-26 |
+| cross - mirror heating shape 0.37 | BT-26 |
+| cross - wafer table after the step 0.19 | BT-10 |
+| cross - mirror drift 0.18 | BT-08 |
+| cross - allowances shared with the scan direction | BT-21 |
 | focus - height 20 | BT-16 |
 | focus - flatness 30 | BT-14 |
 | focus - table 15 | BT-10 |

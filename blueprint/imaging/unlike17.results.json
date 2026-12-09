@@ -1,0 +1,63 @@
+{
+ "f2": {
+  "17 nm lines over 34 nm lines": {
+   "bow": 0.018,
+   "bow3": 0.05,
+   "lin": 0.023,
+   "lin3": 0.07,
+   "raw": 0.062,
+   "worst_p90": 0.05
+  },
+  "17 nm lines over a coarse feature": {
+   "bow": 0.149,
+   "bow3": 0.45,
+   "lin": 0.194,
+   "lin3": 0.58,
+   "raw": 0.403,
+   "worst_p90": 0.47
+  },
+  "34 nm lines over a coarse feature": {
+   "bow": 0.149,
+   "bow3": 0.45,
+   "lin": 0.194,
+   "lin3": 0.58,
+   "raw": 0.385,
+   "worst_p90": 0.48
+  }
+ },
+ "f3": {
+  "17 nm lines over 34 nm lines": {
+   "bow": 0.015,
+   "bow3": 0.04,
+   "lin": 0.021,
+   "lin3": 0.06,
+   "raw": 0.062,
+   "worst_p90": 0.05
+  },
+  "17 nm lines over a coarse feature": {
+   "bow": 0.124,
+   "bow3": 0.37,
+   "lin": 0.165,
+   "lin3": 0.5,
+   "raw": 0.382,
+   "worst_p90": 0.4
+  },
+  "34 nm lines over a coarse feature": {
+   "bow": 0.125,
+   "bow3": 0.37,
+   "lin": 0.167,
+   "lin3": 0.5,
+   "raw": 0.365,
+   "worst_p90": 0.41
+  }
+ },
+ "linearity": {
+  "holds": true,
+  "largest_move": 3.1,
+  "machines": 6,
+  "worst_cross_nm": 0.0003,
+  "worst_scan_nm": 0.0001,
+  "worst_wavefront_nm": 0.0002
+ },
+ "script_sha256": "110658c3c40c3e4abfaae964976fe6c746683d67c3be29dd97e4cf0eab9bd1c7"
+}

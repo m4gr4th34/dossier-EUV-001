@@ -3423,6 +3423,72 @@
     "hi": 1.93
    },
    {
+    "label": "First rung: 17 nm lines over 34 nm lines, 0.07 nm of fixed error leaves 0.83 nm",
+    "expr": "sqrt(0.83 ** 2 + 0.07 ** 2)",
+    "lo": 0.83,
+    "hi": 0.84
+   },
+   {
+    "label": "First rung: 17 nm lines over a coarse feature, 0.50 nm of fixed error gives 0.97 nm",
+    "expr": "sqrt(0.83 ** 2 + 0.50 ** 2)",
+    "lo": 0.96,
+    "hi": 0.98
+   },
+   {
+    "label": "First rung: with 0.58 nm of fixed error it is 1.01 nm",
+    "expr": "sqrt(0.83 ** 2 + 0.58 ** 2)",
+    "lo": 1.0,
+    "hi": 1.02
+   },
+   {
+    "label": "First rung: heat rows, mirrors with frame and the focus rows each added as a group give 1.05 nm",
+    "expr": "sqrt(2 * ((3 * 0.19 ** 2 + 5 * 0.2 ** 2 + 0.11 ** 2 + 0.03 ** 2 + 0.054 ** 2 + 2 * 0.1 ** 2) - 2 * 0.2 ** 2 - 0.11 ** 2 + 0.51 ** 2 - 0.2 ** 2 - 0.1 ** 2 + 0.3 ** 2 - 0.03 ** 2 - 0.054 ** 2 + 0.084 ** 2))",
+    "lo": 1.05,
+    "hi": 1.06
+   },
+   {
+    "label": "First rung: half of the three heat rows in quadrature is 0.15 nm",
+    "expr": "0.5 * sqrt(0.2 ** 2 + 0.11 ** 2 + 0.2 ** 2)",
+    "lo": 0.15,
+    "hi": 0.155
+   },
+   {
+    "label": "First rung: across the scan, thirteen rows give 0.87 nm on one machine",
+    "expr": "sqrt(2 * (0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.37 ** 2 + 0.15 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2))",
+    "lo": 0.87,
+    "hi": 0.88
+   },
+   {
+    "label": "First rung: 0.87 nm of 1.05 leaves 17 percent",
+    "expr": "100 * (1 - sqrt(2 * (0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.37 ** 2 + 0.15 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2)) / (0.8 * 17 / 13))",
+    "lo": 16.5,
+    "hi": 17
+   },
+   {
+    "label": "First rung: across the scan at the lower heat loads, 0.75 nm",
+    "expr": "sqrt(2 * ((0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.37 ** 2 + 0.15 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2) - 0.37 ** 2 + 0.19 ** 2))",
+    "lo": 0.74,
+    "hi": 0.755
+   },
+   {
+    "label": "First rung: across the scan without the scale measured, 1.42 nm",
+    "expr": "sqrt(2 * ((0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.37 ** 2 + 0.15 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2) - 0.15 ** 2 + 0.81 ** 2))",
+    "lo": 1.42,
+    "hi": 1.43
+   },
+   {
+    "label": "First rung: across the scan with the heat rows together, 1.27 nm",
+    "expr": "sqrt(2 * ((0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.37 ** 2 + 0.15 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2) - 0.07 ** 2 - 0.37 ** 2 - 0.15 ** 2 - 0.20 ** 2 + (0.07 + 0.37 + 0.15 + 0.20) ** 2))",
+    "lo": 1.26,
+    "hi": 1.27
+   },
+   {
+    "label": "First rung: a lot of 25 wafers at 130 an hour is 11.5 minutes",
+    "expr": "25 / 130.4 * 60",
+    "lo": 11.4,
+    "hi": 11.6
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

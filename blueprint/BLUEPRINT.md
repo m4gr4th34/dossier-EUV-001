@@ -52,7 +52,10 @@ claimed three things. Their standing after the sixth pass:
   (2.16; 140 nm).
 - Overlay between two layers printed on the SAME machine: 0.83 nm against
   1.05 nm (E26). STANDING: the arithmetic reproduces; the claim is narrower
-  than written. It is expected to hold only if the thirteen rows are
+  than written, and chain 5 run 2 has since worked out its scope in both
+  directions (E29; see the overlay section): along the scan, fine lines over
+  fine lines, rows independent, 0.83 nm (21%); across the scan 0.87 nm (17%,
+  under the 20% rule at the high heat loads). It is expected to hold only if the thirteen rows are
   independent (rows sharing a cause added linearly give 0.91, 1.01 and 0.88 nm,
   and 1.12 nm together); only for two layers of 17 nm lines in the same
   direction (a coarse feature is expected to sit 0.38-0.44 nm, 1 sigma, from
@@ -76,7 +79,9 @@ after the sixth pass):
   two machines are not expected to meet 1.18 nm. More margin needs better
   mirrors, masks written for one machine, or a mirror whose shape can be
   adjusted in place.
-- Placement ACROSS the scan. No budget exists. The bow correction as computed
+- Placement ACROSS the scan. No budget existed in v1.1; one exists since
+  chain 5 run 2 (E29) and it does not yet close with 20% at the high heat
+  loads. As v1.1 stood: The bow correction as computed
   in E25 is a change of magnification and is expected to leave 1.4-1.5 nm
   (1 sigma) of cross-scan error; a rerun correcting both directions at once is
   a conjecture (E28) and still leaves the mirrors' fixed cross-scan error at
@@ -98,7 +103,7 @@ after the sixth pass):
 
 How to use it. The design is the subsystem table, the budgets and the
 specification sheets below. What it assumes but cannot prove on paper is listed
-as 25 build tests in `BUILD_TESTS.md`; report a result against its BT number.
+as 26 build tests in `BUILD_TESTS.md`; report a result against its BT number.
 `consistency.py` recomputes the headline numbers, reads every budget table row
 by row against the script that owns it, and fails if this file disagrees.
 
@@ -171,7 +176,7 @@ that belongs to the author, with a dated signpost.
 |---|---|---|---|
 | Projection optics | Six mirrors, ring field, NA 0.25, 4x; re-optimised from the first embodiment of US 6,033,079 for a strip 1 mm wide at the wafer (hudyma_reopt_na025_ring1mm.json): design residual 0.04-0.10 nm; largest mirror from a 0.72 m parent | D1, D2, D7, D8 | traced by two independent tracers; first-order tolerances done (D8); no statistical roll-up |
 | Mirror figure and finish | figure 0.04 nm RMS per mirror (E14: 0.05 leaves too little margin); mid-scale roughness 0.098 nm (5% flare; E22; at 0.10 nm it is 5.2% and the computed image is unchanged to the digits quoted); fine roughness 0.10 nm; the 0.04 nm is for the finished mirror: substrate 0.035, coating 0.02 (thickness within 1 part in 12,000 of its intended profile) | E14, E22, J3-J8 | 0.04 nm figure and 0.13 nm mid-scale roughness are reported by ONE maker (J3); the 0.10 nm asked here is beyond that report; another maker reports 0.10 nm figure (J4), which would fail this budget; no single-mirror test of proven absolute accuracy at this level is published (BT-02) |
-| Mirror stability | between calibrations, per mirror: tilt 0.04-0.16 nrad, sideways 0.02-0.36 nm, along the axis 0.3-4.0 nm, radius 0.3-5.4 ppb (0.70 of D8's figures since run 4 cut the overlay row from 0.28 to 0.20 nm; set by overlay, not sharpness) | D8, B5, G8, E26 | derived requirement; held for one lot (11 minutes) between calibrations; sensors 4 pm at each mirror's edge; no mount or sensor designed |
+| Mirror stability | between calibrations, per mirror: tilt 0.04-0.16 nrad, sideways 0.02-0.36 nm, along the axis 0.3-4.0 nm, radius 0.3-5.4 ppb (0.70 of D8's figures since run 4 cut the overlay row from 0.28 to 0.20 nm; set by overlay, not sharpness) | D8, B5, G8, E26 | derived requirement; held for one lot (11.5 minutes) between calibrations; sensors 4 pm at each mirror's edge; no mount or sensor designed |
 | Illuminator | field-facet mirror with tiltable facets; pupil-facet mirror; two transfer mirrors; two poles matched to the pattern (13% of the pupil); fills a 26 x 1 mm arc; geometric efficiency at least 66%; evenness along the strip 0.5%; poles equal to 2% | G4, G5, E15, E22 | outline plus specifications; no ray trace; whether 66% is achievable is unknown |
 | Source | tin laser-produced plasma; 300 W in band at the doorway available, 250 W used; 50 kHz; plasma no larger than 0.2 mm; pulse-to-pulse energy noise 1.5% (1 sigma); a tenth of the output held back for dose control | G1, G5, G7, E15 | power REPORTED by its maker; the rest are specifications |
 | Light at wafer | 1.30 W (0.52% of 250 W), allocated element by element; the requirement of 130 wafers/hour needs 1.29 W; a fifth more source power is the budget's only margin | G5, G7, G11, H4 | an allocation, not an explanation: a real machine's throughputs imply 0.49-0.64% |
@@ -282,10 +287,77 @@ Overlay, errors that change, one exposure (nm):
 | Mask alignment, at wafer scale | 0.10 | allowance | image sensor |
 | **In quadrature, one exposure** | **0.59** | | plain sum 1.96 |
 
-- Two layers on ONE machine: 0.83 nm of 1.05, 21% to spare. Closes. With the
-  v1.0 allowances it was 0.97 nm, 7%: four allowances were tightened to close
-  it, and each is now a harder specification with its build test.
-- TWO machines: each adds 0.55-0.59 nm for 17 nm lines (see "Wavefront, for
+- Two layers on ONE machine, along the scan, 17 nm lines over 17 nm lines,
+  rows independent: 0.83 nm of 1.05, 21% to spare. With the v1.0 allowances it
+  was 0.97 nm, 7%: four allowances were tightened to close it, and each is now
+  a harder specification with its build test.
+
+**What that figure covers, and what it does not** (E29, E30; chain 5 run 2,
+after the sixth referee pass; by the author's ruling of 2026-12-09 the claim
+is overlay on ONE machine):
+
+- Patterns. On one machine the mirrors' fixed error is the same in both layers
+  and cancels, but only between like patterns. 17 nm lines over 34 nm lines
+  are expected to add a fixed 0.06-0.07 nm (0.83 nm in all). 17 nm lines over
+  a coarse feature are expected to add 0.50-0.58 nm at 3 sigma, after each
+  layer has had its own offset and rotation: 0.97-1.01 nm in all, inside the
+  target with 3 to 7% to spare, NOT by the 20% rule.
+- Shared causes. The 0.83 nm assumes thirteen independent rows. With the rows
+  that share a cause added linearly: the three heat rows 1.01 nm; mirror drift
+  with the frame 0.88 nm; all three groups (heat, frame temperature, focus)
+  1.05 nm, at the target; 0.87 nm if each group's error has the same sign in
+  both layers. The two tables are kept independent: each table's error comes
+  from its own mass calibration. Independence is a conjecture with a build
+  test (BT-21), which now has a number for it.
+
+Overlay across the scan, one exposure (nm), for a feature whose sideways
+position matters (the 17 nm lines run across the scan and have no position of
+their own in that direction):
+
+| Row | nm | Kind | Specification on |
+|---|---|---|---|
+| Wafer table after the sideways step | 0.19 | simulated | 26 mm step at 20 m/s2, 16 ms settling, mass to 0.03% (E30) |
+| Mask table, standing error | 0.04 | simulated | the mask table does not step sideways (E30) |
+| Wafer heating, cross-scan part | 0.07 | simulated | the same residual as along the scan (E30, H9) |
+| Mirror heating, shape left when scale is removed | 0.37 | computed | heaters hold each mirror's load to its share; 0.19 at the low loads (E30, H8) |
+| Mirror heating, scale between measurements | 0.15 | allowance | cross-scan scale measured through the optics at every wafer (E29) |
+| Focus error (across) | 0.00 | computed | central ray square to the wafer; poles lie along the scan (E30) |
+| Mirror drift between calibrations (across) | 0.18 | computed | the same tolerances, five movements per mirror (E30, G8) |
+| Wafer alignment (across) | 0.20 | allowance | alignment sensor, mark quality |
+| Mask height (across), 11 nm at the mask | 0.08 | computed | a height error is a change of scale (E30) |
+| Wafer clamp (across) | 0.20 | allowance | burl heights to 2.6 nm over 5 mm |
+| Mask heating after correction (across) | 0.20 | allowance | mask cooling and model (H6) |
+| Frame drift (across) | 0.10 | allowance | frame mean temperature to 10 mK (G6) |
+| Mask alignment (across), at wafer scale | 0.10 | allowance | image sensor |
+| **In quadrature, one exposure, across** | **0.62** | | plain sum 1.88 |
+
+- Two layers on ONE machine, across the scan: 0.87 nm of 1.05, 17% to spare at
+  the high end of the mirrors' absorbed-power bracket: it does NOT meet the
+  20% rule there. At the low end the heat row is 0.19 and the total 0.75 nm,
+  28%. For 20% at the high loads the mirror-heat shape row would have to be
+  0.33 nm instead of 0.37; that is NOT adopted here, because mirror heat is
+  still to be reworked against the mask.
+- The scale. Unbalanced heat on a mirror tilts the beams at the ends of the
+  arc sideways. For a coarse feature that is 0.81-1.10 nm at the arc's ends,
+  of which 0.64-0.81 nm is a change of scale across the scan. The budget
+  assumes the scale is measured through the optics at every wafer and allows
+  0.15 nm between measurements (BT-26). Unmeasured, the total is 1.42 nm and
+  the budget fails.
+- Shared causes, across the scan: the heat rows together 1.27 nm; all three
+  groups 1.29 nm; 0.99 nm if each group's error has the same sign in both
+  layers. Across the scan the budget does not survive the heat rows acting
+  together.
+- The corrector. Mirror movements that add no wavefront error can set
+  placement along and across the scan at once (E28). Put through the real ray
+  tracer for six random machines, the linear model that found them is right to
+  0.0003 nm at movements up to 3.1 micro-radians or micrometres (E30).
+
+**Two machines: a stated LIMIT, not part of the claim** (author's ruling of
+2026-12-09). The figures below are v1.1's, kept as the record; the sixth
+referee pass withdrew "inside the target" (0.89-1.26 nm over the polishing
+spectra tried, E27).
+
+- TWO machines (v1.1's figures): each adds 0.55-0.59 nm for 17 nm lines (see "Wavefront, for
   pattern position"): 1.14-1.18 nm of 1.18. Inside the target, with 0 to 3% to
   spare: it does NOT meet the 20% rule. To meet it, the changing errors of one
   exposure would have to total 0.31 nm instead of 0.59, or the fixed part fall
@@ -316,7 +388,7 @@ mirror-drift row is 0.20 nm, so each mirror's tolerance is 0.70 of D8's. Split
 three ways among sensors, frame and servo: every mirror needs sensors steady
 to 4 pm at its edge and sensor mounts steady against each other to 5.6 pm,
 which over 0.5 m of frame at 20 ppb/K is a temperature difference steady to
-0.6 mK. Both hold for one lot, 11 minutes, after which the image position is
+0.6 mK. Both hold for one lot, 11.5 minutes, after which the image position is
 measured again through the optics.
 
 Coatings (J7, J8; blueprint/optics/coating17.py). A 279 nm stack; the
@@ -418,7 +490,7 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 ### Mirror mounts, sensors and heat
 
 - **Design choice:** Each mirror held and measured against the sensor frame in six axes; heaters keep the heat on each mirror constant and even.
-- **Numbers:** Per mirror between calibrations: sideways 0.02-0.36 nm, tilt 0.04-0.16 nrad, along the axis 0.3-4.0 nm (0.70 of D8, for an overlay row of 0.20 nm; E26); each position sensor steady to 4 pm at the mirror's edge over one lot, 11 minutes, after which the image position is re-measured (G8); wavefront drift 0.035 nm (E14); heat 0.035 nm for all six mirrors together, shared by absorbed power; fill-in heaters hold each mirror's absorbed pattern steady to 0.06-0.26 W on the first two mirrors, and each mirror is figured for its hot state (H7, H8).
+- **Numbers:** Per mirror between calibrations: sideways 0.02-0.36 nm, tilt 0.04-0.16 nrad, along the axis 0.3-4.0 nm (0.70 of D8, for an overlay row of 0.20 nm; E26); each position sensor steady to 4 pm at the mirror's edge over one lot, 11.5 minutes, after which the image position is re-measured (G8); wavefront drift 0.035 nm (E14); heat 0.035 nm for all six mirrors together, shared by absorbed power; fill-in heaters hold each mirror's absorbed pattern steady to 0.06-0.26 W on the first two mirrors, and each mirror is figured for its hot state (H7, H8).
 - **Acceptance test:** Mirror dummy held to its tolerance for one lot under real disturbances; heated-substrate shape change with the heaters working.
 - **Build tests:** BT-03, BT-07, BT-08
 
@@ -455,7 +527,7 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 - **Design choice:** Dose set by pulse count through a graded strip; image and overlay verified on wafers.
 - **Numbers:** 200 pulses per point; dose 0.39% of an allowed 0.5% (E15); line width 0.15 of 0.34 nm (E15); with every allowance on, steepness 2.16 in focus and above 2.0 over 140 nm of focus (5th percentile; E21, E22), provided the resist's blur is 3 nm or less; focus errors 46 nm (E14); overlay on one convention (E26): 0.83 of 1.05 nm between two layers on one machine, 1.14-1.18 of 1.18 nm between two machines, where each machine adds a fixed 0.55-0.59 nm for 17 nm lines (E25); 136 wafers/hour against a requirement of 135, with the source's reserve as the only margin (G5, G9).
 - **Acceptance test:** Printed 17 nm lines through focus and dose; machine-to-machine overlay on reference wafers.
-- **Build tests:** BT-17, BT-18, BT-19, BT-21
+- **Build tests:** BT-17, BT-18, BT-19, BT-21, BT-26
 
 <!-- SPEC SHEETS END -->
 
@@ -525,7 +597,7 @@ v1.1 stays a candidate.** Every finding is published in the audit trail
 | # | Severity | Finding | Drafter's rerun |
 |---|---|---|---|
 | 1 | major | The scan length omits the arc's depth (2.96 mm): 130 wafers/hour, not 136; 135 needs 1.39 W | Confirmed: 130.4; 1.39 W; 142.6 with the whole reserve. REWORKED in chain 5 run 1 (G11): the scan length is computed from the arc and checked two ways; the author set the requirement at 130; 130.4 against 130, no margin without the source reserve |
-| 2 | major | The "bow" is the magnification: 1 nm of bow moves the image 4.4 nm across the scan at the strip's ends; no cross-scan budget exists | Confirmed: 4.47 (pure magnification 4.38); the published corrector leaves 1.4-1.5 nm (1 sigma) across the scan. Differs in degree on whether the bow survives if cross-scan is held: the referee found 2% with an exact constraint; with equal weights most of it is kept at 3-4 times the movements (E28, a conjecture) |
+| 2 | major (answered in chain 5 run 2: a cross-scan budget now exists, E29; the both-axes corrector holds in the real ray trace, E30) | The "bow" is the magnification: 1 nm of bow moves the image 4.4 nm across the scan at the strip's ends; no cross-scan budget exists | Confirmed: 4.47 (pure magnification 4.38); the published corrector leaves 1.4-1.5 nm (1 sigma) across the scan. Differs in degree on whether the bow survives if cross-scan is held: the referee found 2% with an exact constraint; with equal weights most of it is kept at 3-4 times the movements (E28, a conjecture) |
 | 3 | major | Two machines at 1.14-1.18 nm cannot be supported: seed scatter quoted as a range; 0.87-1.21 nm over spectra; 20-25% of pairs above 1.18 | Confirmed by a method without the 36-term fit: 1.16-1.22 nm at the two published spectra, 0.89-1.26 over those tried, 1.4-1.5 without the bow; 17-25% of pairs above 1.18 |
 | 4 | major | One machine, 0.83 of 1.05 nm, is narrower than written: margin 20.7%; rows sharing a cause; like-on-like lines only; one direction | Confirmed: 0.91 / 1.01 / 0.88 nm for the three groups, 1.12 together |
 | 5 | moderate | Mirror heaters: independent solver within a fifth, requirement about 0.05 W (1.2%); the absorbed pattern depends on the mask | Read only |
@@ -548,8 +620,12 @@ them, the wafer-heating and coating models, any source document, section 10.
 1. DONE (chain 5 run 1, G11): light and throughput redone at the true scan
    length; the AUTHOR set the requirement at 130 wafers/hour. Left open: the
    budget's only margin is the source reserve (21% in watts, 9.7% in wafers).
-2. An overlay budget for BOTH directions, with rows that share a cause added
-   as such, and for more than like-on-like lines (calculation).
+2. DONE as a calculation (chain 5 run 2; E29, E30): a cross-scan table, the
+   shared causes grouped, unlike patterns quantified, the both-axes corrector
+   checked through the real tracer. RESULT: along the scan the claim closes
+   with 20% only for fine lines over fine lines with independent rows; across
+   the scan it is at 17% at the high heat loads and needs the scale measured
+   at every wafer. Left open: the mirror-heat rows (item 5).
 3. DECIDED by the AUTHOR (2026-12-09): one-machine scope for the first-attempt
    blueprint; two-machine overlay is a stated limit for later iterations.
 4. Mirror figure specified by ripple band, since the placement figure depends
@@ -567,7 +643,7 @@ them, the wafer-heating and coating models, any source document, section 10.
 It is: a set of design choices and specifications for one machine, budgets of
 which some close on paper under stated rules and some do not (the proposal
 test above says which; the sixth referee scored five of its six conditions
-not met), and 25 build tests that say what hardware must show.
+not met), and 26 build tests that say what hardware must show.
 Three things in it have passed checks against independent answers and could be
 used as they stand: the mask-and-image calculation
 (`imaging/rcwa.py`, `imaging/system.py`: fourteen validations), the six-mirror

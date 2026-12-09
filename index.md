@@ -572,9 +572,20 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: six mirrors with 0.098 nm of mid-scale roughness scatter 5 percent
 - [PASS] First rung: at 0.10 nm they scatter 5.2 percent
 - [PASS] First rung: a 4 nm blur takes a steepness of 2.16 to 1.92
+- [PASS] First rung: 17 nm lines over 34 nm lines, 0.07 nm of fixed error leaves 0.83 nm
+- [PASS] First rung: 17 nm lines over a coarse feature, 0.50 nm of fixed error gives 0.97 nm
+- [PASS] First rung: with 0.58 nm of fixed error it is 1.01 nm
+- [PASS] First rung: heat rows, mirrors with frame and the focus rows each added as a group give 1.05 nm
+- [PASS] First rung: half of the three heat rows in quadrature is 0.15 nm
+- [PASS] First rung: across the scan, thirteen rows give 0.87 nm on one machine
+- [PASS] First rung: 0.87 nm of 1.05 leaves 17 percent
+- [PASS] First rung: across the scan at the lower heat loads, 0.75 nm
+- [PASS] First rung: across the scan without the scale measured, 1.42 nm
+- [PASS] First rung: across the scan with the heat rows together, 1.27 nm
+- [PASS] First rung: a lot of 25 wafers at 130 an hour is 11.5 minutes
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 543 checks · 543 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 554 checks · 554 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
