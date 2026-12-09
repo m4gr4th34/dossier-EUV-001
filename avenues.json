@@ -2565,6 +2565,42 @@
     "hi": 0.08
    },
    {
+    "label": "First rung: a wavefront share of 0.05 nm among 24 motions is 0.01 nm each",
+    "expr": "0.05 / sqrt(24)",
+    "lo": 0.0102,
+    "hi": 0.0103
+   },
+   {
+    "label": "First rung: one overlay share among 24 motions is 0.058 nm each",
+    "expr": "0.9 / sqrt(10) / sqrt(24)",
+    "lo": 0.058,
+    "hi": 0.059
+   },
+   {
+    "label": "First rung: at 1.8 nm of image per nm of mirror the last mirror must hold 0.03 nm",
+    "expr": "0.9 / sqrt(10) / sqrt(24) / 1.8165",
+    "lo": 0.031,
+    "hi": 0.033
+   },
+   {
+    "label": "First rung: a rigid fourfold-reducing system moves the image three quarters of its own shift",
+    "expr": "1 - 1 / 4",
+    "lo": 0.75,
+    "hi": 0.75
+   },
+   {
+    "label": "First rung: the plasma's light fits a strip half as wide four and a half times over",
+    "expr": "9 / 2",
+    "lo": 4.5,
+    "hi": 4.5
+   },
+   {
+    "label": "First rung: a 1 mm strip crossed at 0.3 m/s at 50,000 flashes a second gives about 170",
+    "expr": "0.001 / 0.3 * 50000",
+    "lo": 166,
+    "hi": 167
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

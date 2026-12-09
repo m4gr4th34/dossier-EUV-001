@@ -185,3 +185,38 @@ Walls (need people or data, not more reading):
 Author's decisions, untouched: forecasts F1-F5; any release; freezing Chapter 1 and giving the
 design its own chapter; the REPORTED-label doctrine question.
 
+## CHAIN 3 (started 2026-12-09): Chapter 2, a PROPOSED blueprint for the 17 nm machine
+
+Author, 2026-12-09 morning: "keep going ... make a new chapter for 17nm blueprint, until you
+have a blueprint, once you do, then there will be a 13nm chapter until you have a proposed
+blueprint for that, and then a new chapter for 8nm ... that way at least engineers have a
+blueprint they can try to implement and come back with feedback ... without even a proposed
+blueprint, there's very little incentive for an engineer to do any of the hardware work".
+
+What changed: the bar. "Proposed blueprint" = the proposal test P1-P6 in
+`blueprint/BLUEPRINT.md`. The verification test A1-A12 stays as the higher bar and is still
+scored. Say "I have a proposed blueprint for the 17 nm machine" only when P1-P6 all pass
+after a fresh referee pass. Rules carried over: every claim checked against an independent
+answer before it is written; no "walls" from one failed attempt; never ASML's design; no
+shop recipes; releases and forecasts are the author's.
+
+Chapter mechanics: a chapter is a release tag. Chapter 1 is unreleased, so Chapter 2's draft
+shares the working-draft page (sections 09-10) until the author says "release chapter 1"
+and rules on forecasts F1-F5. Do NOT tag anything without that.
+
+QUEUE 4 (one item per self-scheduled run; each run ends by scheduling the next):
+1. DONE (run 1): chapter marker, proposal test, first-order tolerances of the 1 mm prescription (D8).
+2. Imaging and focus budget: the traced design's own aberrations, the second polarisation and a
+   resist blur in the image; a wavefront budget table and a focus budget table with allocations.
+3. Light, dose and line width: the light budget written as an allocation per element that
+   multiplies to the adopted 0.5%; illuminator and source design values with tests; pulses per
+   point and a dose budget; wafer heating rerun for a 1 mm strip.
+4. Overlay at the rung's own target (1.2 nm: the same share of the line width as the 0.9 nm
+   machine), with a through-pitch focus term; measurement architecture; sensor, hood and
+   mask-cooling design values; mirror heat as a requirement on the coating and cooling.
+5. Build tests BT-n for every OPEN-UNVERIFIED row and every allowance; a specification sheet
+   with an acceptance test per subsystem; BLUEPRINT.md as a v1.0 candidate.
+6. Fifth hostile-referee pass on the candidate; fix; score P1-P6; final statement. If P1-P6
+   pass: say so, and ask the author for the release that seals Chapter 2 and opens the 13 nm
+   chapter. If not: say exactly which condition fails and why.
+

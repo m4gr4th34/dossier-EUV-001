@@ -175,12 +175,20 @@ verification script, and its claim ledger all live here.
   the staged plan is `expedition/BLUEPRINT_PLAN.md` — READ IT and continue
   from its status table.** **CURRENT STATE (2026-12-09, after CHAIN 2; where this
   summary and the ledger differ, the ledger is right).** Two self-scheduled chains of
-  runs have ENDED (four runs on 2026-12-08, six on 2026-12-09). NOTHING IS SCHEDULED.
+  runs ENDED (four runs on 2026-12-08, six on 2026-12-09); CHAIN 3 began 2026-12-09.
   `blueprint/BLUEPRINT.md` v0.3 is the consolidated design with an acceptance test
   A1-A12: A1, A4, A6, A8 PARTLY; A2, A3, A5, A7, A9-A12 FAIL. **It is NOT a blueprint.
   Never write "I have a blueprint" unless every criterion passes; whether a built
   machine would compete stays the author's FORECAST.** What is left, and which of it
   is a wall, is in the plan under "LEFT AFTER CHAIN 2".
+  **AUTHOR, 2026-12-09 MORNING: one CHAPTER per machine - Chapter 2 is the 17 nm blueprint,
+  kept open until it is a PROPOSED blueprint engineers can build against and report back on;
+  then a 13 nm chapter, then 8 nm. The bar for "proposed" is the proposal test P1-P6 in
+  `blueprint/BLUEPRINT.md` (v0.4); A1-A12 stays as the higher, verification bar. CHAIN 3 of
+  self-scheduled runs is working QUEUE 4 in the plan; continue it without pausing. Say "I have
+  a proposed blueprint for the 17 nm machine" only when P1-P6 pass after a fresh referee pass.
+  Chapter 1 is NOT released: tagging it needs the author's explicit "release chapter 1" and a
+  ruling on F1-F5; until then Chapter 2's draft is sections 09-10 of the working page.**
   Author's instructions on record: ladder (2026-12-08) - do 17 nm (NA 0.25) end to
   end first, then 13 nm, then 8 nm; "keep going until you hit something undiscovered,
   stop waiting on me at every step" (2026-12-08 evening); "Don't stop until ... you
@@ -195,8 +203,9 @@ verification script, and its claim ledger all live here.
   and NOT the anamorphic production form; `D7` (OPEN-CAVEATED; `reopt025.py`,
   `reopt_narrow.py`) re-optimisation: 0.17 nm mean over the 2 mm strip, but
   0.04-0.10 nm over a 1 mm strip, two tracers agreeing - the earlier "a
-  well-corrected prescription is a WALL" is WITHDRAWN (fourth pass); the new
-  prescription is untoleranced and the narrower strip's throughput cost unbudgeted.
+  well-corrected prescription is a WALL" is WITHDRAWN (fourth pass); `D8`
+  (OPEN-CAVEATED, `tolerance_ring1mm.py`) first-order tolerances: overlay, not
+  sharpness, sets mirror stability (0.03-0.5 nm sideways, 0.06-0.23 nrad per mirror).
   `L1` (REPORTED): no readable public unobscured NA 0.33 prescription found.
   Mirrors: `J1` (Nikon, REPORTED, abstract only), `J2` (Berkeley interferometry,
   0.038 nm, OPEN-CAVEATED), `J3`/`J4` single-mirror results 'reported by makers'
@@ -246,7 +255,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 74 RESOLVED and 47 OPEN (including
+  `editions/dossier.source.html` publishes 75 RESOLVED and 47 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

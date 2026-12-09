@@ -1,20 +1,38 @@
-# Blueprint v0.3 — first rung: a full-field EUV scanner for 17 nm lines
+# Chapter 2 (draft) — a proposed blueprint for a 17 nm EUV scanner — v0.4
 
-**Status: NOT A BLUEPRINT.** This is the consolidated state of a design study
-drafted by an AI system from public sources and its own calculations. The author
-has not reviewed it. It is this dossier's own reference design; nothing here is
+**Status: NOT YET A PROPOSED BLUEPRINT.** This is the working document of the
+dossier's second chapter. The author's direction (2026-12-09): one chapter per
+machine - 17 nm lines first, kept open until it is a proposed blueprint that
+engineers can build against and report back on; then 13 nm; then 8 nm.
+
+It is drafted by an AI system from public sources and its own calculations. The
+author has not reviewed it. It is this dossier's own design; nothing here is
 ASML's budget or ASML's design. Every number carries the label of its row in
-`claim_ledger.csv`; most are OPEN-UNVERIFIED. Four hostile-referee passes have
-been run on it. The third (2026-12-09) withdrew several conclusions of v0.1; the
-fourth (2026-12-09, 14 findings, 5 major) withdrew three conclusions of v0.2 - one
-of them a "wall" that turned out not to be one - and lowered two more scores.
-No criterion below passes. The self-scheduled work that produced this document
-has ended; what remains is listed at the bottom.
+`claim_ledger.csv`. Four hostile-referee passes have been run on the work so far.
 
-A system blueprint specifies what each part must do and how to prove that it
-does. It does not contain suppliers' shop recipes (how a mirror is polished or
-coated); this document stops at specification and acceptance test, by design.
+A blueprint at this level specifies what each part must do and how to prove
+that it does. It does not contain suppliers' shop recipes (how a mirror is
+polished or coated); it stops at specification and acceptance test, by design.
 Out of scope altogether: software, reliability, cost, the factory.
+
+## Two tests, and which one this chapter is working to
+
+**The proposal test (P1-P6)** is the bar for saying "I have a proposed blueprint
+for the 17 nm machine". A proposed blueprint is not a verified one: it is the
+document an engineer needs before hardware work is worth starting.
+
+| # | Condition | State 2026-12-09 |
+|---|---|---|
+| P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | FAIL — source, illuminator, sensors, cooling hood, mask cooling have requirements but no design values or tests |
+| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | FAIL — overlay 0.90 against 0.9; no focus, dose or wavefront budget written as a table |
+| P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | PARTLY |
+| P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | FAIL — not started |
+| P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | FAIL — not yet run on a complete draft |
+| P6 | Limits: not ASML's design; specification and test only; whether it competes is the author's FORECAST | met |
+
+**The verification test (A1-A12)** below is the higher bar: the design shown
+correct on paper. It is kept and scored honestly, but it is no longer the bar
+for the word "proposed". No A criterion passes.
 
 ## The acceptance test
 
@@ -41,9 +59,9 @@ that belongs to the author, with a dated signpost.
 
 | Subsystem | Design value | Ledger | Standing |
 |---|---|---|---|
-| Projection optics | Six mirrors, ring field, NA 0.25, 4x; first embodiment of US 6,033,079; largest mirror from a 0.72 m parent. As published: residual 0.16-0.39 nm over a 2 mm strip. Re-optimised here for a 1 mm strip (hudyma_reopt_na025_ring1mm.json): 0.04-0.10 nm | D1, D2, D7 | traced by two independent tracers; the 1 mm prescription is untoleranced and halves the strip (throughput cost unbudgeted) |
+| Projection optics | Six mirrors, ring field, NA 0.25, 4x; re-optimised from the first embodiment of US 6,033,079 for a strip 1 mm wide at the wafer (hudyma_reopt_na025_ring1mm.json): design residual 0.04-0.10 nm; largest mirror from a 0.72 m parent | D1, D2, D7, D8 | traced by two independent tracers; first-order tolerances done (D8); no statistical roll-up |
 | Mirror figure and finish | figure of order 0.05 nm RMS per mirror or better (no firm number: E8's 0.04 was withdrawn); mid-scale 0.13 nm (8.5% flare); fine roughness 0.10 nm | J3-J6 | reported by two makers, sizes unknown; no test of proven absolute accuracy |
-| Mirror stability | tilt 0.12 nrad, position 0.08 nm, curvature 1.1 ppb each during a scan | B5, D2, E6 | derived requirement; no model of how to meet it |
+| Mirror stability | between calibrations, per mirror: tilt 0.06-0.23 nrad, sideways 0.03-0.5 nm, along the axis 0.4-5.6 nm, radius 0.4-7.7 ppb (set by overlay; image sharpness alone would allow about 100 to 1,000 times more) | D8, B5 | derived requirement; no mount or sensor designed |
 | Illuminator | collector 5 sr, about 52% reflective; field-facet mirror with tiltable facets; pupil-facet mirror; two transfer mirrors; dipole poles formed by steering | G4 | outline from patents and vendor reports; no ray trace |
 | Source | tin laser-produced plasma, 250 W in band at the doorway | G1 | REPORTED by its maker |
 | Light at wafer | about 0.5% of source power (1.2-1.6 W) | H4, G4 | empirical, from a real machine's throughputs; cannot be decomposed |

@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>74 resolved · 47 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>75 resolved · 47 open</b></span>
   </div>
 
 <section>
@@ -636,6 +636,11 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Fourth referee pass (minor): a focus validation ignored sign, and a citation card lacked year and identifier</summary>
     <div class="body">focus.py's second validation compared magnitudes only; it now compares signed values and prints the sign convention. Its first validation still tests only that a symmetric pair does not change with focus, which is all it claims. The Thakare et al. card now carries journal, year and DOI (J. Micro/Nanopatterning, Materials, and Metrology 22(2), 024403, 2023), taken from imec's publication record; the copy read was the repository manuscript.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch: a tolerance test assumed the image was upside down</summary>
+    <div class="body">The tolerance script for the narrow-strip prescription (ledger D8) checks itself by moving all six mirrors together and comparing the image's movement with what a rigid system must give. The first version expected 1.25 times the shift, the figure for an inverting fourfold reduction, and failed: the tracer gave 0.75. The design forms an intermediate image, so its final image is upright and 0.75 is correct. The test now reads the magnification from the nominal trace instead of assuming it. The test was wrong, not the tracer.</div>
   </details>
 </section>
 
