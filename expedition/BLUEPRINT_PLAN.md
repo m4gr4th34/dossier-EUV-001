@@ -214,7 +214,7 @@ QUEUE 4 (one item per self-scheduled run; each run ends by scheduling the next):
 4. DONE (run 4; E16, G6, H6; budget/overlay17.py): twelve rows, 0.77 nm in quadrature against 1.18 (35% to spare; 2.57 as a plain sum; 58% of the variance is allowance); measurement architecture chosen; mask front 2-7 K warmer than its back; cooling plates 5.6 K below the wafer; mirror heat must be balanced to 0.06-0.6 W - the tightest thermal requirement, no design. Original item: Overlay at the rung's own target (1.2 nm: the same share of the line width as the 0.9 nm
    machine), with a through-pitch focus term; measurement architecture; sensor, hood and
    mask-cooling design values; mirror heat as a requirement on the coating and cooling.
-5. Build tests BT-n for every OPEN-UNVERIFIED row and every allowance; a specification sheet
+5. DONE (run 5; G7, E17; build_tests.py -> BUILD_TESTS.md, consistency.py): 22 build tests covering 16 ledger rows and 44 allowances; ten specification sheets; source specified at 300 W with 250 used (the light budget's 20%); BLUEPRINT.md is v1.0-candidate with P1-P4 judged met by the drafter, P5 not run. Original item: Build tests BT-n for every OPEN-UNVERIFIED row and every allowance; a specification sheet
    with an acceptance test per subsystem; BLUEPRINT.md as a v1.0 candidate.
 6. Fifth hostile-referee pass on the candidate; fix; score P1-P6; final statement. If P1-P6
    pass: say so, and ask the author for the release that seals Chapter 2 and opens the 13 nm

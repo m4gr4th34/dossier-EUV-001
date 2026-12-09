@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>78 resolved · 46 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>79 resolved · 46 open</b></span>
   </div>
 
 <section>
@@ -1057,6 +1057,11 @@
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Drafting catch: the mask's temperature drop was computed over the whole plate</summary>
     <div class="body">An earlier passage said 6 W crossing the mask's 6.35 mm of glass sets up 1.3 degrees between its faces. That spread the heat over the whole 152 mm plate. The light falls on the 104 by 132 mm pattern area, so the figure is 2.1 degrees for 6 W. The overlay script for the 17 nm machine reproduces the old figure (1.26) before computing the new one; the paper carries both, and ledger H6 uses the pattern area.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Consistency sweep: the blueprint file still presented four superseded figures as current</summary>
+    <div class="body">A script that recomputes the 17 nm design's headline numbers and scans the blueprint file for older values (blueprint/consistency.py) found four rows still current in form: a scan speed of 0.24-0.31 m/s and accelerations of 15-30 m/s2 (the design now fixes 0.25 m/s and 20 m/s2), a mirror figure 'of order 0.05 nm' (the wavefront budget needs 0.04), and two status lines saying the illuminator and other parts had no specifications. All four are corrected. The same script checks twenty figures quoted in the build tests; four first-draft figures there were wrong or loosely rounded and were corrected before publication (for example a mirror-drift doubling was said to cost 15 points of overlay margin; it costs 12).</div>
   </details>
 </section>
 

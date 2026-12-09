@@ -1,0 +1,189 @@
+#!/usr/bin/env python3
+"""Chapter 2: the build tests and specification sheets of the proposed 17 nm machine, kept as data.
+
+Writes BUILD_TESTS.md and the specification-sheet section of BLUEPRINT.md, and refuses to
+write anything if an unverified ledger row or a budget allowance that the design rests on
+has no build test. A build test is the feedback hook: an engineer's result is reported
+against a BT number, which maps to the ledger rows and budget rows listed with it.
+Level: what to test and the pass mark. No process recipes."""
+import csv, sys, re
+HERE = __file__.rsplit('/', 1)[0] if '/' in __file__ else '.'
+
+# every unverified or merely reported ledger row the 17 nm design rests on
+NEED_ROWS = ["E1", "E5", "E14", "E15", "E16", "G1", "G3", "G4", "G5", "G6", "G7", "H4", "H5", "H6", "J3", "J4"]
+# every allowance in the budget tables of BLUEPRINT.md
+NEED_ALLOW = ["light:illuminator mirrors 67%", "light:illuminator geometry 66%", "light:mask 65%", "light:projection mirrors 67%", "light:colour 0.80", "light:hydrogen 0.97", "light:scatter 0.95", "light:dose margin 0.90", "light:source 300 W",
+  "throughput:exchange 4 s", "throughput:20 m/s2 and 26 ms",
+  "wavefront:mirror figure 0.04", "wavefront:alignment residual 0.05", "wavefront:drift 0.035", "wavefront:heat 0.035", "wavefront:sensor 0.02", "wavefront:static correction",
+  "focus:height 20", "focus:flatness 30", "focus:table 15", "focus:mask 1", "focus:mirror drift 10", "focus:heat 15", "focus:best focus 15",
+  "overlay:wafer table 0.19", "overlay:mask table 0.19", "overlay:wafer heating 0.20", "overlay:wavefront change 0.28", "overlay:focus slide 0.23", "overlay:mirror drift 0.28", "overlay:wafer alignment 0.28", "overlay:mask height 0.27", "overlay:wafer clamp 0.20", "overlay:mask heating 0.20", "overlay:frame 0.15", "overlay:mask alignment 0.10", "overlay:independence",
+  "dose:pulse noise 1.5%", "dose:energy sensor 0.2%", "linewidth:uniformity 0.5%", "linewidth:flare 0.5%", "linewidth:blur 3 nm", "image:steepness 2.46", "vacuum:particles without a membrane"]
+
+BT = [  # title, settles (rows), allowances, test article, measure, pass, if it fails
+ ("Illuminator geometric efficiency", ["G5", "G4", "H4"], ["light:illuminator geometry 66%"],
+  "First a ray-traced model of a facet illuminator filling a 26 x 1 mm arc with two poles (13% of the pupil) from a 0.2 mm, 5 sr source; then a bench mock-up at a convenient wavelength.",
+  "Fraction of the light entering the illuminator that lands inside the arc and inside the poles, mirror reflectivity excluded.",
+  "At least 66% (at least 43% if the coatings reach 70%).",
+  "Wafer power and speed fall in proportion (1.0 W gives 118 wafers/hour). The 20% source reserve (G7) absorbs a geometry of 55%; below that the throughput figure is lowered."),
+ ("Mirror figure and a test accurate enough to prove it", ["E14", "J3", "J4"], ["wavefront:mirror figure 0.04"],
+  "One off-axis aspheric mirror of the largest size in the prescription (cut from a 0.72 m parent), in the real substrate material.",
+  "Surface figure by two independent interferometric methods, each with a stated absolute accuracy.",
+  "Figure 0.04 nm RMS or better; the two methods agree to 0.02 nm.",
+  "At 0.05 nm the sharpness budget keeps 9% instead of 23%. Pattern position already relies on correction (BT-06). At 0.06 nm the total is 0.32 nm and the 0.30 nm target is missed: the design must then add an adjustable mirror or relax the target."),
+ ("Mirror heat balance", ["H6", "H5"], ["wavefront:heat 0.035", "focus:heat 15"],
+  "A mirror-glass substrate with a controllable heater pattern and a patterned heat load standing in for the light, in vacuum.",
+  "Surface shape by interferometry while the load is switched; temperature of the surface against the glass's zero-expansion temperature.",
+  "Change of surface no more than 0.0175 nm RMS after removing what tilt and focus adjustment can take out; surface held within 0.6 K of the zero-expansion temperature.",
+  "The heat allowance grows and takes margin from the wavefront budget and the overlay row for wavefront change; or absorbed power per mirror is cut, which costs throughput."),
+ ("Light budget, element by element", ["G5", "E1", "H4"], ["light:illuminator mirrors 67%", "light:mask 65%", "light:projection mirrors 67%", "light:colour 0.80", "light:scatter 0.95", "light:hydrogen 0.97"],
+  "Coated witness samples for each mirror type at its angle of incidence; a mask blank; a gas cell.",
+  "Reflectivity across the source's band with a calibrated reflectometer; scatter outside the image cone; transmission of 5 m of hydrogen at 5 Pa.",
+  "Mirrors 67% each, mask clear area 65%, colour factor 0.80, scatter 0.95, gas 0.97: product without the illuminator's geometry at least 0.79%.",
+  "Each point of shortfall is a point of wafer power; the source reserve covers 20% in all."),
+ ("Source", ["G1", "G7", "E15", "G5"], ["light:source 300 W", "light:dose margin 0.90", "dose:pulse noise 1.5%"],
+  "The source itself, at its maker's acceptance test.",
+  "In-band power at the doorway; repetition rate; pulse-to-pulse energy; plasma size; all over hours, not minutes.",
+  "300 W in band available, 250 W used; 50 kHz; pulse noise 1.5% (1 sigma) or better; plasma no larger than 0.2 mm (0.4 mm still fits the poles).",
+  "Below 250 W usable, throughput falls in proportion. Pulse noise of 2% takes dose repeatability from 0.39% to 0.48% of an allowed 0.5%."),
+ ("Static pattern shift can be measured and corrected", ["E14", "E16"], ["wavefront:static correction", "wavefront:alignment residual 0.05"],
+  "The first assembled projection optics with its wavefront sensor, and test masks with 17 nm and 34 nm lines.",
+  "Wavefront in the machine; then printed pattern positions against the positions blueprint/imaging/system.py predicts from that wavefront.",
+  "Prediction and print agree to 0.1 nm; after correction the remaining pattern shift is within the 0.28 nm row.",
+  "Without this correction the full wavefront (0.23 nm) moves the pattern 1.2 nm: the whole overlay target. No mirror figure rescues that, because an uncorrected budget allows only 0.054 nm in all and the design's own residual is already 0.10."),
+ ("In-machine wavefront sensor", ["G6", "E14"], ["wavefront:sensor 0.02"],
+  "The image and wavefront sensor on the wafer table, with a reference optic.",
+  "Repeatability of the measured wavefront over days, and against a deliberately introduced known change.",
+  "Repeatable to 0.02 nm RMS.",
+  "At 0.04 nm the uncorrectable pattern shift grows from 0.28 to 0.33 nm; overlay keeps 33% instead of 35%."),
+ ("Mirror mounts and position sensors", ["G6", "E16"], ["overlay:mirror drift 0.28", "wavefront:drift 0.035", "focus:mirror drift 10"],
+  "A dummy of the last mirror on its real mount, with six-axis sensors, on a piece of the sensor frame, in vacuum.",
+  "Position against the frame over a calibration interval, under the floor vibration and table reaction forces of the real machine.",
+  "Sideways 0.03 nm and tilt 0.06 nrad held (the tightest mirror, D8); sensor noise 0.01 nm.",
+  "The mirror-drift row grows; it is one of the three largest in the overlay budget, so doubling it takes the margin from 35% to 23%."),
+ ("Sensor frame", ["G6"], ["overlay:frame 0.15"],
+  "The frame, or a full-length section of it, with its temperature control.",
+  "Length change and temperature between alignments.",
+  "15 mK and 0.15 nm over 0.5 m.",
+  "A shorter interval between alignments, at a cost in throughput."),
+ ("Wafer table", ["E16", "G3"], ["overlay:wafer table 0.19", "focus:table 15", "throughput:20 m/s2 and 26 ms"],
+  "The wafer stage with its real mass, motors and sensors, in six axes.",
+  "Position error against the frame from the moment exposure starts, during scans at 0.25 m/s with 20 m/s2 reversals.",
+  "0.19 nm in plane and 15 nm vertically, 26 ms after the end of acceleration; resonances at 1 kHz or above, known to 1%.",
+  "A longer settling time: each extra 10 ms per field costs about 5 wafers/hour."),
+ ("Mask table and mask height", ["E16"], ["overlay:mask table 0.19", "overlay:mask height 0.27", "focus:mask 1"],
+  "The mask stage at four times the wafer's speed, with a clamped mask.",
+  "Position error at wafer scale; height of the patterned surface over the lit strip.",
+  "0.19 nm at wafer scale; height within 16 nm.",
+  "Mask height is the fourth-largest overlay row; at 24 nm overlay keeps 30%."),
+ ("Wafer heating and the cooling plates", ["E5", "E15", "H6", "E16"], ["overlay:wafer heating 0.20"],
+  "A wafer on the real table under a heat load equal to 20 mJ/cm2 at 0.25 m/s, with two cooled plates 2.5 mm long beside the strip.",
+  "In-plane movement of marks during and after a field, before and after the per-field correction.",
+  "0.20 nm left after correction; plates 5.6 K below the wafer with gas at several hundred Pa in a 0.1 mm gap, without disturbing the vacuum elsewhere.",
+  "Without plates the simulation leaves 0.94 nm, which by itself is 80% of the overlay target: the machine then needs a lower dose rate or a better model."),
+ ("Mask heating and its correction", ["H6", "H5", "E16"], ["overlay:mask heating 0.20"],
+  "A mask blank on its clamp under 5 to 20 W of absorbed heat on the pattern area.",
+  "Front and back temperature; pattern movement at the field edge, before and after a correction computed from temperature.",
+  "Front no more than 7 K above the back; 0.20 nm left at the wafer after correction.",
+  "A lower-expansion mask substrate, or a membrane-free mask kept cooler by gas, or a larger row."),
+ ("Wafer clamp", ["E16"], ["overlay:wafer clamp 0.20", "focus:flatness 30"],
+  "The wafer table's clamp with real wafers, loaded repeatedly.",
+  "Clamped wafer shape; in-plane distortion between loads.",
+  "Burl heights matched to 2.6 nm over 5 mm or repeatable to that; flatness within the 26 x 1 mm strip 30 nm.",
+  "Flatness of 45 nm takes focus from 46 to 57 nm, still inside 65."),
+ ("Alignment on real marks", ["E16", "G6"], ["overlay:wafer alignment 0.28", "overlay:mask alignment 0.10"],
+  "The alignment sensor on wafers that have been through film deposition and polishing; the mask alignment sensor.",
+  "Mark position against an independent measurement.",
+  "0.28 nm per wafer; 0.4 nm at the mask.",
+  "More marks per wafer, at a cost in time per wafer."),
+ ("Height sensing and best focus", ["E14", "G6"], ["focus:height 20", "focus:best focus 15"],
+  "The level sensor on product-like wafers; the image sensor.",
+  "Measured height against an independent height map; repeatability of the best-focus setting.",
+  "20 nm and 15 nm.",
+  "The focus budget has 30% to spare after blur; each can double once."),
+ ("Dose control and evenness", ["E15"], ["dose:energy sensor 0.2%", "linewidth:uniformity 0.5%", "linewidth:flare 0.5%"],
+  "The illuminator and projection optics with an energy sensor and a dose sensor at the wafer.",
+  "Dose repeatability point to point; evenness along the 26 mm strip; flare and how it varies with pattern density.",
+  "Dose 0.5% (3 sigma), evenness 0.5%, flare variation 0.5% of dose; flare itself 8.5% or less.",
+  "The line-width budget uses 43% of its allowance, so each of these can roughly double."),
+ ("The image itself", ["E15", "E14"], ["image:steepness 2.46", "linewidth:blur 3 nm"],
+  "The assembled optics, a test mask and a resist.",
+  "17 nm lines and spaces printed through focus with matched poles; resist blur measured separately.",
+  "Lines resolved with steepness-equivalent line-width behaviour over 130 nm of focus; blur 3 nm or less.",
+  "A blur of 4 nm leaves a steepness of 1.87: the design then needs a different resist or accepts a threshold below 2."),
+ ("Focus sliding other line widths", ["E16"], ["overlay:focus slide 0.23"],
+  "Test masks with 17 to 34 nm lines, printed at set focus offsets.",
+  "Pattern position against focus for each line width.",
+  "No more than 5.1 thousandths of a nm per nm at 34 nm lines; 0.23 nm at 46 nm of focus error.",
+  "Poles chosen for the layer's mix of line widths instead of one width, at some cost in steepness."),
+ ("Throughput", ["G5", "G7"], ["throughput:exchange 4 s", "throughput:20 m/s2 and 26 ms"],
+  "The two tables and the wafer handler.",
+  "Time per field and time to exchange wafers over a full lot.",
+  "234 ms per field at 20 mJ/cm2 and 4 s per exchange: 136 wafers/hour at 1.30 W.",
+  "Each extra second of exchange costs about 5 wafers/hour."),
+ ("Overlay as a whole, and whether the rows are independent", ["E16"], ["overlay:independence", "overlay:wavefront change 0.28"],
+  "Two machines, or one machine against itself over days, with reference wafers.",
+  "Machine-to-machine overlay; and each row varied on purpose to see whether errors add in quadrature.",
+  "1.18 nm or better; rows add as independent.",
+  "If rows add partly in step the budget fails: its plain sum is 2.57 nm. The largest correlated pair must then be found and removed by design."),
+ ("Vacuum, hydrogen and particles on a mask with no membrane", ["G3"], ["vacuum:particles without a membrane"],
+  "The mask compartment and mask handling path.",
+  "Particles of 50 nm and larger added to a mask per load and per day of use.",
+  "None on the pattern area over an agreed number of loads; the number is the mask owner's to set.",
+  "A protective membrane, which costs 19% of the light (H1): the source reserve covers it, with nothing left for anything else."),
+]
+SHEETS = [  # subsystem, design choice, numbers (with ledger ids), acceptance test, BT numbers
+ ("Source", "Tin laser-produced plasma, light collected over 5 sr to a doorway.", "300 W in band at the doorway available, 250 W used (G1, G7); 50 kHz; pulse noise 1.5%, 1 sigma (E15); plasma no larger than 0.2 mm (G5); a tenth held back for dose control (G5).", "Maker's acceptance run of several hours at 250 W with the pulse statistics recorded.", [5]),
+ ("Illuminator", "Field-facet mirror with tiltable facets, pupil-facet mirror, two transfer mirrors; two poles matched to the pattern.", "Fills a 26 x 1 mm arc at the wafer; poles 13% of the pupil; geometric efficiency 66% or more (G5); mirrors 67% (G5); evenness along the strip 0.5%; pole balance 5% (E15).", "Efficiency, evenness and pupil shape measured at the mask plane.", [1, 4, 17]),
+ ("Mask and mask table", "Reflective mask lit at 3.86 degrees, no membrane; table at four times wafer speed; mask cooled through its back.", "Clear-area reflectivity 65% (G5); pattern height within 16 nm (E16); table error 0.19 nm at wafer scale (E4, E16); substrate 5 ppb/K, front no more than 7 K above back, 0.20 nm after correction (H6); alignment 0.4 nm at the mask (G6).", "Table error and mask height measured under scan; heated-mask pattern movement before and after correction.", [4, 11, 13, 15, 22]),
+ ("Projection optics", "Six mirrors, ring field, NA 0.25, fourfold reduction: the prescription in optics/hudyma_reopt_na025_ring1mm.json.", "Design residual 0.04-0.10 nm over a 1 mm strip (D7); six mirrors at 0.04 nm figure (E14); total wavefront 0.23 of an allowed 0.30 nm (E14); flare 8.5% (E13); reflectivity 67% each (G5).", "Wavefront of the assembled optics at wavelength across the strip: 0.30 nm RMS or better, static part mapped for correction.", [2, 4, 6, 18]),
+ ("Mirror mounts, sensors and heat", "Each mirror held and measured against the sensor frame in six axes; heaters keep the heat on each mirror constant and even.", "Per mirror between calibrations: sideways 0.03-0.5 nm, tilt 0.06-0.23 nrad, along the axis 0.4-5.6 nm (D8); sensor noise 0.01 nm (G6); wavefront drift 0.035 nm and heat 0.035 nm (E14); unbalanced heat under 0.06-0.6 W, surface within 0.6 K of zero expansion (H6).", "Mirror dummy held to its tolerance for a calibration interval under real disturbances; heated-substrate shape change.", [3, 7, 8]),
+ ("Wafer table", "Coarse and fine stage, six axes, measured against the frame; two tables so that one is measured while the other is exposed.", "0.25 m/s at 20 mJ/cm2, 20 m/s2, 26 ms of jerk and settling (G5); 0.19 nm in plane at the start of exposure (E4, E16); 15 nm vertically (E14); 300 Hz loop at 20 kHz, resonances at 1 kHz or above known to 1% (E4).", "Error against the frame during a full wafer of scans.", [10, 20]),
+ ("Wafer clamp and cooling plates", "Burl clamp; two cooled plates either side of the lit strip with gas in the gap.", "Burl heights to 2.6 nm over 5 mm (E16); flatness in the strip 30 nm (E14); plates 2.5 mm long, 5.6 K below the wafer, several hundred Pa in a 0.1 mm gap (H6, E3); 0.20 nm left after per-field correction (E15, E16).", "Mark movement on a heated wafer before and after correction; clamped-wafer shape.", [12, 14]),
+ ("Sensor frame and measurement", "One low-expansion frame carrying the optics' reference and every sensor.", "0.5 m at 20 ppb/K held to 15 mK, 0.15 nm (G6); tables to 0.06 nm at 20 kHz (G6); alignment 0.28 nm (E16); level sensor 20 nm, best focus 15 nm (E14); wavefront sensor repeatable to 0.02 nm (E14, G6).", "Each sensor against an independent reference; frame length against temperature.", [7, 9, 15, 16]),
+ ("Vacuum and cleanliness", "Hydrogen at about 5 Pa around the optics; a mask without a membrane.", "Hydrogen transmits 97% over 5 m (H1, G5); a 50 nm particle on the mask prints (H1). Contamination rate and optics lifetime are NOT specified here: no number for them exists in this dossier.", "Gas transmission; particles added per mask load.", [4, 22]),
+ ("Dose, image and overlay as a system", "Dose set by pulse count through a graded strip; image and overlay verified on wafers.", "200 pulses per point; dose 0.39% of an allowed 0.5% (E15); line width 0.15 of 0.34 nm (E15); steepness 2.46 in the aerial image, 2.11 after a 3 nm blur, 130-250 nm of focus (E13); focus errors 46 nm (E14); overlay 0.77 of 1.18 nm in quadrature (E16); 136 wafers/hour (G5).", "Printed 17 nm lines through focus and dose; machine-to-machine overlay on reference wafers.", [17, 18, 19, 21]),
+]
+def main(write=True):
+    rows = {r[0]: r for r in csv.reader(open(HERE + '/../claim_ledger.csv', encoding='utf-8', newline=''))}
+    cov_r = {r: [] for r in NEED_ROWS}; cov_a = {a: [] for a in NEED_ALLOW}; bad = []
+    for i, (title, rs, al, *_ ) in enumerate(BT, 1):
+        for r in rs:
+            if r not in rows: bad.append("BT-%02d cites ledger row %s, which does not exist" % (i, r))
+            if r in cov_r: cov_r[r].append(i)
+        for a in al:
+            if a not in cov_a: bad.append("BT-%02d names allowance '%s', which is not in the list" % (i, a))
+            else: cov_a[a].append(i)
+    for s in SHEETS:
+        for m in re.findall(r"\b([A-Z]\d+)\b", s[2]):
+            if m not in rows: bad.append("sheet '%s' cites %s, which does not exist" % (s[0], m))
+        for b in s[4]:
+            if not 1 <= b <= len(BT): bad.append("sheet '%s' cites BT-%02d, which does not exist" % (s[0], b))
+    unc = [r for r, v in cov_r.items() if not v] + [a for a, v in cov_a.items() if not v]
+    used = set(b for s in SHEETS for b in s[4]); orphan = [i for i in range(1, len(BT) + 1) if i not in used]
+    print("build tests: %d; ledger rows covered %d of %d; allowances covered %d of %d; specification sheets %d; tests not on any sheet: %s" % (len(BT), sum(1 for v in cov_r.values() if v), len(cov_r), sum(1 for v in cov_a.values() if v), len(cov_a), len(SHEETS), orphan or "none"))
+    if bad or unc or orphan:
+        for b in bad: print("ERROR:", b)
+        for u in unc: print("UNCOVERED:", u)
+        sys.exit(1)
+    if not write: return
+    out = ["# Build tests for the proposed 17 nm machine", "", "GENERATED by `blueprint/build_tests.py`; edit the data there, not this file.", "",
+           "Each test settles numbers this design assumes but cannot prove on paper. Report a result against its BT number: the",
+           "ledger rows and budget rows it touches are listed with it. The order is by how early a test can be run and how much",
+           "of the design it puts at risk. Level: what to test and the pass mark. No process recipes. Nothing here is ASML's.", ""]
+    for i, (title, rs, al, art, meas, ok, fail) in enumerate(BT, 1):
+        out += ["## BT-%02d  %s" % (i, title), "", "- **Settles:** ledger %s; budget rows: %s" % (", ".join(rs), "; ".join(a.replace(":", " - ") for a in al)), "- **Test article:** " + art, "- **Measure:** " + meas, "- **Pass:** " + ok, "- **If it fails:** " + fail, ""]
+    out += ["## Coverage", "", "| Ledger row | Label | Build tests |", "|---|---|---|"] + ["| %s | %s | %s |" % (r, rows[r][4], ", ".join("BT-%02d" % b for b in v)) for r, v in cov_r.items()]
+    out += ["", "| Budget allowance | Build tests |", "|---|---|"] + ["| %s | %s |" % (a.replace(":", " - "), ", ".join("BT-%02d" % b for b in v)) for a, v in cov_a.items()]
+    open(HERE + '/BUILD_TESTS.md', 'w', encoding='utf-8').write("\n".join(out) + "\n")
+    sh = ["<!-- SPEC SHEETS BEGIN (generated by blueprint/build_tests.py) -->", "## Specification sheets (rung 1)", "",
+          "One sheet per subsystem: the design choice, the numbers already in the ledger, the acceptance test, and the build",
+          "tests (`BUILD_TESTS.md`) that would confirm or kill them.", ""]
+    for name, choice, nums, test, bts in SHEETS:
+        sh += ["### " + name, "", "- **Design choice:** " + choice, "- **Numbers:** " + nums, "- **Acceptance test:** " + test, "- **Build tests:** " + ", ".join("BT-%02d" % b for b in bts), ""]
+    sh += ["<!-- SPEC SHEETS END -->"]
+    p = HERE + '/BLUEPRINT.md'; s = open(p, encoding='utf-8').read(); blk = "\n".join(sh)
+    if "<!-- SPEC SHEETS BEGIN" in s: s = s[:s.index("<!-- SPEC SHEETS BEGIN")] + blk + s[s.index("<!-- SPEC SHEETS END -->") + len("<!-- SPEC SHEETS END -->"):]
+    else: i = s.index("## Rung 2"); s = s[:i] + blk + "\n\n" + s[i:]
+    open(p, 'w', encoding='utf-8').write(s)
+if __name__ == "__main__":
+    main(write="--check" not in sys.argv)

@@ -2883,6 +2883,42 @@
     "hi": 0.63
    },
    {
+    "label": "First rung: a 300 W source used at 250 W holds a fifth in reserve",
+    "expr": "300 / 250",
+    "lo": 1.2,
+    "hi": 1.2
+   },
+   {
+    "label": "First rung: with the whole reserve, 1.56 W reach the wafer",
+    "expr": "1.30 * 300 / 250",
+    "lo": 1.55,
+    "hi": 1.57
+   },
+   {
+    "label": "First rung: which gives 148 wafers an hour",
+    "expr": "3600 / (96 * (0.034 / 0.30 + 2 * sqrt(0.026 / 20) + 0.026) + 4)",
+    "lo": 148,
+    "hi": 149
+   },
+   {
+    "label": "First rung: the reserve absorbs an illuminator that passes only 55%",
+    "expr": "66 / 1.2",
+    "lo": 54.9,
+    "hi": 55.1
+   },
+   {
+    "label": "First rung: 1 W at the wafer gives 118 wafers an hour",
+    "expr": "3600 / (96 * (0.034 / (1.0 / (200 * 0.026)) + 2 * sqrt(0.026 / 20) + 0.026) + 4)",
+    "lo": 118,
+    "hi": 119
+   },
+   {
+    "label": "First rung: at 0.05 nm per mirror the sharpness margin is 9%",
+    "expr": "1 - sqrt(0.10 ** 2 + 6 * (2 * 0.05) ** 2 + 0.05 ** 2 + 2 * 0.035 ** 2) / 0.30",
+    "lo": 0.08,
+    "hi": 0.09
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
