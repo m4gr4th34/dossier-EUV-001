@@ -2133,6 +2133,72 @@
     "hi": 23
    },
    {
+    "label": "Third rung: the printed spacings sum to the 1,711 mm the patent states",
+    "expr": "762.134 - 662.134 + 717.444 - 209.209 + 645.481 - 391.582 + 780.329 - 288.328 + 357.344",
+    "lo": 1711,
+    "hi": 1712
+   },
+   {
+    "label": "Third rung: an aperture of 0.5 prints 8.1 nm at a difficulty factor of 0.30",
+    "expr": "0.30 * 13.5 / 0.5",
+    "lo": 8.09,
+    "hi": 8.11
+   },
+   {
+    "label": "Third rung: depth of focus is 54 nm",
+    "expr": "13.5 / 0.5 ** 2",
+    "lo": 54,
+    "hi": 54
+   },
+   {
+    "label": "Third rung: at fourfold reduction the cone at the mask is 7.2 degrees",
+    "expr": "asin_deg(0.5 / 4)",
+    "lo": 7.1,
+    "hi": 7.2
+   },
+   {
+    "label": "Third rung: rays meet the mask from 1.5 degrees",
+    "expr": "8.66 - asin_deg(0.5 / 4)",
+    "lo": 1.4,
+    "hi": 1.5
+   },
+   {
+    "label": "Third rung: to 15.8 degrees",
+    "expr": "8.66 + asin_deg(0.5 / 4)",
+    "lo": 15.8,
+    "hi": 15.9
+   },
+   {
+    "label": "Third rung: 0.08 of a wave is 1.1 nm",
+    "expr": "0.08 * 13.5",
+    "lo": 1.0,
+    "hi": 1.1
+   },
+   {
+    "label": "Third rung: the traced error is 1.8 times the patent's 0.044",
+    "expr": "0.08 / 0.044",
+    "lo": 1.8,
+    "hi": 1.9
+   },
+   {
+    "label": "Third rung: eight sideways sensitivities sum to 1.25, as a fourfold reduction requires",
+    "expr": "0.004 + 0.644 - 0.642 + 0.623 + 0.253 - 1.537 + 0.742 + 1.165",
+    "lo": 1.24,
+    "hi": 1.26
+   },
+   {
+    "label": "Third rung: one share over 1.50 nm per nrad allows 0.19 nrad a mirror",
+    "expr": "(0.9 / sqrt(10)) / 1.501",
+    "lo": 0.18,
+    "hi": 0.19
+   },
+   {
+    "label": "Third rung: and over 2.36 nm per nm, 0.12 nm",
+    "expr": "(0.9 / sqrt(10)) / 2.356",
+    "lo": 0.12,
+    "hi": 0.125
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

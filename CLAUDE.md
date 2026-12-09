@@ -197,7 +197,7 @@ verification script, and its claim ledger all live here.
   (OPEN-CAVEATED; 0.21-0.25 nm after refocus; `blueprint/optics/zeiss_us7375798_table14_recovered.json`).
   `D4`: it is unobscured (10.7 mm clearance) and tolerances are like the 0.25 design's,
   BUT it lights the mask at 9.3 degrees (production: 6); `D5` (OPEN-UNVERIFIED) estimates
-  shadowing and coating fall-off ~1.5x worse and conjectures the rung still stands.
+  shadowing and coating fall-off ~1.5x worse and conjectures the rung still stands. Third rung on paper: `D6` (OPEN-CAVEATED) traces an eight-mirror, rotationally symmetric, obscured NA 0.5 4x design (US 8,004,755 FIG. 11; `blueprint/optics/trace_obscured.py`): mag, NA, obscuration 35% vs 36% reproduced; wavefront 0.08 waves vs the patent's 0.044 (unexplained x2). NOT the anamorphic production design - free-form tracing is still unwritten.
   **Author 2026-12-08 evening: "keep going until you hit something undiscovered, stop
   waiting on me at every step" - work the plan's QUEUE without pausing; stop only at
   a genuine wall or for releases/forecasts.**
@@ -211,7 +211,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 27 RESOLVED and 23 OPEN (including
+  `editions/dossier.source.html` publishes 28 RESOLVED and 24 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

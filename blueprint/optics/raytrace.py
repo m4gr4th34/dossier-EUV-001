@@ -22,6 +22,7 @@ zv, z = [], P["object_to_M1"]
 for m in M:
     zv.append(z); z += m["t"]
 Z_IMG = z
+STOP = P.get("stop_index", 1)        # index of the mirror that carries the aperture stop (M2 in the six-mirror designs)
 
 def sag(m, u):
     c = 1.0 / m["R"]; s = math.sqrt(1 - (1 + m["K"]) * c * c * u)
@@ -58,23 +59,23 @@ def trace(y0, l, mm, pert={}, x0=0.0):
     return p, d, opl, hits
 
 def aim(y0, tx, ty, pert={}, x0=0.0, guess=None):
-    """Find the direction from the object point that lands on M2 at (tx, ty)."""
+    """Find the direction from the object point that lands on the stop mirror at (tx, ty)."""
     lm = np.array(guess if guess is not None else [-x0 / zv[0] * 0.0, -y0 / (zv[0] + 630) * 0.0])
     for _ in range(12):
-        f = lambda v: np.array(trace(y0, v[0], v[1], pert, x0)[3][1][:2]) - np.array([tx, ty])
+        f = lambda v: np.array(trace(y0, v[0], v[1], pert, x0)[3][STOP][:2]) - np.array([tx, ty])
         f0 = f(lm); h = 1e-7
         J = np.column_stack([(f(lm + [h, 0]) - f0) / h, (f(lm + [0, h]) - f0) / h])
         step = np.linalg.solve(J, f0); lm = lm - step
         if np.abs(step).max() < 1e-15: break
     return lm
 
-def wavefront(y0, rstop, pert={}, x0=0.0, rings=6, spokes=16, defocus=False):
+def wavefront(y0, rstop, pert={}, x0=0.0, rings=6, spokes=16, defocus=False, rin=0.0):
     chief = aim(y0, 0, 0, pert, x0)
     p, d, opl0, _ = trace(y0, chief[0], chief[1], pert, x0)
     Q = p + (Z_IMG - p[2]) / d[2] * d
     rows, W = [], []
     for k in range(rings):
-        r = rstop * math.sqrt((k + 0.5) / rings)
+        r = math.sqrt(rin * rin + (rstop * rstop - rin * rin) * (k + 0.5) / rings)   # rin > 0: annular (obscured) pupil
         for j in range(spokes):
             th = 2 * math.pi * (j + 0.5 * (k % 2)) / spokes
             lm = aim(y0, r * math.cos(th), r * math.sin(th), pert, x0, guess=chief)

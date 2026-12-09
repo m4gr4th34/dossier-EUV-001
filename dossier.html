@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 52 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>27 resolved · 23 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 53 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>28 resolved · 24 open</b></span>
   </div>
 
 <section>
@@ -687,6 +687,16 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The overlay budget is closed for three terms out of ten</summary>
     <div class="body">The roll-up in section 09 (ledger E6) replaces three of ten allowances with simulated values and leaves seven as allowances: both alignments, mask heating, mirror steadiness, frame drift, the wafer clamp and mask height have no model here. It assumes the terms are independent, or else fully correlated; the real rule is unknown (ledger M5). The looser target for the lower rungs rests on an assumed rule of a fifth of the line width. 'Closes on paper' therefore means only that nothing simulated so far breaks its allowance by much.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>The paper said no high-aperture design could be checked</summary>
+    <div class="body">Section 09 stated that the public designs for the 8 nm rung had freely shaped mirrors the tracer could not follow, so none was checked. A further search found an older Zeiss family (US 8,004,755) with rotationally symmetric eight-mirror designs and full tables; its aperture-0.5 design has now been traced (ledger D6). The paper and ledger row L1 were updated.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The traced aperture-0.5 design is twice as blurred as its patent says</summary>
+    <div class="body">The trace of the eight-mirror design (ledger D6) reproduces reduction, aperture, telecentricity, length and the blocked fraction of the pupil, but its wavefront error after refocusing within the table's last digit is 0.08 of a wave against the patent's 0.044. The table was relayed by an automated reader that said its layout was unclear, and three mirrors show a zero in their last coefficient, which may be a dropped term. Nobody has compared the numbers with the printed patent. The design is also fourfold in both directions, with rays meeting the mask at up to 15.8 degrees: it is not a design anyone would build for 8 nm today.</div>
   </details>
 </section>
 
@@ -981,6 +991,11 @@ const cites = [
  [
   "kaller2014",
   "Kaller, Clauss &amp; Gerhard (Carl Zeiss SMT patent, granted 2014) — US Patent 8,870,396, ‘Substrates for mirrors for EUV lithography and their production’, https://patentimages.storage.googleapis.com/09/dd/52/4dfe4b90ab7657/US8870396.pdf",
+  "RV"
+ ],
+ [
+  "mann2005",
+  "Mann, Shafer &amp; Ulrich (Carl Zeiss SMT patent family; priority 2004–2005, this member granted 2011) — US Patent 8,004,755, ‘Catoptric objectives and systems using catoptric objectives’ (continuation of US 7,682,031), https://uspto.report/patent/grant/8004755",
   "RV"
  ],
  [

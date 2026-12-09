@@ -1,0 +1,16 @@
+{
+ "source": "US Patent 8,004,755 (Mann, Shafer, Ulrich; Carl Zeiss SMT; continuation of US 7,682,031), embodiment of FIG. 11, Tables 2A and 2B: eight mirrors, NA 0.5, 4x, obscured pupil. Numbers relayed 2026-12-08 by an automated page reader from uspto.report, which warned that the table layout in its copy was unclear. NOT checked by eye against the printed patent; judged only by independent ray trace (trace_obscured.py).",
+ "units": "mm", "wavelength_nm": 13.5, "NA_image": 0.5, "NA_object": 0.125, "reduction": 4,
+ "object_heights_mm": [50.0, 52.0, 54.0], "stop": "M5", "stop_index": 4,
+ "object_to_M1": 762.134,
+ "mirrors": [
+  {"name": "M1", "R": 44367.928, "t": -662.134, "K": 0.0, "A": -7.47500e-11, "B": -1.75668e-16, "C": 3.61103e-22, "D": 3.67940e-28, "E": 0.0},
+  {"name": "M2", "R": 1027.348,  "t": 717.444,  "K": 0.0, "A": -1.89057e-11, "B": -2.80932e-17, "C": -3.13881e-23, "D": -4.81965e-29, "E": 0.0},
+  {"name": "M3", "R": 122.696,   "t": -209.209, "K": 0.0, "A": 4.36794e-08, "B": -1.06646e-11, "C": 2.88089e-15, "D": 1.57635e-18, "E": 0.0},
+  {"name": "M4", "R": 298.792,   "t": 645.481,  "K": 0.0, "A": 2.82491e-10, "B": 8.34214e-15, "C": 1.25238e-19, "D": 6.61889e-25, "E": 4.85405e-29},
+  {"name": "M5", "R": 1184.237,  "t": -391.582, "K": 0.0, "A": -3.60521e-09, "B": 9.55167e-14, "C": -3.43883e-18, "D": -4.42296e-23, "E": -5.96479e-28},
+  {"name": "M6", "R": 518.111,   "t": 780.329,  "K": 0.0, "A": 3.17133e-10, "B": 1.58610e-15, "C": 7.12061e-21, "D": 2.79827e-26, "E": 2.00701e-31},
+  {"name": "M7", "R": -834.844,  "t": -288.328, "K": 0.0, "A": 1.39054e-10, "B": -7.02552e-16, "C": 1.18760e-20, "D": -6.15624e-26, "E": 5.37541e-31},
+  {"name": "M8", "R": 612.533,   "t": 357.344,  "K": 0.0, "A": -1.05535e-09, "B": -1.09975e-15, "C": 8.52603e-23, "D": 3.64425e-26, "E": 2.56412e-31}
+ ]
+}
