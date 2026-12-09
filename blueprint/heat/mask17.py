@@ -13,8 +13,9 @@ Part 1: per watt of unbalanced heat with the reference pattern, followed IN TIME
 Part 2: the steady shape for other masks (pitch and clear fraction), with no heaters and with heaters that can only fill in
         a FIXED pattern (the reference one).
 Run: python3 mask17.py (about fifteen minutes). Writes mask17.results.json.
-Scope: everything in mirror.py's scope note, and: a thin-mask count of the diffracted orders (line/space gratings; absorber
-taken as black); light that leaves the pupil is taken to land on no mirror; one beam's patch on a mirror is the pupil scaled to
+Scope: everything in mirror.py's scope note, and: the diffracted orders of line masks come from the rigorous solver of
+imaging/rcwa.py (chain 5 run 4; a thin-mask count is kept as a check), coarse features are taken as zeroth order only;
+light that leaves the pupil is taken to land on no mirror; one beam's patch on a mirror is the pupil scaled to
 the patch radius; density and heat capacity typical of titania-silica glass, assumed (2210 kg/m3, 767 J/kg.K); the reference
 state is 17 nm lines on a half-clear mask."""
 import sys, os, math, json, hashlib
@@ -57,12 +58,34 @@ def measures(W, h, a_s):
 def orders(f):
     """Share of the light falling on a line/space mask of clear fraction f that goes into orders 0, 1 and 2 (thin mask, black absorber)."""
     return f * f, (math.sin(math.pi * f) / math.pi) ** 2, (math.sin(2 * math.pi * f) / (2 * math.pi)) ** 2
-def mask_case(kind, f):
-    """Spots on one beam's patch (position along the scan in patch radii, weight) and the share of the light on the mask that stays inside the pupil."""
+def thin_case(kind, f):
+    """The thin-mask count (black absorber, perfect mirror): spots and the share of the mirror's light that stays in the pupil. Kept as a check on the rigorous one."""
     e0, e1, e2 = orders(f)
-    if kind == "17 nm lines": return [(POLE, 0.5), (-POLE, 0.5)], e0 + e1                         # each pole: its own zeroth order and the other's first
+    if kind == "17 nm lines": return [(POLE, 0.5 * (e0 + e1)), (-POLE, 0.5 * (e0 + e1))], e0 + e1   # each pole: its own zeroth order and the other's first
     if kind == "34 nm lines": return [(POLE, 0.5 * (e0 + e2)), (0.0, e1), (-POLE, 0.5 * (e0 + e2))], e0 + e1 + e2
-    return [(POLE, 0.5), (-POLE, 0.5)], f                                                          # coarse features: everything in the zeroth order
+    return [(POLE, 0.5 * f), (-POLE, 0.5 * f)], f
+_RIG = {}
+def rigorous_case(hp, f):
+    """The same from the rigorous mask solver (imaging/rcwa.py: 60 nm absorber on the real multilayer, both polarisations, the design's mask angle):
+    where each diffracted order of each pole lands in the pupil, as a share of what a bare mirror would reflect."""
+    if (hp, f) not in _RIG:
+        import rcwa, margin17 as MG
+        L, sub = rcwa.stack(); s0 = math.sin(math.radians(MG.ANG)); d = LAM / (2 * hp * NA); k0 = 2 * math.pi / LAM; acc = {1: 0.0, 0: 0.0, -1: 0.0}; bare = 0.0
+        for x in (LAM / (4 * 17.0 * NA), -LAM / (4 * 17.0 * NA)):                       # the two poles, matched to 17 nm lines
+            for pol in ("TE", "TM"):
+                si = s0 + x * NA / 4; m, R, kx, kzv = rcwa.grating(si, 8 * hp, 60.0, duty=1 - f, M=25, below=lambda k_: rcwa.r_film(k_, L, sub, pol=pol), pol=pol); e = rcwa.efficiency(R, kzv); c = len(R) // 2
+                bare += abs(complex(rcwa.r_film(np.array([k0 * si]), L, sub, pol=pol)[0])) ** 2 / 4
+                for mm in range(-4, 5):
+                    pos = x + mm * d
+                    if abs(pos) <= 1.0: acc[int(round(pos / 0.794))] += float(e[c + mm].real) / 4
+        _RIG[(hp, f)] = ([(POLE, acc[1] / bare), (0.0, acc[0] / bare), (-POLE, acc[-1] / bare)], sum(acc.values()) / bare)
+    return _RIG[(hp, f)]
+def mask_case(kind, f):
+    """Spots on one beam's patch (position along the scan in patch radii, weight) and the share of the bare mirror's light that stays inside the pupil.
+    Lines: rigorous. Coarse features: everything in the zeroth order, split evenly between the poles."""
+    if kind == "17 nm lines": return rigorous_case(17.0, f)
+    if kind == "34 nm lines": return rigorous_case(34.0, f)
+    return [(POLE, 0.5 * f), (-POLE, 0.5 * f)], f
 def transient(q, dx, tau, modes=80):
     """Temperature (K per watt) a time tau after the heat map q is switched on: the steady field less its decaying modes through the thickness."""
     z, dz, k, T = solve(q, dx); qh = np.fft.fft2(q); out = np.empty_like(T); mu = (np.arange(modes) + 0.5) * math.pi / T_GLASS
@@ -88,11 +111,20 @@ if __name__ == "__main__":
     exact = 2 * flux / MH.K * (s / math.sqrt(math.pi) * math.exp(-z[0] ** 2 / (4 * s * s)) - z[0] / 2 * special.erfc(z[0] / (2 * s))); t5 = abs(Tt[0].mean() / exact - 1) < 0.01
     z, dz, k, Ts, Tinf = transient(q, dx, 1e7); t6 = np.abs(Tinf - Ts).max() < 1e-9 * np.abs(Ts).max()
     print("5. even heating of the whole surface, 28 s after switch-on: %.4e K under the surface against %.4e for a thick solid (closed form) -> %s; 6. after a very long time the transient equals the steady field -> %s" % (Tt[0].mean(), exact, "PASS" if t5 else "FAIL", "PASS" if t6 else "FAIL")); ok &= t5 and t6
+    rg, th = mask_case("17 nm lines", 0.5), thin_case("17 nm lines", 0.5); t7 = abs(rg[1] / th[1] - 1) < 0.15 and abs(rg[0][1][1]) < 1e-6
+    print("7. the rigorous mask solver against the thin count, 17 nm lines on a half-clear mask: %.3f of a bare mirror's light stays in the pupil (thin count %.3f), none of it mid-pupil -> %s" % (rg[1], th[1], "PASS" if t7 else "FAIL")); ok &= t7
     print("ALL PASS" if ok else "VALIDATION FAILED - do not use")
     if not ok: sys.exit(1)
+    print("\n0. WHERE THE MASK SENDS THE LIGHT (share of a bare mirror's light, by pupil position: one pole / mid-pupil / the other pole), rigorous against thin")
+    RES["orders"] = {}
+    for kind in ("17 nm lines", "34 nm lines"):
+        for f in (0.25, 0.5, 0.75):
+            rg, th = mask_case(kind, f), thin_case(kind, f); r_ = [w for _, w in rg[0]]; t_ = dict(th[0]); t_ = [t_.get(POLE, 0), t_.get(0.0, 0), t_.get(-POLE, 0)]
+            print("   %s, %2.0f%% clear: rigorous %.3f / %.3f / %.3f, in all %.3f; thin %.3f / %.3f / %.3f, in all %.3f; the two poles differ by %.0f%%" % (kind, 100 * f, r_[0], r_[1], r_[2], rg[1], t_[0], t_[1], t_[2], th[1], 100 * (max(r_[0], r_[2]) / min(r_[0], r_[2]) - 1)))
+            RES["orders"]["%s %d%%" % (kind, round(100 * f))] = dict(rigorous=[round(v, 4) for v in r_], total=round(rg[1], 4), thin_total=round(th[1], 4), centre_share=round(r_[1] / rg[1], 3), thin_centre_share=round(t_[1] / th[1], 3))
 
     tot = {0: sum(m[3] for m in MH.MIRRORS), 1: sum(m[4] for m in MH.MIRRORS)}; REF = mask_case("17 nm lines", 0.5); GREF = REF[1] / 0.5
-    print("\nThe diffusivity used is %.2e m2/s. Loads: H5's bracket is for a mask that passes half its light on; with 17 nm lines on a half-clear mask %.0f%% of the light falling on the mask stays in the pupil, so the reference loads are %.2f of H5's." % (KAPPA, 100 * REF[1], GREF))
+    print("\nThe diffusivity used is %.2e m2/s. Loads: H5's bracket is for a mask that passes half its light on; with 17 nm lines on a half-clear mask %.0f%% of what a bare mirror would reflect stays in the pupil (rigorous mask solver), so the reference loads are %.2f of H5's." % (KAPPA, 100 * REF[1], GREF))
     print("\n1. PER WATT OF UNBALANCED HEAT, reference pattern (two poles), glass 1 K off its best temperature. A step of heat is followed in time (%s s and the steady state);" % ", ".join("%g" % t_ for t_ in TAUS))
     print("   the steady state is a near-cancellation of two terms that develop at different speeds, so the response on the way there can exceed it. Each figure below is the LARGEST over time.")
     RES["per_watt"] = {}; RES["steadiness"] = {}; RES["time"] = {}; ALLOW = dict(wf=MH.HEAT_WAVEFRONT, lines=0.11, cross_shape=0.33); KEYS = ("wf", "lines", "coarse_scan", "cross", "cross_shape", "cross_scale")

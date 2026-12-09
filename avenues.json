@@ -3489,16 +3489,16 @@
     "hi": 11.6
    },
    {
-    "label": "First rung: a half-clear mask of lines keeps 35 percent of its light in the pupil",
+    "label": "First rung: the simple count of a half-clear mask of lines gives 35 percent",
     "expr": "100 * (0.25 + 1 / pi ** 2)",
     "lo": 35,
     "hi": 35.3
    },
    {
-    "label": "First rung: that is 0.70 of the heat assumed for a mask passing half its light",
-    "expr": "(0.25 + 1 / pi ** 2) / 0.5",
-    "lo": 0.7,
-    "hi": 0.71
+    "label": "First rung: 32 percent is 0.64 of the heat assumed for a mask passing half its light",
+    "expr": "(0.1407 + 0.1781) / 0.5",
+    "lo": 0.63,
+    "hi": 0.645
    },
    {
     "label": "First rung: glass of 1.31 W/m.K, 2210 kg/m3 and 767 J/kg.K has a diffusivity of 0.77 mm2/s",
@@ -3507,46 +3507,88 @@
     "hi": 0.78
    },
    {
-    "label": "First rung: the first mirror's largest response is a fifth above its settled one",
-    "expr": "0.206 / 0.173",
-    "lo": 1.17,
-    "hi": 1.21
+    "label": "First rung: the first mirror's largest response is a tenth above its settled one",
+    "expr": "0.193 / 0.176",
+    "lo": 1.08,
+    "hi": 1.11
    },
    {
-    "label": "First rung: the third mirror's largest response is half above its settled one",
-    "expr": "0.139 / 0.0935",
-    "lo": 1.45,
-    "hi": 1.52
+    "label": "First rung: the third mirror's largest response is two fifths above its settled one",
+    "expr": "0.127 / 0.091",
+    "lo": 1.38,
+    "hi": 1.42
    },
    {
-    "label": "First rung: 0.068 watts of 2.88 is 2.4 percent",
-    "expr": "100 * 0.068 / (4.1 * 0.7026)",
-    "lo": 2.3,
-    "hi": 2.45
+    "label": "First rung: 0.05 watts of 2.61 is 1.9 percent",
+    "expr": "100 * 0.05 / (4.1 * 0.6375)",
+    "lo": 1.85,
+    "hi": 1.95
    },
    {
     "label": "First rung: across the scan with the reworked heat rows, 0.74 nm on one machine",
-    "expr": "sqrt(2 * (0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.21 ** 2 + 0.10 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2))",
-    "lo": 0.74,
-    "hi": 0.75
+    "expr": "sqrt(2 * (0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.21 ** 2 + 0.09 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2))",
+    "lo": 0.735,
+    "hi": 0.745
    },
    {
     "label": "First rung: 0.74 nm of 1.05 leaves 29 percent",
-    "expr": "100 * (1 - sqrt(2 * (0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.21 ** 2 + 0.10 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2)) / (0.8 * 17 / 13))",
+    "expr": "100 * (1 - sqrt(2 * (0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.21 ** 2 + 0.09 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2)) / (0.8 * 17 / 13))",
     "lo": 28.5,
     "hi": 29.5
    },
    {
     "label": "First rung: with the scale measured once a lot, 0.96 nm",
-    "expr": "sqrt(2 * ((0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.21 ** 2 + 0.10 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2) - 0.10 ** 2 + 0.441 ** 2 + 0.035 ** 2))",
+    "expr": "sqrt(2 * ((0.19 ** 2 + 0.04 ** 2 + 0.07 ** 2 + 0.21 ** 2 + 0.09 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.08 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.10 ** 2) - 0.09 ** 2 + 0.436 ** 2 + 0.035 ** 2))",
     "lo": 0.955,
     "hi": 0.965
    },
    {
     "label": "First rung: a step of 0.8 watts on the first mirror changes its surface by 0.08 nm",
-    "expr": "0.8 * 0.206 / 2",
-    "lo": 0.08,
+    "expr": "0.8 * 0.193 / 2",
+    "lo": 0.075,
     "hi": 0.085
+   },
+   {
+    "label": "First rung: by the rigorous count a half-clear mask of lines keeps 32 percent of its light in the pupil",
+    "expr": "100 * (0.1407 + 0.1781)",
+    "lo": 31.5,
+    "hi": 32.5
+   },
+   {
+    "label": "First rung: one pole gets a quarter more light than the other",
+    "expr": "100 * (0.1781 / 0.1407 - 1)",
+    "lo": 26,
+    "hi": 27
+   },
+   {
+    "label": "First rung: coarse features are covered up to 28 percent clear, twice the weaker pole's share",
+    "expr": "100 * 2 * 0.1407",
+    "lo": 28,
+    "hi": 28.5
+   },
+   {
+    "label": "First rung: a third of the 0.035 nm figure allowance is about 0.012 nm",
+    "expr": "0.035 / 3",
+    "lo": 0.0115,
+    "hi": 0.012
+   },
+   {
+    "label": "First rung: an aperture of 0.082 is a third of 0.25",
+    "expr": "0.082 / 0.25",
+    "lo": 0.32,
+    "hi": 0.34
+   },
+   {
+    "label": "First rung: 15 tests at a wall and 11 on ordinary instruments are the 26",
+    "expr": "15 + 11",
+    "lo": 26,
+    "hi": 26
+   },
+   {
+    "label": "First rung: 15 of 26 is more than half",
+    "expr": "15 / 26",
+    "lo": 0.57,
+    "hi": 0.58
    },
    {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",

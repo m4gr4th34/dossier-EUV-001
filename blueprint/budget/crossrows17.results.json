@@ -10,28 +10,28 @@
  "mask_table_x": 0.033,
  "mirror_heat": {
   "coarse_cross_scale": [
-   0.508,
-   0.436
+   0.499,
+   0.432
   ],
   "coarse_cross_shape": [
-   0.116,
-   0.212
+   0.108,
+   0.211
   ],
   "coarse_scan": [
-   0.143,
-   0.142
+   0.129,
+   0.14
   ],
   "lines_scan": [
-   0.03,
-   0.038
+   0.059,
+   0.092
   ],
   "scale_per_lot": [
-   0.441,
-   0.37
+   0.436,
+   0.365
   ],
   "scale_per_wafer": [
-   0.096,
-   0.056
+   0.08,
+   0.046
   ]
  },
  "script_sha256": "c5bb8694e5194b85cf185e8cfd5db6907b59352bae443cd92c2174a36622f5e0",

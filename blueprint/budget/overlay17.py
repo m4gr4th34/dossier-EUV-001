@@ -39,14 +39,14 @@ ROWS = [  # name, nm, kind, specification on, ledger
 # across the scan matters (a coarse feature: the 17 nm lines run across the scan and have no position of their own in that direction).
 # Each row is the counterpart of the scan row of the same name; the numbers come from budget/crossrows17.py unless they are allowances.
 SCALE_SENSOR = 0.05 / math.sqrt(2)   # nm at the arc's ends: an image sensor repeatable to 0.05 nm read at both ends of the arc gives the scale to 0.035 nm there
-SCALE_HEAT = 0.096                   # nm: what a step of every mirror's heat by its steadiness figure develops in the 28 s between two measurements (heat/mask17.py, the larger of the two load cases)
-SCALE_ROW = 0.10                     # the two in quadrature
+SCALE_HEAT = 0.080                   # nm: what a step of every mirror's heat by its steadiness figure develops in the 28 s between two measurements (heat/mask17.py, the larger of the two load cases)
+SCALE_ROW = 0.09                     # the two in quadrature
 CROSS_ROWS = [
  ("wafer table, after the sideways step",          0.19, "SIMULATED", "26 mm step between fields at 20 m/s2, 16 ms settling, mass to 0.03% (simulated: 0.19)", "E19, E29"),
  ("mask table, standing error",                    0.04, "SIMULATED", "the mask table does not step sideways (simulated: 0.03)",                 "E19, E29"),
  ("wafer heating left after per-field correction", 0.07, "SIMULATED", "the cross-scan part of the same residual (simulated: 0.06-0.07; straight strip)", "E5, H9, E29"),
- ("mirror heating, shape left when scale is removed", 0.21, "COMPUTED", "each mirror's heat held to its steadiness figure (0.12 at the low loads)",   "H10, H11"),
- ("mirror heating, scale between measurements",    0.10, "COMPUTED",  "scale measured through the optics at every wafer, sensor to 0.05 nm (measured once a lot: 0.37-0.44)", "H10, H11"),
+ ("mirror heating, shape left when scale is removed", 0.21, "COMPUTED", "each mirror's heat held to its steadiness figure (0.11 at the low loads)",   "H10, H11"),
+ ("mirror heating, scale between measurements",    0.09, "COMPUTED",  "scale measured through the optics at every wafer, sensor to 0.05 nm (measured once a lot: 0.37-0.44)", "H10, H11"),
  ("focus error",                                   0.00, "COMPUTED",  "central ray square to the wafer; the poles lie along the scan",           "E29"),
  ("mirror drift between calibrations",             0.18, "COMPUTED",  "the same per-mirror tolerances, all five movements of each mirror",       "D8, G8, E29"),
  ("wafer alignment",                               0.20, "ALLOWANCE", "alignment sensor and mark quality",                                      "G2"),

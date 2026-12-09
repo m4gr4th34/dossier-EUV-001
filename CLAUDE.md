@@ -417,6 +417,29 @@ verification script, and its claim ledger all live here.
   OPEN major finding. BT-03 redesigned (a step of a fifth; stage B tells heaters from light).
   Rows flow mask17.py -> crossrows17.py -> overlay17.py; re-run in that order. Sixth-pass
   finding 5 and run 2's cross-scan major RESOLVED on paper. 564 checks (561 numeric).
+  Chain 5 run 4 - **CAN THE BUILD TESTS BE RUN? 15 OF 26 STOP AT A METROLOGY WALL.** `G12`
+  (OPEN-UNVERIFIED; `build_tests.py`: INSTR, WALLS). Every pass mark is a number (the generator
+  refuses otherwise) and every test states its instrument and reference. Seven walls, nothing
+  on file resolves them: absolute mirror figure near 0.012 nm (BT-02, 23); a heated mirror's
+  surface and a blank's zero-expansion temperature to 1 K (BT-03); in-machine wavefront to
+  0.02 nm (BT-07); printed position to 0.05-0.1 nm (BT-06, 12, 13, 14, 19, 21); mark accuracy
+  to 0.07 nm (BT-15); 4 pm over a lot (BT-08, 09, 24); the image sensor at 0.05 nm (BT-26).
+  The other 11 rest on instruments the DRAFTER judges ordinary, no figure on file. May be
+  partly READING DEBT: no metrology source was searched. BT-06 restated per machine at the
+  90th percentile (0.28 nm RMS; median 0.17-0.18), machine against itself. **The run-3 heat
+  figures were RECOMPUTED with the rigorous mask solver** (the thin count was wrong by a
+  tenth): a half-clear mask of 17 nm lines keeps 32% (not 35), poles differ 27%, loads 0.64 of
+  H5's; steadiness 0.11-0.24, 0.05-0.16, 0.11-0.23, 0.53-0.56, 0.05-0.10, 0.12-0.13 W,
+  tightest 1.9% (second mirror, fine lines bind there); cross-scan shape 0.21 (0.11 low),
+  scale row 0.09; across the scan still 0.74 of 1.05 nm (29%); groups 1.00 / 1.04 / 0.82;
+  coarse features covered up to 28% clear; 34 nm lines 0.5-1.8 nm. THESE SUPERSEDE the run-3
+  figures in the paragraph above. Two-machine LIMIT stated once in BLUEPRINT.md (1.16-1.22 nm
+  expected against 1.18; 0.89-1.26 over spectra; cross-scan fixed 1.1-1.3): not expected to
+  meet the target. Finding 8 repaired in BLUEPRINT.md's standing prose (chapter: run 5). A
+  stale sheet (136 against 135) found and fixed; `consistency.py` now reads the sheets. NEW
+  OPEN: ripples between the figure band (longer than 1/2.5 of a footprint) and the flare band
+  are in neither model. 26 build tests, 73 allowances. 571 checks (568 numeric). Next: run 5
+  (v1.2-candidate, one current document), run 6 (seventh referee pass), then stop and report.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -442,7 +465,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 107 RESOLVED and 58 OPEN (including
+  `editions/dossier.source.html` publishes 110 RESOLVED and 58 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
