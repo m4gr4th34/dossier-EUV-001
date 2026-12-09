@@ -6,6 +6,13 @@ Each test settles numbers this design assumes but cannot prove on paper. Report 
 ledger rows and budget rows it touches are listed with it. The order is by how early a test can be run and how much
 of the design it puts at risk. Level: what to test and the pass mark. No process recipes. Nothing here is ASML's.
 
+**Sixth referee pass, 2026-12-09: this list is v1.1 AS REFEREED and has not yet been reworked.** The referee found that
+several tests cannot be run or cannot fail as written: BT-06, BT-12 and BT-21 have pass marks that are not numbers;
+BT-06, 08, 09, 12, 13, 15 and 19 name no instrument able to resolve their mark; BT-03 and BT-23 ask for less than the
+measurement on file resolves; BT-06 and BT-21 hold one machine, or one pair, to a population figure that a fifth to a
+third of conforming machines exceed; BT-20's 234 ms per field is 246 ms at the true scan length; and nothing tests
+placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT.md`.
+
 ## BT-01  Illuminator geometric efficiency
 
 - **Settles:** ledger G5, G4, H4, G9; budget rows: light - illuminator geometry 66%; light - reserve counted once as margin
@@ -48,7 +55,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-06  As-built placement of the finest lines, and the bow that corrects part of it
 
-- **Settles:** ledger E24, E25, E26, E14; budget rows: placement - fixed 0.59 per machine; placement - bow by mirror movements; wavefront - alignment residual 0.05
+- **Settles:** ledger E24, E25, E26, E28, E14; budget rows: placement - fixed 0.59 per machine; placement - bow by mirror movements; wavefront - alignment residual 0.05
 - **Test article:** The first assembled projection optics with its wavefront sensor and mirror adjusters, and test masks with 17 nm and 34 nm lines beside coarse marks.
 - **Measure:** Wavefront in the machine at nine points along the strip, kind by kind; the printed position of the lines against the coarse marks along the strip, compared with what blueprint/imaging/shift17.py predicts; then the same after the mirrors are moved to add a bow, with the wavefront measured again.
 - **Pass:** Prediction and print agree to 0.1 nm. After an offset, a rotation and a bow, 17 nm lines sit within 0.20 nm (1 sigma) along the strip on one machine, and 34 nm lines within 0.08 nm of them; the mirror movements (up to about 2 micro-radians and 2 micrometres) add no measurable wavefront error.
@@ -219,6 +226,7 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 | E24 | OPEN-UNVERIFIED | BT-06 |
 | E25 | OPEN-UNVERIFIED | BT-06 |
 | E26 | OPEN-UNVERIFIED | BT-06, BT-08, BT-14, BT-21 |
+| E28 | OPEN-UNVERIFIED | BT-06 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16, BT-24 |

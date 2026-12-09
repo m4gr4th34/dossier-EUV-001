@@ -331,8 +331,34 @@ verification script, and its claim ledger all live here.
   `G10` (OPEN-UNVERIFIED). `build_tests.py` now derives the unverified rows to cover from
   BLUEPRINT.md itself (EXEMPT lists the exceptions with reasons). All 18 fifth-pass findings
   are answered; two major findings of the rework stay OPEN (fixed placement, BT-06; mirror
-  heaters, BT-03). NEXT: the SIXTH hostile-referee pass (run 6) and its verdict. Until then:
-  CANDIDATE, never 'proposed'.
+  heaters, BT-03).
+  **Chain 4 run 6, SIXTH REFEREE PASS (2026-12-09): v1.1 FAILED - 11 findings, 4 major; the
+  referee scored P1-P5 NOT MET, P6 MET. It is a CANDIDATE, NOT a proposed blueprint; never
+  say otherwise.** Rebuilt independently and sound: design residual, footprints, mirror
+  sensitivities, pattern shift per term, the three placement shapes and their remainder,
+  every table's arithmetic, the light chain, plate conductance, second-mirror heat (to a
+  fifth). Broken, all four majors confirmed by the drafter's reruns (`E27`, OPEN-CAVEATED,
+  `imaging/cross17.py`, `imaging/direct17.py`): (1) the throughput model omitted the arc's
+  2.96 mm depth - 130 wph at 1.30 W, NOT 136; 135 needs 1.39 W; '136 against 135' WITHDRAWN;
+  (2) the 'bow' of E25 is the MAGNIFICATION - 4.4 nm across the scan per nm of bow, the
+  published corrector leaves 1.4-1.5 nm (1 sigma) cross-scan, and NO cross-scan overlay budget
+  exists; (3) two machines '1.14-1.18 nm, inside the target' WITHDRAWN - 1.16-1.22 by a method
+  without the 36-term fit, 0.89-1.26 over the polishing spectra tried, 17-25% of conforming
+  pairs above 1.18; (4) one machine 0.83 of 1.05 nm holds only for independent rows (shared
+  causes added linearly: 1.12), like-on-like 17 nm lines in one direction, scan direction
+  only. `E28` (OPEN-UNVERIFIED): conjecture that correcting both directions at once keeps
+  most of the bow at 3-4 times the movements; the fixed cross-scan error alone is then
+  1.1-1.3 nm between two machines. Moderate: heaters tied to the MASK and ~0.05 W; light
+  margin 10% in wph (6% corrected); text contradictions (finding 7) and unverified results
+  worded as fact (finding 8) NOT yet repaired; several build tests cannot be run as written
+  (finding 9). BLUEPRINT.md's tables, sheets and BUILD_TESTS.md are v1.1 AS REFEREED, with
+  the findings stated above them, NOT reworked. **CHAIN 4 ENDED. No chain is running: run 6
+  was set as the point to report to the author and wait. QUEUE 6 in the plan lists what a
+  next chain would do.** Author's decisions now pending: whether a one-machine overlay claim
+  may stand for P2 (the referee says it dodges it); what two machines must achieve; the
+  throughput requirement (130 as designed, 135 required) and whether that is 'comparable';
+  whether the source reserve may count as margin; plus the older ones ('release chapter 1' +
+  F1-F5; the REPORTED doctrine question).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -358,7 +384,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 101 RESOLVED and 48 OPEN (including
+  `editions/dossier.source.html` publishes 101 RESOLVED and 60 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

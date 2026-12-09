@@ -541,9 +541,30 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: a steepness of 2.0 means 0.17 nm of line width for each percent of dose
 - [PASS] First rung: sharpness uses 0.23 nm of 0.30, which leaves 22 percent
 - [PASS] First rung: focus uses 46 nm of 70, which leaves 35 percent
+- [PASS] First rung: an arc of radius 30 mm across a 26 mm field trails by 2.96 mm
+- [PASS] First rung: a scan of 36.96 mm at 1.30 watts gives 130 wafers an hour, not 136
+- [PASS] First rung: the same formula with a 34 mm scan gave 136
+- [PASS] First rung: 135 wafers an hour at the true scan length needs 1.39 watts
+- [PASS] First rung: 1.39 watts is 7 percent more than 1.30
+- [PASS] First rung: the whole source reserve, 1.56 watts, gives 143 wafers an hour
+- [PASS] First rung: a change of magnification moves the strip's ends across the scan 4.4 times as far as it bows them
+- [PASS] First rung: across the scan, 0.26 nm per machine is 1.1 nm between two
+- [PASS] First rung: across the scan, 0.31 nm per machine is 1.3 nm between two
+- [PASS] First rung: 0.57 nm per machine gives 1.16 nm between two
+- [PASS] First rung: 0.64 nm per machine gives 1.22 nm between two
+- [PASS] First rung: 0.22 nm per machine gives 0.89 nm between two
+- [PASS] First rung: 0.67 nm per machine gives 1.26 nm between two
+- [PASS] First rung: without the bow, 0.27 nm at one standard deviation gives 1.4 nm between two
+- [PASS] First rung: the one-machine margin is 20.7 percent
+- [PASS] First rung: one row of 0.20 nm grown to 0.215 breaks the one-fifth rule
+- [PASS] First rung: the three heat rows added as one give 1.01 nm
+- [PASS] First rung: heat rows, the two tables and mirrors with frame added as groups give 1.12 nm
+- [PASS] First rung: 0.38 nm at one standard deviation is more than a nanometre at three
+- [PASS] First rung: 148 wafers an hour against 135 is 10 percent
+- [PASS] First rung: 143 wafers an hour against 135 is 6 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 512 checks · 512 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 533 checks · 533 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
