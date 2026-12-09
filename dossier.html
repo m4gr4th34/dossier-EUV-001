@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 52 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>25 resolved · 20 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>26 resolved · 21 open</b></span>
   </div>
 
 <section>
@@ -662,6 +662,16 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The mirror-making evidence is makers' slides, without sizes</summary>
     <div class="body">The upgrade of single-mirror fabrication to 'demonstrated' (ledger J3 to J6) rests on two makers' conference slides (Zeiss 2007, Zygo 2013) and a 1998 national-laboratory report, read by an automated page reader. None states the size of the mirror shown in what was read, and the first rung's largest mirror is cut from a shape 0.72 m across. The agreement between published roughness and published stray light is not independent, since the makers very likely used the same scattering rule. The thermal window of about 1.5 degrees uses an expansion slope whose units were ambiguous in the excerpt.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>The first stage simulation hid a half-sample lag</summary>
+    <div class="body">The first stage simulation (ledger E2) compared the table with a reference path built from the same sampled accelerations as the advance command, so the half-sample delay of a held force cancelled out and 'one sample early' looked sufficient. A second simulation with a smooth reference (ledger E4) shows the command must lead by a sample and a half; at one sample the peak error is 70 nm, not 8. E2's scope now says so, and the paper states the corrected lead.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The flexible-stage result uses one invented resonance</summary>
+    <div class="body">The second stage simulation (ledger E4) gives the table a single resonance whose frequency (500, 1,000 or 2,000 cycles a second) and damping (1%) are this dossier's choices. No published mode frequencies or damping for a lithography stage were found or read. Real stages have many modes, in six axes, that move with position. The requirement derived from it (no sensor-visible resonance below about 2,000) is a size, not a specification.</div>
   </details>
 </section>
 

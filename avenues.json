@@ -1995,6 +1995,48 @@
     "hi": 1.6
    },
    {
+    "label": "First rung: a force held for one sample arrives 25 millionths of a second late",
+    "expr": "0.5 / 20000 * 1000000",
+    "lo": 25,
+    "hi": 25
+   },
+   {
+    "label": "First rung: at peak jerk that is worth 8 times a 0.1% mass error",
+    "expr": "(15 * pi / (2 * 0.005)) * (0.5 / 20000) / (0.001 * 15)",
+    "lo": 7.8,
+    "hi": 7.9
+   },
+   {
+    "label": "First rung: 18 ms more settling a field costs 1.7 s a wafer",
+    "expr": "(0.034 - 0.016) * 96",
+    "lo": 1.7,
+    "hi": 1.75
+   },
+   {
+    "label": "First rung: and takes 170 wafers an hour down to 157",
+    "expr": "3600 / (3600 / 170 + (0.034 - 0.016) * 96)",
+    "lo": 157,
+    "hi": 158
+   },
+   {
+    "label": "First rung: settling of 180 ms leaves under 100 wafers an hour",
+    "expr": "3600 / (3600 / 170 + (0.180 - 0.016) * 96)",
+    "lo": 97,
+    "hi": 98
+   },
+   {
+    "label": "First rung: a 2 kHz resonance is 6.7 times a 300 Hz loop",
+    "expr": "2000 / 300",
+    "lo": 6.6,
+    "hi": 6.7
+   },
+   {
+    "label": "First rung: a 10 kg mask table at 60 m/s² needs 600 N",
+    "expr": "10 * 60",
+    "lo": 600,
+    "hi": 600
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

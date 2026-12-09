@@ -383,7 +383,7 @@
   <p class="lede">A survey's verification weight sits mostly in the <a href="dossier.html">citation audit</a>; the console here runs the <em>consistency</em> checks — cross-avenue totals, internal arithmetic, and the rule that every forecast carries a dated signpost. Same arithmetic as <span class="mono">verification/verify_numbers.py</span>, which CI reruns on every commit.</p>
   <div class="console">
     <div class="console-head">
-      <span class="label">consistency console · <span id="ncheck">301</span> checks</span>
+      <span class="label">consistency console · <span id="ncheck">308</span> checks</span>
       <button id="run">Run all checks</button>
     </div>
     <div id="log" aria-live="polite" data-baked="1">
@@ -687,8 +687,15 @@
       <div class="row"><span class="badge p">PASS</span><span class="what">298 · First rung: and at 0.04 nm each, 0.20 nm</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">299 · First rung: one fourteenth of the wavelength is 0.96 nm</span></div>
       <div class="row"><span class="badge p">PASS</span><span class="what">300 · First rung: a mirror may sit about 1.5 degrees from its zero-expansion point</span></div>
-      <div class="row"><span class="badge p">PASS</span><span class="what">301 · Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay</span></div>
-      <div class="tally">TOTAL: 301 checks · 301 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">301 · First rung: a force held for one sample arrives 25 millionths of a second late</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">302 · First rung: at peak jerk that is worth 8 times a 0.1% mass error</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">303 · First rung: 18 ms more settling a field costs 1.7 s a wafer</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">304 · First rung: and takes 170 wafers an hour down to 157</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">305 · First rung: settling of 180 ms leaves under 100 wafers an hour</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">306 · First rung: a 2 kHz resonance is 6.7 times a 300 Hz loop</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">307 · First rung: a 10 kg mask table at 60 m/s² needs 600 N</span></div>
+      <div class="row"><span class="badge p">PASS</span><span class="what">308 · Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay</span></div>
+      <div class="tally">TOTAL: 308 checks · 308 pass · 0 fail — All checks pass — the survey is internally consistent.</div>
     </div>
   </div>
 </section>
@@ -995,6 +1002,8 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <p>What does 0.28 nm ask of a control loop? Take the engineers' own example: a 20-kilogram table under a 300-cycle-a-second loop <button class="cite" data-c="heertjes2020">Heertjes ’20</button>. Such a loop holds the table like a spring of some tens of newtons per micrometre: 71 by the simple formula, 22 in the controller simulated below. A stray force of 0.02 newtons, the weight of two grams, then moves it by 0.28 to 0.9 nm until the loop's slow correction catches up. So no cable or cooling hose may tug on the fine table, and that is what the coarse table underneath is for: it carries the hoses and follows closely enough that nothing pulls.</p>
 
 <p>How well must the motors be told in advance what to do? This dossier simulated the loop through one scan: the table accelerates to 0.3 metres a second and must then hold its place while the slit passes. With feedback alone the table lags by 8 micrometres. With the force commanded in advance, right to a part in a thousand but arriving one sample late, it lags by 104 nanometres and takes 30 thousandths of a second to settle. Sent one sample early, 8 nanometres and 16. Right to a part in ten thousand as well, 0.8 nanometres and 3.8, close to the 3.9 the engineers report <button class="cite" data-c="heertjes2020">Heertjes ’20</button>. Once settled, the simulated table holds 0.2 nm of steady error and 0.1 nm of blur, inside its shares. An earlier version of this section estimated by hand that a part in a thousand and two thousandths of a second would do; the simulation shows that was optimistic. The time is there, though: at 170 wafers an hour each field has 221 thousandths of a second, of which 117 expose and 50 stop and restart the table, leaving 54 to settle. The derived demand: know the table's response to between a part in a thousand and a part in ten thousand, and time the command to better than one sample.</p>
+
+<p>That simulation treated the table as a rigid block. Real tables ring. A second simulation joins two masses by a spring, pushes one and reads the position of the other, which is the hard case, and gives the pair a resonance at a chosen frequency with one percent damping. With the resonance at 1,000 cycles a second, the 300-cycle loop of the first simulation is no longer safe: its margin against instability falls from 31 degrees to between 18 and 28, and the blur rises from 0.08 nm to more than 0.5. Slowing the loop to 200 restores most of the margin, and the table then needs two more things to settle in time: a term in the advance command that allows for the spring, and its mass known to a part in ten thousand. With both it settles in 14 thousandths of a second. With the mass known only to a part in a thousand it takes 34, which in the throughput sum further down would cost 1.7 seconds a wafer and take 170 wafers an hour down to 157. With the resonance at 2,000 the table behaves as if rigid. With it at 500 the loop must slow to 100 and settling takes 180 thousandths of a second, which would cut the machine to under 100 wafers an hour. The mask table, moving four times as fast with four times the acceleration but allowed four times the error, comes out the same in this model; what makes it harder in practice, a 600-newton motor and its heat, is not in the model. The second simulation also corrected the first. Against a smooth plan rather than a sampled one, the command must lead by a sample and a half, not one. At one sample the lag is 70 nanometres, because a force held for a sample arrives on average half a sample late, 25 millionths of a second, and during the ramp that is worth eight times the error in the mass. The derived demand: no resonance that the position sensor can see below about 2,000 cycles a second, or else a slower loop and a table known to a part in ten thousand. Claim <span class="mono">E4</span>.</p>
 
 <h3>The floor and the frame</h3>
 

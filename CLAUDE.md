@@ -182,7 +182,7 @@ verification script, and its claim ledger all live here.
   see the plan's resolution ladder. Stage 2 first pass: `E1` (OPEN-UNVERIFIED)
   was REVISED after sourcing (Cymer US 7,394,083): spectral filtering over-counts by only x1.2-1.3; x1.1-1.9 of the missing light is still unexplained.
   Stage 4 first pass: `E2` (OPEN-CAVEATED) is a simulated stage scan,
-  `blueprint/stage/servo.py`. Stages 3, 5, 6 first pass: `E3` (cooling plate),
+  `blueprint/stage/servo.py`; second pass `E4` (`blueprint/stage/flex.py`): one flexible mode and the mask stage - mode must sit at ~2 kHz or the loop slows to 200 Hz with 0.01% calibration; feedforward leads by 1.5 samples. Stages 3, 5, 6 first pass: `E3` (cooling plate),
   `G1` (source budget), `G2` (measurement budgets), all OPEN-CAVEATED; `G3`
   (OPEN-UNVERIFIED) is the first-rung design conjecture with evidence classes.
   Stages 7, 8 first pass and a stage-10 draft: `H1` (vacuum, mask), `H2`
@@ -211,7 +211,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 25 RESOLVED and 20 OPEN (including
+  `editions/dossier.source.html` publishes 26 RESOLVED and 21 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
