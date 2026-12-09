@@ -251,7 +251,12 @@ owns it, and the consistency check reads the tables' rows, not strings.
 5. DONE (run 5; G10): 25 build tests, every pass mark a number, all six mirrors and every allowance covered (67), unverified rows derived from BLUEPRINT.md itself; consistency.py checks labels, per-mirror figures and more self-test rows; BLUEPRINT.md v1.1-candidate rewritten from the title to the A-table, with an explicit claim (one machine) and explicit limits (two machines without margin, one pole setting, light margin = the reserve). Fifth-pass findings 13, 14, 18 resolved: all 18 answered.
 6. DONE (run 6; E27, E28): sixth referee pass - 11 findings, 4 major; v1.1 FAILED (P1-P5 NOT MET, P6 MET). Sound when rebuilt independently: ray trace, footprints, sensitivities, pattern-shift slopes, the three placement shapes, every table's arithmetic, light chain, plate conductance, second-mirror heat. Broken (each confirmed by a rerun): throughput is 130 wph, not 136, because the scan length omitted the arc's 2.96 mm depth; the 'bow' is the magnification and costs 4.4 nm across the scan per nm; no cross-scan overlay budget exists; two machines are 0.89-1.26 nm depending on the assumed polishing spectrum (1.16-1.22 at the two published ones without the 36-term fit) and 17-25% of conforming pairs exceed 1.18; one-machine 0.83 of 1.05 nm needs independent rows, like-on-like lines and one direction. CHAIN 4 ENDED HERE; reported to the author; NO run 7 scheduled.
 
-## QUEUE 6: what a next chain would do (NOT started; waits for the author's word)
+## QUEUE 6 = CHAIN 5 (started 2026-12-09 after the author's reply)
+
+AUTHOR, 2026-12-09 12:54 PT: "130 is acceptable, to get to a first attempt blueprint ... let's get into the
+same ballpark first." Requirement is now 130 wafers/hour. The one-machine / two-machine scope of P2 is still
+the author's to decide (explained to him in plain words; no answer yet): until he answers, carry BOTH figures
+and do not rewrite P2.
 
 WHAT STANDS BETWEEN v1.1 AND A PROPOSED BLUEPRINT, in the order a chain would take it:
 1. Light and throughput at the true scan length (36.96 mm), in `light/budget.py` and `throughput17.py`, with the arc depth as a named input and a check of the scan length against the ray trace's own field geometry. Then a design position: 7% more light at the wafer, a faster table, a narrower arc, or the requirement restated (the requirement is the AUTHOR's). Propagate to BT-20 and the fit to the maker's machine.

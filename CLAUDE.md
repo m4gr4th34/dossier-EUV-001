@@ -359,6 +359,13 @@ verification script, and its claim ledger all live here.
   throughput requirement (130 as designed, 135 required) and whether that is 'comparable';
   whether the source reserve may count as margin; plus the older ones ('release chapter 1' +
   F1-F5; the REPORTED doctrine question).
+  **AUTHOR, 2026-12-09 12:54 PT: "130 is acceptable, to get to a first attempt blueprint. and
+  then, it can be iterated and improved upon. but at least let's get into the same ballpark
+  first." So the throughput requirement for the first-attempt 17 nm blueprint is 130
+  wafers/hour (was 135); record it as the AUTHOR's requirement, not a finding. He asked what
+  'overlay' means and what was being asked of him: the one-machine / two-machine scope of P2
+  was explained in plain words and is STILL HIS TO DECIDE. CHAIN 5 (QUEUE 6 in the plan)
+  starts on the items that do not depend on that answer.**
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
