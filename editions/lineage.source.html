@@ -1,7 +1,7 @@
 <!--edition
 eyebrow: An Open Dossier · <b>EUV-001</b>
 title: The lineage
-byline: Every chapter of this dossier — each a sealed, DOI'd release, readable in full. The work as it grew.
+byline: Every chapter of this dossier — each on its own page, readable in full, open to amendment. The work as it grows.
 active: lineage.html
 chrome: index
 -->
@@ -48,7 +48,19 @@ chrome: index
 <!--/slot:head_extra-->
 <!--slot:body-->
 <main>
-  <p class="intro">The timeline reads oldest to newest — Chapter 1 first, each a sealed, DOI-bearing release. The working draft is the living frontier at the foot of the list: the current editions, which become the next chapter when sealed.</p>
+  <p class="intro">This dossier is written one chapter at a time, and each chapter is its own page. By the author's direction (9 December 2026) the chapters are living pages: none is sealed and none carries a DOI, so that what a later chapter learns can correct an earlier one. Both are working drafts produced by an AI system and not yet reviewed by the author. Every change is in the repository's history, and every referee finding is on the audit trail.</p>
+  <ol class="lineage" id="living">
+    <li>
+      <div class="ch-title">How ASML’s EUV scanner earns its nanometre<span class="ch-draft-badge">living page · no DOI</span></div>
+      <p class="ch-summary">The survey. How the machine reaches its published specifications, subsystem by subsystem, and whether one mechanism, nested loops that measure an error and cancel it, explains the precision. Carries the claim landscape and the console that recomputes the arithmetic of every chapter.</p>
+      <div class="ch-meta"><a class="ch-read" href="index.html">Read Chapter 1 →</a></div>
+    </li>
+    <li>
+      <div class="ch-title">Toward a blueprint for a 17 nm EUV scanner<span class="ch-draft-badge">living page · no DOI · open</span></div>
+      <p class="ch-summary">What someone would have to build to reach the same result. This dossier's own design, not ASML's: a requirements tree, a first design for 17 nm lines, its budgets and build tests. Its standing is a candidate that failed its fifth hostile review, not a proposed blueprint; the chapter stays open until it is one. Chapters for 13 nm and 8 nm are to follow.</p>
+      <div class="ch-meta"><a class="ch-read" href="chapter-2.html">Read Chapter 2 →</a></div>
+    </li>
+  </ol>
   <ol class="lineage" id="lineage"></ol>
 </main>
 <!--/slot:body-->
@@ -192,7 +204,8 @@ chrome: index
 
   function render(chs){
     chs.forEach(function(c){ ol.appendChild(sealed(c)); });  // sealed chapters oldest-first: Ch1..ChN, counter 1..N top-down
-    ol.appendChild(draftHead());                             // the living frontier — ALWAYS at the foot, no number
+    // DOSSIER-LOCAL (EUV-001): the chapters are living pages listed statically above, so no synthetic
+    // working-draft entry is appended here. This list stays for sealed releases, should the author ever make one.
   }
 
   fetch('lineage.json').then(function(r){ return r.json(); }).then(function(d){

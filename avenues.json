@@ -112,30 +112,6 @@
    ]
   },
   {
-   "name": "A first requirements tree",
-   "thesis": "We conjecture that ASML’s real error budget is of the scale this dossier derives from the published specifications: ten equal shares of 0.28 nm, hence 1.1 nm at the mask table, 11 nm of mask height, a tenth of a billionth of a radian in mirror aim, and a cut in field heating first put at 56-fold and now, by simulation, at 11- to 20-fold. Five vendor figures agree in scale; the tree has five free choices, so that is weak evidence. It is a reference design, level one of five, not ASML’s budget. Ledger claims B0–B9.",
-   "status": "OPEN-UNVERIFIED",
-   "forecast": null,
-   "signpost": null,
-   "cites": [
-    "heertjes2020",
-    "vanschoot2017",
-    "zeiss2022",
-    "baer2018"
-   ]
-  },
-  {
-   "name": "A small-field scanner",
-   "thesis": "We conjecture that the simplest machine reaching ASML’s result, though not its speed, is a two-mirror small-field optic with scanning tables: about one wafer an hour, a 22 W laser in place of 21.5 kW, almost no heat correction, tables at 0.3 g. A Berkeley research tool shows two mirrors can print 8 nm with a 0.21 nm wavefront over a tiny field. Untested: the field size, the stripe seams, hour-long drift. Ledger claims C0–C4.",
-   "status": "OPEN-UNVERIFIED",
-   "forecast": null,
-   "signpost": null,
-   "cites": [
-    "anderson2019",
-    "naulleau2015"
-   ]
-  },
-  {
    "name": "Challengers to the tin-plasma scanner",
    "thesis": "A Chinese prototype that generates EUV light but has made no working chips; free-electron-laser sources funded in the US and Japan with first prototypes dated 2028–2030; an X-ray startup claiming overlay under 1.6 nm. All known through company claims or press summaries. None has had an overlay, dose-stability or availability figure for a complete machine confirmed by anyone but itself.",
    "status": "REPORTED",
@@ -3109,6 +3085,18 @@
     "expr": "3 * sqrt(2) * 0.286",
     "lo": 1.2,
     "hi": 1.22
+   },
+   {
+    "label": "Blueprint: 50,000 pulses a second for 5 thousandths of a second is 250 pulses",
+    "expr": "50000 * 0.005",
+    "lo": 249.9,
+    "hi": 250.1
+   },
+   {
+    "label": "Blueprint: and for 6.6 thousandths, 330",
+    "expr": "50000 * 0.0066",
+    "lo": 329.9,
+    "hi": 330.1
    },
    {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",

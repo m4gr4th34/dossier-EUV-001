@@ -12,7 +12,7 @@ fixed lens errors of mirrors polished to 0.04 nm move 17 nm lines by 0.9 to
 The earlier assumption of a correction is withdrawn. Mirror heat was redone
 mirror by mirror (H7, H8), coatings entered the wavefront budget (J7, J8), and
 the sensor, frame and cooling-plate figures are now derived (G8, H9).
-This is the working document of the dossier's second chapter. The author's direction (2026-12-09): one chapter per machine - 17 nm
+This is the working document of the dossier's second chapter, which is published as its own living page, `chapter-2.html` (no DOI, open to amendment). The author's direction (2026-12-09): one chapter per machine - 17 nm
 lines first, kept open until it is a proposed blueprint that engineers can
 build against and report back on; then 13 nm; then 8 nm.
 

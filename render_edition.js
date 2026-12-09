@@ -39,6 +39,10 @@ const VERIFY_SOURCE = path.join(ROOT, 'editions', 'verify.source.html');
 const VERIFY_OUT = path.join(ROOT, 'verify.html');
 const LINEAGE_SOURCE = path.join(ROOT, 'editions', 'lineage.source.html');
 const LINEAGE_OUT = path.join(ROOT, 'lineage.html');
+// DOSSIER-LOCAL (EUV-001, author's direction 2026-12-09): chapters are separate LIVING pages, amendable and without a DOI.
+// Chapter 1 is index.html; each later chapter is one more machinery-free reading edition in this manifest.
+const CHAPTER2_SOURCE = path.join(ROOT, 'editions', 'chapter-2.source.html');
+const CHAPTER2_OUT = path.join(ROOT, 'chapter-2.html');
 // The editions this template renders + gates: index, dossier, verify, lineage (all under the one skin).
 // lineage renders with chrome: index (keeps the universal provenance bar, edition-aware as the
 // chapter index; drops only the trinity-only lineage header-strip) and is machinery-free
@@ -50,6 +54,7 @@ const EDITIONS = [
   { source: DOSSIER_SOURCE, out: DOSSIER_OUT },
   { source: VERIFY_SOURCE, out: VERIFY_OUT },
   { source: LINEAGE_SOURCE, out: LINEAGE_OUT },
+  { source: CHAPTER2_SOURCE, out: CHAPTER2_OUT },
 ];
 
 function die(msg) { process.stderr.write('render_edition: ' + msg + '\n'); process.exit(1); }

@@ -230,6 +230,21 @@ verification script, and its claim ledger all live here.
   ideal image: 290 nm with matched poles, 90-200 nm with broad poles; focus DOES
   feed overlay through pitch, 0.09-0.28 nm at 60 nm; the comparison with ASML's
   60 nm is WITHDRAWN).
+  **AUTHOR, 2026-12-09 10:36 PT: "you can release a chapter without a doi. that way you can
+  amend a previous chapter based on the learnings of a future chapter. so yes, create the
+  chapters as separate pages, but don't doi anything." DONE THE SAME DAY: Chapter 1 is
+  `index.html` (sections 01-08, 11-13, with the landscape and the console for ALL chapters);
+  Chapter 2 is `chapter-2.html` (sections 09-10) from `editions/chapter-2.source.html`;
+  `lineage.html` lists both as living pages; `provenance.json` declares `doi_archived: false`.
+  Chapters are LIVING pages: amendable, no DOI, NO GitHub Release and NO tag (a Release would
+  freeze an immutable snapshot, anchor a timestamp, and mint a DOI if Zenodo is switched on
+  for the repo, which cannot be seen from here). The template's no-DOI release path
+  (DEPLOY.md) was NOT used; using it needs the author's explicit word and his check that
+  Zenodo is off. Each chapter must read on its own: no load-bearing pointer to another
+  chapter, its own full citation cards. Section numbers run across the dossier. Known gaps:
+  Chapter 2 has no markdown twin and no projection gate (index.md is Chapter 1 only), and
+  its checks live in the one `avenues.json`. The 13 nm chapter will be `chapter-3.html`.
+  This supersedes 'until then Chapter 2's draft is sections 09-10 of the working page' above.**
   Chain 3 run 2: `E13` (OPEN-CAVEATED, `imaging/system.py`; mask solver now TE and TM,
   14 validations in all) - unpolarised steepness 2.46 with matched poles, 250 nm of focus
   with the design's own wavefront; a pattern moves 1.7 nm per nm of wavefront error.
@@ -344,6 +359,11 @@ verification script, and its claim ledger all live here.
   is vendored from dossier-QC-003 (type `"qc"`: lines / budget / ruler). (3) The
   figure runtime is loaded from the `foot` slot, NOT `head_extra`: in the skin
   `{{head_extra}}` sits inside `<style>`, where a `<script>` tag is inert text.
+  (4) Living chapters as separate pages: `render_edition.js` has one more entry in
+  `EDITIONS` (`editions/chapter-2.source.html` -> `chapter-2.html`, machinery-free, gated
+  by the edition round-trip); `editions/lineage.source.html` lists the living chapters
+  statically and no longer appends a synthetic working-draft entry. The template has no
+  per-chapter console or markdown projection for living chapters; that belongs upstream.
 - Two template-level defects found while building (not fixed here — they belong
   upstream): inline `span.math` cannot pass `render_markdown.js` once KaTeX has
   rendered it (the regex stops at the first nested `</span>`); and a go-deeper
@@ -379,6 +399,7 @@ verification script, and its claim ledger all live here.
   - render_backcatalog.js / verify_backcatalog.js — re-skin every lineage chapter into live/<tag>/index.html (current skin@HEAD + the chapter's OWN sealed source/avenues.json, with a banner pointing at the frozen record); CI sync gate (`check-backcatalog`). live/ is fully automated: a new chapter is born with its view in the freeze commit (`freeze-chapter.yml` runs the renderer atomically); skin/renderer changes re-skin the existing catalog (`reskin-backcatalog.yml`). Both gate before committing; humans never run it — `npm run render-backcatalog` is a local-preview convenience only.
   - live/<tag>/         — GENERATED current-skin reading view of each frozen chapter (NOT the record; chapters/<tag>/ is the immutable DOI'd record)
   - paper.html        — redirect stub → index.html (legacy link target)
+  - chapter-2.html    — Chapter 2, a living page (GENERATED from editions/chapter-2.source.html + skin/edition.html by `npm run render-edition`; never hand-edit). DOSSIER-LOCAL: not in the template.
   - dossier.html      — audit trail: red team, citation audit (GENERATED: edit editions/dossier.source.html + skin/edition.html, then `npm run render-edition`; never hand-edit — CI's `check-edition` gate enforces it).
   - verify.html       — independent verification: the OpenTimestamps/Bitcoin proof (GENERATED: edit editions/verify.source.html + skin/edition.html, then `npm run render-edition`; never hand-edit — CI's `check-edition` gate enforces it).
   - paper/            — optional LaTeX manuscript scaffold (on-demand legacy export; not shipped)

@@ -225,6 +225,18 @@ QUEUE 4 (one item per self-scheduled run; each run ends by scheduling the next):
 The candidate failed its fifth referee pass. No wall was found. The author's standing
 instruction is to keep going until there is a proposed blueprint, so the work continues as:
 
+## CHAPTERS ARE SEPARATE LIVING PAGES (author, 2026-12-09 10:36 PT)
+
+"create the chapters as separate pages, but don't doi anything." Done: `index.html` is Chapter 1
+(sections 01-08, 11-13), `chapter-2.html` is Chapter 2 (sections 09-10), `lineage.html` lists them;
+`provenance.json` says `doi_archived: false`. No Release, no tag. The paper is still AUTHORED as one
+file in the scaffold (body_v2.html, split at the `<!--chapter:2-->` and `<!--chapter:1-->` markers by
+build.py), so "insert before `<h3>What a blueprint still needs</h3>`" still works; rebuild.sh renders
+both. A new chapter (13 nm) = a new marker pair, a new source, one more line in `EDITIONS`, one more
+`<li>` in `editions/lineage.source.html`. Each chapter must read alone (no pointers into another
+chapter; its own citation cards). Gaps to raise upstream: no markdown twin or projection gate for
+Chapter 2; one shared console and `avenues.json`.
+
 ## CHAIN 4: rework the budgets the fifth pass broke (QUEUE 5)
 
 One item per self-scheduled run; the list is "What must be redone" in `blueprint/BLUEPRINT.md`.
