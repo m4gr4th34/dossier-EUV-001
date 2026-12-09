@@ -6,17 +6,19 @@ value it replaces the equal-share allowance; the rest stay allowances, shown
 with the hardware tolerance the ray traces convert them into. Reported both
 ways the terms might add (ledger M5): independent (quadrature) and fully
 correlated (plain sum). Scope: the simulated values carry all the scope notes
-of E4 and E5; seven of ten terms have no model at all."""
+of E4 and E5; seven of ten terms have no model at all. A sum of seven allowances and
+three results cannot miss by much: it is NOT evidence that the budget closes
+(second referee pass, 2026-12-08)."""
 import math
 TARGET = 0.9; SHARE = TARGET / math.sqrt(10)
 rows = [  # name, value or None (None = allowance), basis, tolerance note for rung 1 / rung 2
-    ("wafer stage",      0.20, "simulated (E2, E4)",              "", ""),
-    ("mask stage",       0.21, "simulated (E4), at wafer level",  "", ""),
+    ("wafer stage",      0.09, "simulated floor (E4)",              "", ""),
+    ("mask stage",       0.04, "simulated floor (E4), wafer level",  "", ""),
     ("wafer alignment",  None, "allowance",                        "1 part in 17,000 of a 1.6 um signal (G2)", "same"),
     ("mask alignment",   None, "allowance",                        "", ""),
     ("wafer heating",    0.30, "simulated (E5): 2.5 mm plates + six-term correction", "", ""),
     ("mask heating",     None, "allowance",                        "0.13 nm/K at 5 ppb/K (H1)", "same"),
-    ("mirror steadiness",None, "allowance, traced sensitivity",    "0.21 nrad and 0.14 nm per mirror (B5)", "0.31 nrad and 0.14 nm (D4)"),
+    ("mirror steadiness",None, "allowance, traced sensitivity",    "0.12 nrad, 0.08 nm, 1.1 ppb per mirror (share split in three)", "0.18 nrad, 0.08 nm"),
     ("frame drift",      None, "allowance",                        "28 mK over 0.5 m at 20 ppb/K (B3)", "same"),
     ("wafer clamp",      None, "allowance",                        "", ""),
     ("mask height",      None, "allowance, traced angle",          "16 nm at 4 deg (G2)", "7 nm at 9.3 deg (D4)"),
@@ -30,5 +32,5 @@ for (n, v, b, t1, t2), x in zip(rows, vals):
 print("\nquadrature total %.3f nm against %.1f (slack %.2f nm); plain sum %.2f nm" % (rss, TARGET, math.sqrt(TARGET ** 2 - rss ** 2), lin))
 print("share of the budget (variance) that is simulated: %.0f%%" % (100 * sim / TARGET ** 2))
 for name, hp in (("rung 1, 17 nm lines", 17.0), ("rung 2, 14.4 nm lines", 14.4)):
-    t = hp / 5
-    print("%s: a fifth of the line width allows %.2f nm = %.1f x the quadrature total, %.2f x the plain sum; tolerances loosen %.1f-fold" % (name, t, t / rss, t / lin, t / TARGET))
+    t = TARGET * hp / 13.0
+    print("%s: scaling the 0.9 nm machine target with line width gives %.2f nm (%.2f-fold looser)" % (name, t, t / TARGET))

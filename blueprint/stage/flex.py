@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Stage 4, second pass: the scan of servo.py with a flexible body and with the mask stage.
+"""Stage 4, second pass (revised after the referee pass: the steady error is now read
+from the last 100 ms of a longer run, not from just after the settling threshold, and
+the 1 kHz mode is also run with a narrow notch and snap feedforward at 300 Hz).
+
+Stage 4, second pass: the scan of servo.py with a flexible body and with the mask stage.
 
 Two masses joined by a spring and damper: the motor pushes the first, the
 position is read on the second (the worst case, 'non-collocated'). Their
@@ -30,7 +34,7 @@ def profile(v, amax, tj):
 
 def run(m=20.0, split=0.5, fmode=1000.0, zeta=0.01, flexible=True, fbw=300.0, notch=True, notch_err=0.0,
         snapff=True, ff_err=1e-3, mode_err=0.0, fs=20000.0, v=0.3, amax=15.0, tj=0.005, slit=2e-3, demag=1.0,
-        sens=60e-12, fdist=5e-3, seed=1, T_end=0.25, adv=1.5, nwidth=0.35):
+        sens=60e-12, fdist=5e-3, seed=1, T_end=0.45, adv=1.5, nwidth=0.35):
     T = 1 / fs; wc = 2 * math.pi * fbw; wn = 2 * math.pi * fmode
     m1, m2 = m * split, m * (1 - split)
     k = wn ** 2 * m1 * m2 / m; c = 2 * zeta * wn * m1 * m2 / m
@@ -89,15 +93,16 @@ def run(m=20.0, split=0.5, fmode=1000.0, zeta=0.01, flexible=True, fbw=300.0, no
     late = np.where(np.abs(ma[i0:]) > share)[0]
     settle = (late.max() + 1) / fs if len(late) else 0.0
     j = min(i0 + int((settle + 0.002) * fs), len(ma) - 10)
+    jf = len(ma) - int(0.1 * fs)                               # the last 100 ms: the floor once every transient has died
     return dict(stable=True, pm=pm, ms=ms, t_acc=t_acc, peak=np.abs(err[:i0 + 1]).max(), settle=settle,
-                ma_max=np.abs(ma[j:]).max(), msd_max=msd[j:].max())
+                ma_max=np.abs(ma[j:]).max(), msd_max=msd[j:].max(), ma_floor=np.abs(ma[jf:]).max(), msd_floor=msd[jf:].max())
 
 def show(name, **kw):
     r = run(**kw)
     if not r["stable"]:
         print("%-46s UNSTABLE (sensitivity peak %.1f)" % (name, r["ms"])); return r
-    print("%-46s pm %3.0f deg  Ms %4.1f  peak %8.2f nm  settle %5.1f ms  MA %6.3f nm  MSD %6.3f nm" % (
-        name, r["pm"], r["ms"], r["peak"] * 1e9, r["settle"] * 1e3, r["ma_max"] * 1e9, r["msd_max"] * 1e9))
+    print("%-46s pm %3.0f deg  Ms %4.1f  peak %8.2f nm  settle %5.1f ms  floor: MA %6.3f nm  MSD %6.3f nm" % (
+        name, r["pm"], r["ms"], r["peak"] * 1e9, r["settle"] * 1e3, r["ma_floor"] * 1e9, r["msd_floor"] * 1e9))
     return r
 
 if __name__ == "__main__":
@@ -108,6 +113,10 @@ if __name__ == "__main__":
     show("mode 1 kHz, 300 Hz loop, no notch", notch=False, snapff=False)
     show("mode 1 kHz, 300 Hz loop, wide notch", snapff=False)
     show("mode 1 kHz, 300 Hz loop, narrow notch", snapff=False, nwidth=0.1)
+    show("mode 1 kHz, 300 Hz, narrow notch + snap", nwidth=0.1)
+    show("mode 1 kHz, 300 Hz, narrow notch + snap, 0.01%", nwidth=0.1, ff_err=1e-4)
+    show("  ... same, notch 3% off the mode", nwidth=0.1, notch_err=0.03)
+    show("  ... same, notch 3% low", nwidth=0.1, notch_err=-0.03)
     show("mode 1 kHz, 200 Hz loop, wide notch", fbw=200.0, snapff=False)
     show("mode 1 kHz, 200 Hz, notch + snap feedforward", fbw=200.0)
     show("  ... notch 3% off the mode", fbw=200.0, notch_err=0.03)

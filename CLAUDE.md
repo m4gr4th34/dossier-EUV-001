@@ -201,8 +201,12 @@ verification script, and its claim ledger all live here.
   **Author 2026-12-08 evening: "keep going until you hit something undiscovered, stop
   waiting on me at every step" - work the plan's QUEUE without pausing; stop only at
   a genuine wall or for releases/forecasts.**
-  A hostile-referee pass on sections 08-10 is OWED and needs the author's go-ahead
-  to spawn. EXPLORATORY-CONJECTURE: `X1`, walled in
+  A SECOND hostile-referee pass (fresh AI session, 2026-12-08, under the author's
+  'stop waiting' instruction) covered sections 08-10 and all three rungs: 25 findings,
+  13 resolved, 12 open (largest open: K3's light budget conflicts with the throughput
+  model H2; K3 and D6 lowered to OPEN-UNVERIFIED; C5, J2, J5 lowered to OPEN-CAVEATED;
+  E4's 2 kHz requirement and the 'fourfold looser' ladder claim WITHDRAWN). The
+  corrections themselves are unreviewed. EXPLORATORY-CONJECTURE: `X1`, walled in
   section 12. FORECAST: `F1`–`F5`, PROPOSED by the AI drafter and not yet the
   author's — adopt, change or delete each before any release.
 - REPORTED is load-bearing here: every ASML / Zeiss / Trumpf specification and
@@ -211,7 +215,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 28 RESOLVED and 24 OPEN (including
+  `editions/dossier.source.html` publishes 42 RESOLVED and 35 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

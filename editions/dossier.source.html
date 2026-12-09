@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 53 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>28 resolved · 24 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>42 resolved · 35 open</b></span>
   </div>
 
 <section>
@@ -178,9 +178,9 @@ active: dossier.html
     <div class="body">The first draft cited the 2020 American Control Conference tutorial as “Butler, Heertjes et al.” and had read only its abstract. The author supplied the paper. It was read in full: the first author is Heertjes, and the authors are ASML and Cymer engineers, so it is a vendor-authored, peer-reviewed source. The citation card, sections 05 and 06 and ledger rows M3, T1 and K6 were rewritten from the text. The licensed PDF itself is not in this repository.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Sections 08 to 10 have not been through adversarial review</summary>
-    <div class="body">The first-principles section was added after the hostile-referee pass. The requirements tree of section 09 and the small-field design of section 10 followed it. Their arithmetic is machine-checked (ledger N1), but their assumptions and reasoning (K1–K5, B0–B9, C0–C4) and the two tensions (K7, K8) have been examined only by the AI that wrote them. A fresh referee pass should cover it before any release.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Sections 08 to 10 have not been through adversarial review</summary>
+    <div class="body">RESOLVED 2026-12-08: a second hostile-referee pass by a fresh AI session covered sections 08 to 10 and all three rungs and returned 25 findings, published below as 'Second referee pass'. The corrections made in response have not themselves been reviewed. Original finding: The first-principles section was added after the hostile-referee pass. The requirements tree of section 09 and the small-field design of section 10 followed it. Their arithmetic is machine-checked (ledger N1), but their assumptions and reasoning (K1–K5, B0–B9, C0–C4) and the two tensions (K7, K8) have been examined only by the AI that wrote them. A fresh referee pass should cover it before any release.</div>
   </details>
 
   <details class="finding">
@@ -291,6 +291,131 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The traced aperture-0.5 design is checked only as finely as its table is printed</summary>
     <div class="body">The trace of the eight-mirror design (ledger D6) reproduces reduction, aperture, telecentricity, length and the blocked fraction of the pupil, but its wavefront error after refocusing within the table's last digit is 0.08 of a wave against the patent's 0.044. A rounding test (obscured_rounding.py) shows the printed precision itself allows anything from 0.05 to 0.20, so the gap is not evidence of an error, but neither can the trace confirm the patent's figure. The table was relayed by an automated reader that said its layout was unclear, and three mirrors show a zero in their last coefficient, which may be a dropped term. Nobody has compared the numbers with the printed patent. The design is also fourfold in both directions, with rays meeting the mask at up to 15.8 degrees: it is not a design anyone would build for 8 nm today.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (major): The 'simulated' stage errors were artifacts of the settling threshold</summary>
+    <div class="body">The stage values 0.20 and 0.21 nm in the overlay roll-up were read 2 ms after the error first fell below 0.28 nm, so they sat just under that threshold by construction. The true floor after all transients is 0.04 to 0.09 nm (wafer stage). The roll-up was therefore circular, and 'the budget closes on paper' was withdrawn. flex.py now reports the floor from the last 100 ms.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (major): The mirrors' share of overlay was spent three times</summary>
+    <div class="body">Tilt (0.21 nrad), sideways shift (0.14 nm) and curvature (1.9 ppb) each consumed the whole 0.28 nm mirror share. The paper now splits the share three ways (0.12 nrad, 0.08 nm, 1.1 ppb); axial motion still has no allowance.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (major): The ladder's 'fourfold looser' overlay was a misapplied rule</summary>
+    <div class="body">A fifth of the line width is an on-product rule of thumb, not a machine specification; it would give 2.6 nm at 13 nm lines where the machine is held to 0.9. Like-for-like scaling gives 1.2 nm for 17 nm lines. The fourfold claim and the sentence that the first machine could miss today's tolerances fourfold were withdrawn.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (major): The 2,000-cycle resonance requirement was not supported</summary>
+    <div class="body">The blur above 0.5 nm appeared only in runs without snap feedforward and was ramp ringing. The case never run (1 kHz mode, 300 Hz loop, narrow notch, snap feedforward) performs like a rigid stage. The requirement and its throughput consequences were withdrawn; the rerun also showed the narrow notch fails if the mode sits 3% below it.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (major): The aperture-0.5 trace did not match the patent over the patent's own field</summary>
+    <div class="body">The 0.08-wave figure holds at object heights 52 to 56 mm; the patent's field is 50 to 54, and at 50 the error is 0.2 to 0.26 waves. 'Verified to within a factor of two' was false there. Ledger D6 was lowered to OPEN-UNVERIFIED and the paper now says the sharpness is not confirmed.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (major): The 0.60% light budget rests on an assumption the dossier's own throughput model contradicts</summary>
+    <div class="body">Claim K3 assumes equal non-exposing time at both doses; the throughput model H2 uses 50 and 37 ms turnarounds. With H2's numbers the referee finds 1.22 W, 0.49% and 0.235 m/s, and notes H2's 'within 5%' hides a 21% miss on its only unfitted quantity. K3 was lowered to OPEN-UNVERIFIED and the paper carries a caution, but the downstream numbers (C2, H1, H2, E1) have not been recomputed.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (major): The cooling plates were sized with the wrong gas physics</summary>
+    <div class="body">1,800 W/m2K assumes continuum conduction across 0.1 mm, but at 5 Pa the mean free path is 2 mm. Free-molecular conduction carries about 22 W/m2K, so the plates as sized need local gas near 400 Pa. The paper now says so; the gas supply is not designed.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (moderate): The small-field machine's throughput is overstated</summary>
+    <div class="body">Claim C1's 0.85 and about 7 wafers an hour count 1,500 full-wafer stripes; a scanned 4x mask is 132 mm long, so stripes are per field (12,480 passes), giving about 0.72 and 5. The mask table then needs 1.2 g, not 0.3 g, and the two-mirror precedent's central obscuration is not mentioned. Not corrected; section 10's design was set aside for the full-field goal.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (moderate): The small-field heat claim ignores earlier stripes</summary>
+    <div class="body">Claim C3's 'inside its share with no correction' ignores heat left by the adjacent stripe 0.3 s earlier; the referee estimates 0.5 to 1 nm. Suspected, not checked.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (moderate): The budget conjecture still counted a withdrawn agreement</summary>
+    <div class="body">The box for claim B0 listed a sixty-fold wafer-heating cut among five agreeing figures after the simulation asked for only 11 to 20. The box and the figure caption now say so; the 3.8 against 3.9 ms settling match rests on two free parameters.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (moderate): The mirror-heating ratio in section 08 compares unlike things</summary>
+    <div class="body">Claim K5 compares 3 nm of uniform thickness growth with a 50 pm shape error. A uniform change is mostly piston and scale; a gradient case is needed. Not corrected.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (moderate): 'Reproduces the stated aperture' was circular</summary>
+    <div class="body">In the traces the stop is set from the object-side aperture, so the image-side aperture is an input. The paper no longer lists it as an agreement for the eight-mirror design, and ledger D1 says so. Still open within this: the recovered 0.30 design's aperture comes out at 0.2965, and D1's wavefront range is consistent with the patent's, not identical.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (moderate): The 0.30 design's clearance was measured at the wrong surfaces</summary>
+    <div class="body">The clearance of 10.7 mm was tested at vertex planes. Against the true surfaces the referee finds 9.6 mm, and 6.9 mm for a slightly wider field; substrate thickness is ignored. Noted on ledger D4, not re-derived.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (moderate): The wafer-heating runs used more light than the dossier allows</summary>
+    <div class="body">The thermoelastic runs pair 30 mJ/cm2 with 0.3 m/s; the dossier's own pairing is 20 mJ/cm2 at that speed. The paper now says every figure is a third smaller at the consistent pairing, and reports the stiffest-clamp case it had dropped.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (moderate): '54 ms to settle' ignored the wafer swap</summary>
+    <div class="body">The 54 ms left per field assumed no time for exchanging wafers. The paper now says the throughput sum leaves 16.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (moderate): Three citations were labelled VERIFIED on excerpts</summary>
+    <div class="body">Ledger C5, J2 and J5 were VERIFIED though only search excerpts were read, and J2's bibliographic identity is incomplete. All three are now OPEN-CAVEATED. Still open: D3 is called verified although two of its coefficients were chosen to minimise the error then cited.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (moderate): 'Demonstrated' overstated the mirror evidence</summary>
+    <div class="body">The grade rested on vendors' slides with mirror sizes unknown, counted Nikon as a third published surface by implication, and treated test repeatability as accuracy. The paper now says 'reported as done' by two makers and states that absolute accuracy is not established.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Second referee pass (moderate): Conjectures worded as fact</summary>
+    <div class="body">Section 10's closing line, 'nothing here is undiscovered physics', and a throughput of 'about 150' with no dose were reworded.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (moderate): What a builder would find missing</summary>
+    <div class="body">No illuminator or collector design, with a factor of 1.1 to 1.9 of the light unexplained; no mirror coating, absolute metrology or system alignment; seven of ten overlay terms unmodelled, heat for one isolated field only, stages in one axis.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (minor): The scan speed's 'three ASML sources' include a generic tutorial value</summary>
+    <div class="body">The 1.2 m/s mask speed is a tutorial example, as the ledger says and the prose does not.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (minor): The mask heat load and the list of light-loss candidates are incomplete</summary>
+    <div class="body">Claim H1's 38 W on the mask uses six reflections with no unlisted loss (the upstream count gives 60 W); the candidates for the missing light omit dose-control headroom, slit overfill and the dossier's own 3% hydrogen absorption.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (minor): 'A few parts per million' of tin has no optical model</summary>
+    <div class="body">Claim G1's tin tolerance has no model behind it; the referee's rough figure is about 0.4 ppm before cleaning. Suspected.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (minor): Some checks only restate simulation outputs</summary>
+    <div class="body">Simulation results enter the arithmetic checks as hand-copied numbers, so 'recomputed by the console' is not true of them; a few checks are tautologies, and one 'about 3%' spans 2.6 to 3.1.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (minor): The vibration estimate is one line at 10 Hz</summary>
+    <div class="body">Claim B3 uses one frequency and absolute frame motion, and vibration is not one of the ten shares.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Second referee pass (minor): Stale items</summary>
+    <div class="body">Claim G3 cites the superseded E2 and E3; '16.4 seconds' in section 08 should be 16.5; 188 half-fields against 96 fields.</div>
   </details>
 </section>
 
