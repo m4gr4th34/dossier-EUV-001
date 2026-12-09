@@ -18,7 +18,7 @@ Out of scope altogether: software, reliability, cost, the factory.
 | # | Criterion | State 2026-12-09 |
 |---|---|---|
 | A1 | Every subsystem has a stated design with numbers | PARTLY — illuminator in outline only; source, sensors, cooling hood and mask cooling are requirements without designs |
-| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | PARTLY — first clause FAILS: the traced 1999 design's own residual (0.16-0.39 nm) exceeds the 0.20 nm assumed for the whole system (D1, E8). Second clause: estimates only (steepness 2.3 with a double-pass mask model, absorber assumed; E10) |
+| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | PARTLY — first clause FAILS: the traced 1999 design's own residual (0.16-0.39 nm) exceeds the 0.20 nm assumed for the whole system (D1, E8); local re-optimisation reaches only 0.09-0.31 nm and stalls (D7) — a WALL: needs a lens designer's methods or unpublished modern prescriptions. Second clause: estimates only (steepness 2.3 with a double-pass mask model, absorber assumed; E10) |
 | A3 | Light: source-to-wafer budget closes with no unexplained factor above 1.2 | FAIL — a reflection count gives 1.2-1.8%; the throughputs imply 0.49-0.64%; a factor of 1.4-3 is unexplained (G4, H4) |
 | A4 | Throughput: one model reproduces a real machine and gives the design 135 wph or more | PARTLY — two parameters fitted to two published numbers of a different machine; depends on A3 |
 | A5 | Overlay: every term modelled or sourced; total within target with 20% margin | FAIL — three terms simulated (two stages at 0.19 nm, wafer heat 0.30 nm with an undesigned hood), eight allowances; 0.90 nm against 0.9, no margin; static image shifts unbudgeted (E9) |
@@ -38,7 +38,7 @@ that belongs to the author, with a dated signpost.
 
 | Subsystem | Design value | Ledger | Standing |
 |---|---|---|---|
-| Projection optics | Six mirrors, ring field, NA 0.25, 4x; first embodiment of US 6,033,079; largest mirror from a 0.72 m parent | D1, D2 | traced; its residual error is too large — a better-corrected prescription is needed and not in hand |
+| Projection optics | Six mirrors, ring field, NA 0.25, 4x; first embodiment of US 6,033,079; largest mirror from a 0.72 m parent | D1, D2 | traced; residual too large; this dossier's own re-optimisation (hudyma_reopt_na025.json, D7) gains little — a better-corrected prescription is a wall |
 | Mirror figure and finish | figure of order 0.05 nm RMS per mirror or better (no firm number: E8's 0.04 was withdrawn); mid-scale 0.13 nm (8.5% flare); fine roughness 0.10 nm | J3-J6 | reported by two makers, sizes unknown; no test of proven absolute accuracy |
 | Mirror stability | tilt 0.12 nrad, position 0.08 nm, curvature 1.1 ppb each during a scan | B5, D2, E6 | derived requirement; no model of how to meet it |
 | Illuminator | collector 5 sr, about 52% reflective; field-facet mirror with tiltable facets; pupil-facet mirror; two transfer mirrors; dipole poles formed by steering | G4 | outline from patents and vendor reports; no ray trace |

@@ -26,9 +26,9 @@ STOP = P.get("stop_index", 1)        # index of the mirror that carries the aper
 
 def sag(m, u):
     c = 1.0 / m["R"]; s = math.sqrt(1 - (1 + m["K"]) * c * c * u)
-    F = m.get("F", 0.0)                   # optional 14th-order term
-    return (c * u / (1 + s) + m["A"] * u**2 + m["B"] * u**3 + m["C"] * u**4 + m["D"] * u**5 + m["E"] * u**6 + F * u**7,
-            c / (2 * s) + 2 * m["A"] * u + 3 * m["B"] * u**2 + 4 * m["C"] * u**3 + 5 * m["D"] * u**4 + 6 * m["E"] * u**5 + 7 * F * u**6)
+    F = m.get("F", 0.0); G = m.get("G", 0.0)   # optional 14th- and 16th-order terms
+    return (c * u / (1 + s) + m["A"] * u**2 + m["B"] * u**3 + m["C"] * u**4 + m["D"] * u**5 + m["E"] * u**6 + F * u**7 + G * u**8,
+            c / (2 * s) + 2 * m["A"] * u + 3 * m["B"] * u**2 + 4 * m["C"] * u**3 + 5 * m["D"] * u**4 + 6 * m["E"] * u**5 + 7 * F * u**6 + 8 * G * u**7)
 
 def rot(a):                               # rotation about x by angle a
     c, s = math.cos(a), math.sin(a)

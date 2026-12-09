@@ -151,7 +151,7 @@ review: most of what chain 2 added was withdrawn or relabelled, and four criteri
 fewer claims, each one checked against a known case before it is written down; no
 new "sizes" from one-line formulas.
 
-1. A better-corrected rung-1 prescription: re-optimise the six-mirror NA 0.25 design
+1. DONE, WALL (chain 2 run 3, D7): damped least squares over 49 variables improved the mean residual 0.27 -> 0.17 nm and stalled (0.31 nm at field edges; target 0.1). A first run overfitted 41 rays and was caught by the independent tracer. Closing this needs global search / a different design form (lens-design expertise) or a modern published prescription. Original item: A better-corrected rung-1 prescription: re-optimise the six-mirror NA 0.25 design
    over all aspheric terms and spacings with a proper merit function (field-weighted
    RMS wavefront plus distortion and telecentricity), starting from D1. Earlier
    shape-only attempts did not converge; if this one does not either, that is a wall

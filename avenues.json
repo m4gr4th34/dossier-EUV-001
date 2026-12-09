@@ -2451,6 +2451,30 @@
     "hi": 0.91
    },
    {
+    "label": "First rung: the patent design's average error of 0.0204 waves is 0.27 nm",
+    "expr": "0.0204 * 13.4",
+    "lo": 0.27,
+    "hi": 0.28
+   },
+   {
+    "label": "First rung: re-optimised, 0.0130 waves is 0.17 nm",
+    "expr": "0.0130 * 13.4",
+    "lo": 0.17,
+    "hi": 0.18
+   },
+   {
+    "label": "First rung: with 0.31 nm left at the field's edges",
+    "expr": "0.0228 * 13.4",
+    "lo": 0.3,
+    "hi": 0.31
+   },
+   {
+    "label": "First rung: and 0.21 nm at worst over the central 1.5 mm",
+    "expr": "0.0156 * 13.4",
+    "lo": 0.2,
+    "hi": 0.21
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

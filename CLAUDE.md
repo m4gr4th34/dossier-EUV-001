@@ -212,6 +212,10 @@ verification script, and its claim ledger all live here.
   vs 0.9: does NOT close); E10's 'a 14 nm machine'; G4's light gap (now 1.4-3, four
   illuminator mirrors adopted). E5 and E8 lowered to OPEN-UNVERIFIED. NEW MAJOR, OPEN:
   the traced designs' own residual (0.16-0.39 nm) exceeds the system budget assumed.
+  Chain 2 run 3: `D7` (OPEN-CAVEATED, `blueprint/optics/reopt025.py`) - local re-optimisation of
+  the NA 0.25 design improves the mean residual only 0.27 -> 0.17 nm (0.31 at field edges) and
+  stalls: a well-corrected prescription is a WALL (needs lens-design methods or unpublished
+  modern prescriptions). A first run overfitted its ray sampling and was caught by raytrace.py.
   The Standing-context sentences above about E6-E10, G4 and H4 predate this pass: where
   they differ, the ledger rows and BLUEPRINT.md v0.2 are right.
   A SECOND hostile-referee pass (fresh AI session, 2026-12-08, under the author's
@@ -228,7 +232,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 59 RESOLVED and 43 OPEN (including
+  `editions/dossier.source.html` publishes 60 RESOLVED and 43 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

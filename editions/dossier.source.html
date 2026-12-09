@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>24 verified · 3 flagged · 56 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>59 resolved · 43 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>60 resolved · 43 open</b></span>
   </div>
 
 <section>
@@ -541,6 +541,11 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Third referee pass (minor): The eight-mirror trace's ledger row still claimed to reproduce its aperture</summary>
     <div class="body">Ledger D6 opened with a reproduced aperture although the aperture is an input. Removed.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>The first re-optimised prescription was an artefact of its own ray sampling</summary>
+    <div class="body">The first attempt to improve the six-mirror design reported a wavefront error of 0.006 to 0.022 waves. Checked with the dossier's second, independent ray tracer the same prescription gave 0.3 waves, and with denser rays 0.7 to 1.2: the optimiser, given 41 rays per field point and two extra aspheric orders, had fitted those rays and nothing else. It was caught before anything was written into the paper. The attempt was rerun with 129 rays, no extra orders and a check on 513 unseen rays (ledger D7). The honest result is a modest gain, 0.27 to 0.17 nm on average, and a stall.</div>
   </details>
 </section>
 
