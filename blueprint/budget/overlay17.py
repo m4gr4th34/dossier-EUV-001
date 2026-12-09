@@ -27,7 +27,7 @@ ROWS = [  # name, nm, kind, specification on, ledger
  ("mirror heating, image and pattern",            0.11, "COMPUTED",  "heaters hold each mirror's load to its share (0.105, 0.033 and 0.028 in quadrature)", "H7, H8"),
  ("focus error sliding 17 nm lines",              0.03, "COMPUTED",  "46 nm of focus error x 0.6 thousandths",                                 "E13, E14"),
  ("unequal poles times focus error",              0.054,"COMPUTED",  "poles equal to 2% (computed for 34 nm lines; taken as the figure for 17)", "E22"),
- ("mirror drift between calibrations",            0.20, "ALLOWANCE", "per mirror 0.02-0.37 nm sideways, 0.04-0.17 nrad; sensors 4 pm",          "D8, G8"),
+ ("mirror drift between calibrations",            0.20, "ALLOWANCE", "per mirror 0.02-0.36 nm sideways, 0.04-0.16 nrad; sensors 4 pm",          "D8, G8"),
  ("wafer alignment",                              0.20, "ALLOWANCE", "alignment sensor and mark quality",                                      "G2"),
  ("mask height, 11 nm at the mask",               0.19, "ALLOWANCE", "mask clamp flatness and mask stage height",                              "G2"),
  ("wafer clamp",                                  0.20, "ALLOWANCE", "burl heights matched to 2.6 nm over 5 mm unless repeatable",             "E9"),

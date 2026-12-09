@@ -562,9 +562,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: 0.38 nm at one standard deviation is more than a nanometre at three
 - [PASS] First rung: 148 wafers an hour against 135 is 10 percent
 - [PASS] First rung: 143 wafers an hour against 135 is 6 percent
+- [PASS] First rung: 33 mm of field, 1 mm of strip and 2.96 mm of arc make a scan of 36.96 mm
+- [PASS] First rung: a field takes 246 thousandths of a second
+- [PASS] First rung: 1.29 watts at the wafer gives 130 wafers an hour
+- [PASS] First rung: the reserve is a fifth in watts
+- [PASS] First rung: 143 wafers an hour against 130 is a tenth
+- [PASS] First rung: a table at 30 m/s2 gives 137 wafers an hour at the same light
+- [PASS] First rung: 166 against a reported 220 is 24 percent low
+- [PASS] First rung: six mirrors with 0.098 nm of mid-scale roughness scatter 5 percent
+- [PASS] First rung: at 0.10 nm they scatter 5.2 percent
+- [PASS] First rung: a 4 nm blur takes a steepness of 2.16 to 1.92
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 533 checks · 533 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 543 checks · 543 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

@@ -9,7 +9,19 @@ HERE = __file__.rsplit('/', 1)[0] if '/' in __file__ else '.'
 sys.path.insert(0, HERE + '/../imaging'); sys.path.insert(0, HERE + '/../throughput'); sys.path.insert(0, HERE + '/../optics')
 import fit as F
 
-def per_field(v, a=20.0, tj=0.010, settle=0.016, L=0.034):
+# THE SCAN LENGTH (sixth referee pass, finding 1). The strip of light is an arc, not a bar: radius = object height / reduction = 120 mm / 4,
+# chord = the 26 mm field width. Its ends trail its middle by the arc's depth, and the wafer must travel that much further before
+# every point of the field has passed through the light. Earlier versions used field + strip only (34 mm).
+FIELD_L, STRIP_W, ARC_R, CHORD = 0.033, 0.001, 0.120 / 4, 0.026
+def arc_depth(R=ARC_R, chord=CHORD): return R - math.sqrt(R * R - (chord / 2) ** 2)
+def scan_length(field=FIELD_L, strip=STRIP_W, depth=None): return field + strip + (arc_depth() if depth is None else depth)
+def scan_length_direct(field=FIELD_L, strip=STRIP_W, R=ARC_R, chord=CHORD, n=2001):
+    """Independent of the formula: for each position across the field, find when the first point enters the strip and the last point leaves it."""
+    xs = np.linspace(-chord / 2, chord / 2, n); yc = np.sqrt(R * R - xs * xs) - R          # where the strip's centre line sits at each x
+    start = (yc - strip / 2).min(); end = (yc + strip / 2).max() + field                   # travel from first entry anywhere to last exit anywhere
+    return end - start
+def per_field(v, a=20.0, tj=0.010, settle=0.016, L=None):
+    L = scan_length() if L is None else L
     return L / v + max(2 * v / a, 2 * math.sqrt(0.026 / a)) + tj + settle
 def wph(P, dose, swap=4.0, fields=96, **kw):
     v = P / (dose * 0.026); return 3600.0 / (fields * per_field(v, **kw) + swap), v
@@ -30,6 +42,11 @@ if __name__ == "__main__":
     hp = 17.0; p = 2 * hp; nils = 2.11; C = nils / math.pi; dl = 0.01
     xs = np.linspace(0, p / 2, 2000001); I = (1 + dl) * (1 + C * np.cos(2 * math.pi * xs / p)); edge = xs[np.argmin(np.abs(I - 1.0))]; dcd = 2 * (edge - p / 4)
     t3 = abs(dcd / (2 * dl * hp / nils) - 1) < 0.02; print("3. 1%% more dose widens a 17 nm space by %.4f nm by direct solution, %.4f nm by 2 x dose / steepness -> %s" % (dcd, 2 * dl * hp / nils, "PASS" if t3 else "FAIL")); ok &= t3
+    import json as _json
+    P_ = _json.load(open(HERE + '/../optics/hudyma_reopt_na025_ring1mm.json')); hts = P_.get("object_heights_mm"); mid_h = float(np.mean(hts)) if hts else 120.0
+    t4 = abs(scan_length() - scan_length_direct()) < 1e-6 and abs(arc_depth() - ARC_R * (1 - math.cos(math.asin(CHORD / 2 / ARC_R)))) < 1e-12 and abs(mid_h / P_["reduction"] / 1e3 - ARC_R) < 1e-9
+    print("4. scan length: field %.0f mm + strip %.0f mm + arc depth %.2f mm = %.2f mm by formula, %.2f mm by following the strip across the field; arc radius %.1f mm from the prescription's object height %.0f mm at %dx -> %s"
+          % (1e3 * FIELD_L, 1e3 * STRIP_W, 1e3 * arc_depth(), 1e3 * scan_length(), 1e3 * scan_length_direct(), 1e3 * ARC_R, mid_h, P_["reduction"], "PASS" if t4 else "FAIL")); ok &= t4
     print("ALL PASS" if ok else "VALIDATION FAILED - do not use")
     if ok:
         print("\nA. LIGHT, doorway to wafer, as an allocation (250 W in band at the doorway)")
@@ -46,7 +63,7 @@ if __name__ == "__main__":
         for name, val, why in rows: print("   %-70s %s   %s" % (name, ("%.3f" % val) if val is not None else ">= %.2f" % need, why))
         print("   everything but the illuminator's geometry: %.3f%%; target at the wafer %.2f W = %.2f%% of 250 W; so the geometry must pass at least %.0f%%" % (100 * known, target_W, 100 * target_W / 250, 100 * need))
         print("   (with 70%% mirrors instead of 67%% the same target needs only %.0f%%; the published throughputs of a real machine imply 0.49-0.64%% overall, H4)" % (100 * target_W / 250 / (known * (0.70 / 0.67) ** 10)))
-        print("\nB. THROUGHPUT for %.2f W at the wafer, 96 fields, 1 mm strip (34 mm scans), 20 m/s2, 26 ms of jerk and settling, 4 s to exchange wafers (assumed)" % target_W)
+        print("\nB. THROUGHPUT for %.2f W at the wafer, 96 fields, 1 mm strip (%.2f mm scans: the arc is %.2f mm deep), 20 m/s2, 26 ms of jerk and settling, 4 s to exchange wafers (assumed)" % (target_W, 1e3 * scan_length(), 1e3 * arc_depth()))
         for dose in (200.0, 300.0):
             w, v = wph(target_W, dose); print("   %.0f mJ/cm2: %.3f m/s, %.0f ms per field, %.0f wafers/hour; pulses per point at 50 kHz: %.0f" % (dose / 10, v, 1e3 * per_field(v), w, 1e-3 / v * 5e4))
         w64, v64 = wph(0.0064 * 250, 200.0); print("   if the wafer received 0.64%% (the top of the range implied by a real machine): %.0f wafers/hour" % w64)

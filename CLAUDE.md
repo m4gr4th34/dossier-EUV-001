@@ -373,6 +373,16 @@ verification script, and its claim ledger all live here.
   the sixth referee's score against the original wording stays on record. Still to answer for
   the one-machine figure: row independence, more than like-on-like lines, and a cross-scan
   budget.** CHAIN 5 (QUEUE 6 in the plan) is running.**
+  Chain 5 run 1: `G11` (OPEN-UNVERIFIED, `light/budget.py`, `light/throughput17.py`; replaces
+  G9's figures) - scan length computed from the arc and checked two ways (36.96 mm, 246 ms per
+  field); requirement 130 wph (the AUTHOR's); 1.29 W needed, 1.30 W budgeted: 130.4 wph, NO
+  margin of its own; the source reserve counted once gives 143 wph (21% in watts, 9.7% in
+  wafers; illuminator floor 55%); a 30 m/s2 table would give 137 (NOT adopted); out of sample
+  the model is 11% low, 24% low with the design's 4 s exchange. Finding 7's text contradictions
+  repaired except the chapter's superseded paragraphs (run 5): one heater statement (0.05-0.79 W
+  by mirror, 1.4% of load at the tightest); BT-18 at 2.16, 1.92 for a 4 nm blur; mid-scale
+  roughness 0.098 nm for 5% flare; tests cite E26. `consistency.py` now reads
+  `cross17.results.json` and `direct17.results.json`. 543 checks (540 numeric).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -398,7 +408,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 101 RESOLVED and 60 OPEN (including
+  `editions/dossier.source.html` publishes 102 RESOLVED and 59 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

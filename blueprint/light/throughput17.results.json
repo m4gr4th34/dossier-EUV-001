@@ -1,12 +1,18 @@
 {
- "design_wph": 136.0,
- "design_wph_fitted_swap": 154.8,
+ "design_wph": 130.4,
+ "design_wph_fitted_swap": 147.6,
  "fit_share": 0.64,
+ "fit_share_with_arc": 0.69,
  "fit_speed": 0.306,
+ "fit_speed_with_arc": 0.332,
  "fit_swap": 0.78,
- "geometry_floor": 54.2,
- "margin_percent": 1.5,
- "margin_with_reserve": 21.8,
+ "fit_swap_with_arc": 0.78,
+ "geometry_floor": 54.7,
+ "maker_arc_mm": 3.0,
+ "margin_percent": 0.6,
+ "margin_with_reserve": 20.7,
+ "margin_wph_percent": 0.3,
+ "margin_wph_with_reserve": 9.7,
  "out_of_sample": [
   {
    "a": 20.0,
@@ -24,9 +30,18 @@
    "wph": 240.5
   }
  ],
- "power_needed": 1.281,
+ "out_of_sample_4s": 166.3,
+ "out_of_sample_4s_low": 24.4,
+ "out_of_sample_with_arc": 195.3,
+ "per_field_ms": 246.0,
+ "power_needed": 1.293,
  "reference_with_4s": 147.5,
- "script_sha256": "092ae631f862bbff429a6e5726be0490d809122a08c7d0246e3d205a1848e1a4",
- "wph_if_model_low": 120.7,
- "wph_with_reserve": 148.2
+ "required": 130.0,
+ "scan_length_mm": 36.96,
+ "script_sha256": "fb802d0f94271ea4b8ab9dcc8a5b0c256eb7ea6297d046ae6da2bb84515472cd",
+ "wph_30mJ": 103.7,
+ "wph_at_30": 136.7,
+ "wph_at_40": 140.7,
+ "wph_if_model_low": 115.7,
+ "wph_with_reserve": 142.6
 }

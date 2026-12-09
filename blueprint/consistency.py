@@ -20,7 +20,7 @@ one = lambda **ch: math.sqrt(2) * ovl(**ch)                    # two layers on o
 known = 0.67 ** 10 * 0.65 * 0.80 * 0.97 * 0.95 * 0.90
 H = {  # headline numbers: value, text that must appear in BLUEPRINT.md
  "overlay, one exposure": (q, "0.59"), "two-machine target": (T, "1.18"), "one-machine target": (OV.TARGET_ONE, "1.05"), "overlay plain sum": (sum(v), "1.96"), "two layers on one machine": (one(), "0.83"),
- "wafers/hour at 20 mJ/cm2": (w, "136"), "at 30 mJ/cm2": (w30, "109"), "scan speed": (sp, "0.25 m/s"), "wafers/hour with the source reserve": (w_res, "148"),
+ "wafers/hour at 20 mJ/cm2": (w, "130"), "at 30 mJ/cm2": (w30, "104"), "scan speed": (sp, "0.25 m/s"), "wafers/hour with the source reserve": (w_res, "143"), "scan length, mm": (1e3 * LB.scan_length(), "36.96"),
  "wavefront total": (wf(0.04), "0.23"), "focus total": (foc(), "46"), "geometry needed": (1.30 / 250 / known, "0.66"), "pulses per point": (1e-3 / sp * 5e4, "200"),
 }
 print("HEADLINE NUMBERS, recomputed, and present in BLUEPRINT.md")
@@ -37,8 +37,8 @@ BT = open(HERE + '/build_tests.py', encoding='utf-8').read()
 def quoted(val, txt, what, tol=0.6):
     m = re.match(r"[0-9]+(?:\.([0-9]+))?", txt); num = float(m.group(0)); dec = len(m.group(1) or "")
     need(abs(val - num) <= tol * 10 ** (-dec) and txt in BT, "%s: %.4g, quoted as '%s'" % (what, val, txt))
-quoted(LB.wph(1.0, 200.0)[0], "118 wafers/hour", "1.0 W at the wafer")
-quoted(LB.wph(1.30 * 0.81, 200.0)[0], "122 wafers/hour", "a membrane with no reserve left")
+quoted(LB.wph(1.0, 200.0)[0], "113 wafers/hour", "1.0 W at the wafer")
+quoted(LB.wph(1.30 * 0.81, 200.0)[0], "116 wafers/hour", "a membrane with no reserve left")
 quoted(100 * (1 - wf(0.05) / 0.30), "8%", "sharpness margin at 0.05 nm mirrors")
 quoted(100 * (1 - wf(math.hypot(0.035, 0.04)) / 0.30), "4%", "sharpness margin with coatings of 0.04 nm")
 quoted(0.04 * 1.68, "0.07 nm", "pattern position uncertainty with a 0.04 nm wavefront sensor")
@@ -50,9 +50,9 @@ quoted(100 * (1 - one(**{"mask height, 11 nm at the mask": 0.27}) / OV.TARGET_ON
 quoted(100 * (1 - one() / OV.TARGET_ONE), "21%", "one-machine margin", 1.0)
 quoted(w - 3600 / (3600 / w + 96 * 0.010), "5 wafers/hour", "10 ms more settling per field", 1.0)
 quoted(w - 3600 / (3600 / w + 1.0), "5 wafers/hour", "one second more per exchange", 1.0)
-quoted(100 * 0.92 / T, "78%", "uncooled wafer heating as a share of the target", 1.0)
+quoted(math.sqrt(2) * 0.92, "1.30 nm", "uncooled wafer heating between two layers on one machine")
 quoted(foc((20, 45, 15, 1, 10, 15, 15)), "57 nm", "focus with 45 nm of wafer flatness")
-quoted(2.46 * math.exp(-2 * math.pi ** 2 * 16 / 34.0 ** 2), "1.87", "steepness after a 4 nm blur")
+quoted(2.161 * math.exp(-2 * math.pi ** 2 * (16 - 9) / 34.0 ** 2), "1.92", "steepness in focus after a 4 nm blur, from the design position's 2.16 at 3 nm (margin17.py gives 1.917 directly)")
 need(foc((40, 30, 15, 1, 10, 15, 15)) < 70 and foc((20, 30, 15, 1, 10, 15, 30)) < 70, "height sensing or best focus can each double and stay inside 70 nm")
 quoted(100 * (1 - foc((20, 45, 15, 1, 10, 15, 15)) / 70), "19%", "focus margin with 45 nm of wafer flatness", 1.0)
 need(math.sqrt(3 * 0.162 ** 2 + 0.044 ** 2 + 0.014 ** 2) < 0.34, "dose, evenness and flare can all double and stay inside 0.34 nm")
@@ -155,9 +155,10 @@ need(DI["singular_values"][2] > 5 and DI["singular_values"][3] < 0.1, "three sha
 lo2, hi2 = OV.two_machines(OV.FIXED["used_area"][0]), OV.two_machines(OV.FIXED["used_area"][1]); lo3, hi3 = OV.two_machines(OV.FIXED["every_footprint"][0]), OV.two_machines(OV.FIXED["every_footprint"][1])
 need(abs(lo2 - 1.14) < 0.006 and abs(hi2 - 1.18) < 0.006 and "1.14-1.18 nm of 1.18" in B, "two machines 1.14-1.18 nm of 1.18"); need(abs(lo3 - 1.37) < 0.006 and abs(hi3 - 1.41) < 0.006 and "1.37-1.41 nm" in B, "harsher reading 1.37-1.41 nm")
 inboth(math.sqrt(2) * math.sqrt(sum(OV.WAS.get(r[0], r[1]) ** 2 for r in OV.ROWS)), "0.97 nm", "one machine with the v1.0 allowances"); inboth(math.sqrt((0.8 * T) ** 2 / 2 - OV.FIXED["used_area"][1] ** 2), "0.31 nm", "changing errors that would close two machines")
-inboth(TH["out_of_sample"][0]["wph"], "195", "the model on a machine it was not fitted to"); inboth(-TH["out_of_sample"][0]["error_percent"], "11% low", "its error", 1.0); inboth(TH["power_needed"], "1.28 W", "power the requirement needs")
-inboth(TH["margin_percent"], "1.5%", "light margin without the reserve"); inboth(TH["margin_with_reserve"], "22%", "with the whole reserve", 1.0); inboth(TH["geometry_floor"], "54%", "illuminator efficiency at which the requirement is missed", 1.0); inboth(TH["geometry_floor"], "54%", "the same in the build tests", 1.0, where=BT)
-inboth(TH["design_wph_fitted_swap"], "155", "the design with the fitted exchange time", 1.0); inboth(TH["wph_with_reserve"], "148 wafers/hour", "with the reserve", 1.0)
+inboth(TH["out_of_sample"][0]["wph"], "195", "the model on a machine it was not fitted to"); inboth(-TH["out_of_sample"][0]["error_percent"], "11% low", "its error", 1.0); inboth(TH["power_needed"], "1.29 W", "power the requirement needs"); need(TH["required"] == 130.0 and "requirement 130" in B, "the requirement is the author's 130 wafers/hour"); inboth(TH["per_field_ms"], "246 ms", "time per field"); inboth(TH["per_field_ms"], "246 ms", "the same in the build tests", where=BT)
+inboth(TH["margin_percent"], "0.6%", "light margin without the reserve"); inboth(TH["margin_with_reserve"], "21%", "with the whole reserve, in watts", 1.0); inboth(TH["margin_wph_with_reserve"], "9.7%", "with the whole reserve, in wafers/hour"); inboth(TH["geometry_floor"], "55%", "illuminator efficiency at which the requirement is missed", 1.0); inboth(TH["geometry_floor"], "55%", "the same in the build tests", 1.0, where=BT)
+inboth(TH["out_of_sample_4s"], "166", "out of sample with the design's 4 s exchange", 1.0); inboth(TH["out_of_sample_4s_low"], "24% low", "its error", 1.0); inboth(TH["wph_at_30"], "137 wafers/hour", "with a table at 30 m/s2", 1.0); inboth(TH["wph_if_model_low"], "116", "if the model is as low as out of sample", 1.0); inboth(TH["fit_share_with_arc"], "0.69%", "the maker's share of light if its arc is 3 mm deep")
+inboth(TH["design_wph_fitted_swap"], "148", "the design with the fitted exchange time", 1.0); inboth(TH["wph_with_reserve"], "143 wafers/hour", "with the reserve", 1.0)
 # ---------------- chain 4, run 5: labels that carry a number, and the per-mirror figures quoted in the build tests ----------------
 print("\nRUN-5 CHECKS")
 mh = re.findall(r"Mask height[ ,(]+(\d+) nm at the mask", B); need(len(mh) >= 2 and all(float(x) == OV.MASK_HEIGHT_NM for x in mh) and ("(%d nm at the mask)" % OV.MASK_HEIGHT_NM) in BU.FOCUS[3][0], "mask height is %d nm in both tables and in the owning data" % OV.MASK_HEIGHT_NM)
@@ -168,6 +169,15 @@ heat_txt = ["0.11-0.26", "0.06-0.15", "0.18-0.29", "0.78-0.79", "0.05-0.10", "0.
 for i_, txt in enumerate(heat_txt):
     hi_, lo_ = MI["mirrors"]["M%d_high" % (i_ + 1)]["steady_W_1K"], MI["mirrors"]["M%d_low" % (i_ + 1)]["steady_W_1K"]; a_, b_ = (float(x) for x in txt.split("-"))
     need(abs(hi_ - a_) < 0.006 and abs(lo_ - b_) < 0.006 and txt in BT, "mirror %d heat steadiness %.3f-%.3f W, quoted as '%s'" % (i_ + 1, hi_, lo_, txt))
+print("\nSIXTH-PASS RERUNS (cross17.py, direct17.py) against the text")
+CR, DR = results('imaging/cross17.results.json'), results('imaging/direct17.results.json')
+need(abs(CR["bow_cross_ratio"] - 4.47) < 0.02 and "4.47" in B and abs(CR["pure_magnification_ratio"] - 4.38) < 0.02 and "4.38" in B, "the bow moves the image %.2f nm across the scan per nm (pure magnification %.2f)" % (CR["bow_cross_ratio"], CR["pure_magnification_ratio"]))
+xs_ = [CR[k]["scan_only"]["cross"] for k in ("f2", "f3")]; need(rng_ok(xs_, 1.4, 1.5, 0.06) and "1.4-1.5 nm" in B, "the published corrector leaves 1.4-1.5 nm across the scan")
+pr_ = [CR[k]["pairs"]["above_target_pct"] for k in ("f2", "f3")]; need(min(pr_) == 17 and max(pr_) == 25 and "17-25%" in B, "17-25% of conforming pairs exceed 1.18 nm")
+xf_ = [CR[k]["both"]["two_cross_fixed"] for k in ("f2", "f3")]; need(rng_ok(xf_, 1.1, 1.3, 0.06) and "1.1-1.3 nm" in B, "fixed cross-scan error between two machines 1.1-1.3 nm with both axes corrected")
+tot_ = lambda b_: math.hypot(0.83, math.sqrt(2) * 3 * b_); allb = [v_[1] for k_, v_ in DR.items() if isinstance(v_, list)]; pub = [DR[k_][1] for k_ in ("seed21", "seed22", "seed23", "b2_f1.25", "b3_f1.25")]
+need(abs(tot_(min(allb)) - 0.89) < 0.006 and abs(tot_(max(allb)) - 1.26) < 0.006 and "0.89-1.26 nm" in B, "two machines over the spectra tried: %.2f-%.2f nm" % (tot_(min(allb)), tot_(max(allb))))
+need(abs(tot_(min(pub)) - 1.16) < 0.006 and abs(tot_(max(pub)) - 1.22) < 0.006 and "1.16-1.22 nm" in B, "two machines at the published spectra without the 36-term fit: %.2f-%.2f nm" % (tot_(min(pub)), tot_(max(pub))))
 import build_tests as BTM
 need(len(BTM.BT) == 25 and "25 build tests" in B, "25 build tests, and BLUEPRINT.md says so"); need("v1.1-candidate" in B.split("\n")[0] and "proposed blueprint for" not in B.split("\n")[0], "the title says v1.1-candidate and does not call it a proposed blueprint")
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))

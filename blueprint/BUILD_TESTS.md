@@ -10,23 +10,24 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 several tests cannot be run or cannot fail as written: BT-06, BT-12 and BT-21 have pass marks that are not numbers;
 BT-06, 08, 09, 12, 13, 15 and 19 name no instrument able to resolve their mark; BT-03 and BT-23 ask for less than the
 measurement on file resolves; BT-06 and BT-21 hold one machine, or one pair, to a population figure that a fifth to a
-third of conforming machines exceed; BT-20's 234 ms per field is 246 ms at the true scan length; and nothing tests
-placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT.md`.
+third of conforming machines exceed; and nothing tests placement across the scan. See 'What the sixth referee pass
+found' in `BLUEPRINT.md`. Repaired since (chain 5, run 1): BT-20 at the true scan length and the author's requirement of
+130 wafers/hour; BT-18's and BT-12's figures; the overlay rows now cite E26; BT-07 settles the alignment residual.
 
 ## BT-01  Illuminator geometric efficiency
 
-- **Settles:** ledger G5, G4, H4, G9; budget rows: light - illuminator geometry 66%; light - reserve counted once as margin
+- **Settles:** ledger G5, G4, H4, G9, G11; budget rows: light - illuminator geometry 66%; light - reserve counted once as margin
 - **Test article:** First a ray-traced model of a facet illuminator filling a 26 x 1 mm arc with two poles (13% of the pupil) from a 0.2 mm, 5 sr source; then a bench mock-up at a convenient wavelength.
 - **Measure:** Fraction of the light entering the illuminator that lands inside the arc and inside the poles, mirror reflectivity excluded.
 - **Pass:** At least 66% (at least 43% if the coatings reach 70%).
-- **If it fails:** Wafer power and speed fall in proportion (1.0 W gives 118 wafers/hour). The 20% source reserve is this budget's only margin and is counted once (G9): a geometry of 54% spends all of it and still gives 135 wafers/hour; below that the requirement is missed.
+- **If it fails:** Wafer power and speed fall in proportion (1.0 W gives 113 wafers/hour). The 20% source reserve is this budget's only margin and is counted once (G9): a geometry of 55% spends all of it and still gives the 130 wafers/hour required; below that the requirement is missed.
 
 ## BT-02  Mirror figure and a test accurate enough to prove it
 
-- **Settles:** ledger E14, E22, J3, J4; budget rows: wavefront - substrate figure 0.035; image - mid-scale roughness 0.10; image - roughness on each of six mirrors
+- **Settles:** ledger E14, E22, J3, J4; budget rows: wavefront - substrate figure 0.035; image - mid-scale roughness 0.098; image - roughness on each of six mirrors
 - **Test article:** One off-axis aspheric mirror of the largest size in the prescription (cut from a 0.72 m parent), in the real substrate material.
 - **Measure:** Surface figure by two independent interferometric methods, each with a stated absolute accuracy. No such single-mirror test at this level is published: the 0.038 nm figure in this dossier (J2) is the accuracy of a whole system's wavefront at a small aperture.
-- **Pass:** Figure of the bare substrate 0.035 nm RMS or better (0.04 nm for the finished, coated mirror: BT-23); the two methods agree to 0.02 nm. Mid-scale roughness 0.10 nm RMS or better on this mirror and then on each of the six delivered mirrors, since the 5% of flare is the sum over all six (the one maker's report on file gives 0.13).
+- **Pass:** Figure of the bare substrate 0.035 nm RMS or better (0.04 nm for the finished, coated mirror: BT-23); the two methods agree to 0.02 nm. Mid-scale roughness 0.098 nm RMS or better (the figure at which six mirrors scatter 5.0%; at 0.10 nm it is 5.2% and the computed image is unchanged to the digits quoted) on this mirror and then on each of the six delivered mirrors, since the 5% of flare is the sum over all six (the one maker's report on file gives 0.13).
 - **If it fails:** At 0.05 nm for the finished mirror the sharpness budget keeps 8% instead of 22%. At 0.06 nm the total is 0.32 nm and the 0.30 nm target is missed. Pattern position is a separate matter and is already not met at 0.04 nm (BT-06).
 
 ## BT-03  Mirror heat: a steady load and a hot figure
@@ -63,10 +64,10 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 
 ## BT-07  In-machine wavefront sensor
 
-- **Settles:** ledger G6, E14; budget rows: wavefront - sensor 0.02
+- **Settles:** ledger G6, E14; budget rows: wavefront - alignment residual 0.05
 - **Test article:** The image and wavefront sensor on the wafer table, with a reference optic.
 - **Measure:** Repeatability of the measured wavefront over days, kind by kind, and against a deliberately introduced known change.
-- **Pass:** Repeatable to 0.02 nm RMS.
+- **Pass:** Repeatable to 0.02 nm RMS, which is what it takes to show the 0.05 nm left after alignment in the machine (the wavefront table's alignment row): with the sensor at 0.02 nm, a measured residual of 0.046 nm or less shows the row is met.
 - **If it fails:** The sensor is the only way to know a machine's as-built pattern shift (BT-06). At 0.04 nm its error alone leaves the predicted pattern position uncertain by 0.07 nm (1 sigma).
 
 ## BT-08  Mirror mounts and position sensors
@@ -87,7 +88,7 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 
 ## BT-10  Wafer table
 
-- **Settles:** ledger E16, G3; budget rows: overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2
+- **Settles:** ledger E26, G3; budget rows: overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
 - **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.25 m/s with 20 m/s2 reversals.
 - **Pass:** 0.19 nm in plane, 0.2 nm of jitter and 15 nm vertically for every point that enters the strip 16 ms or more after the end of acceleration; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
@@ -95,7 +96,7 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 
 ## BT-11  Mask table and mask height
 
-- **Settles:** ledger E16; budget rows: overlay - mask table 0.19; overlay - mask height 0.19; focus - mask 1
+- **Settles:** ledger E26; budget rows: overlay - mask table 0.19; overlay - mask height 0.19; focus - mask 1
 - **Test article:** The mask stage at four times the wafer's speed, with a clamped mask.
 - **Measure:** Position error at wafer scale; height of the patterned surface over the lit strip.
 - **Pass:** 0.19 nm at wafer scale; height of the patterned surface within 11 nm.
@@ -103,15 +104,15 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 
 ## BT-12  Wafer heating and the cooling plates
 
-- **Settles:** ledger E5, E15, H6, E16; budget rows: overlay - wafer heating 0.20; wafer heating - removal matched 5%
+- **Settles:** ledger E5, E15, H6, E26; budget rows: overlay - wafer heating 0.20; wafer heating - removal matched 5%
 - **Test article:** A wafer on the real table under a heat load equal to 20 mJ/cm2 at 0.25 m/s, with two cooled plates 2.5 mm long beside the strip.
 - **Measure:** In-plane movement of marks during and after a field, before and after the per-field correction.
 - **Pass:** 0.20 nm left after correction, which needs the heat the plates remove matched to the dose within about 5%. With 400 Pa in a 0.1 mm gap the plates sit 11 to 22 K below the wafer, depending on how fully the gas takes up each wall's temperature (heat/plates17.py); the gas must not disturb the vacuum elsewhere.
-- **If it fails:** Without plates the simulation leaves 0.92 nm, which by itself is 78% of the overlay target: the machine then needs a lower dose rate or a better model.
+- **If it fails:** Without plates the simulation leaves 0.92 nm in one exposure against the 0.20 nm this row allows; two layers on one machine would then differ by 1.30 nm from this row alone, more than the whole 1.05 nm target: the machine then needs a lower dose rate or a better model.
 
 ## BT-13  Mask heating and its correction
 
-- **Settles:** ledger H6, H5, E16; budget rows: overlay - mask heating 0.20
+- **Settles:** ledger H6, H5, E26; budget rows: overlay - mask heating 0.20
 - **Test article:** A mask blank on its clamp under 5 to 20 W of absorbed heat on the pattern area.
 - **Measure:** Front and back temperature; pattern movement at the field edge, before and after a correction computed from temperature.
 - **Pass:** Front no more than 7 K above the back; 0.20 nm left at the wafer after correction.
@@ -119,7 +120,7 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 
 ## BT-14  Wafer clamp
 
-- **Settles:** ledger E16, E9, E26; budget rows: overlay - wafer clamp 0.20; focus - flatness 30
+- **Settles:** ledger E26, E9; budget rows: overlay - wafer clamp 0.20; focus - flatness 30
 - **Test article:** The wafer table's clamp with real wafers, loaded repeatedly.
 - **Measure:** Clamped wafer shape; in-plane distortion between loads.
 - **Pass:** Burl heights matched to 2.6 nm over 5 mm or repeatable to that; flatness within the 26 x 1 mm strip 30 nm.
@@ -127,7 +128,7 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 
 ## BT-15  Alignment on real marks
 
-- **Settles:** ledger E16, G6; budget rows: overlay - wafer alignment 0.20; overlay - mask alignment 0.10
+- **Settles:** ledger E26, G6; budget rows: overlay - wafer alignment 0.20; overlay - mask alignment 0.10
 - **Test article:** The alignment sensor on wafers that have been through film deposition and polishing; the mask alignment sensor.
 - **Measure:** Mark position against an independent measurement.
 - **Pass:** 0.20 nm per wafer; 0.4 nm at the mask.
@@ -151,15 +152,15 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 
 ## BT-18  The image itself
 
-- **Settles:** ledger E15, E14, E22; budget rows: image - steepness 2.46; linewidth - blur 3 nm
+- **Settles:** ledger E15, E14, E22; budget rows: image - steepness 2.16 in focus, 2.0 over 140 nm; linewidth - blur 3 nm
 - **Test article:** The assembled optics, a test mask with 17 nm lines and spaces, and a resist.
 - **Measure:** Line width of printed 17 nm lines over a grid of doses and focus settings, at five heights along the strip; the resist's blur from the same data.
 - **Pass:** At every focus setting within 70 nm either side of best focus, the line width changes by no more than 0.17 nm for each percent of dose (that is a steepness of 2.0); at best focus by no more than 0.16 nm (steepness 2.16); resist blur 3 nm or less.
-- **If it fails:** A blur of 4 nm leaves a steepness of 1.87: the design then needs a different resist or accepts a threshold below 2.
+- **If it fails:** A blur of 4 nm leaves a steepness of 1.92 at best focus and nowhere 2.0 (margin17.py at the design's 5% flare): the design then needs a different resist or accepts a threshold below 2.
 
 ## BT-19  Focus sliding other line widths
 
-- **Settles:** ledger E16; budget rows: overlay - focus slide 0.03
+- **Settles:** ledger E26; budget rows: overlay - focus slide 0.03
 - **Test article:** Test masks with 17 to 34 nm lines, printed at set focus offsets.
 - **Measure:** Pattern position against focus for each line width.
 - **Pass:** No more than 0.6 thousandths of a nm per nm for 17 nm lines (0.03 nm at 46 nm of focus error); no more than 5.1 thousandths for 34 nm lines (0.23 nm, which is stated outside the 17 nm lines' budget).
@@ -167,15 +168,15 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 
 ## BT-20  Throughput
 
-- **Settles:** ledger G5, G7, G9; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms
+- **Settles:** ledger G5, G7, G9, G11; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms
 - **Test article:** The two tables and the wafer handler.
 - **Measure:** Time per field and time to exchange wafers over a full lot.
-- **Pass:** 234 ms per field at 20 mJ/cm2 and 4 s per exchange: 136 wafers/hour at 1.30 W.
+- **Pass:** 246 ms per field at 20 mJ/cm2 (a scan of 36.96 mm at 0.25 m/s, a 72 ms sideways step, 26 ms of ramp and settling) and 4 s per exchange: 130 wafers/hour at 1.30 W, against the author's requirement of 130.
 - **If it fails:** Each extra second of exchange costs about 5 wafers/hour.
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E16, E26; budget rows: overlay - independence
+- **Settles:** ledger E26; budget rows: overlay - independence
 - **Test article:** Two machines, or one machine against itself over days, with reference wafers.
 - **Measure:** Machine-to-machine overlay; and each row varied on purpose to see whether errors add in quadrature.
 - **Pass:** Two layers on one machine 0.83 nm or better (target 1.05); between two machines 1.18 nm or better; rows add as independent.
@@ -187,7 +188,7 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 - **Test article:** The mask compartment and mask handling path.
 - **Measure:** Particles of 50 nm and larger added to a mask's pattern area, counted by inspecting the mask before and after.
 - **Pass:** None added in 100 consecutive mask loads and 100 hours of exposure. That level is this dossier's proposal; a mask owner may set a stricter one.
-- **If it fails:** A protective membrane, which costs 19% of the light (H1). That needs 23% more source and does not fit inside the source reserve of 20%, which is the light budget's only margin (G9): throughput falls to 122 wafers/hour.
+- **If it fails:** A protective membrane, which costs 19% of the light (H1). That needs 23% more source and does not fit inside the source reserve of 20%, which is the light budget's only margin (G9): throughput falls to 116 wafers/hour.
 
 ## BT-23  Coatings as a source of figure error
 
@@ -221,11 +222,10 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 | E5 | OPEN-UNVERIFIED | BT-12 |
 | E14 | OPEN-UNVERIFIED | BT-02, BT-06, BT-07, BT-16, BT-18 |
 | E15 | OPEN-UNVERIFIED | BT-05, BT-12, BT-17, BT-18 |
-| E16 | OPEN-UNVERIFIED | BT-10, BT-11, BT-12, BT-13, BT-14, BT-15, BT-19, BT-21 |
 | E22 | OPEN-UNVERIFIED | BT-02, BT-17, BT-18 |
 | E24 | OPEN-UNVERIFIED | BT-06 |
 | E25 | OPEN-UNVERIFIED | BT-06 |
-| E26 | OPEN-UNVERIFIED | BT-06, BT-08, BT-14, BT-21 |
+| E26 | OPEN-UNVERIFIED | BT-06, BT-08, BT-10, BT-11, BT-12, BT-13, BT-14, BT-15, BT-19, BT-21 |
 | E28 | OPEN-UNVERIFIED | BT-06 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
@@ -234,6 +234,7 @@ placement across the scan. See 'What the sixth referee pass found' in `BLUEPRINT
 | G8 | OPEN-UNVERIFIED | BT-08, BT-09 |
 | G9 | OPEN-UNVERIFIED | BT-01, BT-20 |
 | G10 | OPEN-UNVERIFIED | BT-17, BT-22, BT-24, BT-25 |
+| G11 | OPEN-UNVERIFIED | BT-01, BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |
@@ -249,7 +250,9 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - D5: second rung (13 nm), not this machine
 - D6: third rung (8 nm), not this machine
 - E12: second rung (13 nm), not this machine
+- E16: the first overlay table, replaced row for row by E26, which the tests settle
 - E18: the drafter's reruns of the fifth referee's points
+- E27: the drafter's reruns of the sixth referee's points
 - E8: superseded by the rigorous image calculation (E10, E13)
 - H3: a risk ranking, the drafter's judgment: nothing to measure
 - J1: a maker's report on another optics set
@@ -275,10 +278,9 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 | wavefront - substrate figure 0.035 | BT-02 |
 | wavefront - coating evenness 0.02 | BT-23 |
 | wavefront - polarisation 0.024 | BT-23 |
-| wavefront - alignment residual 0.05 | BT-06 |
+| wavefront - alignment residual 0.05 | BT-06, BT-07 |
 | wavefront - drift 0.035 | BT-08 |
 | wavefront - heat 0.035 | BT-03 |
-| wavefront - sensor 0.02 | BT-07 |
 | placement - fixed 0.59 per machine | BT-06 |
 | placement - bow by mirror movements | BT-06 |
 | heat - load steady per mirror | BT-03 |
@@ -322,9 +324,9 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 | linewidth - uniformity 0.5% | BT-17 |
 | linewidth - flare 0.5% | BT-17 |
 | linewidth - blur 3 nm | BT-18 |
-| image - steepness 2.46 | BT-18 |
+| image - steepness 2.16 in focus, 2.0 over 140 nm | BT-18 |
 | image - flare 5% | BT-17 |
-| image - mid-scale roughness 0.10 | BT-02 |
+| image - mid-scale roughness 0.098 | BT-02 |
 | image - pole balance 2% | BT-17 |
 | image - jitter 0.2 | BT-10 |
 | vacuum - particles without a membrane | BT-22 |
