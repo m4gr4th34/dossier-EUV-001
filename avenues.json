@@ -2037,6 +2037,42 @@
     "hi": 600
    },
    {
+    "label": "First rung: 3.0 nm of simulated movement is 11 times the share",
+    "expr": "3.0 / (0.9 / sqrt(10))",
+    "lo": 10.5,
+    "hi": 10.6
+   },
+   {
+    "label": "First rung: and 5.8 nm is 20 times",
+    "expr": "5.8 / (0.9 / sqrt(10))",
+    "lo": 20,
+    "hi": 21
+   },
+   {
+    "label": "First rung: a point spends 33 ms under a 10 mm plate",
+    "expr": "0.010 / 0.3 * 1000",
+    "lo": 33,
+    "hi": 34
+   },
+   {
+    "label": "First rung: which chills it by 0.12 of a degree",
+    "expr": "4500 * (0.010 / 0.3) / (2329 * 713 * 0.000775)",
+    "lo": 0.115,
+    "hi": 0.118
+   },
+   {
+    "label": "First rung: plates 2.5 mm long must be 10 degrees colder",
+    "expr": "45000 * 0.002 / (2 * 0.0025) / 1800",
+    "lo": 9.99,
+    "hi": 10.01
+   },
+   {
+    "label": "First rung: 0.51 nm against 3.02 is a sixfold cut",
+    "expr": "3.02 / 0.51",
+    "lo": 5.9,
+    "hi": 6.0
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 52 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>26 resolved · 21 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>27 resolved · 22 open</b></span>
   </div>
 
 <section>
@@ -672,6 +672,16 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The flexible-stage result uses one invented resonance</summary>
     <div class="body">The second stage simulation (ledger E4) gives the table a single resonance whose frequency (500, 1,000 or 2,000 cycles a second) and damping (1%) are this dossier's choices. No published mode frequencies or damping for a lithography stage were found or read. Real stages have many modes, in six axes, that move with position. The requirement derived from it (no sensor-visible resonance below about 2,000) is a size, not a specification.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>The hand-sized cooling plates were too long, and the 56-fold reduction too large</summary>
+    <div class="body">Section 09 sized two 10 mm cooling plates by a heat balance (ledger E3) and took the needed reduction as 56-fold from the growth of a free field (ledger B6), noting that this matched the engineers' factor of about sixty. A thermoelastic simulation of a field embedded in a cold wafer (ledger E5) gives 3 to 6 nm of movement at exposure, 11 to 20 times the share, and shows that 10 mm plates cut it only twofold because the chilled patch ahead of the slit and the warm patch behind push the same way. The paper now says so, and both ledger rows carry the revision.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The wafer-heating simulation assumes its clamp</summary>
+    <div class="body">The thermoelastic model (ledger E5) ties the wafer to its clamp with a sideways stiffness spanning a hundredfold range that is this dossier's guess; no published burl stiffness or clamp pressure was found. It assumes no slip, though the shear it computes at the burls (3 to 11 kPa) may be of the size friction can hold. It has one isolated field, no bending from a temperature difference through the wafer, no infrared, and an invented plate geometry. The engineers' tenfold reduction is not reproduced by it.</div>
   </details>
 </section>
 
