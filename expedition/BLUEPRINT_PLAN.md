@@ -156,7 +156,7 @@ new "sizes" from one-line formulas.
    RMS wavefront plus distortion and telecentricity), starting from D1. Earlier
    shape-only attempts did not converge; if this one does not either, that is a wall
    (a real design needs a lens designer or the unpublished modern prescriptions).
-2. A rigorous one-dimensional mask calculation (coupled-wave, with a real multilayer
+2. DONE (chain 2 run 4, E10): `blueprint/imaging/rcwa.py`, validated five ways. Rung 1 steepness 2.2-2.6 at 4 degrees; rung 2 at 9.3 degrees marginal for 14.4 nm (1.8-2.0) and poor for 13 nm (0.8-1.3). Original item: A rigorous one-dimensional mask calculation (coupled-wave, with a real multilayer
    stack) validated against a bare multilayer's known reflectivity curve; rerun E10.
 3. A focus budget (A9) and a mirror heat-load estimate (A11) - only from sourced inputs.
 4. A last referee pass in run 6, then a final plain statement of where the test stands.

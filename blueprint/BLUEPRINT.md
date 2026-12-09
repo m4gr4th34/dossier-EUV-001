@@ -18,7 +18,7 @@ Out of scope altogether: software, reliability, cost, the factory.
 | # | Criterion | State 2026-12-09 |
 |---|---|---|
 | A1 | Every subsystem has a stated design with numbers | PARTLY — illuminator in outline only; source, sensors, cooling hood and mask cooling are requirements without designs |
-| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | PARTLY — first clause FAILS: the traced 1999 design's own residual (0.16-0.39 nm) exceeds the 0.20 nm assumed for the whole system (D1, E8); local re-optimisation reaches only 0.09-0.31 nm and stalls (D7) — a WALL: needs a lens designer's methods or unpublished modern prescriptions. Second clause: estimates only (steepness 2.3 with a double-pass mask model, absorber assumed; E10) |
+| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | PARTLY — first clause FAILS: the traced 1999 design's own residual (0.16-0.39 nm) exceeds the 0.20 nm assumed for the whole system (D1, E8); local re-optimisation reaches only 0.09-0.31 nm and stalls (D7) — a WALL: needs a lens designer's methods or unpublished modern prescriptions. Second clause: a validated rigorous mask calculation gives a steepness of 2.2-2.6 at 4 degrees (E10; one polarisation, ideal coating, best focus, no resist) — met at that level |
 | A3 | Light: source-to-wafer budget closes with no unexplained factor above 1.2 | FAIL — a reflection count gives 1.2-1.8%; the throughputs imply 0.49-0.64%; a factor of 1.4-3 is unexplained (G4, H4) |
 | A4 | Throughput: one model reproduces a real machine and gives the design 135 wph or more | PARTLY — two parameters fitted to two published numbers of a different machine; depends on A3 |
 | A5 | Overlay: every term modelled or sourced; total within target with 20% margin | FAIL — three terms simulated (two stages at 0.19 nm, wafer heat 0.30 nm with an undesigned hood), eight allowances; 0.90 nm against 0.9, no margin; static image shifts unbudgeted (E9) |
@@ -57,11 +57,12 @@ that belongs to the author, with a dated signpost.
 ## Rung 2 (14 nm lines, perhaps 13): what changes
 
 Projection optics: the recovered six-mirror NA 0.30 design of US 7,375,798
-(D3, D4). Mask lit at 9.3 degrees (production machines: 6). In a double-pass
-mask estimate with 20% poles, 14.4 nm lines have a steepness of 2.0 and 13 nm
-lines 1.2; with poles matched to the pitch the 13 nm figure is 1.7, and all
-of it moves with assumed mask properties (E10). Mask height tolerance 7 nm
-(rung 1: 16 nm). Its own design residual is 0.21-0.25 nm, more at the slit edges.
+(D3, D4). Mask lit at 9.3 degrees (production machines: 6). In the rigorous
+mask calculation (E10) the steeper pole meets the mask near 13 degrees, where
+the mirror reflects poorly: 14.4 nm lines have a steepness of 1.8-2.0 and 13 nm
+lines 0.8-1.3. Lit at 6 degrees the same lines would have 2.2-2.5 and 1.3-2.0.
+So this rung needs a design with a gentler mask angle, which is not in hand.
+Mask height tolerance 7 nm (rung 1: 16 nm). Design residual 0.21-0.25 nm.
 
 ## What stands between this and something a team could build from
 

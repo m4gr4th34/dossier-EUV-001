@@ -2325,52 +2325,10 @@
     "hi": 1.84
    },
    {
-    "label": "First rung: the poles sit 2.8 degrees either side of the mask's 4",
-    "expr": "asin_deg(0.79 * 0.25 / 4)",
-    "lo": 2.8,
-    "hi": 2.9
-   },
-   {
-    "label": "Second rung: and 3.4 degrees either side of 9.3",
-    "expr": "asin_deg(0.79 * 0.30 / 4)",
-    "lo": 3.39,
-    "hi": 3.41
-   },
-   {
     "label": "Second rung: so rays meet the mask at up to 12.7 degrees",
     "expr": "9.3 + asin_deg(0.79 * 0.30 / 4)",
     "lo": 12.6,
     "hi": 12.7
-   },
-   {
-    "label": "First rung: 60 nm of absorber passes 42% of the wave's amplitude each way",
-    "expr": "exp(0 - 2 * pi * 0.031 * 60 / 13.5)",
-    "lo": 0.42,
-    "hi": 0.43
-   },
-   {
-    "label": "First rung: so the absorber returns 3% of the light",
-    "expr": "exp(0 - 2 * pi * 0.031 * 60 / 13.5) ** 4",
-    "lo": 0.03,
-    "hi": 0.032
-   },
-   {
-    "label": "First rung: a contrast of 0.74 is a steepness of 2.3",
-    "expr": "pi * 0.74",
-    "lo": 2.3,
-    "hi": 2.35
-   },
-   {
-    "label": "Second rung: 0.64 is 2.0",
-    "expr": "pi * 0.64",
-    "lo": 2.0,
-    "hi": 2.02
-   },
-   {
-    "label": "Second rung: and 0.38 is 1.2",
-    "expr": "pi * 0.38",
-    "lo": 1.18,
-    "hi": 1.2
    },
    {
     "label": "First rung: a 26 mm sideways step at 15 m/s² takes 83 ms",
@@ -2473,6 +2431,36 @@
     "expr": "0.0156 * 13.4",
     "lo": 0.2,
     "hi": 0.21
+   },
+   {
+    "label": "First rung: a computed 1.25% against a published 1.29% is within 4%",
+    "expr": "1.25 / 1.29",
+    "lo": 0.96,
+    "hi": 0.98
+   },
+   {
+    "label": "First rung: a contrast of 0.69 is a steepness of 2.2",
+    "expr": "pi * 0.69",
+    "lo": 2.1,
+    "hi": 2.2
+   },
+   {
+    "label": "Second rung: 0.56 is 1.8",
+    "expr": "pi * 0.56",
+    "lo": 1.7,
+    "hi": 1.8
+   },
+   {
+    "label": "Second rung: 0.27 is 0.8",
+    "expr": "pi * 0.27",
+    "lo": 0.8,
+    "hi": 0.9
+   },
+   {
+    "label": "Second rung: the steep pole's main beam is about six times weaker",
+    "expr": "0.128 / 0.022",
+    "lo": 5.8,
+    "hi": 5.9
    },
    {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",

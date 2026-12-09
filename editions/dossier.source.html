@@ -8,8 +8,8 @@ active: dossier.html
 <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>24 verified · 3 flagged · 56 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>60 resolved · 43 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 57 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>62 resolved · 43 open</b></span>
   </div>
 
 <section>
@@ -448,9 +448,9 @@ active: dossier.html
     <div class="body">The paper said the number of illuminator mirrors could not be sourced, leaving the unexplained light loss anywhere from 1.2 to 5.8 times. A preprint from outside the makers (arXiv:2405.11717) states that current tools have four illuminator mirrors. With four the range is 1.2 to 2.8. The paper now says so. The loss itself is still unexplained, and the preprint was read only as a search excerpt.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>The mask model rests on assumed absorber properties</summary>
-    <div class="body">The double-pass mask estimate (ledger E10) assumes a 60 nm absorber with a refractive index of 0.95 and an absorption index of 0.031, and a mirror plane 40 nm below the surface. None of these is sourced, and the result is sensitive to them. The model is scalar, treats the absorber as a thin screen, ignores the coating's fall-off with angle and looks only at best focus. Its conclusion that the second rung prints 14.4 nm lines but not 13 nm lines needs a rigorous electromagnetic simulation.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>The mask model rests on assumed absorber properties</summary>
+    <div class="body">RESOLVED in chain 2, run 4: replaced by a rigorous coupled-wave calculation with a measured absorber index, validated against four internal tests and one published reference (ledger E10). Original finding: The double-pass mask estimate (ledger E10) assumes a 60 nm absorber with a refractive index of 0.95 and an absorption index of 0.031, and a mirror plane 40 nm below the surface. None of these is sourced, and the result is sensitive to them. The model is scalar, treats the absorber as a thin screen, ignores the coating's fall-off with angle and looks only at best focus. Its conclusion that the second rung prints 14.4 nm lines but not 13 nm lines needs a rigorous electromagnetic simulation.</div>
   </details>
 
   <details class="finding resolved">
@@ -546,6 +546,16 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>The first re-optimised prescription was an artefact of its own ray sampling</summary>
     <div class="body">The first attempt to improve the six-mirror design reported a wavefront error of 0.006 to 0.022 waves. Checked with the dossier's second, independent ray tracer the same prescription gave 0.3 waves, and with denser rays 0.7 to 1.2: the optimiser, given 41 rays per field point and two extra aspheric orders, had fitted those rays and nothing else. It was caught before anything was written into the paper. The attempt was rerun with 129 rays, no extra orders and a check on 513 unseen rays (ledger D7). The honest result is a modest gain, 0.27 to 0.17 nm on average, and a stall.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>The simple mask estimate was too kind at steep angles</summary>
+    <div class="body">The double-pass estimate treated the mask's mirror as reflecting equally at all angles. The rigorous calculation shows that at the 9.3 degrees of the recovered second-rung design one pole meets the mask near 13 degrees, where an ideal coating reflects about half as well, and the image steepness falls from the estimated 2.0 to 1.8 for 14.4 nm lines and from 1.2 to 0.8 for 13 nm lines. At 4 and 6 degrees the two agree within 5%. Two slips were caught while building the rigorous code, before any result was used: a validation test that wrongly required the mirror's reflectivity to fall monotonically with angle, and a half-period offset in where the pattern was centred.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The rigorous mask calculation is for one polarisation and an ideal coating</summary>
+    <div class="body">The coupled-wave calculation (ledger E10) covers light polarised along the lines only, a multilayer with perfectly sharp interfaces (74% peak; real coatings reach 67 to 70% and have a slightly different angular width), silicon, molybdenum and ruthenium constants recalled from the standard tables, not re-read, best focus, and equal lines and spaces. Focus behaviour, the other polarisation, contact holes and a resist model are not done.</div>
   </details>
 </section>
 
@@ -909,6 +919,16 @@ const cites = [
  [
   "jpst2019",
   "ASML authors (names not read), Journal of Photopolymer Science and Technology, 2019 — ‘EUV Lithography Technology for High-volume Production’, J. Photopolym. Sci. Technol. 32(2), 195 (2019), https://www.jstage.jst.go.jp/article/photopolymer/32/2/32_195/_pdf",
+  "RS"
+ ],
+ [
+  "thakare",
+  "Thakare, Wu, Opsomer, Saadeh, Soltwisch, Naujok, Detavernier, Dattilo, Foltin, Goodyear, Cooke, Delabie &amp; Philipsen (imec, KU Leuven, PTB and others; journal and year not shown in the copy read) — ‘Evaluation of Ta-Co alloys as novel high-k EUV mask absorber’, repository copy at https://lirias.kuleuven.be/retrieve/753795",
+  "V"
+ ],
+ [
+  "blank12038685",
+  "Patent US 12,038,685 (inventors, assignee and year not read) — US Patent 12,038,685, ‘Reflective mask blank for EUV lithography’, https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12038685",
   "RS"
  ],
  [
