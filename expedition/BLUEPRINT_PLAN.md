@@ -231,11 +231,9 @@ One item per self-scheduled run; the list is "What must be redone" in `blueprint
 Rule added: a budget is computed with EVERY allowance switched on at once, by a script that
 owns it, and the consistency check reads the tables' rows, not strings.
 1. DONE (run 1; E19, E20): stages at the design's parameters - 16 ms settling and mass to 0.03% give 0.18/0.17 nm; flex.py and wafer.py checked independently (wafer.py had a 3% dose defect, fixed); consistency.py now reads the tables row by row with a self-test; budgets17.py owns the tables that had no owner.
-2. Image margin: focus range with all allowances on; decide between more steepness (flare,
-   poles, mask) and a stated lower bar; pole balance and the 26 mm arc through pitch.
-3. Pattern shift per Zernike term; name the corrector or drop the correction; mirror heat per
-   mirror with a gradient-aware bound; coatings in the wavefront budget; frame and sensor
-   specifications from the mirror tolerances.
+2. DONE (run 2; E21, E22): with every allowance on the focus range is 90 nm at 8.5% flare (fails) and 140 nm at 5% flare; the design asks for 5% flare (mid-scale roughness 0.10 nm) and a resist blur of 3 nm or less; focus 46 of 70 nm; poles equal to 2%.
+3. DONE (run 3; E23, E24, H7, H8, H9, J7, J8, G8), and the main result is a FAILURE the earlier budgets hid: mirrors at 0.04 nm misplace 17 nm lines by 0.9-1.0 nm between two machines and the design has no corrector (its mirror movements reach four shapes); the correction conjecture is withdrawn and the overlay claim narrowed to errors that change, on one machine. Mirror heat: unheated 10-146 times the allowance; heaters steady to 0.06-0.26 W, mirrors figured hot. Coatings in the wavefront table (total still 0.23). Sensors 6 pm, mounts 8 pm, 0.8 mK, one calibration per lot. Plates 11-22 K below the wafer. Inputs for run 4 are in `overlay17.RUN3`.
+   OPEN DESIGN QUESTIONS this run leaves (not walls yet - each has an obvious next calculation): (a) can more correctable shapes be had - the tracer has only half of each mirror's rigid freedoms, and a higher-order correction along the strip would cut it to about 0.6; (b) what do other patterns in the same layer do (only 17 nm lines across the scan are computed); (c) a heater and cooling layout; (d) whether real figure errors are spread as assumed.
 4. Overlay with one convention and confidence level, at 1.18 and at 0.9; light and throughput
    margin against a requirement; throughput model checked out of sample.
 5. Build tests and consistency check rebuilt on the new budgets (measurable pass marks, every

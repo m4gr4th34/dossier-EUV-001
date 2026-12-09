@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>87 resolved · 57 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>93 resolved · 54 open</b></span>
   </div>
 
 <section>
@@ -673,14 +673,14 @@ active: dossier.html
     <div class="body">The stage simulation behind the two 0.19 nm rows ran at 0.3 m/s, 15 m/s2 and a 2 mm strip; the design is 0.25 m/s, 20 m/s2 and 1 mm. The 0.19 nm is tied to an old threshold, not to the 16 ms the throughput budget books. Rerun here at the design's values: with the table's mass known to 0.1 percent it settles in 19.2 ms, not 16; with mass known to 0.01 percent, in 7.2 ms. The referee reads 0.54 nm at 16 ms in the first case. So the overlay and throughput budgets booked different settling times, and the design's 'mass known to 0.01 to 0.1 percent' straddles pass and fail. Not yet reworked. LATER (chain 4, run 1): rerun at the design's parameters and read at a fixed time (blueprint/stage/design17.py). With mass known to 0.1 percent the error 16 ms after acceleration ends is 0.55 nm, as the referee said; with 0.03 percent it is 0.18 nm (wafer) and 0.17 nm (mask). The design now fixes 16 ms of settling and mass known to 0.03 percent for both the overlay and the throughput budgets; the rows stay booked at 0.19.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (major): the pattern-shift correction has no mechanism, and '1.7 nm per nm' hides a sixfold spread</summary>
-    <div class="body">The budget assumes the fixed part of the pattern shift is 'measured and corrected' but never says by what: mask writing, the tables or an adjustable mirror. A shift that varies along the strip and with line width is not something a table can correct. And the 1.7 nm of shift per nanometre of lens error is an average over equal weights. Recomputed here per kind of error: 0.44 for astigmatism, 0.73 for coma, 2.9 to 3.8 for three higher terms, 6.5 for trefoil. Drift and heat are not an equal mix; if they were trefoil-like the 0.28 nm row would be about 1 nm. The sentence that this is 'what chip makers do in practice' has no source. Not yet reworked.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (major): the pattern-shift correction has no mechanism, and '1.7 nm per nm' hides a sixfold spread</summary>
+    <div class="body">The budget assumes the fixed part of the pattern shift is 'measured and corrected' but never says by what: mask writing, the tables or an adjustable mirror. A shift that varies along the strip and with line width is not something a table can correct. And the 1.7 nm of shift per nanometre of lens error is an average over equal weights. Recomputed here per kind of error: 0.44 for astigmatism, 0.73 for coma, 2.9 to 3.8 for three higher terms, 6.5 for trefoil. Drift and heat are not an equal mix; if they were trefoil-like the 0.28 nm row would be about 1 nm. The sentence that this is 'what chip makers do in practice' has no source. Not yet reworked. REWORKED (chain 4, run 3): the shift is now computed kind by kind (6.5 nm per nm for trefoil, 0.76 for coma, 1.68 at equal weights; ledger E23) and the question of a mechanism is answered: there is none. The design’s eighteen mirror movements reach four shapes of lens error and take a random machine’s pattern shift from 0.319 to 0.316 nm. The correction is withdrawn, the consequence is the new open finding ‘Rework, run 3 (major)’ below, and the unsourced sentence about what chip makers do is gone.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (major): the heat allowance for six mirrors was given whole to each one</summary>
-    <div class="body">The wavefront budget allows 0.035 nm for heat in the whole system. The mirror-heat requirement and build test BT-03 give all of it to a single mirror. Six mirrors each passing that test would add 0.086 nm. The referee also shows that 'within 0.6 K of the zero-expansion temperature' cannot hold through the depth of glass that raises the bump: at a few watts the temperature changes by about a third of a degree per millimetre. So the order-of-magnitude bound is optimistic as well as over-allocated. Confirmed by arithmetic. Not yet reworked.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (major): the heat allowance for six mirrors was given whole to each one</summary>
+    <div class="body">The wavefront budget allows 0.035 nm for heat in the whole system. The mirror-heat requirement and build test BT-03 give all of it to a single mirror. Six mirrors each passing that test would add 0.086 nm. The referee also shows that 'within 0.6 K of the zero-expansion temperature' cannot hold through the depth of glass that raises the bump: at a few watts the temperature changes by about a third of a degree per millimetre. So the order-of-magnitude bound is optimistic as well as over-allocated. Confirmed by arithmetic. Not yet reworked. REWORKED (chain 4, run 3): the 0.035 nm is shared among the six mirrors by absorbed power, and the half-space bound is replaced by a model of heat flow in 50 mm of glass for the two-spot pattern the poles put on each mirror, with expansion growing as the square of the distance from the zero-expansion temperature (ledger H7, seven validations). The honest result is worse than the bound it replaces; see the second new open finding below.</div>
   </details>
 
   <details class="finding">
@@ -693,9 +693,9 @@ active: dossier.html
     <div class="body">The script's check refits the reference machine and so recovers 170 wafers an hour by construction. With the 4 s exchange this design assumes, the same formula gives the reference machine 147, not 170; with the fitted 0.8 s it would give this design 155. So 136 carries about 15 percent of model uncertainty either way.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (moderate): the frame and sensor specifications are too loose for the mirror tolerances</summary>
-    <div class="body">A tilt tolerance of 0.06 nrad on the last mirror, measured by two 0.01 nm sensors about 0.3 m apart, has 0.047 nrad of sensor noise: four fifths of the tolerance, not a third. A frame held to 15 mK is specified only in length; a change of about 1 mK across part of it already tilts the reference by that much.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (moderate): the frame and sensor specifications are too loose for the mirror tolerances</summary>
+    <div class="body">A tilt tolerance of 0.06 nrad on the last mirror, measured by two 0.01 nm sensors about 0.3 m apart, has 0.047 nrad of sensor noise: four fifths of the tolerance, not a third. A frame held to 15 mK is specified only in length; a change of about 1 mK across part of it already tilts the reference by that much. REWORKED (chain 4, run 3): derived instead of stated (ledger G8). Each mirror’s tolerance is split three ways among sensors, frame and servo: sensors steady to 6 pm at the mirror’s edge on every mirror, sensor mounts steady against each other to 8 pm (a temperature difference of 0.8 mK over half a metre at 20 ppb/K), both for one lot of 11 minutes, after which the image is re-measured. Whether such sensors and such a frame exist is not shown; it is build tests BT-08 and BT-09.</div>
   </details>
 
   <details class="finding resolved">
@@ -703,14 +703,14 @@ active: dossier.html
     <div class="body">A 5 percent imbalance between the poles does nothing at the line width they are matched to, as the paper says, but at 34 nm lines it adds 0.125 nm of pattern movement over 46 nm of focus error. LATER (chain 4, run 2): recomputed through line width. A 5 percent imbalance moves 34 nm lines by 0.134 nm over 46 nm of focus error (the referee had 0.125); 2 percent moves them 0.054 nm. The specification is now 2 percent, and the 0.054 nm goes into the overlay rework.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (moderate): the cooling plates use a gas conductance the dossier had already corrected</summary>
-    <div class="body">The plates are specified 5.6 K below the wafer at 1,800 W/m2.K. An earlier correction in this dossier puts the conductance at about half that at 400 Pa, which makes the plates about 11 K colder. The build test's pass mark repeats a design parameter, not a result.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (moderate): the cooling plates use a gas conductance the dossier had already corrected</summary>
+    <div class="body">The plates are specified 5.6 K below the wafer at 1,800 W/m2.K. An earlier correction in this dossier puts the conductance at about half that at 400 Pa, which makes the plates about 11 K colder. The build test's pass mark repeats a design parameter, not a result. REWORKED (chain 4, run 3): the conductance now follows from the pressure (22 W/m2.K at 5 Pa, about 890 at 400 Pa, half that if the gas takes up only half the wall’s temperature), the plates sit 11 to 22 K below the wafer, and the pass mark is the displacement left in the strip (0.20 nm with removal matched to 95%), not a design parameter. Ledger H9.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Fifth referee pass (moderate): mirror coatings are missing from the wavefront budget</summary>
-    <div class="body">Angles of incidence on the fifth mirror run from 0.5 to 16.9 degrees, so it needs a graded coating; a 278 nm stack of films adds to the mirror's figure unless its thickness is even to about 0.014 percent. There is no row, no specification and no build test for coatings as a source of figure error.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Fifth referee pass (moderate): mirror coatings are missing from the wavefront budget</summary>
+    <div class="body">Angles of incidence on the fifth mirror run from 0.5 to 16.9 degrees, so it needs a graded coating; a 278 nm stack of films adds to the mirror's figure unless its thickness is even to about 0.014 percent. There is no row, no specification and no build test for coatings as a source of figure error. REWORKED (chain 4, run 3): the wavefront table now has a row for coating evenness (0.02 nm of figure per mirror, 1 part in 12,000 of a 279 nm stack) and a computed row for the different phase of the two polarisations (0.024 nm); the finished mirror’s 0.04 nm is split into substrate 0.035 and coating 0.02, so the total stays 0.23 nm. Build test BT-23 covers it. Ledger J7, J8. The angles recomputed here for the fifth mirror are 1.0 to 16.5 degrees over the pupil of one field point (the referee gave 0.5 to 16.9 over the whole field).</div>
   </details>
 
   <details class="finding resolved">
@@ -751,6 +751,21 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Drafting catch: the wafer-heating model delivered about 3 percent too little dose</summary>
     <div class="body">An energy check added after the fifth referee pass found 0.1763 J in the wafer where 0.1820 J had been delivered. Each grid cell had been counted as wholly inside the lit strip or wholly outside, so a 1 mm strip was on average 0.96 mm wide. The source now covers each cell in proportion and the energy balances exactly. The heating figures quoted for the 17 nm design moved slightly: 0.87 and 0.94 nm became 0.86 and 0.92 without cooling; 0.20 and 0.17 became 0.20 and 0.18 with cooling plates. Earlier wafer-heating figures in this dossier (30 mJ/cm2, 2 mm strip) were computed with the same defect and are a percent or two low.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Rework, run 3 (major): mirrors polished to 0.04 nm misplace the finest lines by 0.9 to 1.0 nm between two machines, and the design cannot correct it</summary>
+    <div class="body">Found by the drafter while answering the fifth pass. Each machine’s mirrors carry fixed errors, and those move 17 nm lines by an amount that depends on the pattern. With six finished mirrors at 0.04 nm, all of it in broad shapes, the lines sit 0.42 to 0.44 nm (one standard deviation) from their ideal place. An offset and a rotation per layer leave 0.21 to 0.23 nm along the strip, so two machines differ by 0.9 to 1.0 nm at three standard deviations, against a whole overlay target of 1.18 nm. Moving the mirrors does not help: those movements reach only four shapes of lens error. To fit one share of the budget the mirrors would need about 0.012 nm, a third of the best figure a maker reports. The estimate assumes how polishing errors are spread over sizes, which is not public; two assumed spreads agree within 10 percent. A first version of the estimate let the random errors carry ripples finer than the fit could describe, which leaked into the result; with the errors limited to broad shapes and a check that the pupil mirror alone gives one answer all along the strip, the figures moved by less than a tenth. Until a corrector is designed, or the claim is limited to layers printed on one machine or to masks written for one machine, the two-machine overlay budget for the finest lines does not close. Ledger E23, E24.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Rework, run 3 (major): glass and back-cooling alone miss the mirror-heat allowance 10 to 146 times, and no heater design exists</summary>
+    <div class="body">Found by the drafter. With poles matched to the pattern the light lands on each mirror in two small spots. Over the range of absorbed power this dossier brackets, the first mirror’s hottest point is 7 to 28 K above its cooled back and the shape frozen into its surface at full load is 0.27 to 4.1 nm of wavefront. If the light simply switched on and off, the six mirrors would swing by 0.34 to 5.1 nm against an allowance of 0.035. The design now asks for heaters that keep the same pattern on each mirror when the light is off, steady to 0.06 to 0.26 W on the first two mirrors, and for each mirror to be figured for its hot state. That is a requirement, not a design: no heater, no cooling layout and no evidence that a patterned load can be held to 2 percent. The absorbed powers themselves are a bracket of four. Ledger H7, H8.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catches, chain 4 run 3: three first attempts that were wrong</summary>
+    <div class="body">One: the first mirror-heat model lit each mirror evenly over a round patch. An evenly heated patch rises as a pure bowl, which a refocus removes, so the model reported almost no error; the real light arrives as two spots, and the model was rebuilt in three dimensions for that pattern. Two: the independent check of that model read 2 to 5 percent high until its radial step was made finer than its first layer; the closed form used for one validation was also wrong for a layer of finite width and was corrected. Three: the coating calculation first reported half a wave of phase between the two polarisations, which was a sign convention of the solver, not physics. All three were caught by the validations before any number was written down.</div>
   </details>
 </section>
 

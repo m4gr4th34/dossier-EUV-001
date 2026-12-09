@@ -5,7 +5,11 @@ Target: 1.18 nm between two machines - the same share of the line width as a 0.9
 (0.9 x 17 / 13). That is this dossier's choice of target, not a published specification.
 Every row says where its number comes from: SIMULATED (a time-domain or field model in this repository),
 COMPUTED (a validated calculation times an allowance), or ALLOWANCE (a specification this budget hands to a part).
-Nothing here is ASML's budget."""
+Nothing here is ASML's budget.
+
+CHAIN 4, RUN 3 (2026-12-09): the fourth row below is SUPERSEDED and the table is rebuilt in run 4 on one convention.
+RUN3 holds what replaces it. The table is a budget of errors that CHANGE; the fixed, as-built pattern shift of the
+finest lines is not in it and by itself is 0.9 to 1.0 nm between two machines (imaging/shift17.py, ledger E24)."""
 import math
 import numpy as np
 TARGET = 0.9 * 17 / 13
@@ -23,6 +27,13 @@ ROWS = [  # name, nm, kind, specification on, ledger
  ("frame drift between alignments",               0.15, "ALLOWANCE", "0.5 m of 20 ppb/K frame held to 15 mK",                          "B3, H6"),
  ("mask alignment, at wafer scale",               0.10, "ALLOWANCE", "0.4 nm at the mask",                                             "E9"),
 ]
+RUN3 = dict(  # nm; inputs for the rebuilt table of run 4
+    drift_pattern_shift=0.0005,        # rigid mirror drift inside D8: pattern-dependent part (E23)
+    heat_pattern_shift=0.033,          # every mirror using its whole heat share, upper loads (H7)
+    heat_image_shift_along_strip=0.105,  # whole-image shift differing between middle and end of the strip, upper loads (H7)
+    heat_image_shift_offset=0.028,     # the part an alignment removes if re-measured (H7)
+    asbuilt_one_machine_1sigma=(0.213, 0.231),  # 17 nm lines, after an offset and a rotation per layer, two assumed spectra (E24)
+    asbuilt_two_machines_3sigma=(0.90, 0.98))   # sqrt(2) x 3 x the line above (E24)
 if __name__ == "__main__":
     v = np.array([r[1] for r in ROWS]); q1 = math.sqrt(sum(x * x for x in v)); q2 = float(np.linalg.norm(v)); assert abs(q1 - q2) < 1e-12
     print("PROPOSED OVERLAY BUDGET, 17 nm machine; target %.2f nm" % TARGET)

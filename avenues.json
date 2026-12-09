@@ -3003,6 +3003,114 @@
     "hi": 25.7
    },
    {
+    "label": "First rung: two machines then differ by 0.9 nm at the least",
+    "expr": "3 * sqrt(2) * 0.213",
+    "lo": 0.9,
+    "hi": 0.91
+   },
+   {
+    "label": "First rung: and 1.0 nm at the most",
+    "expr": "3 * sqrt(2) * 0.231",
+    "lo": 0.97,
+    "hi": 1.0
+   },
+   {
+    "label": "First rung: to fit one share of the budget the mirrors would need about 0.012 nm",
+    "expr": "0.04 * 0.28 / (3 * sqrt(2) * 0.213)",
+    "lo": 0.012,
+    "hi": 0.0125
+   },
+   {
+    "label": "First rung: the six unheated mirrors would swing by 0.34 nm, about ten times the allowance for heat",
+    "expr": "sqrt(0.268 ** 2 + 0.192 ** 2 + 0.061 ** 2 + 0.002 ** 2 + 0.063 ** 2 + 0.005 ** 2) / 0.035",
+    "lo": 9.5,
+    "hi": 10
+   },
+   {
+    "label": "First rung: and by 5.1 nm at the upper loads, 146 times",
+    "expr": "sqrt(4.140 ** 2 + 2.673 ** 2 + 1.054 ** 2 + 0.036 ** 2 + 0.774 ** 2 + 0.059 ** 2) / 0.035",
+    "lo": 145,
+    "hi": 147
+   },
+   {
+    "label": "First rung: the first mirror’s share is 0.020 nm",
+    "expr": "0.035 * sqrt(5.9 / (5.9 + 4.1 + 2.9 + 2.0 + 1.4 + 1.0))",
+    "lo": 0.02,
+    "hi": 0.021
+   },
+   {
+    "label": "First rung: 0.11 watts of 5.9, which is 2 percent",
+    "expr": "100 * 0.11 / 5.9",
+    "lo": 1.8,
+    "hi": 2
+   },
+   {
+    "label": "First rung: at 2.4 nm per percent, 0.02 nm is one part in 12,000",
+    "expr": "2.4 / 0.02 * 100",
+    "lo": 11900,
+    "hi": 12100
+   },
+   {
+    "label": "First rung: 0.035 nm of glass and 0.02 nm of coating make a 0.04 nm mirror",
+    "expr": "sqrt(0.035 ** 2 + 0.02 ** 2)",
+    "lo": 0.04,
+    "hi": 0.041
+   },
+   {
+    "label": "First rung: a coating tuned across it is 13 nm thicker at one edge",
+    "expr": "279 * 0.0468",
+    "lo": 13,
+    "hi": 13.1
+   },
+   {
+    "label": "First rung: the sharpness budget with coatings still adds up to 0.23 nm",
+    "expr": "sqrt(0.10 ** 2 + 6 * (2 * 0.035) ** 2 + 6 * (2 * 0.02) ** 2 + 0.024 ** 2 + 0.05 ** 2 + 2 * 0.035 ** 2)",
+    "lo": 0.23,
+    "hi": 0.24
+   },
+   {
+    "label": "First rung: split three ways and measured across 234 mm, that is 6 pm for each sensor",
+    "expr": "0.0597 / sqrt(3) * 0.234 / sqrt(2) * 1000",
+    "lo": 5.6,
+    "hi": 6
+   },
+   {
+    "label": "First rung: over half a metre at 20 billionths per degree, 8 pm is 0.8 thousandths of a degree",
+    "expr": "7.9e-12 / (20e-9 * 0.5) * 1000",
+    "lo": 0.78,
+    "hi": 0.8
+   },
+   {
+    "label": "First rung: a lot of 25 wafers takes 11 minutes",
+    "expr": "25 / 136 * 60",
+    "lo": 11,
+    "hi": 11.1
+   },
+   {
+    "label": "First rung: free-molecular hydrogen at 5 Pa carries 22 watts per square metre per degree",
+    "expr": "(2.405 / 0.405) * 5 * sqrt(4124 / (8 * pi * 295))",
+    "lo": 22,
+    "hi": 22.3
+   },
+   {
+    "label": "First rung: at 400 Pa a 0.1 mm gap carries about 890",
+    "expr": "1 / (0.0001 / 0.18 + 1 / ((2.405 / 0.405) * 400 * sqrt(4124 / (8 * pi * 295))))",
+    "lo": 885,
+    "hi": 895
+   },
+   {
+    "label": "First rung: so the plates sit 11 degrees below the wafer",
+    "expr": "10000 / 893",
+    "lo": 11,
+    "hi": 11.3
+   },
+   {
+    "label": "First rung: with the offset alone it would be up to 1.2 nm",
+    "expr": "3 * sqrt(2) * 0.286",
+    "lo": 1.2,
+    "hi": 1.22
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

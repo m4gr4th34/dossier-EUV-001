@@ -6,7 +6,13 @@ judged P1-P4 not met; the drafter's reruns confirm the majors (ledger E18). The
 calculations underneath (mask, image, ray trace, prescription) were rebuilt
 independently by the referee and agree. The budget tables below are printed as
 they stood BEFORE that pass: the focus and overlay budgets do NOT close as
-stated. This is the working document of the dossier's second chapter. The author's direction (2026-12-09): one chapter per machine - 17 nm
+stated. RUN 3 OF THE REWORK (2026-12-09) found the design's weakest point: the
+fixed lens errors of mirrors polished to 0.04 nm move 17 nm lines by 0.9 to
+1.0 nm between two machines, and nothing in this design can correct that (E23, E24).
+The earlier assumption of a correction is withdrawn. Mirror heat was redone
+mirror by mirror (H7, H8), coatings entered the wavefront budget (J7, J8), and
+the sensor, frame and cooling-plate figures are now derived (G8, H9).
+This is the working document of the dossier's second chapter. The author's direction (2026-12-09): one chapter per machine - 17 nm
 lines first, kept open until it is a proposed blueprint that engineers can
 build against and report back on; then 13 nm; then 8 nm.
 
@@ -17,7 +23,7 @@ ASML's budget or ASML's design. Every number carries the label of its row in
 
 How to use it. The design is the subsystem table, the budgets and the
 specification sheets below. What it assumes but cannot prove on paper is listed
-as 22 build tests in `BUILD_TESTS.md`; report a result against its BT number.
+as 23 build tests in `BUILD_TESTS.md`; report a result against its BT number.
 `consistency.py` recomputes the headline numbers from the scripts that own them
 and fails if this file disagrees.
 
@@ -35,11 +41,11 @@ document an engineer needs before hardware work is worth starting.
 
 | # | Condition | State 2026-12-09 |
 |---|---|---|
-| P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | NOT MET (fifth pass) — no mechanism is named for the pattern-shift correction; no calibration interval is specified; coatings, vibration isolation and out-of-band light have no sheet; several pass marks cannot be run as written |
-| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | NOT MET — focus now closes with every allowance on (46 of 70 nm, 35% to spare) at 5% flare and a resist blur of 3 nm or less (E22). Still failing: overlay as a two-machine difference (1.08 of 1.18 nm, 8%); the heat allowance spent six times; the light margin. Wavefront (23%) and dose (22%) close as stated |
-| P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | NOT MET — repaired since the fifth pass: the stage rows are now simulated at the design's parameters with one settling time (E19), the stage and wafer-heating models have independent checks (E19, E20), and `consistency.py` reads the tables row by row. Still open: the overlay convention, the cooling-plate conductance, and the other contradictions in the fifth-pass list |
-| P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | NOT MET (fifth pass) — some allowances have no test (jitter, dose offset, single-mirror roughness, axial and curvature tolerances, pole balance, isolation, coatings) and some tests cannot be acted on (BT-06 has no corrector; BT-17, BT-18, BT-22 have unmeasurable or missing pass marks) |
-| P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | FAILED — 18 findings, 5 major, all published in the audit trail; 1 resolved, 17 open |
+| P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | NOT MET — repaired in run 3: the pattern-shift correction is withdrawn instead of left without a mechanism (E24); a calibration interval is specified (one lot, G8); coatings have rows, a specification and a test (J8, BT-23). Still missing: a heater and cooling design for the mirrors (H8), vibration isolation and out-of-band light have no sheet, and several pass marks cannot be run as written |
+| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | NOT MET — focus now closes with every allowance on (46 of 70 nm, 35% to spare) at 5% flare and a resist blur of 3 nm or less (E22). Wavefront closes with the coatings in (0.23 of 0.30 nm, 22%); dose closes (22%). The heat allowance is now shared among the six mirrors, and is met only if heaters hold each mirror's load steady to 0.06-0.26 W (H7, H8). Still failing: overlay as a two-machine difference (1.08 of 1.18 nm, 8%) and the light margin. NEW and larger: as-built pattern placement of 17 nm lines differs by 0.9 to 1.0 nm between two machines with no corrector (E24), so two-machine overlay of the finest lines does not close at all |
+| P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | NOT MET — repaired since the fifth pass: the stage rows are now simulated at the design's parameters with one settling time (E19), the stage and wafer-heating models have independent checks (E19, E20), and `consistency.py` reads the tables row by row. The cooling-plate conductance now follows from the pressure (H9) and the sensor and frame figures from the mirror tolerances (G8). Still open: the overlay convention and the smaller contradictions in the fifth-pass list |
+| P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | NOT MET (fifth pass) — some allowances have no test (dose offset, single-mirror roughness, axial and curvature tolerances, isolation) and some tests cannot be acted on (BT-17, BT-18, BT-22 have unmeasurable or missing pass marks). Run 3 rewrote BT-03 and BT-06, gave BT-07, 08, 09 and 12 derived pass marks and added BT-23 for coatings; BT-06 now measures a shortfall instead of promising a correction |
+| P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | FAILED — 18 findings, 5 major, all published in the audit trail; 12 resolved, 6 open after run 3, plus two new open findings from the rework itself |
 | P6 | Limits: not ASML's design; specification and test only; whether it competes is the author's FORECAST | met |
 
 **The verification test (A1-A12)** below is the higher bar: the design shown
@@ -72,20 +78,21 @@ that belongs to the author, with a dated signpost.
 | Subsystem | Design value | Ledger | Standing |
 |---|---|---|---|
 | Projection optics | Six mirrors, ring field, NA 0.25, 4x; re-optimised from the first embodiment of US 6,033,079 for a strip 1 mm wide at the wafer (hudyma_reopt_na025_ring1mm.json): design residual 0.04-0.10 nm; largest mirror from a 0.72 m parent | D1, D2, D7, D8 | traced by two independent tracers; first-order tolerances done (D8); no statistical roll-up |
-| Mirror figure and finish | figure 0.04 nm RMS per mirror (E14: 0.05 leaves too little margin); mid-scale roughness 0.10 nm (5% flare; E22); fine roughness 0.10 nm; coatings are NOT yet in the budget | E14, E22, J3-J6 | 0.04 nm figure and 0.13 nm mid-scale roughness are reported by ONE maker (J3); the 0.10 nm asked here is beyond that report; another maker reports 0.10 nm figure (J4), which would fail this budget; no single-mirror test of proven absolute accuracy at this level is published (BT-02) |
-| Mirror stability | between calibrations, per mirror: tilt 0.06-0.23 nrad, sideways 0.03-0.5 nm, along the axis 0.4-5.6 nm, radius 0.4-7.7 ppb (set by overlay; image sharpness alone would allow 75 to 2,800 times more) | D8, B5 | derived requirement; no mount or sensor designed |
+| Mirror figure and finish | figure 0.04 nm RMS per mirror (E14: 0.05 leaves too little margin); mid-scale roughness 0.10 nm (5% flare; E22); fine roughness 0.10 nm; the 0.04 nm is for the finished mirror: substrate 0.035, coating 0.02 (thickness within 1 part in 12,000 of its intended profile) | E14, E22, J3-J8 | 0.04 nm figure and 0.13 nm mid-scale roughness are reported by ONE maker (J3); the 0.10 nm asked here is beyond that report; another maker reports 0.10 nm figure (J4), which would fail this budget; no single-mirror test of proven absolute accuracy at this level is published (BT-02) |
+| Mirror stability | between calibrations, per mirror: tilt 0.06-0.23 nrad, sideways 0.03-0.5 nm, along the axis 0.4-5.6 nm, radius 0.4-7.7 ppb (set by overlay; image sharpness alone would allow 75 to 2,800 times more) | D8, B5, G8 | derived requirement; held for one lot (11 minutes) between calibrations; sensors 6 pm at each mirror's edge; no mount or sensor designed |
 | Illuminator | field-facet mirror with tiltable facets; pupil-facet mirror; two transfer mirrors; two poles matched to the pattern (13% of the pupil); fills a 26 x 1 mm arc; geometric efficiency at least 66%; evenness along the strip 0.5%; poles equal to 2% | G4, G5, E15, E22 | outline plus specifications; no ray trace; whether 66% is achievable is unknown |
 | Source | tin laser-produced plasma; 300 W in band at the doorway available, 250 W used; 50 kHz; plasma no larger than 0.2 mm; pulse-to-pulse energy noise 1.5% (1 sigma); a tenth of the output held back for dose control | G1, G5, G7, E15 | power REPORTED by its maker; the rest are specifications |
 | Light at wafer | 1.30 W (0.52% of 250 W), allocated element by element; a fifth more source power held in reserve | G5, G7, H4 | an allocation, not an explanation: a real machine's throughputs imply 0.49-0.64% |
 | Wafer stage | 20 kg fine stage; 0.25 m/s at 20 mJ/cm2; 20 m/s2; 10 ms allowed for the ramp and 16 ms for settling; 300 Hz loop at 20 kHz; feedforward 1.5 samples early; moving mass known to 0.03%; resonances at 1 kHz or above known to 1% | E19, G5 | one-axis simulation at the design's parameters, checked against a second implementation; sensitivity peak 2.7 is poor |
 | Mask stage | as wafer stage at 4x speed and acceleration (1.0 m/s, 80 m/s2); simulated error 0.17 nm at wafer scale | E19 | simulation only |
-| Wafer heating | two cooled plates 2.5 mm long either side of the 1 mm strip, 5.6 K below the wafer, 0.1 mm gap with gas at several hundred Pa; per-field correction; residual 0.20 nm | E5, E15, H6 | one-field simulation; plates specified, not designed |
+| Wafer heating | two cooled plates 2.5 mm long either side of the 1 mm strip, 11 to 22 K below the wafer with 400 Pa of hydrogen in a 0.1 mm gap (890 W/m2.K at best); heat removal matched to the dose within 5%; per-field correction; residual 0.20 nm | E5, E15, H9 | one-field simulation; plates specified, not designed |
 | Mask heating | cooled through its back; 5-20 W on average; front 2-7 K warmer than back; substrate 5 ppb/K; a temperature model corrects the uniform part; residual 0.20 nm | H5, H6 | specification; no clamp or model designed |
-| Sensor frame | low-expansion material (20 ppb/K), 0.5 m, held to 15 mK between alignments; carries the optics' reference and every position sensor | G6, B3 | design choice; no dynamics modelled |
-| Alignment and sensors | tables to 0.06 nm at 20 kHz; mirrors to 0.01 nm in six axes; alignment 0.28 nm; mask alignment 0.4 nm at the mask; level sensor 20 nm; in-machine wavefront sensor repeatable to 0.02 nm | G2, G6 | specifications; process effects on marks unmodelled |
+| Sensor frame | low-expansion material (20 ppb/K), 0.5 m; mean temperature to 15 mK between alignments; temperature differences steady to 0.8 mK and each mirror's sensor mounts to 8 pm over one lot; carries the optics' reference and every position sensor | G6, G8, B3 | design choice; no dynamics modelled |
+| Alignment and sensors | tables to 0.06 nm at 20 kHz; mirrors to 6 pm at the edge in six axes; alignment 0.28 nm; mask alignment 0.4 nm at the mask; level sensor 20 nm; in-machine wavefront sensor repeatable to 0.02 nm | G2, G6 | specifications; process effects on marks unmodelled |
 | Vacuum | hydrogen at about 5 Pa | H1 | REPORTED practice |
 | Throughput | 136 wafers/hour at 20 mJ/cm2 (0.25 m/s), 109 at 30; 148 if the source reserve reaches the wafer | G5, G7, H2 | conjecture; 80% of the published figure for ASML's 2019 machine |
-| Overlay | 0.77 nm in quadrature against 1.18 (35% to spare); 2.57 nm as a plain sum | E16 | three rows simulated, two computed, seven allowances |
+| Mirror heating | fill-in heaters keep each mirror's absorbed pattern constant, steady to 0.06-0.26 W on the first two mirrors; each mirror figured for its hot state; zero-expansion temperature chosen per mirror | H7, H8 | model only; no heater or cooling design; glass and back-cooling alone miss the allowance 10 to 146 times |
+| Overlay | errors that change: 0.77 nm in quadrature against 1.18 per exposure; 2.57 nm as a plain sum (table to be rebuilt on one convention). Fixed pattern placement of 17 nm lines between two machines: 0.9 to 1.0 nm at 3 sigma, no corrector | E16, E23, E24 | does NOT close between two machines for the finest lines |
 
 ## Budgets (rung 1), as proposed
 
@@ -103,16 +110,34 @@ Wavefront, for sharpness (nm RMS, added in quadrature; target 0.30):
 | Term | Allowance | Specification on |
 |---|---|---|
 | Design residual, worst field point | 0.10 | the prescription (D7) - computed |
-| Six mirrors' figure, 0.04 nm surface each, counted twice | 0.20 | mirror maker |
+| Six mirror substrates' figure, 0.035 nm surface each, counted twice | 0.17 | mirror maker |
+| Six coatings' thickness evenness, 0.02 nm of figure each, counted twice | 0.098 | coater: 1 part in 12,000 (J7, J8) |
+| Coatings: the two polarisations reflect with different phase | 0.024 | computed for ideal graded coatings (J7) |
 | Residual after alignment in the machine | 0.05 | assembly and in-machine wavefront sensor |
 | Drift between calibrations | 0.035 | mirror mounts and frame (D8) |
-| Heat | 0.035 | mirror substrate and cooling |
-| **Total** | **0.23** (23% inside) | |
+| Heat, all six mirrors together | 0.035 | heaters, glass and cooling (H7, H8) |
+| **Total** | **0.23** (22% inside) | |
 
-Wavefront, for pattern position: 1.7 nm of shift per nm of wavefront (1 sigma).
-The static part is assumed measured and corrected per machine and pattern
-(a conjecture, to be a build test). Uncorrectable: drift 0.035, heat 0.035,
-wavefront-sensor error 0.02 nm -> 0.28 nm at 3 sigma, one overlay share.
+Wavefront, for pattern position (E23, E24; blueprint/imaging/shift17.py). One
+nm of lens error moves 17 nm lines by 6.5 nm if it is trefoil along the
+pattern, by 2.8 to 3.8 nm for three finer kinds and by 0.76 nm for coma; equal
+weights give 1.68. What changes: mirrors drifting inside their tolerances add
+0.0005 nm of pattern-dependent shift (nothing); heat inside its allowance adds
+0.03 nm, and moves the whole image by up to 0.10 nm differently at the middle
+and the end of the strip. What is fixed: the as-built errors of the mirrors.
+The mirror movements reach only four shapes of lens error and take a random
+machine's pattern shift from 0.319 to 0.316 nm, so they do not correct it.
+With finished mirrors of 0.04 nm, all of it in shapes coarser than 2.5
+ripples across a beam footprint, the lines sit 0.42-0.44 nm (1 sigma) from
+their ideal place; one offset and one rotation per layer leave 0.21-0.23 nm
+along the strip. Between two machines that is 0.9 to 1.0 nm at 3 sigma (up to
+1.2 nm with the offset alone). To fit one 0.28 nm share the mirrors would need
+about 0.012 nm.
+POSITION: the correction assumed in v1.0 is withdrawn. The overlay table
+below budgets errors that change and applies between layers printed on one
+machine. Overlay of the finest lines between two machines needs one of: masks
+written for one machine; mirrors about three times better; a mirror whose
+shape can be adjusted in place (not in this design).
 
 Focus (nm, added in quadrature; half-range 70 nm: the 5th-percentile range of 140 nm
 over which steepness stays above 2.0 at five field heights with EVERY allowance on -
@@ -149,10 +174,39 @@ Overlay between two machines (nm; target 1.18 = 0.9 x 17/13, this dossier's choi
 | Mask alignment, at wafer scale | 0.10 | allowance | image sensor |
 | **In quadrature** | **0.77** (35% to spare) | | plain sum 2.57 |
 
-Mirror heat (order of magnitude): unbalanced heat on a projection mirror must
-stay under 0.06-0.6 W of the 1.5-6 W it absorbs, and its surface within 0.6 K
-of the zero-expansion temperature (H6). The tightest thermal requirement here;
-no heater or cooling design exists.
+The fourth row is superseded by run 3 (see "Wavefront, for pattern position"
+above) and the table is rebuilt in run 4 on one convention. Not in the table:
+the fixed pattern placement of 17 nm lines, 0.9 to 1.0 nm between two machines.
+
+Mirror heat (H7, H8; blueprint/heat/mirror.py). With matched poles the light
+lands on each mirror in two spots. In 50 mm of back-cooled glass the hottest
+point of the first mirror is 7 to 28 K above its back over the H5 range of
+loads, and the shape frozen into the surface at full load is 0.27 to 4.1 nm of
+wavefront. Unheated, the six mirrors would swing by 0.34 nm to 5.1 nm as the
+light comes and goes, 10 to 146 times the 0.035 nm allowed: glass and
+back-cooling alone do not meet it. The design therefore asks for heaters that
+lay down the same pattern whenever the light is absent. The 0.035 nm is shared
+by absorbed power; the load must then be steady to 0.11 W of 5.9 (or 0.26 W of
+1.5) on the first mirror and 0.06 W of 4.1 on the second. Each mirror is
+figured for its hot state, which ties a set of mirrors to one pole setting.
+No heater or cooling design exists.
+
+Mirror stability, sensors and frame (G8; blueprint/budget/frame17.py). Each
+mirror's tolerance (D8) split three ways among sensors, frame and servo: every
+mirror needs sensors steady to 6 pm at its edge and sensor mounts steady
+against each other to 8 pm, which over 0.5 m of frame at 20 ppb/K is a
+temperature difference steady to 0.8 mK. Both hold for one lot, 11 minutes,
+after which the image position is measured again through the optics.
+
+Coatings (J7, J8; blueprint/optics/coating17.py). A 279 nm stack; the
+reflecting surface moves 2.4 nm per 1% of thickness error, so 0.02 nm of added
+figure needs 1 part in 12,000. The fifth mirror meets light at 1.0 to 16.5
+degrees and its coating is 13 nm thicker at one edge.
+
+Cooling plates (H9; blueprint/heat/plates17.py). 890 W/m2.K at 400 Pa in a
+0.1 mm gap (half that if the gas takes up only half the wall's temperature):
+plates 11 to 22 K below the wafer. The pass mark is the 0.20 nm left in the
+strip, which needs removal matched to the dose within 5%.
 
 Light, doorway to wafer (fractions multiply; source 250 W in band):
 
@@ -212,15 +266,15 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 ### Projection optics
 
 - **Design choice:** Six mirrors, ring field, NA 0.25, fourfold reduction: the prescription in optics/hudyma_reopt_na025_ring1mm.json.
-- **Numbers:** Design residual 0.04-0.10 nm over a 1 mm strip (D7); six mirrors at 0.04 nm figure (E14); total wavefront 0.23 of an allowed 0.30 nm (E14); flare 5%, which asks for mid-scale roughness of 0.10 nm (E22); reflectivity 67% each (G5).
-- **Acceptance test:** Wavefront of the assembled optics at wavelength across the strip: 0.30 nm RMS or better, static part mapped for correction.
-- **Build tests:** BT-02, BT-04, BT-06, BT-18
+- **Numbers:** Design residual 0.04-0.10 nm over a 1 mm strip (D7); six finished mirrors at 0.04 nm figure, of which the substrate 0.035 and the coating 0.02 (E14, J8); coatings graded for each mirror's angles, 13 nm thicker at one edge of the fifth mirror (J7); total wavefront 0.23 of an allowed 0.30 nm (E14); flare 5%, which asks for mid-scale roughness of 0.10 nm (E22); reflectivity 67% each (G5). Pattern placement of 17 nm lines as built: 0.21-0.23 nm (1 sigma) along the strip after an offset and a rotation, with no corrector (E24).
+- **Acceptance test:** Wavefront of the assembled optics at wavelength at nine points along the strip, kind by kind: 0.30 nm RMS or better.
+- **Build tests:** BT-02, BT-04, BT-06, BT-18, BT-23
 
 ### Mirror mounts, sensors and heat
 
 - **Design choice:** Each mirror held and measured against the sensor frame in six axes; heaters keep the heat on each mirror constant and even.
-- **Numbers:** Per mirror between calibrations: sideways 0.03-0.5 nm, tilt 0.06-0.23 nrad, along the axis 0.4-5.6 nm (D8); sensor noise 0.01 nm (G6); wavefront drift 0.035 nm and heat 0.035 nm (E14); unbalanced heat under 0.06-0.6 W, surface within 0.6 K of zero expansion (H6).
-- **Acceptance test:** Mirror dummy held to its tolerance for a calibration interval under real disturbances; heated-substrate shape change.
+- **Numbers:** Per mirror between calibrations: sideways 0.03-0.5 nm, tilt 0.06-0.23 nrad, along the axis 0.4-5.6 nm (D8); each position sensor steady to 6 pm at the mirror's edge over one lot, 11 minutes, after which the image position is re-measured (G8); wavefront drift 0.035 nm (E14); heat 0.035 nm for all six mirrors together, shared by absorbed power; fill-in heaters hold each mirror's absorbed pattern steady to 0.06-0.26 W on the first two mirrors, and each mirror is figured for its hot state (H7, H8).
+- **Acceptance test:** Mirror dummy held to its tolerance for one lot under real disturbances; heated-substrate shape change with the heaters working.
 - **Build tests:** BT-03, BT-07, BT-08
 
 ### Wafer table
@@ -233,14 +287,14 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 ### Wafer clamp and cooling plates
 
 - **Design choice:** Burl clamp; two cooled plates either side of the lit strip with gas in the gap.
-- **Numbers:** Burl heights to 2.6 nm over 5 mm (E16); flatness in the strip 30 nm (E14); plates 2.5 mm long, 5.6 K below the wafer, several hundred Pa in a 0.1 mm gap (H6, E3); 0.20 nm left after per-field correction (E15, E16).
+- **Numbers:** Burl heights to 2.6 nm over 5 mm (E16); flatness in the strip 30 nm (E14); plates 2.5 mm long, 11 to 22 K below the wafer with 400 Pa in a 0.1 mm gap, heat removal matched to the dose within 5% (H9, E3); 0.20 nm left after per-field correction (E15, E16).
 - **Acceptance test:** Mark movement on a heated wafer before and after correction; clamped-wafer shape.
 - **Build tests:** BT-12, BT-14
 
 ### Sensor frame and measurement
 
 - **Design choice:** One low-expansion frame carrying the optics' reference and every sensor.
-- **Numbers:** 0.5 m at 20 ppb/K held to 15 mK, 0.15 nm (G6); tables to 0.06 nm at 20 kHz (G6); alignment 0.28 nm (E16); level sensor 20 nm, best focus 15 nm (E14); wavefront sensor repeatable to 0.02 nm (E14, G6).
+- **Numbers:** 0.5 m at 20 ppb/K: mean temperature to 15 mK, 0.15 nm (G6); temperature differences steady to 0.8 mK and each mirror's sensor mounts to 8 pm over one lot (G8); mirror sensors 6 pm (G8); tables to 0.06 nm at 20 kHz (G6); alignment 0.28 nm (E16); level sensor 20 nm, best focus 15 nm (E14); wavefront sensor repeatable to 0.02 nm (E14, G6).
 - **Acceptance test:** Each sensor against an independent reference; frame length against temperature.
 - **Build tests:** BT-07, BT-09, BT-15, BT-16
 
@@ -254,7 +308,7 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 ### Dose, image and overlay as a system
 
 - **Design choice:** Dose set by pulse count through a graded strip; image and overlay verified on wafers.
-- **Numbers:** 200 pulses per point; dose 0.39% of an allowed 0.5% (E15); line width 0.15 of 0.34 nm (E15); with every allowance on, steepness 2.16 in focus and above 2.0 over 140 nm of focus (5th percentile; E21, E22), provided the resist's blur is 3 nm or less; focus errors 46 nm (E14); overlay 0.77 of 1.18 nm in quadrature (E16); 136 wafers/hour (G5).
+- **Numbers:** 200 pulses per point; dose 0.39% of an allowed 0.5% (E15); line width 0.15 of 0.34 nm (E15); with every allowance on, steepness 2.16 in focus and above 2.0 over 140 nm of focus (5th percentile; E21, E22), provided the resist's blur is 3 nm or less; focus errors 46 nm (E14); overlay of the errors that change 0.77 of 1.18 nm in quadrature per exposure (E16; the table is being rebuilt on one convention); the fixed placement of 17 nm lines between two machines is a further 0.9 to 1.0 nm at 3 sigma (E24), so two-machine overlay of the finest lines does not close; 136 wafers/hour (G5).
 - **Acceptance test:** Printed 17 nm lines through focus and dose; machine-to-machine overlay on reference wafers.
 - **Build tests:** BT-17, BT-18, BT-19, BT-21
 
@@ -287,19 +341,23 @@ Not sound - each a calculation to redo, none a wall:
    5% flare (mid-scale roughness 0.10 nm), which gives 140 nm: 46 of 70, 35%
    to spare, at the unchanged bar of 2.0 and ONLY if resist blur is 3 nm or less.
 2. Overlay with one convention (per exposure or two-machine difference), one
-   confidence level, and closure shown at 0.9 nm as well as 1.18.
+   confidence level, and closure shown at 0.9 nm as well as 1.18 - now with the
+   as-built placement term of item 4 stated beside it.
 3. DONE (E19): the stage simulation at the design's own speed, acceleration and
    strip, read at a fixed time: 16 ms of settling and mass known to 0.03% give
    0.18 nm (wafer) and 0.17 nm (mask); the same 16 ms is used by throughput.
-4. Pattern shift budgeted per kind of lens error (0.4 to 6.5 nm per nm), with a
-   named corrector and its degrees of freedom, or without one.
-5. Mirror heat allocated per mirror, with a bound that respects the temperature
-   gradient in the glass.
+4. DONE, and it does not close (E23, E24): pattern shift per kind of lens
+   error; the mirror movements reach four shapes and correct almost none of
+   it; the correction is withdrawn; two machines differ by 0.9 to 1.0 nm for
+   17 nm lines.
+5. DONE (H7, H8): mirror heat per mirror with the gradient in the glass;
+   unheated it misses the allowance 10 to 146 times; with heaters the load
+   must be steady to 0.06-0.26 W on the first two mirrors.
 6. Light and throughput margin stated against a requirement, the reserve
    allotted once; the throughput model checked on something it was not fitted to.
-7. Frame and sensor specifications derived from the mirror tolerances; coatings
-   in the wavefront budget; pole balance through pitch; cooling-plate
-   conductance made consistent with E3.
+7. DONE (G8, J7, J8, H9; pole balance in E22): sensors 6 pm, mounts 8 pm,
+   0.8 mK, one calibration per lot; coatings in the wavefront budget; plates
+   11 to 22 K below the wafer at 400 Pa.
 8. Build tests: pass marks that can be measured; a test for every allowance;
    a consistency check that reads the tables.
 

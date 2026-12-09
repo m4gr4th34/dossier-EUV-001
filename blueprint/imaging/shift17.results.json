@@ -1,0 +1,36 @@
+{
+ "align_after": 0.316,
+ "align_before": 0.319,
+ "asbuilt_f2": {
+  "c": 0.439,
+  "mean": 0.332,
+  "mirror_needed": 0.0114,
+  "res0": 0.286,
+  "res1": 0.231,
+  "res3": 0.145
+ },
+ "asbuilt_f3": {
+  "c": 0.424,
+  "mean": 0.33,
+  "mirror_needed": 0.0124,
+  "res0": 0.265,
+  "res1": 0.213,
+  "res3": 0.132
+ },
+ "coma": 0.764,
+ "drift_extra_nm": 0.00052,
+ "equal_weights": 1.683,
+ "four_largest_share": 0.839,
+ "script_sha256": "078349292007ec748c205d069bf74be2bbb51bfcd30418b974cf3deb04451866",
+ "shapes_reached": 4,
+ "slope": {
+  "Z10": 6.485,
+  "Z16": 3.687,
+  "Z18": 2.817,
+  "Z20": 3.845,
+  "Z30": 0.881,
+  "Z32": 1.903,
+  "Z34": 2.755,
+  "Z36": 1.496
+ }
+}

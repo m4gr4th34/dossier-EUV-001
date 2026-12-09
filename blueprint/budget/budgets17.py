@@ -1,11 +1,15 @@
 #!/usr/bin/env python3
 """Chapter 2: the wavefront, focus, light, dose and line-width budgets of the 17 nm candidate, held as data.
 
-These tables had no owning script before the fifth referee pass. They are the budgets AS THEY STOOD at
-v1.0-candidate; that pass showed the focus budget does not close once every allowance is switched on, and
-they are being reworked. blueprint/consistency.py reads BLUEPRINT.md row by row against this file."""
+These tables had no owning script before the fifth referee pass and are being reworked run by run (chain 4).
+Run 3 added the coatings to the wavefront table: the finished mirror's 0.04 nm is split into substrate and coating,
+and the two polarisations' different reflection phase is a computed row (optics/coating17.py).
+blueprint/consistency.py reads BLUEPRINT.md row by row against this file."""
 import math
-WAVEFRONT = [("Design residual, worst field point", 0.10), ("Six mirrors' figure, 0.04 nm surface each, counted twice", 2 * 0.04 * math.sqrt(6)), ("Residual after alignment in the machine", 0.05), ("Drift between calibrations", 0.035), ("Heat", 0.035)]
+MIRROR = dict(substrate=0.035, coating=0.02, finished=0.04)      # nm of surface figure; substrate and coating add in quadrature to the finished mirror
+WAVEFRONT = [("Design residual, worst field point", 0.10), ("Six mirror substrates' figure, 0.035 nm surface each, counted twice", 2 * MIRROR["substrate"] * math.sqrt(6)),
+             ("Six coatings' thickness evenness, 0.02 nm of figure each, counted twice", 2 * MIRROR["coating"] * math.sqrt(6)), ("Coatings: the two polarisations reflect with different phase", 0.024),
+             ("Residual after alignment in the machine", 0.05), ("Drift between calibrations", 0.035), ("Heat, all six mirrors together", 0.035)]
 WAVEFRONT_TARGET = 0.30
 FOCUS = [("Wafer height measurement", 20), ("Wafer flatness on its table within the 26 x 1 mm strip", 30), ("Table vertical following", 15), ("Mask height (16 nm at the mask)", 1), ("Mirror drift", 10), ("Heat", 15), ("Setting best focus", 15)]
 # image margin, from blueprint/imaging/margin17.py (chain 4, run 2): every allowance on at once

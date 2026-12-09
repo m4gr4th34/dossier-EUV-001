@@ -16,19 +16,19 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-02  Mirror figure and a test accurate enough to prove it
 
-- **Settles:** ledger E14, E22, J3, J4; budget rows: wavefront - mirror figure 0.04; image - mid-scale roughness 0.10
+- **Settles:** ledger E14, E22, J3, J4; budget rows: wavefront - substrate figure 0.035; image - mid-scale roughness 0.10
 - **Test article:** One off-axis aspheric mirror of the largest size in the prescription (cut from a 0.72 m parent), in the real substrate material.
 - **Measure:** Surface figure by two independent interferometric methods, each with a stated absolute accuracy. No such single-mirror test at this level is published: the 0.038 nm figure in this dossier (J2) is the accuracy of a whole system's wavefront at a small aperture.
-- **Pass:** Figure 0.04 nm RMS or better; the two methods agree to 0.02 nm. Mid-scale roughness 0.10 nm RMS or better, measured on the same mirror (the one maker's report on file gives 0.13).
-- **If it fails:** At 0.05 nm the sharpness budget keeps 9% instead of 23%. Pattern position already relies on correction (BT-06). At 0.06 nm the total is 0.32 nm and the 0.30 nm target is missed: the design must then add an adjustable mirror or relax the target.
+- **Pass:** Figure of the bare substrate 0.035 nm RMS or better (0.04 nm for the finished, coated mirror: BT-23); the two methods agree to 0.02 nm. Mid-scale roughness 0.10 nm RMS or better, measured on the same mirror (the one maker's report on file gives 0.13).
+- **If it fails:** At 0.05 nm for the finished mirror the sharpness budget keeps 8% instead of 22%. At 0.06 nm the total is 0.32 nm and the 0.30 nm target is missed. Pattern position is a separate matter and is already not met at 0.04 nm (BT-06).
 
-## BT-03  Mirror heat balance
+## BT-03  Mirror heat: a steady load and a hot figure
 
-- **Settles:** ledger H6, H5; budget rows: wavefront - heat 0.035; focus - heat 15
-- **Test article:** A mirror-glass substrate with a controllable heater pattern and a patterned heat load standing in for the light, in vacuum.
-- **Measure:** Surface shape by interferometry while the load is switched; temperature of the surface against the glass's zero-expansion temperature.
-- **Pass:** Change of surface no more than 0.0175 nm RMS after removing what tilt and focus adjustment can take out; surface held within 0.6 K of the zero-expansion temperature.
-- **If it fails:** The heat allowance grows and takes margin from the wavefront budget and the overlay row for wavefront change; or absorbed power per mirror is cut, which costs throughput.
+- **Settles:** ledger H8, H6, H5; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure
+- **Test article:** A substrate of the mirror glass 50 mm thick, cooled at the back, in vacuum; a heater that lays down the two-spot pattern of the matched poles at 1 to 6 W, and a second set that fills in the same pattern when the first is switched off.
+- **Measure:** Surface shape by interferometry, tilt and focus removed, while the patterned load is switched on and off and changed by a known few percent; the surface temperature map; the glass's zero-expansion temperature.
+- **Pass:** With the fill-in heaters holding the absorbed pattern constant the surface changes by no more than the mirror's share of the 0.035 nm (first mirror: 0.010 nm of surface) while the light is switched. The model says this needs the absorbed power steady to 0.11 W of 5.9 on the first mirror and 0.06 W on the second at the upper loads, 0.26 W of 1.5 at the lower (heat/mirror.py). The shape frozen in at full load is measured and compared with the model's 0.27 to 4.1 nm of wavefront.
+- **If it fails:** Without heaters the model gives 0.34 to 5.1 nm of wavefront coming and going with the light, 10 to 146 times the allowance: glass and back-cooling alone do not meet it. If the heaters cannot hold the pattern, the choices are less absorbed power (lower throughput), cooling nearer the surface, or a larger heat allowance taken from the sharpness margin. A frozen-in shape of nanometres ties each mirror's figure to one pole setting.
 
 ## BT-04  Light budget, element by element
 
@@ -46,37 +46,37 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 - **Pass:** 300 W in band available, 250 W used; 50 kHz; pulse noise 1.5% (1 sigma) or better; plasma no larger than 0.2 mm (0.4 mm still fits the poles).
 - **If it fails:** Below 250 W usable, throughput falls in proportion. Pulse noise of 2% takes dose repeatability from 0.39% to 0.48% of an allowed 0.5%.
 
-## BT-06  Static pattern shift can be measured and corrected
+## BT-06  As-built pattern placement of the finest lines
 
-- **Settles:** ledger E14, E16; budget rows: wavefront - static correction; wavefront - alignment residual 0.05
-- **Test article:** The first assembled projection optics with its wavefront sensor, and test masks with 17 nm and 34 nm lines.
-- **Measure:** Wavefront in the machine; then printed pattern positions against the positions blueprint/imaging/system.py predicts from that wavefront.
-- **Pass:** Prediction and print agree to 0.1 nm; after correction the remaining pattern shift is within the 0.28 nm row.
-- **If it fails:** Without this correction the full wavefront (0.23 nm) moves the pattern 1.2 nm: the whole overlay target. No mirror figure rescues that, because an uncorrected budget allows only 0.054 nm in all and the design's own residual is already 0.10.
+- **Settles:** ledger E24, E14, E16; budget rows: placement - as-built pattern shift 0.9; wavefront - alignment residual 0.05
+- **Test article:** The first assembled projection optics with its wavefront sensor, and test masks with 17 nm lines beside coarse marks.
+- **Measure:** Wavefront in the machine at nine points along the strip, kind by kind; then the printed position of 17 nm lines against the coarse marks along the strip, compared with what blueprint/imaging/shift17.py predicts from that wavefront.
+- **Pass:** Prediction and print agree to 0.1 nm. After one offset and one rotation per layer, the position of 17 nm lines varies along the strip by no more than 0.23 nm (1 sigma) on one machine.
+- **If it fails:** This test does not rescue the design; it measures a shortfall the design already has. At 0.21 to 0.23 nm per machine two machines differ by 0.9 to 1.0 nm at 3 sigma, and the design cannot correct it: its mirror movements reach only four shapes of lens error. Overlay of the finest lines between two machines then needs masks written for one machine, layers kept on one machine, mirrors of about 0.012 nm, or a mirror whose shape can be adjusted in place, which this blueprint does not contain.
 
 ## BT-07  In-machine wavefront sensor
 
 - **Settles:** ledger G6, E14; budget rows: wavefront - sensor 0.02
 - **Test article:** The image and wavefront sensor on the wafer table, with a reference optic.
-- **Measure:** Repeatability of the measured wavefront over days, and against a deliberately introduced known change.
+- **Measure:** Repeatability of the measured wavefront over days, kind by kind, and against a deliberately introduced known change.
 - **Pass:** Repeatable to 0.02 nm RMS.
-- **If it fails:** At 0.04 nm the uncorrectable pattern shift grows from 0.28 to 0.33 nm; overlay keeps 33% instead of 35%.
+- **If it fails:** The sensor is the only way to know a machine's as-built pattern shift (BT-06). At 0.04 nm its error alone leaves the predicted pattern position uncertain by 0.07 nm (1 sigma).
 
 ## BT-08  Mirror mounts and position sensors
 
-- **Settles:** ledger G6, E16; budget rows: overlay - mirror drift 0.28; wavefront - drift 0.035; focus - mirror drift 10
+- **Settles:** ledger G6, G8, E16; budget rows: overlay - mirror drift 0.28; wavefront - drift 0.035; focus - mirror drift 10; frame - sensor 6 pm; frame - calibration every lot
 - **Test article:** A dummy of the last mirror on its real mount, with six-axis sensors, on a piece of the sensor frame, in vacuum.
-- **Measure:** Position against the frame over a calibration interval, under the floor vibration and table reaction forces of the real machine.
-- **Pass:** Sideways 0.03 nm and tilt 0.06 nrad held (the tightest mirror, D8); sensor noise 0.01 nm.
-- **If it fails:** The mirror-drift row grows; it is one of the three largest in the overlay budget, so doubling it takes the margin from 35% to 23%.
+- **Measure:** Position against the frame over one lot, 11 minutes, under the floor vibration and table reaction forces of the real machine; each sensor's drift over the same time against an independent reference.
+- **Pass:** Sideways 0.03 nm and tilt 0.06 nrad held for one lot (the tightest mirror, D8); each sensor steady to 6 pm at the mirror's edge over that time.
+- **If it fails:** The mirror-drift row grows; it is one of the three largest in the overlay budget, so doubling it takes the margin from 35% to 23%. Calibrating every wafer instead of every lot loosens the drift part about 25 times, at a cost in throughput.
 
 ## BT-09  Sensor frame
 
-- **Settles:** ledger G6; budget rows: overlay - frame 0.15
+- **Settles:** ledger G6, G8; budget rows: overlay - frame 0.15; frame - mounts 8 pm
 - **Test article:** The frame, or a full-length section of it, with its temperature control.
-- **Measure:** Length change and temperature between alignments.
-- **Pass:** 15 mK and 0.15 nm over 0.5 m.
-- **If it fails:** A shorter interval between alignments, at a cost in throughput.
+- **Measure:** Length change and temperature between alignments; movement of one mirror's sensor mounts against each other over one lot.
+- **Pass:** 0.15 nm over 0.5 m (mean temperature within 15 mK at 20 ppb/K); a mirror's sensor mounts steady against each other to 8 pm over one lot, which over 0.5 m at 20 ppb/K is a temperature difference steady to 0.8 mK.
+- **If it fails:** A shorter interval between calibrations, at a cost in throughput, or a frame material of lower expansion.
 
 ## BT-10  Wafer table
 
@@ -96,10 +96,10 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 
 ## BT-12  Wafer heating and the cooling plates
 
-- **Settles:** ledger E5, E15, H6, E16; budget rows: overlay - wafer heating 0.20
+- **Settles:** ledger E5, E15, H6, E16; budget rows: overlay - wafer heating 0.20; wafer heating - removal matched 5%
 - **Test article:** A wafer on the real table under a heat load equal to 20 mJ/cm2 at 0.25 m/s, with two cooled plates 2.5 mm long beside the strip.
 - **Measure:** In-plane movement of marks during and after a field, before and after the per-field correction.
-- **Pass:** 0.20 nm left after correction; plates 5.6 K below the wafer with gas at several hundred Pa in a 0.1 mm gap, without disturbing the vacuum elsewhere.
+- **Pass:** 0.20 nm left after correction, which needs the heat the plates remove matched to the dose within about 5%. With 400 Pa in a 0.1 mm gap the plates sit 11 to 22 K below the wafer, depending on how fully the gas takes up each wall's temperature (heat/plates17.py); the gas must not disturb the vacuum elsewhere.
 - **If it fails:** Without plates the simulation leaves 0.92 nm, which by itself is 78% of the overlay target: the machine then needs a lower dose rate or a better model.
 
 ## BT-13  Mask heating and its correction
@@ -182,6 +182,14 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 - **Pass:** None on the pattern area over an agreed number of loads; the number is the mask owner's to set.
 - **If it fails:** A protective membrane, which costs 19% of the light (H1). That needs 23% more source and does not fit inside the source reserve of 20%, which is already allotted to the illuminator (BT-01): throughput falls to 122 wafers/hour.
 
+## BT-23  Coatings as a source of figure error
+
+- **Settles:** ledger J8, G5; budget rows: wavefront - coating evenness 0.02; wavefront - polarisation 0.024
+- **Test article:** Coated witness mirrors, and one full-size substrate of the fifth mirror's shape carrying its graded coating.
+- **Measure:** Figure before and after coating (the difference is the coating's); reflectivity and reflected phase for both polarisations across the mirror, at the angles at which it is used.
+- **Pass:** Added figure 0.02 nm RMS or better once tilt and focus are removed, which asks for layer thickness within 1 part in 12,000 of the intended profile; over the six mirrors the two polarisations' wavefronts differ by no more than 0.05 nm RMS.
+- **If it fails:** At 0.04 nm of added figure per coating the finished mirror is 0.053 nm and the sharpness budget keeps 4% (BT-02).
+
 ## Coverage
 
 | Ledger row | Label | Build tests |
@@ -192,17 +200,21 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 | E15 | OPEN-UNVERIFIED | BT-05, BT-12, BT-17, BT-18 |
 | E16 | OPEN-UNVERIFIED | BT-06, BT-08, BT-10, BT-11, BT-12, BT-13, BT-14, BT-15, BT-19, BT-21 |
 | E22 | OPEN-UNVERIFIED | BT-02 |
+| E24 | OPEN-UNVERIFIED | BT-06 |
 | G1 | OPEN-CAVEATED | BT-05 |
 | G3 | OPEN-UNVERIFIED | BT-10, BT-22 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
-| G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20 |
+| G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16 |
 | G7 | OPEN-UNVERIFIED | BT-05, BT-20 |
+| G8 | OPEN-UNVERIFIED | BT-08, BT-09 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |
+| H8 | OPEN-UNVERIFIED | BT-03 |
 | J3 | REPORTED | BT-02 |
 | J4 | REPORTED | BT-02 |
+| J8 | OPEN-UNVERIFIED | BT-23 |
 
 | Budget allowance | Build tests |
 |---|---|
@@ -217,12 +229,20 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 | light - source 300 W | BT-05 |
 | throughput - exchange 4 s | BT-20 |
 | throughput - 20 m/s2 and 26 ms | BT-10, BT-20 |
-| wavefront - mirror figure 0.04 | BT-02 |
+| wavefront - substrate figure 0.035 | BT-02 |
+| wavefront - coating evenness 0.02 | BT-23 |
+| wavefront - polarisation 0.024 | BT-23 |
 | wavefront - alignment residual 0.05 | BT-06 |
 | wavefront - drift 0.035 | BT-08 |
 | wavefront - heat 0.035 | BT-03 |
 | wavefront - sensor 0.02 | BT-07 |
-| wavefront - static correction | BT-06 |
+| placement - as-built pattern shift 0.9 | BT-06 |
+| heat - load steady per mirror | BT-03 |
+| heat - hot figure | BT-03 |
+| frame - sensor 6 pm | BT-08 |
+| frame - mounts 8 pm | BT-09 |
+| frame - calibration every lot | BT-08 |
+| wafer heating - removal matched 5% | BT-12 |
 | focus - height 20 | BT-16 |
 | focus - flatness 30 | BT-14 |
 | focus - table 15 | BT-10 |
