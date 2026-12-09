@@ -197,7 +197,7 @@ verification script, and its claim ledger all live here.
   (OPEN-CAVEATED; 0.21-0.25 nm after refocus; `blueprint/optics/zeiss_us7375798_table14_recovered.json`).
   `D4`: it is unobscured (10.7 mm clearance) and tolerances are like the 0.25 design's,
   BUT it lights the mask at 9.3 degrees (production: 6); `D5` (OPEN-UNVERIFIED) estimates
-  shadowing and coating fall-off ~1.5x worse and conjectures the rung still stands. Third rung on paper: `D6` (OPEN-CAVEATED) traces an eight-mirror, rotationally symmetric, obscured NA 0.5 4x design (US 8,004,755 FIG. 11; `blueprint/optics/trace_obscured.py`): mag, NA, obscuration 35% vs 36% reproduced; wavefront 0.08 waves vs the patent's 0.044 (unexplained x2). NOT the anamorphic production design - free-form tracing is still unwritten.
+  shadowing and coating fall-off ~1.5x worse and conjectures the rung still stands. Third rung on paper: `D6` (OPEN-CAVEATED) traces an eight-mirror, rotationally symmetric, obscured NA 0.5 4x design (US 8,004,755 FIG. 11; `blueprint/optics/trace_obscured.py`): mag, NA, obscuration 35% vs 36% reproduced; wavefront 0.08 waves vs the patent's 0.044, a gap within the table's printed precision (re-rounding gives 0.05-0.20). NOT the anamorphic production design - free-form tracing is still unwritten.
   **Author 2026-12-08 evening: "keep going until you hit something undiscovered, stop
   waiting on me at every step" - work the plan's QUEUE without pausing; stop only at
   a genuine wall or for releases/forecasts.**
