@@ -189,7 +189,7 @@ verification script, and its claim ledger all live here.
   (throughput model reproduces 170/135 wph within 5%), `H3` (risk register,
   the DRAFTER's ranking - mirrors first). Mirror evidence moved X -> N: `J1`
   (Nikon EUV1, NA 0.25, 0.4 nm RMS, REPORTED, abstract only), `J2` (Berkeley
-  at-wavelength interferometry, 0.038 nm reference accuracy). Higher rungs: `L1`
+  at-wavelength interferometry, 0.038 nm reference accuracy). Single-mirror making moved N -> D: `J3` (Zeiss 2007: 0.04/0.13/0.07 nm, test to 20 pm), `J4` (Zygo 2013: 0.10 nm on an NA 0.5 asphere), `J5` (LLNL 1998 targets), `J6` (OPEN-CAVEATED derived sizes); the RECIPE is unpublished craft - a wall reading cannot close. Higher rungs: `L1`
   (REPORTED) - no readable public unobscured NA 0.33 prescription found; leads are
   the NA 0.30 Zeiss table and obscured free-form Zeiss designs at NA 0.5+. The
   unattended chain of four runs ENDED 2026-12-08. Then, on the author's go-ahead,
@@ -211,7 +211,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 25 RESOLVED and 19 OPEN (including
+  `editions/dossier.source.html` publishes 25 RESOLVED and 20 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

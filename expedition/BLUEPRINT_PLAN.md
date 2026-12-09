@@ -94,7 +94,7 @@ public sources or by derivation ("undiscovered"), or for a release or forecast.
 
 1. DONE - mask-angle cost of the NA 0.30 design (D5).
 2. DONE - sourced (Cymer US 7,394,083: single mirror 0.6-0.7 nm, ten mirrors 0.27 nm). E1 revised: colour over-count is only 1.2-1.3; a factor of 1.1-1.9 of the missing light is still unexplained (candidates not yet examined: illuminator fill, gas absorption, grazing mirrors, margins).
-3. Read the public literature on figuring EUV mirrors (ion-beam figuring, computer-controlled polishing, substrate materials, single-asphere interferometry); grade it; update the risk register.
+3. DONE - read (Zeiss 2007 slides, Zygo/SEMATECH 2013 slides, LLNL 1998, Zeiss substrate patent US 8,870,396). Single-mirror figure and finish at the needed level are published by three makers, and laser tests repeating to 16-20 pm by two (J3-J6): grade D for one mirror, N for a full set at size. WALL OF A KIND: the process recipe (removal functions, dwell software, test optics and their calibration) is not published anywhere found; it is craft to be learned by doing, not physics to be discovered. Roughness is also a second candidate (x1.05-1.24) for the missing light.
 4. Stage simulation: add a flexible mode near 1 kHz and the 4x mask stage; update E2.
 5. Thermoelastic model of a clamped wafer under a scanning slit with the cooling plate; test B6/E3.
 6. Close the overlay budget end to end for rungs 1 and 2 with the traced and simulated sensitivities.
