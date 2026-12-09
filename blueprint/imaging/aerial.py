@@ -24,6 +24,7 @@ LAM = 13.5
 def source(kind):
     g = np.linspace(-1, 1, 81); X, Y = np.meshgrid(g, g); R = np.hypot(X, Y)
     if kind == "dipole": m = (np.abs(X) >= 0.60) & (R <= 0.98) & (np.abs(Y) <= 0.30)
+    elif kind == "dipole20": m = (np.abs(X) >= 0.55) & (R <= 0.98) & (np.abs(Y) <= 0.42)   # wider poles, about 20% of the pupil: the fill a maker reports as free of light loss
     elif kind == "disc": m = R <= 0.8
     elif kind == "annulus": m = (R >= 0.5) & (R <= 0.9)
     return X[m], Y[m]

@@ -17,8 +17,8 @@ stops at specification and acceptance test for each part, by design.
 | # | Criterion | State 2026-12-09 |
 |---|---|---|
 | A1 | Every subsystem has a stated design with numbers | PARTLY — illuminator in outline only (G4): no facet count, no ray trace; sensors and source specified by requirement only |
-| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | HALF — prescription traced (D1); scalar thin-mask image estimate gives contrast 0.81 with dipole illumination (E8); no rigorous mask or resist model |
-| A3 | Light: source-to-wafer budget closes with no unexplained factor above 1.2 | FAIL — 0.50-0.58% delivered (H4); a reflection count gives 1.2-3.7%; a factor of 1.2-5.8 is unexplained (G4). The design adopts the fitted value empirically |
+| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | PASS at estimate level only — prescription traced (D1); double-pass mask estimate with 20% dipole poles and 8.5% flare gives steepness 2.3 (E8, E10); absorber properties assumed; no rigorous electromagnetic or resist model |
+| A3 | Light: source-to-wafer budget closes with no unexplained factor above 1.2 | FAIL — 0.50-0.58% delivered (H4); a reflection count with four illuminator mirrors gives 1.2-1.8%; a factor of 1.2-2.8 is unexplained (G4). The design adopts the fitted value empirically |
 | A4 | Throughput: one model reproduces a real machine and gives the design 135 wph or more | PASS as conjecture (H2, H4) |
 | A5 | Overlay: every term modelled or sourced (no bare allowances); total within target with 20% margin | PARTLY — 3 simulated, 5 sized, 3 allowances that now carry hardware specifications; 0.70 nm vs 0.9 if independent (22% margin), 2.0 nm as a plain sum (E6-E9) |
 | A6 | Every critical part has public evidence that it has been made (D) or nearly (N); every unknown (X) is a named experiment | PARTLY — see table; mirrors are "reported by makers" |
@@ -71,7 +71,7 @@ differences are listed. Nothing here has been through the acceptance test.
 
 | Item | Rung 1 | Rung 2 | Basis |
 |---|---|---|---|
-| Lines and image steepness (dipole, 8.5% flare) | 17 nm, 2.5 | 14.4 nm, 2.6; 13 nm, 1.7 (poor) | E8 |
+| Lines and image steepness (thick mask, 20% poles, 8.5% flare) | 17 nm at 4 degrees: 2.3 | 14.4 nm at 9.3 degrees: 2.0; 13 nm: 1.2 (does not print well) — so this rung is a 14 nm machine | E10 |
 | Line shift from 0.20 nm of wavefront error | 0.34 nm | 0.31-0.33 nm | E8 |
 | Mirror tilt / position for a third of a share | 0.12 nrad / 0.08 nm | 0.18 nrad / 0.08 nm | D4, E6 |
 | Angle of light on the mask | 4 degrees | 9.3 degrees (production machines: 6) | D4 |

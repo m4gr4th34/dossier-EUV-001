@@ -133,6 +133,7 @@ each run ends by committing, updating the acceptance table, and scheduling the n
 unless A1-A8 all pass or a wall stops the work). Never write "I have a blueprint"
 unless every criterion passes.
 
+- DONE in chain 2, run 2 (2026-12-09): thick-mask estimate (E10: rung 1 steepness 2.3; rung 2 prints 14.4 nm but not 13 nm at 9.3 degrees); illuminator mirror count sourced (four; light gap now 1.2-2.8); section 08's superseded numbers listed in place (item 4, done by listing, not by recomputation). NEXT: third referee pass, then re-score; then the 13 nm question (needs an NA 0.33, 6-degree prescription: none public found).
 - DONE in chain 2, run 1 (2026-12-09): item 2 first pass (G4: illuminator outline, etendue, reflection count - the light gap is 1.2-5.8 and CANNOT be closed without a published transmission or mirror count: a reading wall); item 3 first pass (E9: two more terms sized, three turned into specifications). Item 4 NOT done (section 08 still on the old 0.60%, flagged in the paper).
 - DONE earlier: image estimate and photon count (E8; item 1 below, first pass - a rigorous mask model is still owed); throughput refit (H4); mirror steadiness, mask heating and alignment sized (E7); BLUEPRINT.md v0.1.
 1. Image simulation for rung 1: partially coherent aerial image of 17 nm lines at NA 0.25 with 8.5% flare, 0.49 nm aberration, stage blur; contrast and dose sensitivity (A2). Photon shot noise per feature at 20-30 mJ/cm2.

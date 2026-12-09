@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>12 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>23 verified · 3 flagged · 55 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>43 resolved · 39 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>24 verified · 3 flagged · 56 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>44 resolved · 40 open</b></span>
   </div>
 
 <section>
@@ -848,6 +848,16 @@
     <summary><span class="tag open">OPEN</span>Three overlay terms are specifications, not results</summary>
     <div class="body">Wafer alignment, the wafer clamp and mask height remain allowances in the roll-up (ledger E9). Each now has a hardware specification, but no model or published value shows the specification can be met; wafer alignment is limited by how processing distorts the marks, which nothing here models. The sizes given to frame drift and mask alignment are hand formulas with assumed inputs.</div>
   </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>The illuminator's mirror count was found, and narrows the missing light</summary>
+    <div class="body">The paper said the number of illuminator mirrors could not be sourced, leaving the unexplained light loss anywhere from 1.2 to 5.8 times. A preprint from outside the makers (arXiv:2405.11717) states that current tools have four illuminator mirrors. With four the range is 1.2 to 2.8. The paper now says so. The loss itself is still unexplained, and the preprint was read only as a search excerpt.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The mask model rests on assumed absorber properties</summary>
+    <div class="body">The double-pass mask estimate (ledger E10) assumes a 60 nm absorber with a refractive index of 0.95 and an absorption index of 0.031, and a mirror plane 40 nm below the surface. None of these is sourced, and the result is sensitive to them. The model is scalar, treats the absorber as a thin screen, ignores the coating's fall-off with angle and looks only at best focus. Its conclusion that the second rung prints 14.4 nm lines but not 13 nm lines needs a rigorous electromagnetic simulation.</div>
+  </details>
 </section>
 
 <section>
@@ -1156,6 +1166,16 @@ const cites = [
  [
   "illum9915875",
   "Patent US 9,915,875 (inventors, assignee and year not read) — US Patent 9,915,875, ‘Illumination optical assembly for projection lithography’, https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/9915875",
+  "RS"
+ ],
+ [
+  "shintake2024",
+  "Shintake (Okinawa Institute of Science and Technology), 2024; author recalled by the drafter, not shown in the excerpt read — ‘Can we improve the energy efficiency of EUV lithography?’, arXiv:2405.11717, https://arxiv.org/abs/2405.11717",
+  "S"
+ ],
+ [
+  "jpst2019",
+  "ASML authors (names not read), Journal of Photopolymer Science and Technology, 2019 — ‘EUV Lithography Technology for High-volume Production’, J. Photopolym. Sci. Technol. 32(2), 195 (2019), https://www.jstage.jst.go.jp/article/photopolymer/32/2/32_195/_pdf",
   "RS"
  ],
  [

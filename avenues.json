@@ -2433,6 +2433,72 @@
     "hi": 1.97
    },
    {
+    "label": "First rung: with four illuminator mirrors the reflection count is at most 1.8%",
+    "expr": "0.70 ** 10 * 0.65 * 100",
+    "lo": 1.83,
+    "hi": 1.84
+   },
+   {
+    "label": "First rung: which is 3.7 times the fitted 0.50%",
+    "expr": "0.70 ** 10 * 0.65 * 100 / 0.50",
+    "lo": 3.6,
+    "hi": 3.7
+   },
+   {
+    "label": "First rung: leaving at most a factor of 2.8 unexplained",
+    "expr": "0.70 ** 10 * 0.65 * 100 / 0.50 / (1.2 * 1.03 * 1.05)",
+    "lo": 2.8,
+    "hi": 2.85
+   },
+   {
+    "label": "First rung: the poles sit 2.8 degrees either side of the mask's 4",
+    "expr": "asin_deg(0.79 * 0.25 / 4)",
+    "lo": 2.8,
+    "hi": 2.9
+   },
+   {
+    "label": "Second rung: and 3.4 degrees either side of 9.3",
+    "expr": "asin_deg(0.79 * 0.30 / 4)",
+    "lo": 3.39,
+    "hi": 3.41
+   },
+   {
+    "label": "Second rung: so rays meet the mask at up to 12.7 degrees",
+    "expr": "9.3 + asin_deg(0.79 * 0.30 / 4)",
+    "lo": 12.6,
+    "hi": 12.7
+   },
+   {
+    "label": "First rung: 60 nm of absorber passes 42% of the wave's amplitude each way",
+    "expr": "exp(0 - 2 * pi * 0.031 * 60 / 13.5)",
+    "lo": 0.42,
+    "hi": 0.43
+   },
+   {
+    "label": "First rung: so the absorber returns 3% of the light",
+    "expr": "exp(0 - 2 * pi * 0.031 * 60 / 13.5) ** 4",
+    "lo": 0.03,
+    "hi": 0.032
+   },
+   {
+    "label": "First rung: a contrast of 0.74 is a steepness of 2.3",
+    "expr": "pi * 0.74",
+    "lo": 2.3,
+    "hi": 2.35
+   },
+   {
+    "label": "Second rung: 0.64 is 2.0",
+    "expr": "pi * 0.64",
+    "lo": 2.0,
+    "hi": 2.02
+   },
+   {
+    "label": "Second rung: and 0.38 is 1.2",
+    "expr": "pi * 0.38",
+    "lo": 1.18,
+    "hi": 1.2
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
