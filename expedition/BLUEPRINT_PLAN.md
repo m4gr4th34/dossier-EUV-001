@@ -133,7 +133,7 @@ each run ends by committing, updating the acceptance table, and scheduling the n
 unless A1-A8 all pass or a wall stops the work). Never write "I have a blueprint"
 unless every criterion passes.
 
-- DONE this run: throughput refit (H4); mirror steadiness, mask heating and alignment sized (E7); BLUEPRINT.md v0.1.
+- DONE this run: image estimate and photon count (E8; item 1 below, first pass - a rigorous mask model is still owed); throughput refit (H4); mirror steadiness, mask heating and alignment sized (E7); BLUEPRINT.md v0.1.
 1. Image simulation for rung 1: partially coherent aerial image of 17 nm lines at NA 0.25 with 8.5% flare, 0.49 nm aberration, stage blur; contrast and dose sensitivity (A2). Photon shot noise per feature at 20-30 mJ/cm2.
 2. Illuminator and collector: source the collector's size, reflectivity and the illuminator's mirror count; build a source-to-wafer budget; test what is left of the missing light (A1, A3).
 3. The remaining overlay terms: frame thermal drift, wafer clamp flatness to overlay, mask height and flatness, mask alignment; a sourced limit for wafer alignment (A5).

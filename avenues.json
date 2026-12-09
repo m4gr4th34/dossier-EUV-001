@@ -2283,6 +2283,42 @@
     "hi": 2.1
    },
    {
+    "label": "First rung: the pattern's side beam sits 1.59 apertures from the centre, so one fits beside the main beam but not both",
+    "expr": "13.5 / (34 * 0.25)",
+    "lo": 1.58,
+    "hi": 1.6
+   },
+   {
+    "label": "First rung: two beams of strength 1/2 and 1/pi give a contrast of 0.91 at best",
+    "expr": "2 * 0.5 * (1 / pi) / (0.5 ** 2 + (1 / pi) ** 2)",
+    "lo": 0.9,
+    "hi": 0.91
+   },
+   {
+    "label": "First rung: a contrast of 0.81 is an edge steepness of 2.5",
+    "expr": "pi * 0.81",
+    "lo": 2.5,
+    "hi": 2.6
+   },
+   {
+    "label": "First rung: 20 mJ/cm² puts about 3,900 photons on a 17 nm square",
+    "expr": "200 / 14.713 * 17 ** 2",
+    "lo": 3900,
+    "hi": 3950
+   },
+   {
+    "label": "First rung: with a wavefront term of 0.34 nm the overlay total is 0.80 nm",
+    "expr": "sqrt(0.7294 ** 2 + 0.34 ** 2)",
+    "lo": 0.8,
+    "hi": 0.81
+   },
+   {
+    "label": "Second rung: 13 nm lines at an aperture of 0.30 have a difficulty factor of 0.29",
+    "expr": "13 * 0.30 / 13.5",
+    "lo": 0.28,
+    "hi": 0.29
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

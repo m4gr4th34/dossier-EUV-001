@@ -17,7 +17,7 @@ stops at specification and acceptance test for each part, by design.
 | # | Criterion | State 2026-12-09 |
 |---|---|---|
 | A1 | Every subsystem has a stated design with numbers | PARTLY — illuminator and collector have none |
-| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | HALF — prescription traced (D1); no image simulation |
+| A2 | Imaging: a traced prescription meets its wavefront target, and a computed image of the target lines has usable contrast with the specified flare, aberration and vibration | HALF — prescription traced (D1); scalar thin-mask image estimate gives contrast 0.81 with dipole illumination (E8); no rigorous mask or resist model |
 | A3 | Light: source-to-wafer budget closes with no unexplained factor above 1.2 | FAIL — 0.50-0.58% delivered (H4); a factor of about 1.2-2.1 unexplained after colour (E1) |
 | A4 | Throughput: one model reproduces a real machine and gives the design 135 wph or more | PASS as conjecture (H2, H4) |
 | A5 | Overlay: every term modelled or sourced (no bare allowances); total within target with 20% margin | FAIL — 3 simulated, 2 sized, 5 allowances; 0.73 nm vs 0.9 (E6, E7) |
@@ -35,11 +35,11 @@ to the author, with a dated signpost, not a result this document can contain.
 |---|---|---|---|---|
 | Projection optics | Six mirrors, ring field, NA 0.25, 4x; first embodiment of US 6,033,079; largest mirror cut from a 0.72 m parent | D1, D2 | prescription traced independently; hardware of this class reported by Nikon (J1) | image simulation; tolerance run with all six degrees of freedom |
 | Resolution | 17 nm lines at k1 = 0.31 | arithmetic | — | resist and mask model |
-| Mirror figure / finish | 0.10 nm RMS figure or better per mirror (0.49 nm system); mid-scale 0.13 nm (8.5% flare); fine roughness 0.10 nm | J3-J6 | reported by two makers, sizes unknown | absolute-accuracy test of an off-axis asphere at size |
+| Mirror figure / finish | 0.04 nm RMS figure per mirror (0.20 nm system) — 0.10 nm moves lines by 0.9 nm (E8); mid-scale 0.13 nm (8.5% flare); fine roughness 0.10 nm | J3-J6, E8 | reported by two makers, sizes unknown | absolute-accuracy test of an off-axis asphere at size |
 | Mirror stability | tilt 0.12 nrad, position 0.08 nm, curvature 1.1 ppb each, during a scan | B5, D2, E6 | none public | mirror servo simulation with frame flexibility |
 | Mirror servo | 190 Hz or more, or acceleration feedforward; sensors below 5 pm/rtHz | E7 | assumed floor and mounts | sourced floor spectrum; six-axis model |
 | Source | tin laser-produced plasma, 250 W in band at the doorway | S-rows, G1 | REPORTED by its maker | independent source budget; collector lifetime |
-| Illuminator, collector | none yet | — | — | **a design** (largest gap) |
+| Illuminator, collector | none yet; must deliver DIPOLE illumination (poles at 0.6-1.0 of the aperture) without large loss (E8) | E8 | — | **a design** (largest gap) |
 | Light at wafer | 1.2-1.45 W (0.50-0.58% of 250 W) | H4 | fitted to two vendor throughputs | published transmission |
 | Wafer stage | 20 kg fine stage; 0.24-0.28 m/s; 15 m/s2 or more; 300 Hz loop at 20 kHz; feedforward 1.5 samples early; mass known to 0.01-0.1%; resonances known to 1-2%, none near 500 Hz | E2, E4 | one-axis simulation; architecture from Heertjes et al. 2020 | six axes, many modes, measured dynamics |
 | Mask stage | as wafer stage at 4x speed and acceleration | E4 | simulation only | motor force and heat (600 N class) |
@@ -48,7 +48,7 @@ to the author, with a dated signpost, not a result this document can contain.
 | Alignment | 0.09 nm per mark; photons are not the limit | G2, E7 | hand formula | model of process-induced mark asymmetry |
 | Vacuum | hydrogen at about 5 Pa | H1 | REPORTED practice | contamination and transmission model |
 | Throughput | 140-170 wafers/hour at 30-20 mJ/cm2 | H2, H4 | one fitted parameter | independent timing data |
-| Overlay roll-up | 0.73 nm (independent) / 2.1 nm (plain sum) vs 0.9 target; five terms still allowances | E6, E7 | mixed | models for alignment, frame drift, clamp, mask height |
+| Overlay roll-up | 0.80 nm (independent, with an eleventh term for wavefront-induced line shift) vs 0.9 target; five terms still allowances | E6, E7 | mixed | models for alignment, frame drift, clamp, mask height |
 
 ## Ranked unknowns (the drafter's ranking, H3)
 
