@@ -599,7 +599,22 @@ verification script, and its claim ledger all live here.
   results older than their inputs - re-run, all identical. RULE: after changing any script a model imports,
   run `python3 blueprint/lock_deps.py` before consistency.py. Margin check 130.38 vs 130 recomputed to 0.02.
   Seventh-pass finding 4 RESOLVED; finding 9 noted, still open. 628 checks (625 numeric).
-  Next: run 6 (missing designs as choices with numbers; text findings 7, 8; H10's label), then runs 7-8.
+  Chain 6 run 6 - **THE MISSING DESIGNS AS REQUIREMENTS; NONE IS A DESIGN (P1 still NOT MET).** `G16`, `H15`
+  (OPEN-UNVERIFIED, `budget/missing17.py`, order-of-magnitude). ISOLATION (VC-D floor assumed; one isolator,
+  one resonance): unisolated 4.6 nm vs the 0.08 row; passive corner 0.81 Hz for a 300 Hz internal resonance,
+  1.46 Hz for 500 Hz; proposed: carriers of mirrors resonant >= 500 Hz, corner <= 1.5 Hz. ILLUMINATOR: five
+  factors (steering 1.00, facet fill 0.90, in-strip 0.88, blades 0.95, openings 0.95) = 0.715, 8% over 66%;
+  NO factor has a source - 66% REMAINS AN ALLOCATION; masking the poles would leave 0.20. HEATERS: 21.6 W
+  absorbed; at 30/40/50% absorption (ASSUMED) 72/54/43 W shone, 50/32/22 W reflected, only 0.15/0.24/0.36% of
+  which may reach the wafer (0.078 W). COOLING 15 mm down: channels 5 mm at 10 mm print 0.005-0.02 nm, 8 mm at
+  16 mm 0.1-0.2 nm (too much); first mirror needs 3.7 l/min (126 mK rise at 1 l/min vs 69 mK trim); flow
+  shaking NOT computed. MASK at the reserve: 0.20-0.69 nm uncorrected, correction up to 71% (65% at design).
+  Overlay rows by kind: 3 simulated maxima, 3 computed maxima, 7 allowances (stated, not rerun). **RULING:
+  H10 keeps OPEN-CAVEATED for per-watt responses only; every figure in watts carries H5's OPEN-UNVERIFIED and
+  is claimed in H11/H13. RULING: the mask angle is the design's 3.86 degrees; models at 4.0 differ by 1% of
+  light / 2.4 points of pole imbalance; re-running them is left to the v1.3 rewrite.** Findings 7, 8, 13
+  noted, still open. 637 checks (634 numeric).
+  Next: run 7 (v1.3-candidate, one current document), run 8 (eighth referee pass), then stop and report.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -625,7 +640,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 118 RESOLVED and 78 OPEN (including
+  `editions/dossier.source.html` publishes 118 RESOLVED and 79 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

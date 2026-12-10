@@ -1,0 +1,213 @@
+{
+ "cooling": {
+  "first_mirror_W": 8.79,
+  "flow_Lmin_for_half_trim": 3.7,
+  "print": {
+   "3 mm channels at 6 mm": {
+    "halfspace_nm": 8.8e-06,
+    "plate_nm": 0.0022
+   },
+   "5 mm channels at 10 mm": {
+    "halfspace_nm": 0.0049,
+    "plate_nm": 0.017
+   },
+   "8 mm channels at 16 mm": {
+    "halfspace_nm": 0.18,
+    "plate_nm": 0.11
+   }
+  },
+  "rise_mK_at_1Lmin": 126.0,
+  "trim_mK": 69.0
+ },
+ "heater": {
+  "cases": {
+   "0.3": {
+    "emitted_W": 72.0,
+    "reflected_W": 50.4,
+    "share_allowed_to_wafer_percent": 0.15
+   },
+   "0.4": {
+    "emitted_W": 54.0,
+    "reflected_W": 32.4,
+    "share_allowed_to_wafer_percent": 0.24
+   },
+   "0.5": {
+    "emitted_W": 43.2,
+    "reflected_W": 21.6,
+    "share_allowed_to_wafer_percent": 0.36
+   }
+  },
+  "per_mirror_W": [
+   7.37,
+   5.12,
+   3.62,
+   2.5,
+   1.75,
+   1.25
+  ],
+  "total_W": 21.6
+ },
+ "illuminator": {
+  "factors": [
+   [
+    "poles formed by steering every field facet's light into them, none thrown away",
+    1.0
+   ],
+   [
+    "field-facet mirror: lit area that is facet, not gap or edge",
+    0.9
+   ],
+   [
+    "the arc on the mask: light that falls inside the strip, not on its trimmed border",
+    0.88
+   ],
+   [
+    "blades that even out the dose along the arc",
+    0.95
+   ],
+   [
+    "openings, shadows of mounts, the doorway's edge",
+    0.95
+   ]
+  ],
+  "masked_dipole": 0.2,
+  "needed": 0.6615,
+  "product": 0.7148,
+  "slack_percent": 8.1
+ },
+ "isolation": {
+  "200 Hz": {
+   "active": {
+    "T_100Hz": 4.6e-05,
+    "T_10Hz": 0.0046,
+    "T_1Hz": 0.78,
+    "corner_Hz": 0.68
+   },
+   "passive": {
+    "T_100Hz": 0.0018,
+    "T_10Hz": 0.019,
+    "T_1Hz": 0.49,
+    "corner_Hz": 0.55
+   }
+  },
+  "300 Hz": {
+   "active": {
+    "T_100Hz": 7.5e-05,
+    "T_10Hz": 0.0075,
+    "T_1Hz": 2.0,
+    "corner_Hz": 0.87
+   },
+   "passive": {
+    "T_100Hz": 0.0027,
+    "T_10Hz": 0.028,
+    "T_1Hz": 1.7,
+    "corner_Hz": 0.81
+   }
+  },
+  "500 Hz": {
+   "active": {
+    "T_100Hz": 0.00025,
+    "T_10Hz": 0.026,
+    "T_1Hz": 1.6,
+    "corner_Hz": 1.58
+   },
+   "passive": {
+    "T_100Hz": 0.0049,
+    "T_10Hz": 0.054,
+    "T_1Hz": 1.8,
+    "corner_Hz": 1.46
+   }
+  },
+  "no_isolation_300Hz_nm": 4.6
+ },
+ "mask": {
+  "design": {
+   "correction_needed_percent": 65.0,
+   "nm": [
+    0.165,
+    0.578
+   ]
+  },
+  "reserve": {
+   "correction_needed_percent": 71.0,
+   "nm": [
+    0.198,
+    0.693
+   ]
+  }
+ },
+ "row_kinds": {
+  "ALLOWANCE": 7,
+  "COMPUTED": 3,
+  "SIMULATED": 3
+ },
+ "rows": [
+  [
+   "wafer table, when exposure starts",
+   0.19,
+   "SIMULATED"
+  ],
+  [
+   "mask table, at wafer scale",
+   0.19,
+   "SIMULATED"
+  ],
+  [
+   "wafer heating left after per-field correction",
+   0.2,
+   "SIMULATED"
+  ],
+  [
+   "mirror heating, image and pattern",
+   0.11,
+   "COMPUTED"
+  ],
+  [
+   "focus error sliding 17 nm lines",
+   0.03,
+   "COMPUTED"
+  ],
+  [
+   "unequal poles times focus error",
+   0.054,
+   "COMPUTED"
+  ],
+  [
+   "mirror drift between calibrations",
+   0.2,
+   "ALLOWANCE"
+  ],
+  [
+   "wafer alignment",
+   0.2,
+   "ALLOWANCE"
+  ],
+  [
+   "mask height, 11 nm at the mask",
+   0.19,
+   "ALLOWANCE"
+  ],
+  [
+   "wafer clamp",
+   0.2,
+   "ALLOWANCE"
+  ],
+  [
+   "mask heating left after correction",
+   0.2,
+   "ALLOWANCE"
+  ],
+  [
+   "frame drift between alignments",
+   0.1,
+   "ALLOWANCE"
+  ],
+  [
+   "mask alignment, at wafer scale",
+   0.1,
+   "ALLOWANCE"
+  ]
+ ],
+ "script_sha256": "8117fceb10c49f292cc93c14ea989ca40d7628b53c67ae1a8858b3679a6e0a94",
+ "validation_ok": true
+}

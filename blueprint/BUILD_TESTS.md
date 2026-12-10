@@ -25,7 +25,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-01  Illuminator geometric efficiency
 
-- **Settles:** ledger G5, G4, H4, G9, G11; budget rows: light - illuminator geometry 66%; light - reserve counted once as margin
+- **Settles:** ledger G5, G4, H4, G9, G11, G16; budget rows: light - illuminator geometry 66%; light - reserve counted once as margin
 - **Test article:** First a ray-traced model of a facet illuminator filling a 26 x 1 mm arc with two poles (13% of the pupil) from a 0.2 mm, 5 sr source; then a bench mock-up at a convenient wavelength.
 - **Measure:** Fraction of the light entering the illuminator that lands inside the arc and inside the poles, mirror reflectivity excluded.
 - **Pass:** At least 66% (at least 43% if the coatings reach 70%).
@@ -43,7 +43,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-03  Mirror heat: a steady load and a hot figure
 
-- **Settles:** ledger H8, H11, H6, H5; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - fixed heater pattern for the reference masks; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb
+- **Settles:** ledger H8, H11, H6, H5, H15; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - fixed heater pattern for the reference masks; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb
 - **Test article:** Stage A, on a bench: a substrate of the mirror glass 50 mm thick, cooled at the back, in vacuum, with one heater that lays down the two-spot pattern of the reference mask at the mirror's load and a second that fills in the same pattern when the first is switched off. Stage B, in the machine: the assembled optics with real light, their fill-in heaters, and the image sensor on the wafer table.
 - **Measure:** Stage A: the surface by interferometry while the patterned load is stepped by a fifth and followed for an hour; the heat the substrate absorbs, from the heaters' meters and the coolant's heat balance; the glass's zero-expansion temperature, on witness pieces from the same blank and as the temperature at which the heated surface stops moving. Stage B: the sideways position of the image at the two ends of the arc, the position of 17 nm lines along the scan and best focus, when the machine switches between light and fill-in heaters at the same nominal absorbed power, and when the mask is changed for another of the reference family.
 - **Pass:** Stage A: for a step of a fifth of the load the wavefront changes, at its largest over the hour, by no more than the model's figure per watt (first mirror 0.19 nm per watt, 0.15 nm for 0.8 W; second 0.24; third 0.13; fourth 0.02; fifth 0.20; last 0.07), and the heaters hold the absorbed power, for the six mirrors in order at the upper and lower loads, to 0.11-0.24, 0.05-0.16, 0.11-0.23, 0.53-0.56, 0.05-0.10 and 0.12-0.13 W (heat/mask17.py). The surface change for such a step is 0.08 nm on the first mirror, six times the 0.012 nm repeatability one maker reports; on the fourth and last mirrors it is 0.003 and 0.005 nm, below that repeatability, so there the whole load is switched (0.014 and 0.023 nm of surface) and the test bounds the response without measuring it. The zero-expansion temperature is within 1 K of the value the mirror was figured for, over all the used area. Stage B: switching between light and heaters moves the image at the arc's ends by no more than 0.43 nm across the scan, the figure the model gives when every mirror is at its allowance; moves 17 nm lines by no more than 0.11 nm along the scan (the overlay row; the model expects 0.06 to 0.09); and moves best focus by no more than 15 nm (the focus budget's heat row). Stage B is a test of the whole set and cannot say which mirror is off. The frozen-in shape is measured and compared with the model's 0.27 to 4.1 nm. Each mirror's radius of curvature must hold to 0.3 ppb on the tightest mirror and 5.4 on the loosest: at its tolerance the used patch tilts by about 10 pm from edge to edge and curves by 0.6 to 9 pm, which no surface map on file resolves, so this mark is tested only in the machine, as the position and scale of the image (BT-06, BT-26).
@@ -232,7 +232,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-24  Vibration: the rows met on a shaken floor
 
-- **Settles:** ledger G10, G6, E7; budget rows: isolation - rows met on a VC-D floor
+- **Settles:** ledger G10, G6, E7, G16; budget rows: isolation - rows met on a VC-D floor
 - **Test article:** The assembled frame, tables and at least the last mirror on their isolators, on a floor that can be shaken.
 - **Measure:** Table error and mirror position against the frame, with both tables scanning at full acceleration, while the floor is driven to 6.25 micrometres per second in each third-octave band from 1 to 80 Hz; the frame's own motion as a spectrum.
 - **Pass:** The table rows (0.19 nm each, 0.2 nm of jitter) and the last mirror's tolerances of BT-08 are met under that floor. The floor level is ASSUMED: the real site's spectrum must be measured and the test repeated at it.
@@ -337,12 +337,14 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G10 | OPEN-UNVERIFIED | BT-17, BT-22, BT-24, BT-25, BT-29 |
 | G11 | OPEN-UNVERIFIED | BT-01, BT-20 |
 | G13 | OPEN-UNVERIFIED | BT-28 |
+| G16 | OPEN-UNVERIFIED | BT-01, BT-24 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |
 | H8 | OPEN-UNVERIFIED | BT-03 |
 | H11 | OPEN-UNVERIFIED | BT-03, BT-26 |
 | H13 | OPEN-UNVERIFIED | BT-27, BT-28 |
+| H15 | OPEN-UNVERIFIED | BT-03 |
 | J3 | REPORTED | BT-02 |
 | J4 | REPORTED | BT-02 |
 | J8 | OPEN-UNVERIFIED | BT-23 |

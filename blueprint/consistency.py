@@ -290,7 +290,7 @@ dz_ = PT["dose"]; need("%d pulses land on each point where %d did: %.3f of 0.5%%
 need("%d W in place of %d W" % (PT["light"]["source_for_both"], PT["light"]["source_asked"]) in PSEC and "NOT adopted; it is put to the author" in PSEC and "still an allocation" in PSEC, "the 360 W source is stated as not adopted and the illuminator's share as an allocation")
 # chain 6 run 4: the layer pair a device uses (imaging/pair17.py, budget/usecase17.py): tables row by row, and the scripts they were built on
 import hashlib as _hl, os
-PR = results('imaging/pair17.results.json'); UC = results('budget/usecase17.results.json'); LSEC = B[B.index("## The layer pair a device uses"):B.index("## What v1.2 claims")]
+PR = results('imaging/pair17.results.json'); UC = results('budget/usecase17.results.json'); LSEC = B[B.index("## The layer pair a device uses"):B.index("## The designs that are missing, as requirements")]
 _h = lambda p_: _hl.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), p_), 'rb').read()).hexdigest()
 need(PR["validation_ok"] is True and UC["validation_ok"] is True, "pair17.py and usecase17.py: their internal checks pass")
 need(PR["direct17_sha256"] == _h('imaging/direct17.py') and UC["pair17_sha256"] == PR["script_sha256"] and UC["overlay17_sha256"] == _h('budget/overlay17.py'), "the layer-pair results were built on the scripts as they now stand (direct17.py, pair17.py, overlay17.py)")
@@ -309,6 +309,15 @@ need("Superseded in part (chain 6, run 4)" in USEC, "the run-1 useful-machine se
 # chain 6 run 5: a results file carries the hash of the script that wrote it, but not of what that script imports or reads (seventh
 # referee pass, finding 4). deps17.py lists those; lock_deps.py re-runs a model when one of them changes and records the hashes in
 # deps.lock.json; here the record must still match the files. If this fails: python3 lock_deps.py (it re-runs what is stale).
+# chain 6 run 6: the missing designs as requirements (budget/missing17.py)
+MS = results('budget/missing17.results.json'); MSEC = B[B.index("## The designs that are missing, as requirements"):B.index("## What v1.2 claims")]; need(MS["validation_ok"] is True, "missing17.py: its internal checks pass")
+for k_, v_ in MS["isolation"].items():
+    if isinstance(v_, dict): need("| %s | %.2f | %.2g / %.2g / %.2g | %.2f |" % (k_, v_["passive"]["corner_Hz"], v_["passive"]["T_1Hz"], v_["passive"]["T_10Hz"], v_["passive"]["T_100Hz"], v_["active"]["corner_Hz"]) in MSEC, "isolation, internal resonance %s: corners and shares as in missing17.results.json" % k_)
+need(abs(math.prod(v_ for _, v_ in MS["illuminator"]["factors"]) - MS["illuminator"]["product"]) < 1e-4 and "Product %.3f: %.1f%% over" % (MS["illuminator"]["product"], MS["illuminator"]["slack_percent"]) in MSEC and "remains an allocation" in MSEC, "illuminator: the five factors multiply to the product stated, and the text says the allocation remains one")
+need(abs(sum(MS["heater"]["per_mirror_W"]) - MS["heater"]["total_W"]) < 0.06 and all("| %d%% | %.0f | %.0f | %.2f%% |" % (round(100 * float(k_)), v_["emitted_W"], v_["reflected_W"], v_["share_allowed_to_wafer_percent"]) in MSEC for k_, v_ in MS["heater"]["cases"].items()), "heaters: per-mirror powers add to the total and the three infrared cases are as in missing17.results.json")
+need(all("| %s | %.2g | %.2g |" % (k_, v_["plate_nm"], v_["halfspace_nm"]) in MSEC for k_, v_ in MS["cooling"]["print"].items()) and "warms %.0f mK against a trim of %.0f mK; half the trim needs %.1f litres" % (MS["cooling"]["rise_mK_at_1Lmin"], MS["cooling"]["trim_mK"], MS["cooling"]["flow_Lmin_for_half_trim"]) in MSEC, "cooling: print-through and coolant figures as in missing17.results.json")
+need("%.2f to %.2f nm at the wafer" % tuple(MS["mask"]["reserve"]["nm"]) in MSEC and "up to %.0f%% (%.0f%%)" % (MS["mask"]["reserve"]["correction_needed_percent"], MS["mask"]["design"]["correction_needed_percent"]) in MSEC, "mask heat at the reserve as in missing17.results.json")
+need("None of it is a design" in MSEC and "NOT met by it" in MSEC and "OPEN-UNVERIFIED" in MSEC, "the section says none of it is a design and that the first proposal condition is not met")
 import deps17 as DP
 print("\nRESULTS AGAINST WHAT THEY WERE BUILT ON (deps.lock.json)")
 _lock = json.load(open(HERE + '/deps.lock.json')); _cur = DP.current(); _dr = DP.drift(_lock, _cur)

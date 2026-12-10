@@ -374,6 +374,74 @@ pattern's two beams equally and ignores the mask's thickness; its coarse-feature
 independent check. Mirror heat moves a coarse feature 0.13-0.14 nm along the scan against a row of 0.11 nm
 (earlier heaters, not recomputed). The tables in the sections below are still v1.2 AS REFEREED.
 
+## The designs that are missing, as requirements (chain 6, run 6)
+
+**Status of this section: proposed requirements from order-of-magnitude models (G16, H15, OPEN-UNVERIFIED), the
+drafter's and unreviewed. None of it is a design. The first proposal condition, a design choice for every
+subsystem, is NOT met by it.**
+
+**Vibration isolation.** Floor at the level called VC-D (an assumed site); one isolator, one internal resonance;
+the image taken to move as far as the part carrying the last mirror bends; row 0.08 nm (3 sigma).
+
+| Internal resonance of what carries the mirrors | Passive isolator: corner (Hz) | ...share of floor motion passed at 1 / 10 / 100 Hz | Damped against inertial space: corner (Hz) | ...share passed at 1 / 10 / 100 Hz |
+|---|---|---|---|---|
+| 200 Hz | 0.55 | 0.49 / 0.019 / 0.0018 | 0.68 | 0.78 / 0.0046 / 4.6e-05 |
+| 300 Hz | 0.81 | 1.7 / 0.028 / 0.0027 | 0.87 | 2 / 0.0075 / 7.5e-05 |
+| 500 Hz | 1.46 | 1.8 / 0.054 / 0.0049 | 1.58 | 1.6 / 0.026 / 0.00025 |
+
+With no isolation and a 300 Hz resonance the same sum gives 4.6 nm. Requirement proposed: everything that
+carries a mirror resonant at 500 Hz or above; isolation corner 1.5 Hz or lower. Not included: the tables' reaction
+forces, sound, pumps and coolant flow, anything above 80 Hz, more than one resonance.
+
+**Illuminator.** The light budget allocates 66.1% to its geometry. One set of requirements reaches it:
+
+| Requirement | Factor |
+|---|---|
+| Poles formed by steering every field facet's light into them, none thrown away | 1.00 |
+| Field-facet mirror: lit area that is facet, not gap or edge | 0.90 |
+| The arc on the mask: light that falls inside the strip, not on its trimmed border | 0.88 |
+| Blades that even out the dose along the arc | 0.95 |
+| Openings, shadows of mounts, the doorway's edge | 0.95 |
+
+Product 0.715: 8.1% over the allocation. No factor has a source, so the allocation remains an allocation.
+Poles cut from an evenly filled pupil by a mask would leave 0.20: the facets must steer.
+
+**Heaters** (three zones per mirror, H13). Absorbed heater power, first to sixth mirror: 7.37 / 5.12 / 3.62 / 2.50 / 1.75 / 1.25 W;
+21.6 W in all.
+
+| Share of the infrared the coatings absorb (ASSUMED) | Infrared shone (W) | Reflected (W) | Share of the reflected light that may reach the wafer |
+|---|---|---|---|
+| 30% | 72 | 50 | 0.15% |
+| 40% | 54 | 32 | 0.24% |
+| 50% | 43 | 22 | 0.36% |
+
+No source, wavelength or beam path is chosen. The absorbed share must hold to 0.5% as coatings age.
+
+**Cooling 15 mm under the surface.** Coolant at 2 bar against vacuum prints through to the surface (two rough
+estimates: a plate formula; a ripple fading through thick glass):
+
+| Channels | Plate formula (nm) | Fading ripple (nm) |
+|---|---|---|
+| 3 mm channels at 6 mm | 0.0022 | 8.8e-06 |
+| 5 mm channels at 10 mm | 0.017 | 0.0049 |
+| 8 mm channels at 16 mm | 0.11 | 0.18 |
+
+Channels must be 5 mm wide every 10 mm or finer. The first mirror carries 8.79 W: at 1 litre a minute its coolant
+warms 126 mK against a trim of 69 mK; half the trim needs 3.7 litres a minute. What that flow shakes is
+not computed.
+
+**Mask heat at the reserve.** Uncorrected, the pattern is expected to move 0.20 to 0.69 nm at the wafer
+(0.17 to 0.58 at the design level) against a row of 0.20 nm; the correction must remove up to 71% (65%).
+
+**What kind of number each overlay row is.** 3 rows are the largest value met in a simulation, 3 the largest
+value of a model along the strip, 7 are allowances read as three standard deviations. Adding them in quadrature
+leans high for the first two kinds and says nothing about the allowances until parts are measured.
+
+**Ruling on a label.** The row holding the mirror-heat model (H10) keeps OPEN-CAVEATED for its responses per watt
+and their behaviour in time; every figure in watts hinges on absorbed powers nobody has verified (H5) and is
+claimed only in rows labelled OPEN-UNVERIFIED (H11, H13). The mask is lit at 3.86 degrees in the design; the heat
+and image models use 4.0, which differs by 1% of the light and 2.4 points of pole imbalance.
+
 ## What v1.2 claims, and where the claim stops
 
 For lines and spaces 17 nm wide, on paper. Every figure is this dossier's own

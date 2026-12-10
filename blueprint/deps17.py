@@ -13,7 +13,8 @@ DEPS = {'heat/mask17.results.json': ['heat/mirror.py', 'imaging/rcwa.py', 'imagi
         'budget/usecase17.results.json': ['budget/overlay17.py', 'imaging/pair17.results.json', 'heat/mask17.results.json'],
         'imaging/pair17.results.json': ['imaging/direct17.py', 'imaging/shift17.results.json', 'imaging/margin17.py'],
         'light/throughput17.results.json': ['light/budget.py'],
-        'heat/plates17.results.json': ['heat/wafer.py', 'light/budget.py']}
+        'heat/plates17.results.json': ['heat/wafer.py', 'light/budget.py'],
+        'budget/missing17.results.json': ['budget/overlay17.py', 'budget/budgets17.py', 'heat/flood17.results.json']}
 def sha(rel): return hashlib.sha256(open(os.path.join(HERE, rel), 'rb').read()).hexdigest()
 def current(): return {r: dict(results=sha(r), deps={d: sha(d) for d in ds}) for r, ds in DEPS.items()}
 def drift(lock, cur):

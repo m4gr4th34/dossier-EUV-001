@@ -657,9 +657,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the best overlay instrument read is three times short of 0.10 nm
 - [PASS] First rung: 4 pm is two and a half times inside a laboratory’s stated 10 pm
 - [PASS] First rung: half of two heat rows of 0.20 nm in quadrature is 0.14 nm
+- [PASS] First rung: a quiet floor still moves about 100 nm at ten cycles a second
+- [PASS] First rung: the illuminator’s five requirements multiply to 0.715
+- [PASS] First rung: that leaves 8 percent over the 66 percent allocated
+- [PASS] First rung: the heaters must supply 21.6 W of absorbed heat
+- [PASS] First rung: 54 W of infrared shone if 40 percent is absorbed
+- [PASS] First rung: a quarter of a percent of the reflected infrared may reach the wafer
+- [PASS] First rung: the first mirror’s coolant warms 126 mK at a litre a minute
+- [PASS] First rung: 3.7 litres a minute keeps the rise to half the 69 mK trim
+- [PASS] First rung: the mask at the reserve moves its pattern by up to 0.69 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 628 checks · 628 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 637 checks · 637 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
