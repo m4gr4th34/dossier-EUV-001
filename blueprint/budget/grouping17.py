@@ -67,6 +67,16 @@ def main():
     f5 = RES["for_a_fifth"]; print("\nFOR A FIFTH under the proposed 1.5 nm the total may be %.3f nm. The changing part alone is %.3f nm (%.1f%% to spare): NOT a fifth even for identical layers." % (need, ch, spare(ch, U1)))
     print("   with the fixed term corrected to 0.3 nm the changing part would have to be %.3f nm: %.1f%% less than it is" % (f5["changing_allowed_with_0p3"], f5["shortfall_percent"]))
     g = RES["groups"]; big = sorted(g.items(), key=lambda kv: -kv[1]["along"]); print("   the groups in order of size along the scan: " + ", ".join("%s %.2f" % (k, v["along"]) for k, v in big))
+    # chain 7 run 3: offset and rotation taken from marks; and what the two tables really leave between two layers (stage/repeat17.py)
+    M = json.load(open(HERE + "/../imaging/marks17.results.json")); T = json.load(open(HERE + "/../stage/repeat17.results.json")); print("\nRUN 3. IF A LAYER'S OFFSET AND ROTATION COME FROM PLAIN MARKS, not from the device patterns (imaging/marks17.py)")
+    for key, label, k in (("pair_marks_nine", "17 nm lines over contacts, offset and rotation from marks at nine points of the arc", "from_marks_nine"), ("pair_marks_ends", "... from marks at the two ends of the arc only", "from_marks_ends")):
+        f = sorted(3 * M[z][k] for z in ("f2", "f3")); case(key, label, ch, f[0], f[1])
+    print("\nRUN 3. THE SCAN GROUP BETWEEN TWO LAYERS, simulated (stage/repeat17.py), in place of the square root of two times 0.38 = %.3f nm" % (2 ** 0.5 * 0.38)); RES["scan"] = {}; g = T["scan_group_two_layers"]
+    booked2 = 2 * 0.38 ** 2; s17b = sorted(3 * P[k]["sampled"]["17"] for k in ("f2", "f3"))
+    for key, label, v in (("unchanged", "the mass error of the feedforward the same in both layers", g["same_mass_error"]), ("changed_0p01", "the mass error moved by 0.01% of the mass between the layers", g["changed_by_0p01_percent"]), ("opposite", "the mass error of opposite sign in the two layers (0.03% each way)", g["opposite_mass_error"])):
+        c2 = math.sqrt(ch ** 2 - booked2 + v ** 2); pa, pb = (math.sqrt(c2 ** 2 + 0.09 + x ** 2) for x in s17b)
+        RES["scan"][key] = dict(scan_two_layers=v, changing=round(c2, 3), identical_strict=round(spare(c2, S1), 1), identical_useful=round(spare(c2, U1), 1), pair_nm=[round(pa, 3), round(pb, 3)], pair_strict=[round(spare(pb, S1), 1), round(spare(pa, S1), 1)], pair_useful=[round(spare(pb, U1), 1), round(spare(pa, U1), 1)])
+        print("   %-66s scan group %.3f -> changing part %.3f nm (identical layers: strict %+.1f%%, proposed 1.5: %+.1f%%); the corrected pair %.3f-%.3f nm (%+.1f%% to %+.1f%%; strict %+.1f%% to %+.1f%%)" % (label + ":", v, c2, spare(c2, S1), spare(c2, U1), pa, pb, spare(pb, U1), spare(pa, U1), spare(pb, S1), spare(pa, S1)))
     print("\nTHE THREE ALLOWANCES THE EIGHTH PASS CALLED PICKED")
     h = [L * 20e-9 * 0.010 * 1e9 for L in (0.25, 0.5)]; RES["handover_derived_nm"] = [round(h[0], 3), round(h[1], 3)]
     print("   hand-over: a sensor %.2f-%.2f m from the image on a frame of 20 ppb/K whose temperature moves 10 mK between calibrations: %.2f-%.2f nm (row 0.10). DERIVED, on the frame row's own premise; same cause as the frame rows" % (0.25, 0.5, h[0], h[1]))

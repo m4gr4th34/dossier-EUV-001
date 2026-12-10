@@ -1,0 +1,148 @@
+{
+ "cut_mark": {
+  "device_lines": [
+   0.83,
+   6.43
+  ],
+  "lines_printed": 20,
+  "per_nm": [
+   49.56,
+   23.01
+  ],
+  "plain_mark": [
+   11.7,
+   10.07
+  ]
+ },
+ "f2": {
+  "bias_marks_to_device": 0.5,
+  "contacts_minus_plain_mark": {
+   "lin": 0.2246,
+   "raw": 0.5302
+  },
+  "from_marks_ends": 0.7311,
+  "from_marks_nine": 0.6729,
+  "ideal": 0.4503,
+  "lines_minus_cut_mark": {
+   "lin": 0.9045,
+   "raw": 2.0679
+  },
+  "lines_minus_plain_mark": {
+   "lin": 0.2074,
+   "raw": 0.4648
+  },
+  "n": 40
+ },
+ "f3": {
+  "bias_marks_to_device": 0.4095,
+  "contacts_minus_plain_mark": {
+   "lin": 0.19,
+   "raw": 0.4165
+  },
+  "from_marks_ends": 0.6268,
+  "from_marks_nine": 0.5641,
+  "ideal": 0.388,
+  "lines_minus_cut_mark": {
+   "lin": 0.782,
+   "raw": 1.9247
+  },
+  "lines_minus_plain_mark": {
+   "lin": 0.1789,
+   "raw": 0.432
+  },
+  "n": 30
+ },
+ "nearest_to_referee": {
+  "per_nm": [
+   11.32,
+   9.9
+  ],
+  "reading": "one edge only (right)"
+ },
+ "range": {
+  "coma": [
+   9.4,
+   38.83
+  ],
+  "trefoil": [
+   9.26,
+   18.94
+  ]
+ },
+ "readings": {
+  "675 nm slot alone in a period of 5400": [
+   11.2,
+   9.91
+  ],
+  "as in edge17.py: clear 675 nm slot, period 1350, mid-point of the edges, level of the nominal edge": [
+   11.09,
+   9.87
+  ],
+  "dark line instead of clear slot": [
+   11.09,
+   9.87
+  ],
+  "dark line, edge at 0.3": [
+   9.4,
+   9.26
+  ],
+  "edge taken at 0.2 of the brightest level": [
+   10.29,
+   9.51
+  ],
+  "edge taken at 0.3": [
+   9.4,
+   9.26
+  ],
+  "edge taken at 0.5": [
+   10.29,
+   9.59
+  ],
+  "one edge only (left)": [
+   10.86,
+   9.84
+  ],
+  "one edge only (right)": [
+   11.32,
+   9.9
+  ],
+  "one point per pole, dark line": [
+   11.04,
+   11.22
+  ],
+  "one point per pole, one edge (right)": [
+   11.26,
+   11.24
+  ],
+  "placed by the centre of gravity of its light, not by its edges": [
+   38.83,
+   18.94
+  ],
+  "source: every point of both poles": [
+   10.6,
+   9.76
+  ],
+  "source: one point at the centre of each pole": [
+   11.04,
+   11.22
+  ],
+  "width 135 nm": [
+   10.77,
+   9.79
+  ],
+  "width 2000 nm in a period of 5400": [
+   11.16,
+   9.9
+  ],
+  "width 270 nm": [
+   11.15,
+   9.93
+  ]
+ },
+ "script_sha256": "c57dc0beb03b1375729311117f370b9175c3ed2f9840e830a58f201ed0daedaf",
+ "slope_model": [
+  38.99,
+  19.21
+ ],
+ "validation_ok": true
+}

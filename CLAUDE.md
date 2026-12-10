@@ -696,6 +696,26 @@ verification script, and its claim ledger all live here.
   right or only safe (heat rows are residuals of three separate corrections); do the tables' errors repeat
   between layers. Eighth-pass findings 2, 11, 13 noted, still open. 663 checks (660 numeric); 120 resolved /
   103 open.
+  Chain 7 run 3 - **COARSE FEATURES, MARKS, AND THE TABLES BETWEEN TWO LAYERS.** `E41` (OPEN-CAVEATED,
+  `imaging/marks17.py`, `stage/repeat17.py`) and `E42` (OPEN-UNVERIFIED; `budget/grouping17.py`'s last part).
+  COARSE FEATURE: by its PRINTED EDGES 9.4-11.3 nm per nm of coma, 9.3-11.2 per nm of trefoil over 16 readings
+  (level, tone, width, period, source, one edge); by the CENTRE OF GRAVITY of its light 38.8 / 18.9 = the
+  slope model (so an IMAGE SENSOR reading a coarse grating sees the slope figure); the referee's 26.8 / 10.3
+  lies between and is NOT reproduced. MARKS: a mark cut into 20 fine lines read as a whole moves 49.6 nm per
+  nm of coma (end lines) - it does NOT follow the device; **with each layer's offset and rotation taken from
+  plain marks the lines-vs-contacts term is 1.69-2.02 nm (nine points) or 1.88-2.19 (two ends), pair
+  2.09-2.51 nm - so E40's one-time calibration on device patterns must be ABSOLUTE (include the 1.23-1.50 nm
+  that marks get wrong).** TABLES: 0.174-0.179 of each table's 0.185 nm is the SAME in every run (set by the
+  feedforward's mass error); two tables between two layers: 0.214 nm same mass error, 0.217 if it moved 0.01%
+  of the mass, **0.744 if it reversed - the booked 0.537 was NOT a bound (changing part then 1.330).** POSITION
+  E42: assumed mass held to 0.01% between the layers of a pair (2 g / 1 g; wafers and masks weighed) ->
+  changing part 1.124 nm along the scan: identical layers 7.4% OVER strict, 25.1% under the proposed 1.5;
+  corrected pair 1.165-1.167 nm (22.2%) - **the first case since the eighth review expected to keep a fifth
+  under the PROPOSED target; strict: nothing closes.** Rests on: the mass condition (no test), the absolute
+  calibration on device patterns (0.3 nm, 17 points), linear addition in the other four groups, U5 unruled.
+  Not examined: tables across the scan; feeding the wafer table's error to the mask table. E42 is listed
+  under BT-30 only until run 6 regenerates the tests. Eighth-pass finding 3 noted, still open. 672 checks
+  (669 numeric); 120 resolved / 106 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -721,7 +741,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 120 RESOLVED and 103 OPEN (including
+  `editions/dossier.source.html` publishes 120 RESOLVED and 106 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

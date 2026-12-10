@@ -221,6 +221,53 @@ the frame row's own premise (0.05-0.10 nm for a sensor 0.25-0.5 m from the image
 mask clamping stay picked. Open: whether what three separate heat corrections leave adds linearly or only may;
 whether the tables' error repeats between layers; a measurement of device patterns to 0.3 nm is not shown.
 
+## Chain 7, run 3: coarse features, marks, and what the tables leave between two layers (2026-12-10; the drafter's, NOT reviewed)
+
+Ledger E41 (OPEN-CAVEATED: the models) and E42 (OPEN-UNVERIFIED: the position). Scripts: `imaging/marks17.py`,
+`stage/repeat17.py`, and the last part of `budget/grouping17.py`. Answers what the eighth pass's finding 3 left
+open and one of the two questions run 2 left open.
+
+**What 'a coarse feature' means.** Under the lines' two poles, nm of placement per nm of coma / of trefoil:
+placed by its printed edges, 9.4-11.3 / 9.3-11.2 over 16 readings (the level of the edge, tone, width, period,
+source, one edge or the mid-point); placed by the centre of gravity of its light, 38.83 / 18.94, which is the
+local-slope model (38.99 / 19.21). The eighth referee's image gave 26.8 / 10.3, between the two; no reading here
+reproduces it. Printed features follow the edge figure. A sensor that reads the image itself follows the other.
+
+**Marks.** A mark cut into 20 lines of 17 nm and read as a whole is expected to move 49.6 / 23.0 nm per nm
+(device lines 0.83 / 6.43; a plain mark 11.7 / 10.1): it does not follow the device. On the mirror maps (3 sigma):
+lines against contacts with offset and rotation fitted to the device patterns, 1.16-1.35 nm; **with offset and rotation
+taken from plain marks at nine points of the arc, 1.69-2.02 nm; from marks at the two ends only, 1.88-2.19 nm.** The offset and
+rotation that marks get wrong, 1.23-1.50 nm, are fixed, so the one-time calibration on device patterns (run 2) must be
+absolute and include them. Uncorrected, the pair is then 2.090-2.362 nm (marks at nine points) or 2.245-2.513 nm
+(two ends), five groups by cause.
+
+**The tables between two layers.** The budget books each table's largest error in one exposure (0.19 nm) and
+treats two layers as unrelated. Simulated at the design point (0.30 m/s, 20 m/s2, mass known to 0.03%, from
+16 ms after acceleration, six noise seeds), nm:
+
+| Table | Largest in one exposure | Common to all runs | Two layers, same mass error | Mass error moved by 0.01% | Mass error reversed | Booked for two layers |
+|---|---|---|---|---|---|---|
+| wafer table | 0.185 | 0.174 | 0.145 | 0.145 | 0.381 | 0.269 |
+| mask table, at wafer scale | 0.184 | 0.179 | 0.069 | 0.072 | 0.363 | 0.269 |
+| both, added | | | 0.214 | 0.217 | 0.744 | 0.537 |
+
+**The booked figure was not a bound** (0.744 nm if the mass error reverses), and most of the error repeats.
+
+| The scan group between two layers | Changing part, nm | Identical layers: strict / proposed 1.5 nm | Corrected pair, nm | Pair: strict / proposed 1.5 nm |
+|---|---|---|---|---|
+| as booked (0.537 nm) | 1.226 | -17.2% / +18.2% | 1.265-1.266 | -21.0% / +15.6% |
+| mass error the same in both layers (0.214 nm) | 1.123 | -7.3% / +25.1% | 1.165-1.166 | -11.5% / +22.2% |
+| mass error held to 0.01% of the mass (0.217 nm) | 1.124 | -7.4% / +25.1% | 1.165-1.167 | -11.6% / +22.2% |
+| mass error reversed (0.744 nm) | 1.330 | -27.1% / +11.3% | 1.365-1.367 | -30.7% / +8.9% |
+
+Position (E42, conjecture): the mass the feedforward assumes is held to 0.01% of the moving mass between the
+layers of a pair (2 g on the wafer table, 1 g on the mask table: wafers and masks weighed, the calibration not
+redone in between). On that condition the changing part is expected to be 1.124 nm and the corrected pair
+1.165-1.167 nm: **the first case since the eighth review expected to keep a fifth under the PROPOSED 1.5 nm
+(22.2%); under the strict target it is 11.6% over, and nothing closes.** Not shown: the mass condition (no test
+yet), the absolute calibration on device patterns, linear addition inside the other four groups; one axis per
+table and six seeds; the tables across the scan are not examined.
+
 ## What a useful 17 nm machine must do (chain 6, run 1: a PROPOSAL for the author)
 
 **Superseded in part (chain 6, run 4): the figures in this section for fine lines over a coarse feature rest on a

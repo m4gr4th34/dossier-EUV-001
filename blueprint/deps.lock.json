@@ -32,11 +32,13 @@
    "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
    "budget/usecase17.py": "016ded7702301d3668fb20a83e2d9fb684794457630f438f56b6285aa6ad8967",
    "imaging/contact17.results.json": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5",
-   "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a"
+   "imaging/marks17.results.json": "13f44d71ad649939e4526930a33214877f0b7416e47f379e5e66e71eaa19d909",
+   "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a",
+   "stage/repeat17.results.json": "e022978d559d1765b35a39d91e2848e21b3d85c2c9352abe606404ed01fb87f1"
   },
   "how": "re-run",
   "on": "2026-12-10",
-  "results": "e57f64fd5bb47dc089edfb236cd4f1d73a827aeb6c16c39578b15d9ceb4868a8"
+  "results": "fbae37a06e63dfae7a01732ecc80d4975b140ccde1d9b539b1a2bcc3be45c3b5"
  },
  "budget/missing17.results.json": {
   "deps": {
@@ -153,6 +155,19 @@
   "on": "2026-12-09",
   "results": "3df1720ad5d40f511575227b36b62b643c1474cd95c1264ce994d4a11671f10a"
  },
+ "imaging/marks17.results.json": {
+  "deps": {
+   "imaging/contact17.py": "3802f4e9cc9dedf0600d50050186a8c0c81a79af3ae088ca3f45120d6370c136",
+   "imaging/direct17.py": "03afc2941236cdc6074fbd7c942dad4cb9764f9968a7c7e449300626c03e6075",
+   "imaging/edge17.py": "bbb72764dbebf0deddb72e05e6df468232b4d32d7adebeb27ce9e516e1a1ef87",
+   "imaging/edge17.results.json": "3df1720ad5d40f511575227b36b62b643c1474cd95c1264ce994d4a11671f10a",
+   "imaging/profile17.py": "67f62835b39ddb7813d5261c62cb8f98b2043b6398de9319d3dcb553b5d7ebff",
+   "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "13f44d71ad649939e4526930a33214877f0b7416e47f379e5e66e71eaa19d909"
+ },
  "imaging/pair17.results.json": {
   "deps": {
    "imaging/direct17.py": "03afc2941236cdc6074fbd7c942dad4cb9764f9968a7c7e449300626c03e6075",
@@ -182,5 +197,14 @@
   "how": "attested",
   "on": "2026-12-09",
   "results": "4064a65df797e754bc432c82327b368c6bdcbc2ad7f02d1d09fc20145146030a"
+ },
+ "stage/repeat17.results.json": {
+  "deps": {
+   "stage/design17.py": "60509088901a4752ed67aeb657ce01777de6c2882f837e04d3f9add4d8854016",
+   "stage/flex.py": "d9237e313592fd81dbea6f45fbed8324965cdd5a8f00954e41caa34096485630"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "e022978d559d1765b35a39d91e2848e21b3d85c2c9352abe606404ed01fb87f1"
  }
 }

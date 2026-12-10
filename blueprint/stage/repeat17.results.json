@@ -1,0 +1,26 @@
+{
+ "mask table, at wafer scale": {
+  "booked_two_layers": 0.269,
+  "common_part": 0.179,
+  "largest_one_exposure": 0.184,
+  "two_layers_mass_error_changed_by_0p01_percent": 0.072,
+  "two_layers_opposite_mass_error": 0.363,
+  "two_layers_same_mass_error": 0.069
+ },
+ "scan_group_two_layers": {
+  "booked": 0.537,
+  "changed_by_0p01_percent": 0.217,
+  "opposite_mass_error": 0.744,
+  "same_mass_error": 0.214
+ },
+ "script_sha256": "cdbdd38ac8f192bebfb87716794ef7b0388011a34ba5d3a3b9a98510087bccf8",
+ "validation_ok": true,
+ "wafer table": {
+  "booked_two_layers": 0.269,
+  "common_part": 0.174,
+  "largest_one_exposure": 0.185,
+  "two_layers_mass_error_changed_by_0p01_percent": 0.145,
+  "two_layers_opposite_mass_error": 0.381,
+  "two_layers_same_mass_error": 0.145
+ }
+}

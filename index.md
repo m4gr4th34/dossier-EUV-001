@@ -692,9 +692,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: for a fifth the changing errors must fall by 5.6 percent
 - [PASS] First rung: the hand-over derived, 0.05 nm for a quarter of a metre
 - [PASS] First rung: and 0.10 nm for half a metre
+- [PASS] First rung: the two tables as booked between two layers, 0.54 nm
+- [PASS] First rung: with the tables' simulated difference the changing errors fall to 1.12 nm
+- [PASS] First rung: that is 25 percent under the proposed 1.5 nm
+- [PASS] First rung: and still 7 percent over the strict target
+- [PASS] First rung: the corrected pair then at 1.17 nm
+- [PASS] First rung: which is 22 percent inside 1.5 nm
+- [PASS] First rung: if the mass error reverses, the changing errors are 1.33 nm
+- [PASS] First rung: a hundredth of a percent of the wafer table's 20 kg, in grams
+- [PASS] First rung: and of the mask table's 10 kg
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 663 checks · 663 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 672 checks · 672 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

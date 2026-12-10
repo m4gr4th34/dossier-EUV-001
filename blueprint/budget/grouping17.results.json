@@ -144,6 +144,42 @@
     3.3
    ]
   },
+  "pair_marks_ends": {
+   "fixed": [
+    1.88,
+    2.193
+   ],
+   "nm": [
+    2.245,
+    2.513
+   ],
+   "strict": [
+    -140.2,
+    -114.6
+   ],
+   "useful": [
+    -67.5,
+    -49.7
+   ]
+  },
+  "pair_marks_nine": {
+   "fixed": [
+    1.692,
+    2.019
+   ],
+   "nm": [
+    2.09,
+    2.362
+   ],
+   "strict": [
+    -125.8,
+    -99.8
+   ],
+   "useful": [
+    -57.5,
+    -39.3
+   ]
+  },
   "pair_uncorrected": {
    "fixed": [
     1.158,
@@ -316,6 +352,62 @@
    "row": "floor vibration"
   }
  ],
- "script_sha256": "87f2f44d2062e36ca4b2c47d9c427f77114d93213a0e282cf6345f21025a081f",
+ "scan": {
+  "changed_0p01": {
+   "changing": 1.124,
+   "identical_strict": -7.4,
+   "identical_useful": 25.1,
+   "pair_nm": [
+    1.165,
+    1.167
+   ],
+   "pair_strict": [
+    -11.6,
+    -11.4
+   ],
+   "pair_useful": [
+    22.2,
+    22.3
+   ],
+   "scan_two_layers": 0.217
+  },
+  "opposite": {
+   "changing": 1.33,
+   "identical_strict": -27.1,
+   "identical_useful": 11.3,
+   "pair_nm": [
+    1.365,
+    1.367
+   ],
+   "pair_strict": [
+    -30.7,
+    -30.5
+   ],
+   "pair_useful": [
+    8.9,
+    9.0
+   ],
+   "scan_two_layers": 0.744
+  },
+  "unchanged": {
+   "changing": 1.123,
+   "identical_strict": -7.3,
+   "identical_useful": 25.1,
+   "pair_nm": [
+    1.165,
+    1.166
+   ],
+   "pair_strict": [
+    -11.5,
+    -11.3
+   ],
+   "pair_useful": [
+    22.2,
+    22.4
+   ],
+   "scan_two_layers": 0.214
+  }
+ },
+ "script_sha256": "93fe351b33a50e8940aba9977c8e7ea87dfc2c705d1f6625ccf7505e14c270e0",
  "validation_ok": true
 }

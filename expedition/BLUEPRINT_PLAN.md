@@ -404,7 +404,12 @@ Run 2. DONE (E39, E40; imaging/profile17.py, budget/grouping17.py): profile roug
        arc than nine (how rough is the profile? what a mask writer or a per-pair correction must follow); how it
        is measured (printed wafers averaged; what does not average); two machines; the cross-scan pair; THEN the
        overlay grouping fixed by argument and the three picked allowances derived or tested (findings 2, 13).
-Run 3. THE COARSE FEATURE AND THE MARKS (finding 3): reconcile the edge model with the referee's coma (11 vs 27
+Run 3. DONE (E41, E42; imaging/marks17.py, stage/repeat17.py): printed edges 9-11 nm/nm robustly, centre of
+       gravity = slope model, referee's coma not reproduced; cut marks do not follow the device; offset and
+       rotation from marks -> calibration must be ABSOLUTE; tables repeat: with the mass error held to 0.01%
+       between layers the changing part is 1.124 nm (25% under 1.5; pair 22%), reversed 1.330. FOR RUN 6: a
+       build test for the mass condition and for the absolute calibration. Original text:
+       THE COARSE FEATURE AND THE MARKS (finding 3): reconcile the edge model with the referee's coma (11 vs 27
        nm/nm: threshold, tone, source); alignment and overlay marks under each setting; rewrite E34/E35's limits.
 Run 4. MIRROR HEAT FOR TWO SETTINGS (findings 8, 9, 10 and E38's open item): zones needed for the two poles
        AND the four diagonal poles; zone-light error added linearly; steadiness against the zero-expansion
