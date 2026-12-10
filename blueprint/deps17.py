@@ -1,0 +1,21 @@
+"""Which scripts and results files each results file of the 17 nm blueprint was built on (besides the script that wrote it, whose hash
+the results file carries itself). Used by lock_deps.py, which re-runs a model when something it was built on has changed and then
+records the hashes in deps.lock.json, and by consistency.py, which fails when the record no longer matches the files."""
+import hashlib, os
+HERE = os.path.dirname(os.path.abspath(__file__))
+DEPS = {'heat/mask17.results.json': ['heat/mirror.py', 'imaging/rcwa.py', 'imaging/margin17.py', 'imaging/system.py'],
+        'heat/heater17.results.json': ['heat/mirror.py', 'heat/mask17.py'],
+        'heat/flood17.results.json': ['heat/mirror.py', 'heat/mask17.py', 'imaging/rcwa.py'],
+        'budget/crossrows17.results.json': ['heat/mask17.results.json', 'stage/flex.py', 'stage/design17.py', 'heat/wafer.py', 'light/budget.py', 'imaging/distort17.py', 'budget/frame17.py', 'budget/overlay17.py'],
+        'budget/useful17.results.json': ['budget/overlay17.py', 'light/budget.py'],
+        'budget/seventh17.results.json': ['budget/overlay17.py', 'budget/budgets17.py', 'light/budget.py', 'heat/mask17.results.json'],
+        'budget/point17.results.json': ['light/budget.py', 'budget/budgets17.py', 'budget/overlay17.py', 'stage/flex.py', 'stage/design17.py', 'heat/wafer.py', 'heat/plates17.py'],
+        'budget/usecase17.results.json': ['budget/overlay17.py', 'imaging/pair17.results.json', 'heat/mask17.results.json'],
+        'imaging/pair17.results.json': ['imaging/direct17.py', 'imaging/shift17.results.json', 'imaging/margin17.py'],
+        'light/throughput17.results.json': ['light/budget.py'],
+        'heat/plates17.results.json': ['heat/wafer.py', 'light/budget.py']}
+def sha(rel): return hashlib.sha256(open(os.path.join(HERE, rel), 'rb').read()).hexdigest()
+def current(): return {r: dict(results=sha(r), deps={d: sha(d) for d in ds}) for r, ds in DEPS.items()}
+def drift(lock, cur):
+    """Results files whose own bytes, or the bytes of anything they were built on, differ from the record."""
+    return sorted(r for r in cur if lock.get(r, {}).get("results") != cur[r]["results"] or lock.get(r, {}).get("deps") != cur[r]["deps"])

@@ -8,8 +8,8 @@ active: dossier.html
 <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 65 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>117 resolved · 78 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 68 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>118 resolved · 78 open</b></span>
   </div>
 
 <section>
@@ -903,9 +903,9 @@ active: dossier.html
     <div class="body">The text says heaters with a fixed two-spot pattern cover 17 nm lines up to half clear and coarse features up to 28 percent clear. The model behind it tops the heat map up point by point, which is a heater able to add any amount anywhere. Confirmed by rerun with the dossier’s own heat functions: one heater channel in the reference pattern, restoring the total power, leaves 0.111 nm of wavefront over the six mirrors with a quarter-clear mask of coarse features, where 0.035 is allowed, and 0.137 nm of fine-line placement against a row of 0.11. On the second mirror alone the fine lines move 0.12 nm for a quarter-clear mask of lines and 0.53 for coarse features; the referee has 0.12 to 0.27 and 0.53 to 0.94. With two independently driven spots per mirror both masks are covered in the model. So the claim needs two driven spots per mirror and each mask’s split between the poles known. Neither was stated. Second run of the new round: taken further. Two spots driven separately cover only 3 of the 11 mask and pole cases tried. Three zones cover 6. The quantity that turns out tight is the difference between zones: milliwatts. The position now taken is three zones with the heat removed 15 mm under the surface, each mask’s light measured zone by zone. No heater design exists. Still open.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Seventh referee pass (moderate): the consistency script cannot fail on the claim’s most marginal figure</summary>
-    <div class="body">On a private copy the referee lengthened the table’s settling from 16 to 17 milliseconds. The design then prints 129.9 wafers an hour, under the requirement, and the script still reports all consistent. The headline tolerance is 1.28 wafers an hour against a margin of 0.38, and each saved result is checked against its top script only, so a change in a script it imports goes unnoticed. One check passes by default if its key is missing; some headline checks only test that a string occurs somewhere; the build tests and the chapter are not read at all; and the guard that every pass mark is a number accepts any digit. Confirmed by reading. Not repaired.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Seventh referee pass (moderate): the consistency script cannot fail on the claim’s most marginal figure</summary>
+    <div class="body">On a private copy the referee lengthened the table’s settling from 16 to 17 milliseconds. The design then prints 129.9 wafers an hour, under the requirement, and the script still reports all consistent. The headline tolerance is 1.28 wafers an hour against a margin of 0.38, and each saved result is checked against its top script only, so a change in a script it imports goes unnoticed. One check passes by default if its key is missing; some headline checks only test that a string occurs somewhere; the build tests and the chapter are not read at all; and the guard that every pass mark is a number accepts any digit. Confirmed by reading. Not repaired. Fifth run of the new round: repaired. The script now recomputes the margin of 0.38 wafers an hour from the light model to 0.02 and shows by a self-test that 129.99 would fail. It also records what every results file was built on, fails when any of that changes, and shows by a self-test that it does. On its first run that check found three results older than their inputs; re-run, all three came out the same.</div>
   </details>
 
   <details class="finding">
@@ -925,7 +925,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Seventh referee pass (moderate): no build test has an instrument on file, three called ordinary are not, and several marks cannot fail</summary>
-    <div class="body">The classing of the tests holds as far as it goes: no ledger row resolves a mark called a wall. But no test of the 26 has an instrument on file at all, so 15 is a floor set by the drafter’s judgement. Reading a table’s position outside its control loop to 0.06 nm at 20 kilohertz, the mask-table test with a height sensor the blueprint never specifies, and a mean line width read to 0.03 nm are not ordinary; that makes 18 of 26. And several marks cannot fail or cannot tell good from bad: the half-dose test of independence assumes mirror heat falls with dose, when the heaters hold it constant; a mark for the fourth mirror exceeds that mirror’s whole load; the placement test fails one conforming machine in ten with no stated power against a bad one; the flare test’s dark square does not capture all scattered light; no particles in 100 loads bounds the rate only below 3 percent a load. Accepted. Not repaired.</div>
+    <div class="body">The classing of the tests holds as far as it goes: no ledger row resolves a mark called a wall. But no test of the 26 has an instrument on file at all, so 15 is a floor set by the drafter’s judgement. Reading a table’s position outside its control loop to 0.06 nm at 20 kilohertz, the mask-table test with a height sensor the blueprint never specifies, and a mean line width read to 0.03 nm are not ordinary; that makes 18 of 26. And several marks cannot fail or cannot tell good from bad: the half-dose test of independence assumes mirror heat falls with dose, when the heaters hold it constant; a mark for the fourth mirror exceeds that mirror’s whole load; the placement test fails one conforming machine in ten with no stated power against a bad one; the flare test’s dark square does not capture all scattered light; no particles in 100 loads bounds the rate only below 3 percent a load. Accepted. Not repaired. Fifth run of the new round: public sources were read for every wall and none comes down; the gaps run from two and a half times to about thirty. The three tests named are now counted as walls, and four tests were added, so 22 of 30 cannot yet be run. The half-dose mark was repaired. The marks for the fourth mirror, the placement test’s power, the flare square and the particle bound were not. Still open.</div>
   </details>
 
   <details class="finding">
@@ -1006,6 +1006,11 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Drafting catch (minor): mirror heat moves a coarse feature further along the scan than the row allows</summary>
     <div class="body">Found by the drafter in the fourth run of the new round. With every mirror’s heat stepping by its steadiness figure, 17 nm lines move 0.06 to 0.09 nm along the scan and a coarse feature 0.13 to 0.14 nm, against a row of 0.11 nm. The figures are for the earlier heaters and were not recomputed for the three-zone position.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Reading done on the measurement walls: none comes down</summary>
+    <div class="body">Raised by the drafter in the fifth run of the new round. The earlier classing said the walls might be reading not yet done. Abstracts and search excerpts were read for each. Published absolute accuracy for a mirror test is 0.20 nm where 0.012 nm is needed. A lens measured inside a research tool showed 0.6 nm where 0.02 nm must be repeated. The best overlay instrument found states 0.3 nm where 0.05 to 0.10 nm is needed. A standards laboratory’s interferometer states under 10 pm where 4 pm is needed. The temperature at which mirror glass stops expanding is resolved to 0.14 K but known absolutely only to 1 to 2 K, and varies by 1.6 K across a good blank. Makers’ own instruments are not published, so these gaps may overstate the distance; nothing read shows they do.</div>
   </details>
 </section>
 
@@ -1360,6 +1365,21 @@ const cites = [
   "us10317802",
   "US Patent 10,317,802 (continuing US 9,746,778 of 2017) — US Patent 10,317,802 B2, ‘EUV exposure apparatus with reflective elements having reduced influence of temperature variation’, a continuation of US 9,746,778 (issued 29 August 2017), https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10317802",
   "RS"
+ ],
+ [
+  "takigawa2005",
+  "Takigawa, Nakayama, Yamamoto and Gemma (2005) — ‘Absolute accuracy evaluation of aspherical null testing for EUVL mirrors’, Proc. SPIE 5869, 58690Q (2005), doi:10.1117/12.616362",
+  "R"
+ ],
+ [
+  "kushibiki2009",
+  "Kushibiki and Arakawa (2009) — ‘Precise evaluation of zero-CTE temperature of EUVL-grade TiO2-SiO2 ultra-low-expansion glass using the line-focus-beam ultrasonic material characterization system’, Proc. SPIE 7271, 72713D (2009), doi:10.1117/12.814179",
+  "R"
+ ],
+ [
+  "met5lsi2018",
+  "Lawrence Berkeley National Laboratory, the MET5 team (2018) — ‘Berkeley MET5 update: commissioning, interferometry and first prints’, Proc. SPIE 10809, 1080911 (2018), doi:10.1117/12.2501953",
+  "R"
  ],
  [
   "lowisch2007",

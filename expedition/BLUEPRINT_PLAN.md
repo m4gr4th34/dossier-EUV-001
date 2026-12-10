@@ -343,7 +343,10 @@ Run 4. DONE (E34, E35; imaging/pair17.py, budget/usecase17.py). Coarse-feature t
    table, build tests for them, cross-scan and heat rows under H13. Original brief: PLACEMENT: masks written for the machine (the fixed pattern-dependent shift predicted from the measured
    wavefront and taken out in mask data); the unlike-pattern figure by the direct method; rows for vibration,
    mask clamping and table hand-over; the overlay budget for the use-case layer pair with groups.
-Run 5. METROLOGY READ: sources for the seven walls; reclass the tests; repair marks that cannot fail;
+Run 5. DONE (G14, G15; deps17.py, lock_deps.py). No wall comes down (gaps 2.5x to ~30x); 30 tests, 22 at
+   10 walls; BT-21's half-dose mark repaired; consistency.py fails on stale inputs (deps.lock.json). Left for
+   run 7: BT-03 fourth-mirror mark, BT-06 power, flare square, particle bound; BT-21's first mark against the
+   new totals. Original brief: METROLOGY READ: sources for the seven walls; reclass the tests; repair marks that cannot fail;
    consistency.py made able to fail (tolerances tied to margins, every imported script hashed, a mutation test).
 Run 6. Vibration isolation and illuminator as design choices with numbers; text findings 7 and 8; H10's label.
 Run 7. v1.3-candidate, one current document. Run 8. EIGHTH hostile-referee pass and verdict; stop and report.

@@ -421,9 +421,10 @@ Where the claim stops. Each line is a limit of the design as it stands:
   Seven of the thirteen overlay rows along the scan and five across it, all of
   the focus budget and most of the light budget are allowances: specifications
   this dossier chose and nobody has shown can be met.
-- **Most of the proof cannot yet be taken.** 15 of the 26 build tests need a
-  measurement that nothing on file in this dossier can make (G12; "Metrology
-  walls" below).
+- **Most of the proof cannot yet be taken.** 22 of the 30 build tests need a
+  measurement that nothing read for this dossier can make (G12, G14; "Metrology
+  walls" below). When v1.2 was refereed the count stood at 15 of 26; the referee
+  put it at 18, and four tests were added since.
 - **Not modelled:** ripples on a mirror between the band counted as figure and
   the band counted as flare; the resist, beyond an assumed blur; contamination
   and the life of the optics.
@@ -441,7 +442,7 @@ not something this version solves.
 
 How to use it. The design is the subsystem table, the budgets and the
 specification sheets below. What it assumes but cannot prove on paper is listed
-as 26 build tests in `BUILD_TESTS.md`; report a result against its BT number.
+as 30 build tests in `BUILD_TESTS.md`; report a result against its BT number.
 `consistency.py` recomputes the headline numbers, reads every budget table row
 by row against the script that owns it, and fails if this file disagrees.
 
@@ -890,7 +891,7 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 - **Design choice:** Each mirror held and measured against the sensor frame in six axes; heaters keep the heat on each mirror constant and even.
 - **Numbers:** Per mirror between calibrations: sideways 0.02-0.36 nm, tilt 0.04-0.16 nrad, along the axis 0.3-4.0 nm (0.70 of D8, for an overlay row of 0.20 nm; E26); each position sensor steady to 4 pm at the mirror's edge over one lot, 11.5 minutes, after which the image position is re-measured (G8); wavefront drift 0.035 nm (E14); heat 0.035 nm for all six mirrors together, shared by absorbed power; fill-in heaters with a fixed two-spot pattern hold each mirror's absorbed power steady to 0.05-0.56 W (0.05-0.24 W on the first two mirrors), and each mirror is figured for its hot state with the reference mask (H7, H10, H11).
 - **Acceptance test:** Mirror dummy held to its tolerance for one lot under real disturbances; heated-substrate shape change with the heaters working.
-- **Build tests:** BT-03, BT-07, BT-08
+- **Build tests:** BT-03, BT-07, BT-08, BT-27
 
 ### Wafer table
 
@@ -911,7 +912,7 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 - **Design choice:** One low-expansion frame carrying the optics' reference and every sensor.
 - **Numbers:** 0.5 m at 20 ppb/K: mean temperature to 10 mK, 0.10 nm (G6, E26); temperature differences steady to 0.6 mK and each mirror's sensor mounts to 5.6 pm over one lot (G8); mirror sensors 4 pm (G8); tables to 0.06 nm at 20 kHz (G6); alignment 0.20 nm (E26); level sensor 20 nm, best focus 15 nm (E14); wavefront sensor repeatable to 0.02 nm (E14, G6).
 - **Acceptance test:** Each sensor on a null article, since no finer reference is on file; frame temperature and the expansion of its material; the table and mirror rows met on a floor shaken to the assumed level (G10).
-- **Build tests:** BT-07, BT-09, BT-15, BT-16, BT-24
+- **Build tests:** BT-07, BT-09, BT-15, BT-16, BT-24, BT-29
 
 ### Vacuum and cleanliness
 
@@ -925,7 +926,7 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 - **Design choice:** Dose set by pulse count through a graded strip; image and overlay verified on wafers.
 - **Numbers:** 200 pulses per point; dose 0.39% of an allowed 0.5% (E15); line width 0.15 of 0.34 nm (E15); with every allowance on, steepness 2.16 in focus and above 2.0 over 140 nm of focus (5th percentile; E21, E22), provided the resist's blur is 3 nm or less; focus errors 46 nm (E14); overlay between two layers on ONE machine (E26, E29): 0.83 of 1.05 nm expected along the scan for 17 nm lines over 17 nm lines with independent rows, 0.74 of 1.05 nm across it with the scale measured at every wafer; two machines are a stated limit, 1.16-1.22 nm expected against 1.18 (E27); 130 wafers/hour against the author's requirement of 130, with the source's reserve as the only margin (G5, G11).
 - **Acceptance test:** Printed 17 nm lines through focus and dose; overlay of the machine against itself on reference wafers, along and across the scan.
-- **Build tests:** BT-17, BT-18, BT-19, BT-21, BT-26
+- **Build tests:** BT-17, BT-18, BT-19, BT-21, BT-26, BT-28, BT-29, BT-30
 
 <!-- SPEC SHEETS END -->
 
@@ -957,15 +958,18 @@ finest lines (BT-06, E27), which is why two machines are not expected to match.
 ## Metrology walls: marks that nothing on file can resolve
 
 Each line is a measurement a build test needs and no source in this dossier shows. A figure 'on file' is one in `claim_ledger.csv`.
-15 of the 26 build tests stop at one of these 7 walls (ledger G12, OPEN-UNVERIFIED: the classing is the drafter's).
+22 of the 30 build tests stop at one of these 10 walls (ledger G12, OPEN-UNVERIFIED: the classing is the drafter's).
 
-- **Figure.** An ABSOLUTE test of mirror figure near 0.012 nm on a full-size aspheric mirror. On file: 12 to 20 pm of repeatability and reproducibility, reported by two makers (J3, J4), which say nothing of an error common to every measurement; and 0.038 nm absolute for a whole optic's wavefront inside a small aperture (J2). Tests: BT-02, BT-23.
-- **Hot.** A surface test repeatable to 0.012 nm on a mirror carrying its heat load in vacuum, and the zero-expansion temperature of a mirror blank known to 1 K over the used area. On file: the 12 pm repeatability is for an unheated mirror (J3); nothing on the temperature. Tests: BT-03.
-- **Wavefront.** A wavefront sensor in the machine repeatable to 0.02 nm RMS at an aperture of 0.25, with the three-fold kinds of error to 0.015 nm. On file: 0.038 nm absolute inside an aperture of 0.082, on a synchrotron (J2); nothing on repeatability. Tests: BT-07.
-- **Print.** The position of printed 17 nm lines and marks on a wafer read to 0.05 to 0.1 nm after averaging: an overlay reading several times finer than the 0.2 nm rows it has to prove. On file: nothing; the only placement measurement on file is mask registration, about 0.5 nm at the wafer. Tests: BT-06, BT-12, BT-13, BT-14, BT-19, BT-21.
-- **Marks.** An independent reference for the true position of alignment marks on processed wafers, good to 0.07 nm. On file: nothing. Repeatability and the agreement of two mark designs can be tested; accuracy cannot. Tests: BT-15.
-- **Picometre.** Displacement sensing steady to 4 pm over 11.5 minutes in vacuum and resolving about 1.3 pm, proved on a null article. On file: nothing. Tests: BT-08, BT-09, BT-24.
-- **Image.** A sensor on the wafer table that reads the image's sideways position through the optics to 0.05 nm inside a wafer exchange, and the position of fine lines to 0.04 nm. On file: nothing. Tests: BT-26.
+- **Figure.** An ABSOLUTE test of mirror figure near 0.012 nm on a full-size aspheric mirror. On file: 12 to 20 pm of repeatability and reproducibility, reported by two makers (J3, J4), which say nothing of an error common to every measurement; and 0.038 nm absolute for a whole optic's wavefront inside a small aperture (J2). Read since (G14): a maker's own estimate of the absolute accuracy of its test of such mirrors, 0.20 nm RMS, against a need it put at 0.2 to 0.3 nm (2005); a university instrument aiming at 0.1 nm. Nothing read comes within eight times of 0.012 nm. Tests: BT-02, BT-23.
+- **Hot.** A surface test repeatable to 0.012 nm on a mirror carrying its heat load in vacuum, and the zero-expansion temperature of a mirror blank known to 1 K over the used area. On file: the 12 pm repeatability is for an unheated mirror (J3). Read since (G14): the zero-expansion temperature of this glass is reported resolved to 0.14 K by an ultrasonic method, but a glass maker's patent puts the error of that method against direct measurement at 1 to 2 K, and a blank called extremely even still varied by 1.6 K. So 1 K is at the edge of what is reported, and across one blank it is not reported met. Nothing was read on testing a heated mirror. Tests: BT-03.
+- **Wavefront.** A wavefront sensor in the machine repeatable to 0.02 nm RMS at an aperture of 0.25, with the three-fold kinds of error to 0.015 nm. On file: 0.038 nm absolute inside an aperture of 0.082, on a synchrotron (J2). Read since (G14): a research tool's built-in shearing interferometer reported 0.6 nm of wavefront error after its own systematic errors were modelled out; an earlier test of a small optic found unexplained differences of several tenths of a nanometre between methods. Nothing read comes within ten times of 0.02 nm. Tests: BT-07.
+- **Print.** The position of printed 17 nm lines and marks on a wafer read to 0.05 to 0.1 nm after averaging: an overlay reading several times finer than the 0.2 nm rows it has to prove. On file: mask registration, about 0.5 nm at the wafer. Read since (G14): the best total measurement uncertainty found for an overlay instrument is 0.3 nm, on dedicated marks; three to six times short. Tests: BT-06, BT-12, BT-13, BT-14, BT-19, BT-21, BT-30.
+- **Marks.** An independent reference for the true position of alignment marks on processed wafers, good to 0.07 nm. On file: nothing. Read since (G14): alignment repeatability of about 1 nm (three standard deviations) on shallow marks in an older report, and a maker's statement that position is needed to fractions of a nanometre. Repeatability and the agreement of two mark designs can be tested; accuracy cannot. Tests: BT-15.
+- **Picometre.** Displacement sensing steady to 4 pm over 11.5 minutes in vacuum and resolving about 1.3 pm, proved on a null article. Read since (G14): a standards laboratory's balanced interferometer for testing the stability of materials states an uncertainty under 10 pm over seconds to minutes, and a university instrument of the same kind measured drift of about 1 pm an hour in half-hour tests. So 4 pm is two and a half times inside the best stated uncertainty of a laboratory instrument, and nothing was read for a sensor inside a machine. Tests: BT-08, BT-09, BT-24.
+- **Image.** A sensor on the wafer table that reads the image's sideways position through the optics to 0.05 nm inside a wafer exchange, and the position of fine lines to 0.04 nm. Read since (G14): patents describe grating sensors on the wafer table that read the image through the optics; no repeatability was read. Tests: BT-26, BT-28, BT-29.
+- **Outofloop.** A reading of a table's position that its own control loop does not use, good to 0.06 nm at 20 kHz, and a height sensor at the mask good to about 4 nm. The seventh referee pass judged these not ordinary; nothing was read that shows either. Tests: BT-10, BT-11.
+- **Linewidth.** The mean width of printed 17 nm lines read to about 0.03 nm, enough to tell an image steepness of 2.0 from 1.92. The seventh referee pass judged this not ordinary; nothing was read that shows it. Tests: BT-18.
+- **Zones.** The light in each of three parts of the pupil read at the wafer to 1.5% for each mask. Makers' sensors that read the illumination profile through the optics are reported for earlier machines (G14); no accuracy for a part of the pupil was read. Tests: BT-27.
 
 Allowances that are tested only in the machine, because no bench measurement on file resolves them: each mirror's radius of
 curvature (0.3 to 5.4 ppb: about 10 pm of tilt across the used patch; BT-03, then BT-06 and BT-26), the fourth and last mirrors'

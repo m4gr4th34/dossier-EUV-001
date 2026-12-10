@@ -3909,6 +3909,30 @@
     "hi": 1.39
    },
    {
+    "label": "First rung: a published absolute mirror test is about seventeen times coarser than 0.012 nm",
+    "expr": "0.20 / 0.012",
+    "lo": 16,
+    "hi": 17
+   },
+   {
+    "label": "First rung: the best overlay instrument read is three times short of 0.10 nm",
+    "expr": "0.3 / 0.10",
+    "lo": 2.9,
+    "hi": 3.1
+   },
+   {
+    "label": "First rung: 4 pm is two and a half times inside a laboratory’s stated 10 pm",
+    "expr": "10 / 4",
+    "lo": 2.4,
+    "hi": 2.6
+   },
+   {
+    "label": "First rung: half of two heat rows of 0.20 nm in quadrature is 0.14 nm",
+    "expr": "0.5 * sqrt(0.20 ** 2 + 0.20 ** 2)",
+    "lo": 0.14,
+    "hi": 0.145
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

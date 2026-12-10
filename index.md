@@ -653,9 +653,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the earlier coarse-feature figure was about three and a half times too small
 - [PASS] First rung: a mask written for the machine leaves 1.08 nm
 - [PASS] First rung: two machines with identical layers reach 1.39 nm
+- [PASS] First rung: a published absolute mirror test is about seventeen times coarser than 0.012 nm
+- [PASS] First rung: the best overlay instrument read is three times short of 0.10 nm
+- [PASS] First rung: 4 pm is two and a half times inside a laboratory’s stated 10 pm
+- [PASS] First rung: half of two heat rows of 0.20 nm in quadrature is 0.14 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 624 checks · 624 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 628 checks · 628 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

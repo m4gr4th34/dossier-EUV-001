@@ -582,7 +582,24 @@ verification script, and its claim ledger all live here.
   to a machine. Two machines, identical layers, no such masks: 1.35-1.39. Minor (open): heat moves a coarse
   feature 0.13-0.14 nm along the scan vs the 0.11 row. `consistency.py` now checks the hashes of imported
   scripts for these two results. Seventh-pass finding 3 noted, still open. 624 checks (621 numeric).
-  Next: run 5 (metrology sources for the walls; repair marks; consistency able to fail), then runs 6-8.
+  Chain 6 run 5 - **METROLOGY READ: NO WALL COMES DOWN; 22 OF 30 TESTS CANNOT YET BE RUN.** `G14` (REPORTED:
+  abstracts and search excerpts only) and `G15` (OPEN-UNVERIFIED classing; supersedes G12's counts). Read
+  against need: absolute mirror figure 0.20 nm vs 0.012 (~17x; Takigawa 2005); wavefront in a tool 0.6 nm vs
+  0.02 (~30x; Berkeley MET5 2018, one tool's lens); printed position 0.3 nm TMU vs 0.05-0.10 (3-6x); stability
+  <10 pm over minutes vs 4 pm (2.5x; a standards lab's instrument); zero-expansion temperature resolved to
+  0.14 K but absolute 1-2 K and 1.6 K across a good blank, vs 1 K; image sensor: patents only. Makers'
+  instruments are unpublished, so gaps may overstate. Three cite cards (takigawa2005, kushibiki2009,
+  met5lsi2018). BUILD TESTS: 30 tests, 10 walls, 22 at a wall (BT-10/11/18 reclassed as the referee said; new
+  BT-27 zone light 1.5%, BT-28 fine-line offset per wafer, BT-29 the three new overlay rows, BT-30 masks
+  written for the machine), 8 'ordinary' on the drafter's judgement, 80 allowances. BT-21's half-dose mark
+  REPAIRED (wafer + mask rows only, 0.14 nm; mirrors apart, 0.11). NOT repaired: BT-03 fourth-mirror mark,
+  BT-06's power, flare square, particle bound (run 7). **consistency.py CAN NOW FAIL on stale inputs:**
+  `blueprint/deps17.py` lists what each results file was built on, `lock_deps.py` re-runs what is stale and
+  writes `deps.lock.json`, consistency.py fails if the record no longer matches (self-tested); it found three
+  results older than their inputs - re-run, all identical. RULE: after changing any script a model imports,
+  run `python3 blueprint/lock_deps.py` before consistency.py. Margin check 130.38 vs 130 recomputed to 0.02.
+  Seventh-pass finding 4 RESOLVED; finding 9 noted, still open. 628 checks (625 numeric).
+  Next: run 6 (missing designs as choices with numbers; text findings 7, 8; H10's label), then runs 7-8.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -608,7 +625,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 117 RESOLVED and 78 OPEN (including
+  `editions/dossier.source.html` publishes 118 RESOLVED and 78 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
