@@ -16,7 +16,9 @@ shows the instrument, and until then the allowance it guards is unproven. Some o
 tools and picometre interferometers are sold, by the drafter's recollection, and their figures have NOT been read into this dossier.
 The other 8 rest on instruments of an ordinary class, by the drafter's judgement, with no figure on file either.
 
-**Regenerated for the present design point (chain 7, run 6, 2026-12-10; the drafter's work, NOT reviewed).** The eighth referee pass found that this list still tested v1.2's machine. Since then BT-03 tests seven driven heater zones with the heat taken away 15 mm under the surface; BT-05, BT-10, BT-11, BT-12 and BT-20 are at 0.30 m/s, with the table marks at nine exposures in ten; BT-20 states throughput layer by layer with the per-wafer measurements; BT-21 says plainly that the strict overlay mark is not expected to be met; BT-24 tests the isolation as restated and measures how far the image moves; BT-27 and BT-28 are for seven zones and for a reading that waits 30 ms and lasts 40 ms; BT-30 is the absolute calibration on device patterns; BT-31 (the mass condition) and BT-32 (the contact layer's image under four poles) are new. The marks of these tests are written from the models' results files, and `consistency.py` checks them against those files. NOT regenerated: BT-06's power against a bad machine, BT-17's dark square, BT-22's particle bound, BT-03's response marks mirror by mirror (one mark now: within a fifth of the model), the 69 mK trim and heater stray light (no test).
+**Ninth referee pass, 2026-12-10: this list is v1.4's AS REFEREED and it FAILED.** The referee found text of earlier versions in BT-01, BT-04, BT-05, BT-08, BT-12, BT-21, BT-22, BT-26 and BT-29 (a reserve still called the only margin, 116 wafers/hour, 1.079 to 1.091 nm, 250 W and 200 pulses, one pole setting in BT-01), that BT-31 changes a number in software and cannot show the mass condition holds over the days between two layers, that no test exists for same-table and same-direction exposure, heater stray light, the trim of mirror temperature or coolant flow, and that marks set at the model's own expectation fail conforming hardware in 22% (BT-10), 34% (BT-11) and 7% (BT-31) of forty-exposure tests by its resampling. Confirmed where it could be searched (E44); NOT reworked.
+
+**Regenerated for the present design point (chain 7, run 6, 2026-12-10; the drafter's work; since reviewed, see above).** The eighth referee pass found that this list still tested v1.2's machine. Since then BT-03 tests seven driven heater zones with the heat taken away 15 mm under the surface; BT-05, BT-10, BT-11, BT-12 and BT-20 are at 0.30 m/s, with the table marks at nine exposures in ten; BT-20 states throughput layer by layer with the per-wafer measurements; BT-21 says plainly that the strict overlay mark is not expected to be met; BT-24 tests the isolation as restated and measures how far the image moves; BT-27 and BT-28 are for seven zones and for a reading that waits 30 ms and lasts 40 ms; BT-30 is the absolute calibration on device patterns; BT-31 (the mass condition) and BT-32 (the contact layer's image under four poles) are new. The marks of these tests are written from the models' results files, and `consistency.py` checks them against those files. NOT regenerated: BT-06's power against a bad machine, BT-17's dark square, BT-22's particle bound, BT-03's response marks mirror by mirror (one mark now: within a fifth of the model), the 69 mK trim and heater stray light (no test).
 
 **Eighth referee pass, 2026-12-10 (the record): the list as it then stood was v1.3's and FAILED.** The referee found that the tests still test v1.2's machine (BT-03 two spots in 50 mm of glass; BT-05 200 pulses; BT-10, BT-12 and BT-20 at 0.25 m/s and 246 ms; BT-21's 1.05 nm mark is failed by the present budget's 1.079) and that nothing tests the 18 mW steadiness of a heated zone, cooling 15 mm under the surface, the 69 mK trim, the 2.1% heat match, 1.44% pulse noise, the 1.5 Hz isolation corner or heater stray light. Confirmed (E36); NOT reworked. **State before that review.** Since the seventh referee pass the three tests it named were classed as walls, BT-21's half-dose mark was repaired and BT-27 to BT-30 were added. Still unrepaired: BT-03's mark for the fourth mirror and its two-spot wording (the heaters are now three zones per mirror), BT-06's power against a bad machine, the flare test's dark square, the particle bound, and BT-21's first mark, which the present budget (1.079 and 1.062 nm) is expected to fail. What the seventh referee found, for the record: no test at all has an instrument on file, that
 three tests classed ordinary are plainly not (BT-10, BT-11, BT-18: 18 of 26 at a wall on its count), and that several marks cannot fail or
@@ -45,7 +47,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-03  Mirror heat: seven driven zones, a steady load and a hot figure
 
-- **Settles:** ledger H8, H11, H6, H5, H15, H13, H17; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - seven driven zones, two settings; heat - cooling 15 mm under the surface; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb
+- **Settles:** ledger H8, H11, H6, H5, H15, H13, H17, H16; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - seven driven zones, two settings; heat - cooling 15 mm under the surface; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb
 - **Test article:** Stage A, on a bench: a substrate of the mirror glass with its heat taken away 15 mm under the surface, in vacuum, carrying seven independently driven heater zones: the two pole spots and the centre for the setting that prints lines, and the four corners of the pupil for the setting that prints contacts. A second set of heaters stands in for the exposure light. Stage B, in the machine: the assembled optics with real light, both pole settings, and the image sensor on the wafer table.
 - **Measure:** Stage A: the surface by interferometry while one zone at a time is stepped and followed until it settles (the slowest shape takes about 118 s at this depth); each zone's absorbed power, from the heaters' meters and the coolant's heat balance; the glass's zero-expansion temperature, on witness pieces from the same blank and as the temperature at which the heated surface stops moving. Stage B: the position of 17 nm lines along the scan, the wavefront and best focus when the machine changes between the two pole settings with all seven zones held, and when the exposure light is replaced by the heaters at the same nominal absorbed power.
 - **Pass:** Stage A: each zone's absorbed power steady to 3.0 mW (0.12% of its power; the second mirror binds, through the placement of fine lines) with the glass within 0.5 K of its zero-expansion temperature (2.7 mW), and to 2.2 mW anywhere within 2 K of it; the zones together carry 30.9 W over the six mirrors and the hottest surface sits 25.8 K above the cooled plane (heat/two17.py). The response of the surface to one watt in one zone agrees with the model within a fifth. The zero-expansion temperature is within 1 K of the value the mirror was figured for, over all the used area. Stage B: changing the pole setting with all zones held adds no more than 0.035 nm of wavefront (the heat row; left unheated, the contact layer's light is expected to add 0.44 nm), moves 17 nm lines by no more than 0.11 nm along the scan (the overlay row) and best focus by no more than 15 nm (the focus budget's heat row). Stage B tests the whole set and cannot say which mirror is off. Each mirror's radius of curvature must hold to 0.3 ppb on the tightest mirror and 5.4 on the loosest, which no surface map on file resolves, so that mark is tested only in the machine, as the position and scale of the image (BT-06, BT-26).
@@ -108,7 +110,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-10  Wafer table
 
-- **Settles:** ledger E26, G3, G17; budget rows: cross - wafer table after the step 0.19; overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - rows at nine exposures in ten
+- **Settles:** ledger E26, G3, G17, E43; budget rows: cross - wafer table after the step 0.19; overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - rows at nine exposures in ten
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
 - **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.30 m/s with 20 m/s2 reversals and after the 26 mm sideways step, over at least forty exposures, read by the loop's own sensors and by a second set on the frame that the loop does not use.
 - **Pass:** The largest in-plane error of an exposure, for every point that enters the strip 16 ms or more after the end of acceleration: in nine exposures of ten no more than 0.222 nm along the scan and 0.228 nm after the sideways step, with medians no more than 0.189 and 0.195 nm (the budget's booked row of 0.19 nm is the median exposure, not the largest; budget/layer17.py); 0.2 nm of jitter and 15 nm vertically; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
@@ -288,7 +290,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-30  The difference between the two pole settings, measured on device patterns and written into the mask
 
-- **Settles:** ledger E34, E35, E38, E40, E42; budget rows: overlay - absolute calibration on device patterns, 0.3 nm at 17 points
+- **Settles:** ledger E34, E35, E38, E40, E42, E39, E41; budget rows: overlay - absolute calibration on device patterns, 0.3 nm at 17 points
 - **Test article:** A pair of masks: 17 nm lines for the two-pole setting and contacts at 54 nm pitch for the four-pole setting, both carrying device patterns and plain overlay marks; test wafers; the same pair written again with the measured difference taken out.
 - **Measure:** The distance between the printed lines and the printed contacts themselves, not their marks, at 17 or more places along the arc, as an ABSOLUTE distance on the wafer, averaged over the fields of a test wafer; the same from the overlay marks, to show what marks miss; then again with the rewritten masks; then again a month later.
 - **Pass:** Before correction, after an offset and a rotation per layer: 1.365 nm or less (three standard deviations; the model's upper figure for lines under two poles against contacts under four). The marks disagree with the device patterns by no more than 1.50 nm (the model's upper figure; it is why marks cannot supply the correction). After correction from the device patterns at 17 points: the difference known to 0.3 nm, no more than 0.098 nm left between the points, and changed by no more than 0.05 nm a month later.
@@ -297,7 +299,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-31  The mass condition: what the tables leave between the two layers of a pair
 
-- **Settles:** ledger E42, G17, G18; budget rows: stage - mass held to 0.01% between the layers of a pair
+- **Settles:** ledger E42, G17, G18, E44; budget rows: stage - mass held to 0.01% between the layers of a pair
 - **Test article:** Both tables, with wafers and masks of weighed mass.
 - **Measure:** The tables' error over the strip in pairs of exposures, the second made with the mass the feedforward assumes changed by 0.01% of the moving mass (2 g on the wafer table, 1 g on the mask table), over at least forty pairs, along the scan and after the sideways step; and the mass the controller identifies, wafer by wafer, over a lot and after a wafer or mask of different weight is loaded.
 - **Pass:** Between the two exposures of a pair the two tables together differ by no more than 0.214 nm along the scan and 0.183 nm across it in nine pairs of ten (largest pair 0.283 and 0.258; budget/layer17.py). The assumed mass stays within 0.01% of the moving mass between the two layers of a pair, wafers and masks of different weight included.
@@ -306,7 +308,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-32  The contact layer's image under four poles
 
-- **Settles:** ledger E38; budget rows: image - contacts under four poles, steepness 2.0
+- **Settles:** ledger E38, E37; budget rows: image - contacts under four poles, steepness 2.0
 - **Test article:** The illuminator set to four poles on the diagonals of the pupil (radius 0.18, centred at 0.5 of the pupil's radius along each axis) and a mask of contacts at 54 nm pitch.
 - **Measure:** Printed contact size through dose and focus in both directions; the position of the contacts through focus with the four poles deliberately unequal by 5%.
 - **Pass:** Image steepness 2.0 or more in both directions over 70 nm of defocus either way with 5% flare and 3 nm of blur (the model expects 2.56 there and 2.85 in focus; imaging/contact17.py); the contacts slide with focus by no more than 0.05 nm over 70 nm whatever the inequality of the poles (the model expects none).
@@ -348,9 +350,14 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E28 | OPEN-UNVERIFIED | BT-06, BT-26 |
 | E29 | OPEN-UNVERIFIED | BT-21, BT-26 |
 | E35 | OPEN-UNVERIFIED | BT-29, BT-30 |
+| E37 | OPEN-UNVERIFIED | BT-32 |
 | E38 | OPEN-UNVERIFIED | BT-30, BT-32 |
+| E39 | OPEN-UNVERIFIED | BT-30 |
 | E40 | OPEN-UNVERIFIED | BT-21, BT-30 |
+| E41 | OPEN-UNVERIFIED | BT-30 |
 | E42 | OPEN-UNVERIFIED | BT-21, BT-30, BT-31 |
+| E43 | OPEN-UNVERIFIED | BT-10 |
+| E44 | OPEN-UNVERIFIED | BT-31 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16, BT-24 |
@@ -371,6 +378,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | H11 | OPEN-UNVERIFIED | BT-03, BT-26 |
 | H13 | OPEN-UNVERIFIED | BT-03, BT-27, BT-28 |
 | H15 | OPEN-UNVERIFIED | BT-03 |
+| H16 | OPEN-UNVERIFIED | BT-03 |
 | H17 | OPEN-UNVERIFIED | BT-03, BT-27 |
 | J3 | REPORTED | BT-02 |
 | J4 | REPORTED | BT-02 |

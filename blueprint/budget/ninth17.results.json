@@ -1,0 +1,406 @@
+{
+ "against_referee": {
+  "mask-table row at the mean plus 3 sigma": {
+   "agrees": true,
+   "mine": 0.221,
+   "referee": 0.219
+  },
+  "mass error reversed, 3 sigma": {
+   "agrees": true,
+   "mine": 0.857,
+   "referee": 0.86
+  },
+  "mass error reversed, nine in ten": {
+   "agrees": true,
+   "mine": 0.778,
+   "referee": 0.77
+  },
+  "opposite scan direction, 3 sigma": {
+   "agrees": true,
+   "mine": 0.518,
+   "referee": 0.515
+  },
+  "opposite scan direction, nine in ten": {
+   "agrees": true,
+   "mine": 0.45,
+   "referee": 0.451
+  },
+  "other wafer table, 3 sigma": {
+   "agrees": true,
+   "mine": 0.505,
+   "referee": 0.51
+  },
+  "other wafer table, nine in ten": {
+   "agrees": true,
+   "mine": 0.427,
+   "referee": 0.42
+  },
+  "scan group with the mass condition at 3 sigma": {
+   "agrees": true,
+   "mine": 0.276,
+   "referee": 0.2715
+  },
+  "wafer-table row at the mean plus 3 sigma": {
+   "agrees": true,
+   "mine": 0.262,
+   "referee": 0.259
+  }
+ },
+ "field_length": {
+  "field_only": 0.207,
+  "whole_trace": 0.214
+ },
+ "finding1": {
+  "moved": {
+   "p90": {
+    "changing": 1.122,
+    "pair": [
+     1.164,
+     1.165
+    ],
+    "pair_proposed": 22.3,
+    "proposed": 25.2,
+    "scan_group": 0.208,
+    "strict": -7.2
+   },
+   "p997": {
+    "changing": 1.136,
+    "pair": [
+     1.178,
+     1.179
+    ],
+    "pair_proposed": 21.4,
+    "proposed": 24.2,
+    "scan_group": 0.276,
+    "strict": -8.6
+   }
+  },
+  "noise_doubled": {
+   "ratio": 2.0,
+   "same_p90": 0.169,
+   "with_noise_doubled": 0.337
+  },
+  "opposite_direction": {
+   "p90": {
+    "changing": 1.191,
+    "pair": [
+     1.23,
+     1.232
+    ],
+    "pair_proposed": 17.9,
+    "proposed": 20.6,
+    "scan_group": 0.45,
+    "strict": -13.8
+   },
+   "p997": {
+    "changing": 1.218,
+    "pair": [
+     1.257,
+     1.258
+    ],
+    "pair_proposed": 16.1,
+    "proposed": 18.8,
+    "scan_group": 0.518,
+    "strict": -16.4
+   }
+  },
+  "other_table": {
+   "p90": {
+    "changing": 1.182,
+    "pair": [
+     1.222,
+     1.224
+    ],
+    "pair_proposed": 18.4,
+    "proposed": 21.2,
+    "scan_group": 0.427,
+    "strict": -13.0
+   },
+   "p997": {
+    "changing": 1.213,
+    "pair": [
+     1.251,
+     1.253
+    ],
+    "pair_proposed": 16.5,
+    "proposed": 19.2,
+    "scan_group": 0.505,
+    "strict": -15.9
+   }
+  },
+  "reversed": {
+   "p90": {
+    "changing": 1.349,
+    "pair": [
+     1.384,
+     1.386
+    ],
+    "pair_proposed": 7.6,
+    "proposed": 10.0,
+    "scan_group": 0.778,
+    "strict": -29.0
+   },
+   "p997": {
+    "changing": 1.397,
+    "pair": [
+     1.43,
+     1.432
+    ],
+    "pair_proposed": 4.6,
+    "proposed": 6.9,
+    "scan_group": 0.857,
+    "strict": -33.5
+   }
+  },
+  "same": {
+   "p90": {
+    "changing": 1.115,
+    "pair": [
+     1.157,
+     1.159
+    ],
+    "pair_proposed": 22.7,
+    "proposed": 25.7,
+    "scan_group": 0.167,
+    "strict": -6.6
+   },
+   "p997": {
+    "changing": 1.122,
+    "pair": [
+     1.164,
+     1.166
+    ],
+    "pair_proposed": 22.3,
+    "proposed": 25.2,
+    "scan_group": 0.209,
+    "strict": -7.3
+   }
+  },
+  "two_tables_in_sheet": true
+ },
+ "finding2": {
+  "changing": {
+   "mean3": 1.133,
+   "p90": 1.122,
+   "p997": 1.136
+  },
+  "pair_p997": [
+   1.178,
+   1.179
+  ],
+  "pair_proposed_p997": [
+   21.4,
+   21.5
+  ],
+  "proposed_p997": 24.2,
+  "rows": {
+   "mask": {
+    "largest": 0.216,
+    "mean3": 0.221,
+    "p90": 0.198,
+    "p997": 0.216
+   },
+   "wafer": {
+    "largest": 0.251,
+    "mean3": 0.262,
+    "p90": 0.216,
+    "p997": 0.25
+   }
+  },
+  "scan_group": {
+   "largest": 0.324,
+   "mean3": 0.26,
+   "p90": 0.208,
+   "p997": 0.276
+  },
+  "strict_p997": -8.6,
+  "without_condition": {
+   "mean3": 1.297,
+   "p997": 1.285,
+   "proposed": [
+    13.5,
+    14.4
+   ]
+  }
+ },
+ "finding3": {
+  "across_in_document": 1.149,
+  "across_with_left": [
+   1.151,
+   1.153
+  ],
+  "as_bias": [
+   1.424,
+   1.426
+  ],
+  "as_bias_3sigma": [
+   1.439,
+   1.441
+  ],
+  "as_bias_proposed": [
+   4.9,
+   5.0
+  ],
+  "as_bias_strict": [
+   -36.3,
+   -36.1
+  ],
+  "in_quadrature": [
+   1.164,
+   1.165
+  ],
+  "mask_placement_0p5": 1.232,
+  "mask_placement_0p5_proposed": 17.9,
+  "two_masks_0p71": 1.33,
+  "two_masks_proposed": 11.4
+ },
+ "finding4": {
+  "design_level_wph": [
+   126.5,
+   129.6
+  ],
+  "illuminator_floor_percent": [
+   55.5,
+   58.3
+  ],
+  "reserve_margin_W": [
+   13.6,
+   19.3
+  ],
+  "watts_for_130": [
+   1.308,
+   1.374
+  ]
+ },
+ "finding9": {
+  "found": 19,
+  "items": [
+   [
+    "tests",
+    "only margin",
+    true
+   ],
+   [
+    "tests",
+    "116 wafers/hour",
+    true
+   ],
+   [
+    "tests",
+    "from 1.079 to 1.091",
+    true
+   ],
+   [
+    "tests",
+    "from 21% to 8%",
+    true
+   ],
+   [
+    "tests",
+    "0.96 nm",
+    true
+   ],
+   [
+    "tests",
+    "the whole 1.05 nm target",
+    true
+   ],
+   [
+    "tests",
+    "the budget uses 250 W",
+    true
+   ],
+   [
+    "tests",
+    "with two poles",
+    true
+   ],
+   [
+    "tests",
+    "1.226 nm along the scan and 1.141 across it without the mass condition",
+    true
+   ],
+   [
+    "current",
+    "matched to 5%",
+    true
+   ],
+   [
+    "current",
+    "Nothing in this design corrects the rest",
+    true
+   ],
+   [
+    "current",
+    "11.5 minutes",
+    true
+   ],
+   [
+    "current",
+    "0.83 of 1.05 nm",
+    true
+   ],
+   [
+    "current",
+    "one family of masks",
+    true
+   ],
+   [
+    "current",
+    "130 wafers/hour at 20 mJ/cm2 |",
+    true
+   ],
+   [
+    "current",
+    "could be used as they stand",
+    true
+   ],
+   [
+    "current",
+    "G12",
+    true
+   ],
+   [
+    "current",
+    "the rule is a fifth",
+    true
+   ],
+   [
+    "tests",
+    "the same figures pass",
+    true
+   ]
+  ],
+  "quoted": 19
+ },
+ "moderate": {
+  "against_1p4": {
+   "changing": 19.9,
+   "pair_across": 17.9,
+   "pair_along": 16.8
+  },
+  "groups_counted_twice": {
+   "and_heat": 1.532,
+   "and_wafer_clamp": 1.352,
+   "as_document": 1.122,
+   "frame_and_mask_seating": 1.322,
+   "proposed": [
+    11.9,
+    9.9,
+    -2.1
+   ]
+  },
+  "heater_mW": {
+   "all_in_common": 0.46,
+   "independent": 3.0,
+   "linear_over_six_mirrors": 1.22
+  },
+  "uncorrected_pair_on_one_basis": [
+   1.612,
+   1.767
+  ]
+ },
+ "script_sha256": "70ccd811c3afdf7758d1db05e9ff87d31bf11667eb8e5ea64138f2660c2d5d42",
+ "seeds": 120,
+ "validation_ok": true
+}

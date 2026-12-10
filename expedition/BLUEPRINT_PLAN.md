@@ -358,7 +358,7 @@ Run 7. DONE: BLUEPRINT.md is v1.3-candidate (one claim section built from result
    acceptance table, design table, budget tables and sheets (v1.2's, under notes); BT-03 / BT-06 / flare / particle
    marks; the models at 3.86 degrees. Original brief: v1.3-candidate, one current document. Run 8. DONE (E36; imaging/edge17.py, budget/eighth17.py): EIGHTH hostile-referee pass - v1.3 FAILED, P1-P5 NOT MET, P6 MET, 20 findings (6 major, all confirmed by rerun). CHAIN 6 ENDED; stopped and reported.
 
-## QUEUE 9 = CHAIN 7 (RUNNING since 2026-12-10 12:45 PT: the author's 'yes, keep chipping away'; written after the eighth referee pass)
+## QUEUE 9 = CHAIN 7 (ENDED 2026-12-10 with the ninth referee pass; ran since 12:45 PT: the author's 'yes, keep chipping away'; written after the eighth referee pass)
 
 CHAIN 6 ENDED with v1.3 failing its eighth pass. No chain is running. What a next chain would do, in the order
 the findings set (numbers are the eighth pass's findings):
@@ -442,5 +442,44 @@ Run 7. DONE (G19): BLUEPRINT.md is v1.4-candidate - one current part (claim chec
        the eighth findings, chain 7's run records, superseded sections, withdrawn figures). overlay17.py's rows
        NOT rebooked (shown as held, table rows marked as the median exposure); acceptance table NOT re-scored.
        Original text: v1.4-candidate: one current claim, everything else History.
-Run 8. NINTH hostile-referee pass and verdict; STOP and report.
+Run 8. DONE (E44; budget/ninth17.py): NINTH hostile-referee pass - v1.4 FAILED, P1-P5 NOT MET, P6 MET, 18 findings
+       (7 major; every one that could be rerun confirmed). Five labels lowered (H16, E43, E37, E39, E41).
+       CHAIN 7 ENDED; reported to the author; nothing scheduled.
+       Original text: NINTH hostile-referee pass and verdict; STOP and report.
+
+## QUEUE 10 (NOT STARTED - written 2026-12-10 after the ninth referee pass; needs the author's word to run)
+
+CHAIN 7 ENDED with v1.4 failing its ninth pass. No chain is running. What a next chain would do, in the order
+the findings set (numbers are the ninth pass's findings):
+
+1. TWO TABLES, TWO DIRECTIONS (finding 1). Decide the rule and budget it: either every wafer returns to the
+   same table and every field is scanned the same way in both layers (a scheduling rule with a throughput
+   cost to be computed), or the two tables' force calibrations are matched and held (to what, by what
+   measurement, how often). Simulate the pair for both; a build test that runs over days, not a software
+   change. Until then quote 1.18-1.19 nm (other table / other direction), not 1.12.
+2. ONE STATISTIC (finding 2). Every simulated row and group at the mean plus three standard deviations over
+   at least 120 seeds and over the field's own length; rebook overlay17.py's table rows (0.262 / 0.221) and
+   the scripts that assert on them; regenerate the budget by cause.
+3. THE CALIBRATION OF THE PAIR (finding 3). Count it as a bias. Read for what device-pattern metrology and
+   mask registration actually achieve (a READING task: SEM overlay, registration tools, mask writers) and
+   size the correction on sourced figures; if no source supports 0.3 nm on device patterns, say the pair
+   does not close and look for a design change (one illumination setting for both layers; a contact layer
+   on a different rule; a corrector in the machine).
+4. LIGHT (finding 4). Unchanged: the author's ruling on 360 W or 'no light margin'; the contact layer's dose.
+5. DESIGNS (finding 5). Seven requirements without a design; none can be supplied from public sources at the
+   depth this dossier works at - state them as the blueprint's open work packages, with their build tests.
+6. LABELS (finding 6). Done for five rows; re-read every OPEN-CAVEATED row of chapter 2 against the test
+   'does any figure in it hinge on an assumed input?' and split rows where needed.
+7. ONE DOCUMENT (findings 9, 15, 16, 17). Rewrite the carried-over tables, sheets and the nine stale build
+   tests from results; delete 'could be used as they stand'; one basis for every pair figure.
+8. THE REST (findings 7, 8, 10-14, 18): carry 1.4 nm beside 1.5 and 1.046; groups of tolerance type at twice
+   their size or a reason why not; cross-scan heat rows for seven zones at 15 mm; heater channels with
+   common causes; marks with a stated false-fail rate; the five missing rows; isolation over Q and six
+   carriers; consistency.py against the referee's 48 misses.
+9. A TENTH referee pass; stop and report.
+
+The drafter's reading, for the author: findings 1-3 are the weight. They say the overlay of this design, for
+the layer pair a device uses, is expected at about 1.2-1.4 nm on one machine, not 1.12-1.17 - inside the
+proposed 1.5 nm with less than a fifth to spare, outside the strict 1.046 nm by 13-36%. More arithmetic will
+not move that; a design change or a sourced metrology figure might.
 

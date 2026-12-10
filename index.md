@@ -732,9 +732,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the corrected pair, 1.17 nm along the scan
 - [PASS] First rung: and 1.15 nm across it
 - [PASS] First rung: ten of the sixteen overlay rows are allowances
+- [PASS] First rung: on the other wafer table the changing errors are about 1.18 nm, not 1.12
+- [PASS] First rung: with the field scanned the other way the changing errors are about 1.19 nm
+- [PASS] First rung: with the mass error reversed the changing errors are about 1.35 nm
+- [PASS] First rung: at three standard deviations the changing errors are about 1.14 nm
+- [PASS] First rung: with the calibration counted as an offset the pair of layers is about 1.43 nm
+- [PASS] First rung: that pair is about 5 percent inside the proposed 1.5 nm
+- [PASS] First rung: with 0.5 nm of mask placement in place of the 0.3 nm the pair is about 1.23 nm
+- [PASS] First rung: against 1.4 nm the changing errors keep just under a fifth
+- [PASS] First rung: frame temperature and mask seating at twice their size give about 1.32 nm
+- [PASS] First rung: heater zones must be steady to about 1.2 mW if the six mirrors add linearly
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 703 checks · 703 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 713 checks · 713 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

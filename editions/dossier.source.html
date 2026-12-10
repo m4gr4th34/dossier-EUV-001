@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 68 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>122 resolved · 106 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>122 resolved · 125 open</b></span>
   </div>
 
 <section>
@@ -1095,7 +1095,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): the checking script checks transcription, not models or labels</summary>
-    <div class="body">The referee tampered with a copy 45 times. The script caught 35, including all 17 changes in the claim section, every results file and every script. It missed: the second condition changed to met in the proposal table; the design table (150 wafers an hour, a mirror figure, 500 watts); a sheet’s overlay figure; the unisolated vibration figure moved a decimal place; the new rows set to 0.02; the measurement time set to 0.01 s; the heater power; marks in the build tests. It does not read the ledger. Sixth run after the review: the script now reads the ledger’s label for every claim the current text labels (eleven so far), the referee’s scores in the proposal table, a generated table of the present design point, ten regenerated figures of the specification sheets and the marks of thirteen build tests, and for each it changes a figure on a copy and confirms the check fails. It was not run again against the referee’s 45 changes; the older design table and the prose of versions 1.2 and 1.3 are still unchecked; and it still checks copying, not the models. Claim G18. Still open. Seventh run after the review: the script now checks twenty statements of the new claim, the overlay budget by cause and eight rows of the design table against the results, refuses eleven withdrawn figures in the current part, and fails on four further changes made to a copy. The overlay totals are also summed a second way, from the lines of the table. Still not run against the referee’s 45 changes. Still open.</div>
+    <div class="body">The referee tampered with a copy 45 times. The script caught 35, including all 17 changes in the claim section, every results file and every script. It missed: the second condition changed to met in the proposal table; the design table (150 wafers an hour, a mirror figure, 500 watts); a sheet’s overlay figure; the unisolated vibration figure moved a decimal place; the new rows set to 0.02; the measurement time set to 0.01 s; the heater power; marks in the build tests. It does not read the ledger. Sixth run after the review: the script now reads the ledger’s label for every claim the current text labels (eleven so far), the referee’s scores in the proposal table, a generated table of the present design point, ten regenerated figures of the specification sheets and the marks of thirteen build tests, and for each it changes a figure on a copy and confirms the check fails. It was not run again against the referee’s 45 changes; the older design table and the prose of versions 1.2 and 1.3 are still unchecked; and it still checks copying, not the models. Claim G18. Still open. Seventh run after the review: the script now checks twenty statements of the new claim, the overlay budget by cause and eight rows of the design table against the results, refuses eleven withdrawn figures in the current part, and fails on four further changes made to a copy. The overlay totals are also summed a second way, from the lines of the table. Still not run against the referee’s 45 changes. Still open. Ninth referee pass (10 December 2026): after the additions of the seventh round the script caught 52 of 100 single changes; it still misses the conditions of the claim, the carried-over tables, the acceptance table and several pass marks.</div>
   </details>
 
   <details class="finding">
@@ -1170,7 +1170,102 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Drafting catch (moderate): each table’s row of 0.19 nm is the middle exposure, not the largest</summary>
-    <div class="body">Found by the drafter in the fifth run after the eighth review. The rows for the wafer table and the mask table were the largest error of three simulated exposures, and a largest value grows with the number tried. Over forty exposures at the present speed the largest error in one exposure has a middle value of 0.19 nm; nine exposures in ten stay under 0.22 nm for the wafer table and 0.20 for the mask table, and the largest of forty are 0.24 and 0.21. The sideways step between fields gives 0.20, 0.23 and 0.26. The earlier statement that the tables hold their rows with nothing left is true of the middle exposure only. Rebooked at nine in ten with the two layers taken as unrelated, the changing errors would be 1.25 nm along the scan and 1.16 across it, where 1.23 and 1.14 are booked. With the assumed mass held to 0.01 percent between the layers of a pair, nine pairs of exposures in ten give 1.12 and 1.11 nm, so the condition is now needed in both directions. The booked rows are not yet changed; the design table is regenerated in the next run. Claims E43 and G17. Sixth run after the review: not rebooked. The budget tables keep 0.19 nm, marked as booked, because eight scripts assert on those rows; the present figures (0.22, 0.20 and 0.23 nm at nine exposures in ten) stand beside them in one generated table, and the table tests now use them. Claim G18. Still open.</div>
+    <div class="body">Found by the drafter in the fifth run after the eighth review. The rows for the wafer table and the mask table were the largest error of three simulated exposures, and a largest value grows with the number tried. Over forty exposures at the present speed the largest error in one exposure has a middle value of 0.19 nm; nine exposures in ten stay under 0.22 nm for the wafer table and 0.20 for the mask table, and the largest of forty are 0.24 and 0.21. The sideways step between fields gives 0.20, 0.23 and 0.26. The earlier statement that the tables hold their rows with nothing left is true of the middle exposure only. Rebooked at nine in ten with the two layers taken as unrelated, the changing errors would be 1.25 nm along the scan and 1.16 across it, where 1.23 and 1.14 are booked. With the assumed mass held to 0.01 percent between the layers of a pair, nine pairs of exposures in ten give 1.12 and 1.11 nm, so the condition is now needed in both directions. The booked rows are not yet changed; the design table is regenerated in the next run. Claims E43 and G17. Sixth run after the review: not rebooked. The budget tables keep 0.19 nm, marked as booked, because eight scripts assert on those rows; the present figures (0.22, 0.20 and 0.23 nm at nine exposures in ten) stand beside them in one generated table, and the table tests now use them. Claim G18. Still open. Ninth referee pass (10 December 2026): the repair was itself faulted. Nine exposures in ten is not three standard deviations either; at the mean plus three standard deviations the rows are 0.262 and 0.221 nm (E44).</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (verdict): the v1.4 candidate fails the proposal test; five of six conditions not met</summary>
+    <div class="body">A fresh session, read-only on the repository and with code of its own, read version 1.4 of the working blueprint on 10 December 2026 and scored the six proposal conditions as the author amended them: the first five not met, the sixth (limits stated) met. It made 18 findings, 7 of them major. It rebuilt the throughput layer by layer, the overlay totals by cause, the table statistics over forty and then two hundred exposures, the vibration sum and the image of the contacts, and its figures agree with the document’s. What it rejected is what the figures were taken to mean. The drafter reran every finding that could be rerun (ledger row E44, script blueprint/budget/ninth17.py, 120 noise seeds) and each rerun agrees with the referee within 12 percent. Version 1.4 is kept as refereed, with the findings above its claim; nothing was reworked in answer. It is a candidate, not a proposed blueprint. Five labels were lowered to OPEN-UNVERIFIED (H16, E43, E37, E39, E41).</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (major): the mass condition is an assumption, and the design contradicts it</summary>
+    <div class="body">The overlay budget of version 1.4 counts the two tables as what they leave between the two layers of a pair, on the condition that the mass their controllers assume stays within 0.01 percent between those layers. The referee found that this is an assumption and that the design works against it. The design has two wafer tables, each with its own mass error, and nothing says a wafer comes back to the same one for the next layer, or that a field is scanned in the same direction both times. What has to hold is the force a motor gives per unit of acceleration, over the days between layers, which weighing wafers does not control. The test written for the condition changes a number in software and cannot show it holds over that time. The drafter’s rerun: CONFIRMED (E44). The two tables between two layers, nine in ten / 3 sigma: other wafer table 0.427 / 0.505 nm, changing errors 1.182 / 1.213 nm; opposite scan direction 0.450 / 0.518, 1.191 / 1.218 nm; mass error reversed 0.778 / 0.857, 1.349 / 1.397 nm. The corrected pair then keeps +18.4%, +17.9% and +7.6% under 1.5 nm. With the model’s noise doubled the ’same mass error’ figure doubles (x2.00).</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (major): nine pairs in ten sits in a budget that says largest or three standard deviations</summary>
+    <div class="body">Every other row of the overlay budget is a largest value or three standard deviations. The row for the two tables was entered at the value nine pairs of exposures in ten stay under, which is a smaller thing. The table rows printed beside it, 0.19 nm each, are the middle exposure. The drafter’s rerun: CONFIRMED (E44; 120 seeds). Scan group 0.208 nm at nine in ten, 0.276 at the 99.7th percentile, 0.260 at the mean plus 3 sigma: changing errors 1.136 nm, not 1.122; corrected pair 1.178-1.179 nm. One-exposure rows at the mean plus 3 sigma: 0.262 and 0.221 nm; without the condition 1.285-1.297 nm. (Over the field’s own length the figure on file is also 0.007 nm high.).</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (major): the corrected pair is not attainable on what the file has read, and the 0.3 nm enters wrongly</summary>
+    <div class="body">The claim rests on measuring the fixed difference between the two illumination settings on the device patterns themselves, to 0.3 nm, and writing it into the mask. The referee found three faults. Nothing read for this dossier measures device patterns that finely; 0.3 nm is a figure for dedicated marks. An error in such a calibration is the same everywhere, so it adds to the overlay whole and does not shrink into a root-sum. And the only figure on file for how well a mask’s own pattern is placed is larger than the correction. The drafter’s rerun: CONFIRMED (E44). In quadrature, as the document has it: 1.164-1.165 nm. As a bias: 1.424-1.426 nm, +4.9% to +5.0% under 1.5 nm and 36% over the strict target. With 0.5 nm of mask placement in place of 0.3: 1.232 nm (+17.9%); for two masks, 0.71 nm: 1.330 nm (+11.4%). Across the scan with the residual between points: 1.151-1.153 nm.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (major): light and throughput (admitted)</summary>
+    <div class="body">The file says this itself, and the referee holds it against the second proposal condition. The machine reaches the author’s 130 wafers an hour only by spending the whole reserve of the source, not at the design level, and not for a contact layer that needs more dose than 20 mJ/cm². The drafter’s rerun: CONFIRMED (E44). 130 wafers/hour needs 1.308-1.374 W; with the reserve spent the illuminator may fall to 55.5-58.3% before the requirement is missed.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (major): no design for four subsystems, and for three further things the claim leans on (admitted)</summary>
+    <div class="body">Four subsystems have requirements and no design, as the file says. The referee adds three: whatever keeps the tables’ force calibration steady between layers, the instrument that would measure device patterns to 0.3 nm, and a way to correct a mask more finely than masks are written. The drafter’s rerun: CONFIRMED; nothing to rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (major): labels not true as a whole</summary>
+    <div class="body">Five ledger rows were labelled as results that hold within a stated scope. The referee showed that parts of each depend on facts nobody has established: assumed heat loads, an assumed floor and lever arm, assumed noise, assumed polishing of the mirrors. By this dossier’s own rule those are unverified. All five labels have been lowered. The drafter’s rerun: ACCEPTED. H16, E43, E37, E39 and E41 are lowered to OPEN-UNVERIFIED in the ledger (2026-12-10), each with a note saying which of its parts is a result within its stated scope.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the fifth exists only against the loosest sourced target</summary>
+    <div class="body">Three vendor figures for overlay are on file. The proposed target is the loosest. Against the next one, 1.4 nm, nothing keeps a fifth to spare. Two sentences in the generated text read as if the proposed target had been met and settled, which the author has not ruled. The drafter’s rerun: CONFIRMED (E44). Against the 1.4 nm also on file (U2): changing errors +19.9%, corrected pair +16.8% along and +17.9% across.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): only the scan group is entered as a simulated two-layer difference</summary>
+    <div class="body">The budget looked closely at one group of errors, the tables, and that look lowered the total. Every other group was multiplied by the square root of two, which the same work had shown is not an upper limit. Tolerances that are bounds, such as a temperature held within so many thousandths of a degree, can differ between two layers by twice the bound. The drafter’s rerun: CONFIRMED as arithmetic (E44). Frame temperature and mask seating at twice their size: 1.322 nm (+11.9% under 1.5); with the wafer clamp too 1.352; with exposure heat too 1.532.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (major): contradictions and stale text in the current part and in the build tests</summary>
+    <div class="body">The rewrite left more than twenty places where the current document or its build tests disagree with the claim: figures of earlier versions, a reserve still called a margin in three tests, a lot time for a slower machine, a test article with one illumination setting. None is repaired yet. The drafter’s rerun: CONFIRMED: 19 of the 19 strings searched for are present. NOT repaired in this run.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the cross-scan mirror-heat rows belong to an earlier heater</summary>
+    <div class="body">Two rows of the budget across the scan were computed for the heaters of an earlier version, in thicker glass. The present heaters respond about ten times faster and the rows were not recomputed. The drafter’s rerun: accepted; not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): 3.0 mW assumes 42 independent heater channels</summary>
+    <div class="body">The steadiness asked of each heater zone assumes that forty-two channels wander independently. If the six mirrors’ channels move together, as the file accepted for another quantity, the figure is 1.2 mW, and 0.46 mW if all move together. The drafter’s rerun: CONFIRMED as arithmetic (E44): 1.22 mW if the six mirrors add linearly, 0.46 mW if all 42 channels move together.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): marks set at the model’s own expectation</summary>
+    <div class="body">Several pass marks were set at exactly what the model expects, so hardware that conforms would fail them a fifth to a third of the time by the referee’s count. The drafter’s rerun: accepted; the percentages are the referee’s and were not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): rows missing from the overlay budget</summary>
+    <div class="body">Five sources of error have no row in the overlay budget: the reaction of the tables on the frame, the flow of coolant in the mirrors, differences between the two wafer tables, the change from one contact pitch to another, and the placement error of the corrected masks. The drafter’s rerun: accepted; not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the isolation figure is stated without its conditions</summary>
+    <div class="body">The claim gives one number for how stiff the mirror supports must be. It holds for one mirror and one set of assumptions; the referee’s variations run from about 1,000 to 1,450 Hz. The drafter’s rerun: accepted; the referee’s variations were not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): wording above label</summary>
+    <div class="body">Generated tables state unverified totals as plain facts. One sentence says the table control loop could be used as it stands; the referee reports that its stability margin is thin and its check was not independent. The drafter’s rerun: accepted; the phase margins are the referee’s and were not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (minor): contacts with the same allowances is not so</summary>
+    <div class="body">The contact image was computed with fewer disturbances switched on than the image of the lines, and the claim says they were the same. The drafter’s rerun: accepted.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (minor): the uncorrected and corrected pair are on different bases</summary>
+    <div class="body">The two figures the claim gives for the pair of layers, before and after correction, were worked out on different footings. The drafter’s rerun: CONFIRMED (E44): on one basis the uncorrected pair is 1.612-1.767 nm.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the checking script misses 48 of 100 single changes</summary>
+    <div class="body">The dossier’s own checking script caught 52 of 100 single alterations the referee made to copies. It missed changes to the conditions in the claim, to the carried-over tables, to most pass marks, and to statements about what the author has decided. The drafter’s rerun: accepted; the referee’s count.</div>
   </details>
 </section>
 
