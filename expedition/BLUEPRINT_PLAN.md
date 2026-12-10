@@ -353,4 +353,7 @@ Run 6. DONE (G16, H15; budget/missing17.py). Requirements with numbers for isola
    cooling (channels 5 mm at 10 mm; 3.7 l/min), mask at the reserve (correction 71%). None is a design. Rulings:
    H10's label split; mask angle 3.86 degrees. Left for run 7: the text findings in the rewrite; models at 3.86.
    Original brief: Vibration isolation and illuminator as design choices with numbers; text findings 7 and 8; H10's label.
-Run 7. v1.3-candidate, one current document. Run 8. EIGHTH hostile-referee pass and verdict; stop and report.
+Run 7. DONE: BLUEPRINT.md is v1.3-candidate (one claim section built from results files and checked by
+   consistency.py; proposal table with the drafter's reading; v1.2's record in History). NOT rewritten: the
+   acceptance table, design table, budget tables and sheets (v1.2's, under notes); BT-03 / BT-06 / flare / particle
+   marks; the models at 3.86 degrees. Original brief: v1.3-candidate, one current document. Run 8. EIGHTH hostile-referee pass and verdict; stop and report.

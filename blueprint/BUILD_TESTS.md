@@ -16,7 +16,7 @@ shows the instrument, and until then the allowance it guards is unproven. Some o
 tools and picometre interferometers are sold, by the drafter's recollection, and their figures have NOT been read into this dossier.
 The other 8 rest on instruments of an ordinary class, by the drafter's judgement, with no figure on file either.
 
-**Seventh referee pass, 2026-12-09: this list is v1.2 AS REFEREED.** The referee found that no test at all has an instrument on file, that
+**State, 2026-12-10 (v1.3-candidate, not yet reviewed).** Since the seventh referee pass the three tests it named were classed as walls, BT-21's half-dose mark was repaired and BT-27 to BT-30 were added. Still unrepaired: BT-03's mark for the fourth mirror and its two-spot wording (the heaters are now three zones per mirror), BT-06's power against a bad machine, the flare test's dark square, the particle bound, and BT-21's first mark, which the present budget (1.079 and 1.062 nm) is expected to fail. What the seventh referee found, for the record: no test at all has an instrument on file, that
 three tests classed ordinary are plainly not (BT-10, BT-11, BT-18: 18 of 26 at a wall on its count), and that several marks cannot fail or
 cannot discriminate: BT-21's half-dose mark is wrong because the heaters hold mirror heat constant; BT-03's 0.43 nm fails a conforming machine
 at the lower loads (0.50) and its fourth-mirror mark exceeds that mirror's load; BT-06 fails one conforming machine in ten with no stated power
@@ -362,6 +362,7 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - E8: superseded by the rigorous image calculation (E10, E13)
 - G12: a classing of the tests themselves against the measurements on file: settled by reading metrology sources, not by a build test
 - G14: what is public on the measurements the tests need: background to the walls, not a number this machine is tested against
+- G15: the classing of the build tests themselves: settled by running the tests, not by one of them
 - H14: patents on mirror heating: background, nothing this machine is tested against
 - H3: a risk ranking, the drafter's judgment: nothing to measure
 - J1: a maker's report on another optics set

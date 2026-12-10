@@ -614,7 +614,20 @@ verification script, and its claim ledger all live here.
   is claimed in H11/H13. RULING: the mask angle is the design's 3.86 degrees; models at 4.0 differ by 1% of
   light / 2.4 points of pole imbalance; re-running them is left to the v1.3 rewrite.** Findings 7, 8, 13
   noted, still open. 637 checks (634 numeric).
-  Next: run 7 (v1.3-candidate, one current document), run 8 (eighth referee pass), then stop and report.
+  Chain 6 run 7 - **`blueprint/BLUEPRINT.md` is v1.3-CANDIDATE, NOT yet reviewed (eighth pass = run 8).**
+  Layout: status; 'What a useful 17 nm machine must do'; 'What v1.3 claims, and where the claim stops' (the
+  ONLY place the claim is stated; built from point17 / usecase17 / flood17 results and checked figure by
+  figure by consistency.py as CLAIM13); the proposal table with a new column, the DRAFTER's reading of v1.3
+  (P1 not met; P2 not met under the strict targets; P3, P4 not claimed; P5 NOT YET RUN; P6 stated) beside
+  the seventh referee's score of v1.2; A-table; the four basis sections (mirror heat, design point, layer
+  pair, missing designs); design, budgets, sheets (ALL STILL v1.2's, each under a 'Read with the claim
+  section' note naming the differences - NOT rewritten); walls; rung 2; History LAST, now holding v1.2's
+  status, v1.2's claim, the seventh findings table and a list of figures withdrawn toward v1.3.
+  consistency.py: CLAIM = v1.2's claim inside History (the record), CLAIM13 = the current one. The chapter's
+  'where the design stands' opens with a v1.3 paragraph; the rest is the record. Seventh-pass findings 7 and
+  8 noted, still open (contradictions marked, not removed). No new claims; counts unchanged: 637 checks
+  (634 numeric), 118 resolved / 79 open.
+  Next: run 8 (eighth hostile-referee pass), then STOP and report to the author.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
