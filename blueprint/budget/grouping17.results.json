@@ -1,0 +1,321 @@
+{
+ "cases": {
+  "identical": {
+   "fixed": [
+    0.0,
+    0.0
+   ],
+   "nm": [
+    1.226,
+    1.226
+   ],
+   "strict": [
+    -17.2,
+    -17.2
+   ],
+   "useful": [
+    18.2,
+    18.2
+   ]
+  },
+  "identical_across": {
+   "fixed": [
+    0.0,
+    0.0
+   ],
+   "nm": [
+    1.141,
+    1.141
+   ],
+   "strict": [
+    -9.1,
+    -9.1
+   ],
+   "useful": [
+    23.9,
+    23.9
+   ]
+  },
+  "pair_across_device_all": {
+   "fixed": [
+    0.3,
+    0.3
+   ],
+   "nm": [
+    1.18,
+    1.18
+   ],
+   "strict": [
+    -12.8,
+    -12.8
+   ],
+   "useful": [
+    21.3,
+    21.3
+   ]
+  },
+  "pair_across_uncorrected": {
+   "fixed": [
+    1.357,
+    1.526
+   ],
+   "nm": [
+    1.773,
+    1.906
+   ],
+   "strict": [
+    -82.2,
+    -69.4
+   ],
+   "useful": [
+    -27.1,
+    -18.2
+   ]
+  },
+  "pair_device_17": {
+   "fixed": [
+    0.309,
+    0.315
+   ],
+   "nm": [
+    1.265,
+    1.266
+   ],
+   "strict": [
+    -21.0,
+    -20.9
+   ],
+   "useful": [
+    15.6,
+    15.7
+   ]
+  },
+  "pair_device_9": {
+   "fixed": [
+    0.404,
+    0.461
+   ],
+   "nm": [
+    1.291,
+    1.31
+   ],
+   "strict": [
+    -25.2,
+    -23.4
+   ],
+   "useful": [
+    12.7,
+    13.9
+   ]
+  },
+  "pair_device_all": {
+   "fixed": [
+    0.3,
+    0.3
+   ],
+   "nm": [
+    1.263,
+    1.263
+   ],
+   "strict": [
+    -20.7,
+    -20.7
+   ],
+   "useful": [
+    15.8,
+    15.8
+   ]
+  },
+  "pair_from_marks": {
+   "fixed": [
+    0.776,
+    0.97
+   ],
+   "nm": [
+    1.451,
+    1.563
+   ],
+   "strict": [
+    -49.4,
+    -38.7
+   ],
+   "useful": [
+    -4.2,
+    3.3
+   ]
+  },
+  "pair_uncorrected": {
+   "fixed": [
+    1.158,
+    1.365
+   ],
+   "nm": [
+    1.687,
+    1.835
+   ],
+   "strict": [
+    -75.4,
+    -61.2
+   ],
+   "useful": [
+    -22.3,
+    -12.4
+   ]
+  }
+ },
+ "changing": {
+  "five_groups_across": 1.141,
+  "five_groups_along": 1.226,
+  "independent": 0.861,
+  "three_groups": 1.079
+ },
+ "for_a_fifth": {
+  "changing_allowed_with_0p3": 1.162,
+  "changing_now": 1.226,
+  "identical_layers_spare": 18.2,
+  "shortfall_percent": 5.6,
+  "total_allowed": 1.2
+ },
+ "groups": {
+  "exposure heat": {
+   "across": 0.57,
+   "along": 0.51
+  },
+  "focus": {
+   "across": 0.0,
+   "along": 0.084
+  },
+  "frame temperature": {
+   "across": 0.38,
+   "along": 0.4
+  },
+  "mask seating": {
+   "across": 0.18,
+   "along": 0.29
+  },
+  "the scan": {
+   "across": 0.23,
+   "along": 0.38
+  }
+ },
+ "handover_derived_nm": [
+  0.05,
+  0.1
+ ],
+ "rows": [
+  {
+   "across": 0.19,
+   "along": 0.19,
+   "cause": "the settling of the wafer table after it accelerates into the scan",
+   "group": "the scan",
+   "row": "wafer table"
+  },
+  {
+   "across": 0.04,
+   "along": 0.19,
+   "cause": "the settling of the mask table in the same scan, four times faster",
+   "group": "the scan",
+   "row": "mask table"
+  },
+  {
+   "across": 0.07,
+   "along": 0.2,
+   "cause": "the exposure light absorbed in the wafer",
+   "group": "exposure heat",
+   "row": "wafer heating"
+  },
+  {
+   "across": 0.3,
+   "along": 0.11,
+   "cause": "the exposure light absorbed in the mirrors",
+   "group": "exposure heat",
+   "row": "mirror heating"
+  },
+  {
+   "across": 0.2,
+   "along": 0.2,
+   "cause": "the exposure light absorbed in the mask",
+   "group": "exposure heat",
+   "row": "mask heating"
+  },
+  {
+   "across": 0.0,
+   "along": 0.03,
+   "cause": "the focus error of the exposure",
+   "group": "focus",
+   "row": "focus error"
+  },
+  {
+   "across": 0,
+   "along": 0.054,
+   "cause": "the same focus error, through the inequality of the poles",
+   "group": "focus",
+   "row": "unequal poles"
+  },
+  {
+   "across": 0.18,
+   "along": 0.2,
+   "cause": "the temperature of the frame and mounts between calibrations",
+   "group": "frame temperature",
+   "row": "mirror drift"
+  },
+  {
+   "across": 0.1,
+   "along": 0.1,
+   "cause": "the temperature of the frame between alignments",
+   "group": "frame temperature",
+   "row": "frame drift"
+  },
+  {
+   "across": 0.1,
+   "along": 0.1,
+   "cause": "the temperature of the frame between the sensor and the image",
+   "group": "frame temperature",
+   "row": "alignment sensor to image"
+  },
+  {
+   "across": 0.08,
+   "along": 0.19,
+   "cause": "how the mask seats on its clamp (height)",
+   "group": "mask seating",
+   "row": "mask height"
+  },
+  {
+   "across": 0.1,
+   "along": 0.1,
+   "cause": "how the mask seats on its clamp (in-plane strain)",
+   "group": "mask seating",
+   "row": "mask clamping"
+  },
+  {
+   "across": 0.2,
+   "along": 0.2,
+   "cause": "the alignment sensor and the quality of the wafer's marks",
+   "group": null,
+   "row": "wafer alignment"
+  },
+  {
+   "across": 0.2,
+   "along": 0.2,
+   "cause": "how the wafer seats on its burls",
+   "group": null,
+   "row": "wafer clamp"
+  },
+  {
+   "across": 0.1,
+   "along": 0.1,
+   "cause": "the mask alignment sensor",
+   "group": null,
+   "row": "mask alignment"
+  },
+  {
+   "across": 0.08,
+   "along": 0.08,
+   "cause": "the floor, through the isolation",
+   "group": null,
+   "row": "floor vibration"
+  }
+ ],
+ "script_sha256": "87f2f44d2062e36ca4b2c47d9c427f77114d93213a0e282cf6345f21025a081f",
+ "validation_ok": true
+}

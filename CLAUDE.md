@@ -678,6 +678,24 @@ verification script, and its claim ledger all live here.
   closes. OPEN: masks tied to one machine; heaters must hold TWO settings (H13's three zones do not); contacts
   across the scan 1.30-1.32 nm (3 sigma) alone; contact-layer dose and wph; thin mask (no 2D rigorous solver).
   Eighth-pass findings 1 and 7 noted, still open. 654 checks (651 numeric); 120 resolved / 100 open.
+  Chain 7 run 2 - **THE DIFFERENCE BETWEEN SETTINGS EXAMINED; ONE GROUPING BY CAUSE; NOTHING KEEPS A FIFTH.**
+  `E39` (OPEN-CAVEATED, `imaging/profile17.py`, 33 points along the arc, 60 + 40 machines: ~10% statistical
+  error) and `E40` (OPEN-UNVERIFIED, `budget/grouping17.py`). The lines-vs-contacts profile is ROUGH (a curve of
+  order 8 leaves 0.28-0.39 nm at 3 sigma; known at 9 points 0.27-0.35, at 17 points 0.07-0.10); it CARRIES OVER
+  to contacts a tenth finer or coarser (0.08-0.19); **it CANNOT come from overlay MARKS** (a mark is placed
+  differently: 0.78-0.97 nm left on the device) - it must be measured on DEVICE patterns; **ONE MACHINE IS NO
+  BETTER THAN TWO for this pair** (correlation -0.06 / 0.19; 1.11-1.31 nm one machine, 1.22-1.27 two) - so the
+  author's one-machine limit buys nothing here, and corrected masks would serve two machines; across the scan
+  contacts sit 1.36-1.53 nm from line ends uncorrected. **ONE GROUPING BY CAUSE (five groups: the scan 0.38,
+  exposure heat 0.51, frame temperature 0.40 incl. hand-over, mask seating 0.29, focus 0.084; four rows
+  alone): changing part 1.226 nm along, 1.141 across. IDENTICAL LAYERS: 17.2% OVER strict, 18.2% under the
+  proposed 1.5 - NOT A FIFTH.** Pair corrected from device patterns to 0.3 nm at 17 points: 1.265-1.266 nm
+  (15.6%); from marks 1.451-1.563; uncorrected 1.687-1.835. For a fifth the changing part must fall 5.6% (to
+  1.162). Hand-over DERIVED (0.05-0.10 nm); vibration and mask clamping stay picked. `FIVE` in grouping17.py
+  is THE grouping from now on (E29/E35/E38's groupings superseded). OPEN: is linear addition inside a group
+  right or only safe (heat rows are residuals of three separate corrections); do the tables' errors repeat
+  between layers. Eighth-pass findings 2, 11, 13 noted, still open. 663 checks (660 numeric); 120 resolved /
+  103 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -703,7 +721,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 120 RESOLVED and 100 OPEN (including
+  `editions/dossier.source.html` publishes 120 RESOLVED and 103 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

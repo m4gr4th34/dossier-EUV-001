@@ -161,6 +161,66 @@ settings, which the three zones of H13 do not; across the scan the contacts alon
 where an upper layer with features in that direction would need them; the contact layer's dose and wafers per
 hour are not computed; the mask is thin (no shadowing).
 
+(Run 2, next, fixes ONE grouping by cause: read its tables for the totals.)
+
+## Chain 7, run 2: the difference between the settings examined, and one grouping by cause (2026-12-10; the drafter's, NOT reviewed)
+
+Ledger E39 (OPEN-CAVEATED: the models, thin masks, 60 and 40 random machines) and E40 (OPEN-UNVERIFIED: the
+grouping and the position). Scripts: `imaging/profile17.py`, `budget/grouping17.py`. This section replaces the
+groupings used in run 1's tables above and answers the eighth pass's findings 2, 11 and part of 13.
+
+**The fixed difference between two poles and four** (nm at 3 sigma after an offset and a rotation per layer; low
+to high over the two assumed polishing spectra):
+
+- **It is rough along the arc.** At 33 points: 1.11-1.31 nm; a smooth curve of order 2 / 4 / 8 is expected to leave
+  0.83-1.03 / 0.54-0.69 / 0.28-0.39 nm. A correction must follow it point by point: known at 5 / 9 / 17 points it leaves
+  0.70-0.91 / 0.27-0.35 / 0.07-0.10 nm.
+- **It carries over between like patterns.** A correction measured on contacts at 54 nm pitch, used for contacts at
+  50 nm pitch, leaves 0.14-0.17 nm; at 60 nm, 0.17-0.19 nm; for narrower poles, 0.08-0.10 nm.
+- **It cannot be taken from overlay marks.** A mark (a 675 nm slot, placed by its printed edges) is placed
+  differently from the device pattern of its own layer; a correction taken from marks is expected to leave
+  0.78-0.97 nm on the device patterns.
+- **One machine is no better than two.** The profiles of the lines and of the contacts on one machine correlate
+  -0.06 and 0.19; the fixed term is 1.11-1.31 nm on one machine and 1.22-1.27 nm between two.
+- **Across the scan** the contacts sit 1.36-1.53 nm from the ends of upper-layer lines (two poles) before correction.
+
+**One grouping, by cause.** Each of the 16 rows has one cause; rows with one cause are added linearly (one
+exposure, nm along the scan / across it); wafer alignment, wafer clamp, mask alignment and floor vibration stand
+alone:
+
+| Group | Along the scan | Across it |
+|---|---|---|
+| exposure heat | 0.510 | 0.570 |
+| focus | 0.084 | 0.000 |
+| frame temperature | 0.400 | 0.380 |
+| mask seating | 0.290 | 0.180 |
+| the scan | 0.380 | 0.230 |
+
+Two layers on one machine, the changing part: 1.226 nm along the scan and 1.141 nm across it (rows independent:
+0.861; the claim's three groups: 1.079).
+
+| Case (five groups by cause; along the scan unless said) | Total, nm | Against the strict 1.046 nm | Against the proposed 1.5 nm |
+|---|---|---|---|
+| identical layers | 1.226 | -17.2% | +18.2% |
+| 17 nm lines over contacts, offset and rotation only | 1.687-1.835 | -75.4% to -61.2% | -22.3% to -12.4% |
+| ... corrected from overlay marks | 1.451-1.563 | -49.4% to -38.7% | -4.2% to +3.3% |
+| ... corrected from device patterns, 0.3 nm, 9 points of the arc | 1.291-1.310 | -25.2% to -23.4% | +12.7% to +13.9% |
+| ... the same at 17 points | 1.265-1.266 | -21.0% to -20.9% | +15.6% to +15.7% |
+| identical layers, across the scan | 1.141 | -9.1% | +23.9% |
+| contacts against line ends, across the scan, uncorrected | 1.773-1.906 | -82.2% to -69.4% | -27.1% to -18.2% |
+| ... corrected from device patterns, 0.3 nm | 1.180 | -12.8% | +21.3% |
+
+**Counted by cause, nothing keeps a fifth along the scan, under either target, not even identical layers
+(18.2% under the proposed 1.5 nm).** For a fifth with the correction the changing part would have to be 1.162 nm,
+5.6% less than it is; the groups in order of size are heat, frame temperature, the scan, mask seating.
+
+Position (E40, conjecture): the difference between settings is measured on device patterns, not marks, at 17 or
+more points along the arc, once per machine and class of pattern, and written into the mask; such masks would serve
+two machines as well as one. Of the three allowances the eighth pass called picked, the hand-over is derived on
+the frame row's own premise (0.05-0.10 nm for a sensor 0.25-0.5 m from the image; row 0.10); floor vibration and
+mask clamping stay picked. Open: whether what three separate heat corrections leave adds linearly or only may;
+whether the tables' error repeats between layers; a measurement of device patterns to 0.3 nm is not shown.
+
 ## What a useful 17 nm machine must do (chain 6, run 1: a PROPOSAL for the author)
 
 **Superseded in part (chain 6, run 4): the figures in this section for fine lines over a coarse feature rest on a

@@ -683,9 +683,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: which leaves 25 percent under 1.5 nm
 - [PASS] First rung: 1.18 nm with the two tables added together
 - [PASS] First rung: which leaves 21 percent
+- [PASS] First rung: counted by cause, the changing errors along the scan come to 1.23 nm
+- [PASS] First rung: that is 17 percent over the strict target
+- [PASS] First rung: and leaves 18 percent under the proposed 1.5 nm
+- [PASS] First rung: across the scan the same count gives 1.14 nm
+- [PASS] First rung: the pair corrected at 17 points to 0.3 nm, 1.27 nm
+- [PASS] First rung: which is 16 percent inside 1.5 nm
+- [PASS] First rung: for a fifth the changing errors must fall by 5.6 percent
+- [PASS] First rung: the hand-over derived, 0.05 nm for a quarter of a metre
+- [PASS] First rung: and 0.10 nm for half a metre
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 654 checks · 654 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 663 checks · 663 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

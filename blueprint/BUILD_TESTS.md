@@ -286,7 +286,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-30  Masks written for the machine
 
-- **Settles:** ledger E34, E35, E38; budget rows: overlay - profile between unlike patterns measured to 0.05-0.10
+- **Settles:** ledger E34, E35, E38, E40; budget rows: overlay - profile between unlike patterns measured to 0.05-0.10
 - **Test article:** A pair of masks: 17 nm lines, and a lower layer with contacts and a coarse mark; a test wafer; the same pair written again with the measured profile taken out.
 - **Measure:** The distance between the two patterns at 26 or more places along the arc, averaged over the fields of a test wafer; then again with the rewritten masks; then again a month later.
 - **Pass:** Before correction, after an offset and a rotation per layer: 0.47 nm or less for lines over contacts and 2.07 nm or less over the coarse mark (the model's upper figures). After correction 0.10 nm or less for both, and changed by no more than 0.05 nm a month later.
@@ -329,6 +329,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E29 | OPEN-UNVERIFIED | BT-21, BT-26 |
 | E35 | OPEN-UNVERIFIED | BT-29, BT-30 |
 | E38 | OPEN-UNVERIFIED | BT-30 |
+| E40 | OPEN-UNVERIFIED | BT-30 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16, BT-24 |

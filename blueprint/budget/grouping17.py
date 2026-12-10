@@ -1,0 +1,77 @@
+#!/usr/bin/env python3
+"""Chapter 2, chain 7 run 2 (ledger E40): ONE GROUPING OF THE OVERLAY ROWS, BY CAUSE, AND WHAT THE PAIR OF LAYERS THEN COMES TO.
+
+The eighth referee pass (finding 2) showed that the margin claimed for the pair of layers depended on which rows were taken to share a
+cause. Here every one of the 16 rows is given its cause in a phrase, rows with one cause are added linearly, and that ONE grouping is
+used for every total: identical layers; 17 nm lines over contacts with each layer under its own pole setting (imaging/contact17.py);
+and that pair with the fixed difference between the settings corrected in the ways imaging/profile17.py examined.
+Both pairs of targets are carried: the strict one (recorded) and the proposed useful one (the author has not ruled).
+Also: what can be derived of the three allowances the eighth pass called picked. Writes grouping17.results.json."""
+import sys, os, math, json, hashlib
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import overlay17 as OV, usecase17 as UC
+CAUSE = [  # row (by the start of its name), its cause, its group (None: stands alone)
+ ("wafer table", "the settling of the wafer table after it accelerates into the scan", "the scan"),
+ ("mask table", "the settling of the mask table in the same scan, four times faster", "the scan"),
+ ("wafer heating", "the exposure light absorbed in the wafer", "exposure heat"),
+ ("mirror heating", "the exposure light absorbed in the mirrors", "exposure heat"),
+ ("mask heating", "the exposure light absorbed in the mask", "exposure heat"),
+ ("focus error", "the focus error of the exposure", "focus"),
+ ("unequal poles", "the same focus error, through the inequality of the poles", "focus"),
+ ("mirror drift", "the temperature of the frame and mounts between calibrations", "frame temperature"),
+ ("frame drift", "the temperature of the frame between alignments", "frame temperature"),
+ ("alignment sensor to image", "the temperature of the frame between the sensor and the image", "frame temperature"),
+ ("mask height", "how the mask seats on its clamp (height)", "mask seating"),
+ ("mask clamping", "how the mask seats on its clamp (in-plane strain)", "mask seating"),
+ ("wafer alignment", "the alignment sensor and the quality of the wafer's marks", None),
+ ("wafer clamp", "how the wafer seats on its burls", None),
+ ("mask alignment", "the mask alignment sensor", None),
+ ("floor vibration", "the floor, through the isolation", None)]
+FIVE = {}
+for k, _, g in CAUSE:
+    if g: FIVE.setdefault(g, []).append(k)
+FIVE = {g: tuple(v) for g, v in FIVE.items()}
+def spare(total, target): return 100 * (1 - total / target)
+def main():
+    RES = {}; ok = True; C = json.load(open(HERE + "/../imaging/contact17.results.json")); P = json.load(open(HERE + "/../imaging/profile17.results.json"))
+    along = list(OV.ROWS) + UC.NEW; across = list(OV.CROSS_ROWS) + UC.NEW; S1, U1 = OV.TARGET_ONE, OV.TARGET_USEFUL_ONE
+    t = all(sum(r[0].startswith(k) for k, _, _ in CAUSE) == 1 for r in along + across) and len(along) == 16; ok &= t
+    print("VALIDATION\n1. every one of the %d rows along the scan and the %d across it has exactly one cause in the list -> %s" % (len(along), len(across), "PASS" if t else "FAIL"))
+    t = abs(OV.grouped(along) - 1.0788) < 0.0005 and abs(OV.grouped(across) - 1.0619) < 0.0005; ok &= t
+    print("2. with the claim's three groups the totals on file are reproduced: %.3f along, %.3f across -> %s" % (OV.grouped(along), OV.grouped(across), "PASS" if t else "FAIL"))
+    print("\nTHE ROWS BY CAUSE (nm along the scan / across it)"); RES["rows"] = []
+    for k, cause, g in CAUSE:
+        a = [r[1] for r in along if r[0].startswith(k)]; b = [r[1] for r in across if r[0].startswith(k)]
+        RES["rows"].append(dict(row=k, cause=cause, group=g, along=sum(a), across=round(sum(b), 3))); print("   %-26s %.3f / %.3f   %-78s %s" % (k, sum(a), sum(b), cause, g or "alone"))
+    print("\nGROUP SUMS (one exposure, added linearly)"); RES["groups"] = {}
+    for g, keys in FIVE.items():
+        a = sum(r[1] for r in along if any(r[0].startswith(k) for k in keys)); b = sum(r[1] for r in across if any(r[0].startswith(k) for k in keys)); RES["groups"][g] = dict(along=round(a, 3), across=round(b, 3)); print("   %-18s %.3f / %.3f" % (g, a, b))
+    ch = OV.grouped(along, FIVE); cx = OV.grouped(across, FIVE); ind = OV.same_machine(along); RES["changing"] = dict(independent=round(ind, 3), three_groups=round(OV.grouped(along), 3), five_groups_along=round(ch, 3), five_groups_across=round(cx, 3))
+    print("\nTWO LAYERS ON ONE MACHINE, the changing part: rows independent %.3f; the claim's three groups %.3f; the five groups by cause %.3f along the scan, %.3f across it" % (ind, OV.grouped(along), ch, cx))
+    fx = C["fixed"]["lin"]; RES["cases"] = {}
+    def case(key, label, c, lo, hi=None):
+        hi = lo if hi is None else hi; a, b = math.hypot(c, lo), math.hypot(c, hi); RES["cases"][key] = dict(fixed=[round(lo, 3), round(hi, 3)], nm=[round(a, 3), round(b, 3)], strict=[round(spare(b, S1), 1), round(spare(a, S1), 1)], useful=[round(spare(b, U1), 1), round(spare(a, U1), 1)])
+        print("   %-78s fixed %.2f-%.2f -> %.3f-%.3f nm; strict %+.1f%% to %+.1f%%; proposed 1.5: %+.1f%% to %+.1f%%" % (label + ":", lo, hi, a, b, spare(b, S1), spare(a, S1), spare(b, U1), spare(a, U1)))
+    print("\nTHE CASES, five groups by cause, along the scan unless said (fixed term 3 sigma, added in quadrature)")
+    case("identical", "identical layers (no fixed term)", ch, 0.0)
+    case("identical_across", "identical layers, across the scan", cx, 0.0)
+    case("pair_uncorrected", "17 nm lines over contacts, each under its own poles, offset and rotation only", ch, fx[0], fx[1])
+    mk = sorted(3 * P[k]["marks"]["left_if_corrected_from_marks"] for k in ("f2", "f3")); case("pair_from_marks", "... corrected from overlay MARKS (what marks do not see is left)", ch, mk[0], mk[1])
+    s9 = sorted(3 * P[k]["sampled"]["9"] for k in ("f2", "f3")); s17 = sorted(3 * P[k]["sampled"]["17"] for k in ("f2", "f3"))
+    case("pair_device_9", "... corrected from the device patterns, measured to 0.3 nm at 9 points of the arc", ch, math.hypot(0.3, s9[0]), math.hypot(0.3, s9[1]))
+    case("pair_device_17", "... the same at 17 points", ch, math.hypot(0.3, s17[0]), math.hypot(0.3, s17[1]))
+    case("pair_device_all", "... the same at every point (run 1's figure, now with five groups)", ch, 0.3)
+    ax = sorted(3 * P[k]["across"]["contacts_minus_line_end"] for k in ("f2", "f3")); case("pair_across_uncorrected", "contacts against the ends of upper-layer lines, ACROSS the scan, uncorrected", cx, ax[0], ax[1])
+    case("pair_across_device_all", "... corrected from the device patterns, measured to 0.3 nm", cx, 0.3)
+    need = 0.8 * U1; RES["for_a_fifth"] = dict(total_allowed=round(need, 3), changing_allowed_with_0p3=round(math.sqrt(need ** 2 - 0.09), 3), changing_now=round(ch, 3), shortfall_percent=round(100 * (ch / math.sqrt(need ** 2 - 0.09) - 1), 1), identical_layers_spare=round(spare(ch, U1), 1))
+    f5 = RES["for_a_fifth"]; print("\nFOR A FIFTH under the proposed 1.5 nm the total may be %.3f nm. The changing part alone is %.3f nm (%.1f%% to spare): NOT a fifth even for identical layers." % (need, ch, spare(ch, U1)))
+    print("   with the fixed term corrected to 0.3 nm the changing part would have to be %.3f nm: %.1f%% less than it is" % (f5["changing_allowed_with_0p3"], f5["shortfall_percent"]))
+    g = RES["groups"]; big = sorted(g.items(), key=lambda kv: -kv[1]["along"]); print("   the groups in order of size along the scan: " + ", ".join("%s %.2f" % (k, v["along"]) for k, v in big))
+    print("\nTHE THREE ALLOWANCES THE EIGHTH PASS CALLED PICKED")
+    h = [L * 20e-9 * 0.010 * 1e9 for L in (0.25, 0.5)]; RES["handover_derived_nm"] = [round(h[0], 3), round(h[1], 3)]
+    print("   hand-over: a sensor %.2f-%.2f m from the image on a frame of 20 ppb/K whose temperature moves 10 mK between calibrations: %.2f-%.2f nm (row 0.10). DERIVED, on the frame row's own premise; same cause as the frame rows" % (0.25, 0.5, h[0], h[1]))
+    print("   floor vibration 0.08 nm: NOT derived - it is the allocation from which the isolation requirement was sized (G16), and the eighth pass's finding 12 disputes that sizing")
+    print("   mask clamping 0.10 nm: NOT derived - no source on file for how repeatably a mask seats; stays picked")
+    RES["validation_ok"] = bool(ok); RES["script_sha256"] = hashlib.sha256(open(__file__, "rb").read()).hexdigest(); json.dump(RES, open(HERE + "/grouping17.results.json", "w"), indent=1, sort_keys=True)
+    print("\nvalidation: %s" % ("ALL PASS" if ok else "FAIL")); return ok
+if __name__ == "__main__": sys.exit(0 if main() else 1)

@@ -4089,6 +4089,60 @@
     "hi": 21.5
    },
    {
+    "label": "First rung: counted by cause, the changing errors along the scan come to 1.23 nm",
+    "expr": "sqrt(2 * (0.38 ** 2 + 0.51 ** 2 + 0.084 ** 2 + 0.40 ** 2 + 0.29 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.08 ** 2))",
+    "lo": 1.22,
+    "hi": 1.23
+   },
+   {
+    "label": "First rung: that is 17 percent over the strict target",
+    "expr": "100 * (1.2265 / (0.8 * 17 / 13) - 1)",
+    "lo": 17,
+    "hi": 17.5
+   },
+   {
+    "label": "First rung: and leaves 18 percent under the proposed 1.5 nm",
+    "expr": "100 * (1 - 1.2265 / 1.5)",
+    "lo": 18,
+    "hi": 18.5
+   },
+   {
+    "label": "First rung: across the scan the same count gives 1.14 nm",
+    "expr": "sqrt(2 * (0.23 ** 2 + 0.57 ** 2 + 0.38 ** 2 + 0.18 ** 2 + 0.20 ** 2 + 0.20 ** 2 + 0.10 ** 2 + 0.08 ** 2))",
+    "lo": 1.135,
+    "hi": 1.145
+   },
+   {
+    "label": "First rung: the pair corrected at 17 points to 0.3 nm, 1.27 nm",
+    "expr": "sqrt(1.2265 ** 2 + 0.3 ** 2 + (3 * 0.033) ** 2)",
+    "lo": 1.26,
+    "hi": 1.27
+   },
+   {
+    "label": "First rung: which is 16 percent inside 1.5 nm",
+    "expr": "100 * (1 - sqrt(1.2265 ** 2 + 0.3 ** 2 + (3 * 0.033) ** 2) / 1.5)",
+    "lo": 15.4,
+    "hi": 16
+   },
+   {
+    "label": "First rung: for a fifth the changing errors must fall by 5.6 percent",
+    "expr": "100 * (1.2265 / sqrt((0.8 * 1.5) ** 2 - 0.3 ** 2) - 1)",
+    "lo": 5.4,
+    "hi": 5.7
+   },
+   {
+    "label": "First rung: the hand-over derived, 0.05 nm for a quarter of a metre",
+    "expr": "0.25 * 20 * 0.010",
+    "lo": 0.05,
+    "hi": 0.05
+   },
+   {
+    "label": "First rung: and 0.10 nm for half a metre",
+    "expr": "0.5 * 20 * 0.010",
+    "lo": 0.1,
+    "hi": 0.1
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

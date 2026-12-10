@@ -16,6 +16,8 @@ DEPS = {'heat/mask17.results.json': ['heat/mirror.py', 'imaging/rcwa.py', 'imagi
         'heat/plates17.results.json': ['heat/wafer.py', 'light/budget.py'],
         'budget/missing17.results.json': ['budget/overlay17.py', 'budget/budgets17.py', 'heat/flood17.results.json'],
         'imaging/edge17.results.json': ['imaging/direct17.py', 'imaging/pair17.results.json', 'imaging/margin17.py'],
+        'imaging/profile17.results.json': ['imaging/direct17.py', 'imaging/contact17.py', 'imaging/edge17.py', 'imaging/contact17.results.json', 'imaging/edge17.results.json'],
+        'budget/grouping17.results.json': ['budget/overlay17.py', 'budget/usecase17.py', 'imaging/contact17.results.json', 'imaging/profile17.results.json'],
         'imaging/contact17.results.json': ['imaging/direct17.py', 'imaging/pair17.results.json', 'imaging/margin17.py', 'budget/overlay17.py', 'budget/usecase17.py'],
         'budget/eighth17.results.json': ['budget/overlay17.py', 'budget/usecase17.py', 'imaging/pair17.results.json', 'imaging/edge17.results.json', 'budget/usecase17.results.json', 'budget/point17.results.json']}
 def sha(rel): return hashlib.sha256(open(os.path.join(HERE, rel), 'rb').read()).hexdigest()

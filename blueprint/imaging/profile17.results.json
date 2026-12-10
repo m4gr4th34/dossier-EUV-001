@@ -1,0 +1,105 @@
+{
+ "f2": {
+  "across": {
+   "contacts": 0.4133,
+   "contacts_minus_line_end": 0.5088,
+   "line_end": 0.6441,
+   "orders": {
+    "2": 0.3232,
+    "4": 0.1884,
+    "8": 0.0416
+   }
+  },
+  "contacts_lin": 0.3407,
+  "correlation_lines_contacts": -0.064,
+  "lines_lin": 0.2532,
+  "marks": {
+   "contacts_minus_mark_four_poles": 0.2304,
+   "correlation_mark_pair_device_pair": 0.711,
+   "device_pair": 0.4503,
+   "left_if_corrected_from_marks": 0.3232,
+   "lines_minus_mark_two_poles": 0.2018,
+   "mark_pair": 0.3835
+  },
+  "marks_n": 40,
+  "n": 60,
+  "orders": {
+   "1": 0.4373,
+   "2": 0.3436,
+   "3": 0.2812,
+   "4": 0.2306,
+   "6": 0.1732,
+   "8": 0.1286
+  },
+  "pair_lin": 0.4373,
+  "sampled": {
+   "17": 0.0325,
+   "5": 0.3042,
+   "9": 0.1167
+  },
+  "transfer": {
+   "contacts, pitch 50 nm": 0.0564,
+   "contacts, pitch 54 nm, poles of radius 0.12": 0.0342,
+   "contacts, pitch 60 nm": 0.0641
+  },
+  "two_machines_fixed3": 1.273
+ },
+ "f3": {
+  "across": {
+   "contacts": 0.4404,
+   "contacts_minus_line_end": 0.4522,
+   "line_end": 0.6668,
+   "orders": {
+    "2": 0.3244,
+    "4": 0.1769,
+    "8": 0.0325
+   }
+  },
+  "contacts_lin": 0.3269,
+  "correlation_lines_contacts": 0.188,
+  "lines_lin": 0.2427,
+  "marks": {
+   "contacts_minus_mark_four_poles": 0.1937,
+   "correlation_mark_pair_device_pair": 0.751,
+   "device_pair": 0.388,
+   "left_if_corrected_from_marks": 0.2586,
+   "lines_minus_mark_two_poles": 0.1736,
+   "mark_pair": 0.3249
+  },
+  "marks_n": 30,
+  "n": 40,
+  "orders": {
+   "1": 0.3686,
+   "2": 0.2777,
+   "3": 0.2209,
+   "4": 0.1796,
+   "6": 0.1309,
+   "8": 0.0943
+  },
+  "pair_lin": 0.3686,
+  "sampled": {
+   "17": 0.0246,
+   "5": 0.2346,
+   "9": 0.0901
+  },
+  "transfer": {
+   "contacts, pitch 50 nm": 0.0479,
+   "contacts, pitch 54 nm, poles of radius 0.12": 0.0274,
+   "contacts, pitch 60 nm": 0.055
+  },
+  "two_machines_fixed3": 1.221
+ },
+ "field_points": 33,
+ "mark_per_nm": {
+  "coma": {
+   "four_poles": 3.19,
+   "two_poles": 11.09
+  },
+  "trefoil": {
+   "four_poles": 2.81,
+   "two_poles": 9.87
+  }
+ },
+ "script_sha256": "67f62835b39ddb7813d5261c62cb8f98b2043b6398de9319d3dcb553b5d7ebff",
+ "validation_ok": true
+}

@@ -184,7 +184,7 @@ BT = [  # title, settles (rows), allowances, test article, measure, pass, if it 
   "(a) Image position against the wafer table with the tables at rest and the floor as it is, from 1 Hz to 1 kHz. (b) The pattern's position at wafer scale after each of 20 loads of the same mask, with offset, rotation and scale removed. (c) The distance between where the alignment sensor reads a mark and where the image lands, read at every wafer of a lot.",
   "(a) 0.08 nm or less (three standard deviations); (b) 0.10 nm or less; (c) 0.10 nm or less of change within a lot.",
   "Each row above its allowance adds to an overlay budget with nothing to spare against the strict target: 0.15 nm in place of 0.10 nm for mask clamping takes the changing part along the scan from 1.079 to 1.091 nm."),
- ("Masks written for the machine", ["E34", "E35", "E38"], ["overlay:profile between unlike patterns measured to 0.05-0.10"],
+ ("Masks written for the machine", ["E34", "E35", "E38", "E40"], ["overlay:profile between unlike patterns measured to 0.05-0.10"],
   "A pair of masks: 17 nm lines, and a lower layer with contacts and a coarse mark; a test wafer; the same pair written again with the measured profile taken out.",
   "The distance between the two patterns at 26 or more places along the arc, averaged over the fields of a test wafer; then again with the rewritten masks; then again a month later.",
   "Before correction, after an offset and a rotation per layer: 0.47 nm or less for lines over contacts and 2.07 nm or less over the coarse mark (the model's upper figures). After correction 0.10 nm or less for both, and changed by no more than 0.05 nm a month later.",

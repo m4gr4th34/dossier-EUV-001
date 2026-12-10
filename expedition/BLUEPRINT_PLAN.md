@@ -394,7 +394,13 @@ Run 1. DONE (E37, E38; imaging/contact17.py): the contact layer's own setting (f
        with every allowance on; no slide with focus). The pair with each layer under its own setting: 1.582-1.740
        nm on one machine, OUTSIDE both targets; E35's 1.141-1.179 withdrawn. Remedy conjectured: the fixed
        difference measured once (0.3 nm) and written into the mask -> 1.120 nm (25%), 1.182 tables grouped (21%).
-Run 2. THE FIXED DIFFERENCE BETWEEN SETTINGS, PROPERLY (items 1-2 of the list above): more field points along the
+Run 2. DONE (E39, E40; imaging/profile17.py, budget/grouping17.py): profile rough (17+ points), carries over a
+       tenth in pitch, NOT obtainable from marks, one machine no better than two; ONE grouping by cause (FIVE):
+       changing part 1.226 nm along - identical layers 18.2% under 1.5, NOT a fifth; corrected pair 1.265 (15.6%).
+       For a fifth the changing part must fall 5.6%. NEW FOR RUNS 4-5: (a) is linear addition right inside the
+       heat group (three separate corrections)? (b) do the tables' errors repeat between layers (stage runs with
+       the mass error fixed)? Original text of this item:
+       THE FIXED DIFFERENCE BETWEEN SETTINGS, PROPERLY (items 1-2 of the list above): more field points along the
        arc than nine (how rough is the profile? what a mask writer or a per-pair correction must follow); how it
        is measured (printed wafers averaged; what does not average); two machines; the cross-scan pair; THEN the
        overlay grouping fixed by argument and the three picked allowances derived or tested (findings 2, 13).
