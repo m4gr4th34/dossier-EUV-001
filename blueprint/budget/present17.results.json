@@ -1,0 +1,109 @@
+{
+ "rows": [
+  [
+   "Scan speed, light at the wafer",
+   "0.30 m/s at 1.56 W (the source's reserve spent); 0.25 m/s at 1.30 W",
+   "0.25 m/s at 1.30 W",
+   "E33, G13"
+  ],
+  [
+   "Pulses on a point; dose repeatability",
+   "167 pulses; 0.41% of the 0.5% allowed (17.4% to spare)",
+   "200 pulses; 0.39%",
+   "E33"
+  ],
+  [
+   "Pole settings",
+   "two: two poles for 17 nm lines (13.3% of the pupil), four poles on the diagonals for contacts at 54 nm pitch (12.9%; steepness 2.56 at 70 nm of defocus)",
+   "one: two poles",
+   "E38, E43"
+  ],
+  [
+   "Heater zones on each mirror",
+   "seven, heat taken away 15 mm under the surface; each steady to 3.0 mW; each mask's zone light known to 0.69%",
+   "three zones, each steady to 18.2 mW, zone light to 1.50% (two spots at 50 mm before that)",
+   "H16, H17"
+  ],
+  [
+   "Wafer table, largest error in one exposure, along the scan / after the sideways step",
+   "0.222 / 0.228 nm in nine exposures of ten",
+   "0.19 / 0.19 nm BOOKED (the median exposure: 0.189 / 0.195)",
+   "E43"
+  ],
+  [
+   "Mask table, along the scan / standing across it",
+   "0.202 / 0.038 nm in nine exposures of ten",
+   "0.19 / 0.04 nm BOOKED (the median exposure: 0.185 / 0.031)",
+   "E43"
+  ],
+  [
+   "The two tables between the two layers of a pair, along / across",
+   "0.214 / 0.183 nm in nine pairs of ten, with the assumed mass held to 0.01% between the layers",
+   "0.537 / 0.325 nm BOOKED (the layers taken as unrelated)",
+   "E42, E43"
+  ],
+  [
+   "Changing errors between two layers on one machine, five groups by cause, along / across",
+   "1.123 / 1.109 nm with the mass condition (1.255 / 1.157 at nine exposures in ten without it)",
+   "1.226 / 1.141 nm BOOKED",
+   "E40, E42, G17"
+  ],
+  [
+   "The same against the strict target of 1.046 nm (the recorded one), along / across",
+   "-7.3% / -6.0%: NOT met",
+   "-17.2% / -9.1% BOOKED",
+   "E26, G17"
+  ],
+  [
+   "The same against the proposed 1.5 nm (the author has not ruled)",
+   "+25.1% / +26.1% to spare",
+   "+18.2% / +23.9% BOOKED",
+   "U5, G17"
+  ],
+  [
+   "17 nm lines over contacts, each under its own poles",
+   "1.165-1.166 nm along the scan, 1.149 across it, with the difference measured on device patterns to 0.3 nm at 17 points and written into the mask",
+   "1.687-1.835 nm uncorrected",
+   "E38, E40, E42"
+  ],
+  [
+   "Isolation from the floor, for the 0.08 nm row",
+   "first resonance of what sets a mirror's tilt 926 Hz or more at a corner of 1.5 Hz (1338 Hz on the harshest reading), or a corner of 0.44 Hz at 500 Hz",
+   "500 Hz at a corner of 1.5 Hz (which gives 0.274 nm)",
+   "G17"
+  ],
+  [
+   "Measurements through the optics at every wafer",
+   "wait 30 ms, read 40 ms at each position: 0.16-0.84 s a wafer",
+   "wait 16 ms, read 10 ms: 0.12-0.71 s",
+   "E43, G17"
+  ],
+  [
+   "Wafers an hour, a layer at 20 mJ/cm2, measurements included",
+   "126.5-129.6 at 1.30 W; 138.0-141.7 at 1.56 W",
+   "130.4 at 1.30 W with no measurement",
+   "G17"
+  ],
+  [
+   "Wafers an hour, a contact layer at 30 / 50 mJ/cm2, at 1.56 W",
+   "112.5-114.9 / 82.1-83.4",
+   "not stated",
+   "G17"
+  ],
+  [
+   "Light margin",
+   "none: +13.6% to +19.3% in watts at 20 mJ/cm2 with the whole reserve spent",
+   "the reserve counted once as the margin (withdrawn at the seventh pass)",
+   "G13, G17"
+  ],
+  [
+   "Heat taken from the wafer",
+   "matched to the dose within 2.1%; plates 13.4-27.0 K below the wafer",
+   "within 5%; plates 11-22 K below",
+   "E33, H9"
+  ]
+ ],
+ "script_sha256": "137d21a414f26b6e225f65d33b364c96e6a9f482cd1a17998702dfa948ad2917",
+ "table_sha256": "2599883c35221a0cbdd717ddfcbe4ff7808c21c55ec0df1f5954ed4af54a56de",
+ "validation_ok": true
+}

@@ -46,7 +46,7 @@ quoted(wf(0.06), "0.32 nm", "wavefront total at 0.06 nm mirrors")
 trap = [i / 30 for i in range(1, 31)] + [1.0] * 143 + [i / 30 for i in range(29, -1, -1)]
 quoted(math.sqrt((300 * LB.dose_noise(trap, 0.02)) ** 2 + 0.2 ** 2), "0.48%", "dose repeatability at 2% pulse noise")
 quoted(100 * (1 - one(**{"mirror drift between calibrations": 0.40}) / OV.TARGET_ONE), "8%", "one-machine margin with mirror drift doubled", 1.0)
-quoted(100 * (1 - one(**{"mask height, 11 nm at the mask": 0.27}) / OV.TARGET_ONE), "17%", "one-machine margin with 16 nm of mask height", 1.0)
+quoted(100 * (16 / 11 - 1), "45%", "the mask-height row at the earlier allowance of 16 nm rises in proportion", 1.0)
 quoted(100 * (1 - one() / OV.TARGET_ONE), "21%", "one-machine margin", 1.0)
 quoted(w - 3600 / (3600 / w + 96 * 0.010), "5 wafers/hour", "10 ms more settling per field", 1.0)
 quoted(w - 3600 / (3600 / w + 1.0), "5 wafers/hour", "one second more per exchange", 1.0)
@@ -59,7 +59,7 @@ need(math.sqrt(3 * 0.162 ** 2 + 0.044 ** 2 + 0.014 ** 2) < 0.34, "dose, evenness
 fit = lambda d_mm: 26 * math.pi * 0.0625 * 0.131 / (math.pi * (d_mm / 2) ** 2 * 5)      # how many times the poles' acceptance holds a plasma of this diameter over 5 sr
 quoted(fit(0.2) / 1.0, "4.3 times", "a 0.2 mm plasma fits the poles", 0.6); quoted(fit(0.4), "1.06 times", "a 0.4 mm plasma fits the poles only just")
 quoted(2 * 0.01 * 17 / 2.0, "0.17 nm for each percent", "line width against dose at a steepness of 2.0"); quoted(2 * 0.01 * 17 / BU.IMAGE["in_focus"], "0.16 nm (steepness 2.16)", "line width against dose at best focus")
-quoted(BU.DOSE["at_point"], "0.33% at 3 sigma", "the 200-pulse sum the source must hold")
+need(abs(BU.DOSE["at_point"] - 0.33) < 0.006, "the 200-pulse sum at the design level is 0.33% at 3 sigma (the source test now states the 167-pulse sum of the present speed; checked with the build tests' marks below)")
 # ---------------- tables of BLUEPRINT.md, row by row, against the scripts and data that own them ----------------
 def num(cell):
     m = re.search(r"[0-9]+(?:\.[0-9]+)?", cell.replace("**", "").replace(">=", "")); return float(m.group(0)) if m else None
@@ -169,7 +169,7 @@ for i_, (t_, txt) in enumerate(zip(tol, quoted_tol)):
 MK = results('heat/mask17.results.json'); heat_txt = ["0.11-0.24", "0.05-0.16", "0.11-0.23", "0.53-0.56", "0.05-0.10", "0.12-0.13"]
 for i_, txt in enumerate(heat_txt):
     hi_, lo_ = MK["steadiness"]["M%d_high" % (i_ + 1)]["steady_W"], MK["steadiness"]["M%d_low" % (i_ + 1)]["steady_W"]; a_, b_ = (float(x) for x in txt.split("-"))
-    need(abs(hi_ - a_) < 0.006 and abs(lo_ - b_) < 0.006 and txt in BT and txt in B, "mirror %d heat steadiness %.3f-%.3f W (mask17.py), quoted as '%s'" % (i_ + 1, hi_, lo_, txt))
+    need(abs(hi_ - a_) < 0.006 and abs(lo_ - b_) < 0.006 and txt in B, "mirror %d heat steadiness %.3f-%.3f W (mask17.py; the two-spot heaters of v1.2, kept in BLUEPRINT.md as the record), quoted as '%s'" % (i_ + 1, hi_, lo_, txt))
 need(sum(v_["binds"] == "wf" for k_, v_ in MK["steadiness"].items() if k_.endswith("high")) == 5 and MK["steadiness"]["M2_high"]["binds"] == "lines" and "sharpness binds on five" in B, "at the upper loads sharpness binds on five mirrors and fine lines on the second")
 need(abs(min(v_["percent"] for v_ in MK["steadiness"].values()) - 1.9) < 0.06 and "1.9% of its load" in B, "tightest steadiness 1.9% of the load")
 need(abs(MK["reference_power_factor"] - 0.64) < 0.006 and "0.64 of H5's" in B and abs(MK["orders"]["17 nm lines 50%"]["total"] - 0.32) < 0.006 and "32% of what a" in B, "reference loads are 0.64 of H5's (32% of a bare mirror's light stays in the pupil, rigorous)")
@@ -177,7 +177,7 @@ rw_ = MK["rows"]; need(rng_ok([rw_["low"]["cross_shape"], rw_["high"]["cross_sha
 need(rng_ok(sorted(MK["scale_per_wafer"]), 0.05, 0.08) and "0.05-0.08 nm" in B and rng_ok(sorted(MK["scale_between"]["690s"]), 0.37, 0.44) and "0.37-0.44 nm" in B, "scale between measurements: 0.05-0.08 nm a wafer apart, 0.37-0.44 a lot apart")
 mk_ = MK["mask"]; need(mk_["17 nm lines 25%"]["fixed"] == [0.0, 0.0, 0.0] and mk_["coarse features 25%"]["fixed"] == [0.0, 0.0, 0.0] and min(mk_[k_]["fixed"][0] for k_ in mk_ if k_.startswith("34 nm")) > 0.5 and max(mk_[k_]["fixed"][0] for k_ in mk_ if k_.startswith("34 nm")) < 1.8 and "0.5 to 1.8 nm" in B, "fixed-pattern heaters cover the reference family and not 34 nm lines (0.5 to 1.8 nm)")
 need(abs(2 * MK["orders"]["17 nm lines 50%"]["rigorous"][0] - 0.28) < 0.006 and "up to 28% clear" in B, "coarse features are covered up to 28% clear (twice the weaker pole of the reference)")
-need(abs(max(v_["peak"]["wf"] for k_, v_ in MK["per_watt"].items() if k_ == "M1_high") - 0.19) < 0.006 and "0.19 nm per watt" in BT, "first mirror: 0.19 nm of wavefront per watt at its largest")
+need(abs(max(v_["peak"]["wf"] for k_, v_ in MK["per_watt"].items() if k_ == "M1_high") - 0.19) < 0.006, "first mirror: 0.19 nm of wavefront per watt at its largest (mask17.py; no longer a test mark)")
 print("\nSIXTH-PASS RERUNS (cross17.py, direct17.py) against the text")
 CR, DR = results('imaging/cross17.results.json'), results('imaging/direct17.results.json')
 need(abs(CR["bow_cross_ratio"] - 4.47) < 0.02 and "4.47" in B and abs(CR["pure_magnification_ratio"] - 4.38) < 0.02 and "4.38" in B, "the bow moves the image %.2f nm across the scan per nm (pure magnification %.2f)" % (CR["bow_cross_ratio"], CR["pure_magnification_ratio"]))
@@ -193,10 +193,10 @@ pa_ = [CR[k]["pairs"]["above_target_pct"] for k in ("f2", "f3")]; need(min(pa_) 
 om_ = [CR[k]["one_machine_rms"] for k in ("f2", "f3")]; BTS = open(HERE + '/build_tests.py', encoding='utf-8').read()
 need(abs(max(o["p90"] for o in om_) - 0.28) < 0.006 and "is 0.28 nm or less" in BTS and rng_ok([o["median"] for o in om_], 0.17, 0.18) and "median 0.17 to 0.18 nm" in BTS and rng_ok([o["p10"] for o in om_], 0.09, 0.11, 0.006) and "below 0.09 to 0.11" in BTS, "BT-06's mark for one machine is the 90th percentile of conforming machines: 0.28 nm (median 0.17-0.18)")
 d3_ = [3 * v[1] for k, v in DR.items() if isinstance(v, list)]; need(abs(min(d3_) - 0.22) < 0.006 and abs(max(d3_) - 0.67) < 0.006 and "0.22 nm (3 sigma) per machine" in BTS and "0.54 to 0.67 nm" in BTS and min(3 * DR[k][1] for k in ("b3_f1.25", "b3_f2.5", "b3_f5", "b2_f1.25", "b1_f1.25", "b0_f1.25", "fmin1", "fmin2")) > 0.535, "BT-02's placement figure by spectrum: 0.22 nm spread evenly, 0.54-0.67 in the broadest ripples")
-lh_ = [MK["rows"]["low"]["lines"], MK["rows"]["high"]["lines"]]; need(rng_ok(lh_, 0.06, 0.09, 0.006) and "is expected to add 0.06 to 0.09 nm" in B and "the model expects 0.06 to 0.09" in BTS and max(lh_) < 0.11, "fine lines along the scan from mirror heat: %.3f-%.3f nm, inside the 0.11 row" % tuple(lh_))
+lh_ = [MK["rows"]["low"]["lines"], MK["rows"]["high"]["lines"]]; need(rng_ok(lh_, 0.06, 0.09, 0.006) and "is expected to add 0.06 to 0.09 nm" in B and max(lh_) < 0.11, "fine lines along the scan from mirror heat: %.3f-%.3f nm, inside the 0.11 row" % tuple(lh_))
 import build_tests as BTm
-nw_ = sum(1 for v in BTm.INSTR.values() if v[0] == "WALL"); need(nw_ == 22 and len(BTm.WALLS) == 10 and "22 of the 30 build tests" in B and len(BTm.BT) == 30 and "15 of 26; the referee\n  put it at 18" in B, "22 of the 30 build tests stop at one of 10 metrology walls, and BLUEPRINT.md says so beside the count as refereed")
-pw_ = MK["per_watt"]; need(abs(pw_["M4_high"]["load"] / 5 * pw_["M4_high"]["peak"]["wf"] / 2 - 0.003) < 0.0006 and abs(pw_["M6_high"]["load"] / 5 * pw_["M6_high"]["peak"]["wf"] / 2 - 0.005) < 0.0006 and abs(pw_["M4_high"]["load"] * pw_["M4_high"]["peak"]["wf"] / 2 - 0.014) < 0.0006 and abs(pw_["M6_high"]["load"] * pw_["M6_high"]["peak"]["wf"] / 2 - 0.023) < 0.0006 and "0.003 and 0.005 nm" in BTS and "0.014 and 0.023 nm" in BTS, "BT-03: the fourth and last mirrors' response to a fifth of the load is below the 0.012 nm on file")
+nw_ = sum(1 for v in BTm.INSTR.values() if v[0] == "WALL"); need(nw_ == 24 and len(BTm.WALLS) == 10 and "22 of the 30 build tests" in B and "24 of the 32 build tests stop at one of 10 metrology walls" in B and len(BTm.BT) == 32 and "15 of 26; the referee\n  put it at 18" in B, "24 of the 32 build tests stop at one of 10 metrology walls; BLUEPRINT.md says so, beside the counts as refereed (22 of 30, and 15 of 26 before)")
+pw_ = MK["per_watt"]; need(abs(pw_["M4_high"]["load"] / 5 * pw_["M4_high"]["peak"]["wf"] / 2 - 0.003) < 0.0006 and abs(pw_["M6_high"]["load"] / 5 * pw_["M6_high"]["peak"]["wf"] / 2 - 0.005) < 0.0006 and abs(pw_["M4_high"]["load"] * pw_["M4_high"]["peak"]["wf"] / 2 - 0.014) < 0.0006 and abs(pw_["M6_high"]["load"] * pw_["M6_high"]["peak"]["wf"] / 2 - 0.023) < 0.0006, "the fourth and last mirrors' response to a fifth of the two-spot load is below the 0.012 nm on file (mask17.py; BT-03 now steps one zone of seven)")
 print("\nCHAIN 5 RUN 2: the cross-scan rows, the groups and the unlike patterns against the results the models last wrote")
 XR, UL = results('budget/crossrows17.results.json'), results('imaging/unlike17.results.json'); cr_ = dict((r[0], r[1]) for r in OV.CROSS_ROWS)
 need(abs(XR["wafer_table_x"] - cr_["wafer table, after the sideways step"]) < 0.006 and abs(XR["drift_x_total"] - cr_["mirror drift between calibrations"]) < 0.006 and abs(XR["mask_height_x"] - cr_["mask height, 11 nm at the mask"]) < 0.006 and abs(XR["drift_y_total"] - 0.20) < 0.006, "cross-scan table, drift and mask-height rows are the computed ones; the scan drift row is confirmed with five movements per mirror")
@@ -214,7 +214,7 @@ need(rng_ok([u2[k2]["lin3"], u3[k2]["lin3"]], 0.06, 0.07) and "0.06-0.07 nm" in 
 need(abs(OV.with_fixed(OV.same_machine(), 0.50) - 0.97) < 0.006 and abs(OV.with_fixed(OV.same_machine(), 0.58) - 1.01) < 0.006 and "0.97-1.01 nm" in B, "unlike patterns in all: 0.97-1.01 nm")
 need(UL["linearity"]["holds"] and UL["linearity"]["worst_cross_nm"] <= 0.0003 and "0.0003 nm" in B and abs(UL["linearity"]["largest_move"] - 3.1) < 0.06 and "3.1 micro" in B, "the both-axes corrector holds in the real ray trace to 0.0003 nm at 3.1 micro-units")
 import build_tests as BTM
-need(len(BTM.BT) == 30 and "30 build tests" in B, "30 build tests, and BLUEPRINT.md says so"); need("v1.3-candidate" in B.split("\n")[0] and "a CANDIDATE that has FAILED its eighth referee pass. Not\na proposed blueprint." in B.split("## ")[0] and "v1.3 AS REFEREED" in B.split("## ")[0] and "all six confirmed by the drafter's reruns (E36)" in B.split("## ")[0] and "proposed blueprint for" not in B.split("\n")[0] and "a CANDIDATE that has FAILED its seventh referee pass" in B and "**P1-P5 NOT MET, P6 MET**" in B and B.count("| **NOT MET.**") >= 5, "the title says v1.3-candidate, the status says it FAILED its eighth pass (v1.2's seventh is in History), and the referees' scores are in the table")
+need(len(BTM.BT) == 32 and "Build tests: 32" in B, "32 build tests, and BLUEPRINT.md says so"); need("v1.3-candidate" in B.split("\n")[0] and "a CANDIDATE that has FAILED its eighth referee pass. Not\na proposed blueprint." in B.split("## ")[0] and "v1.3 AS REFEREED" in B.split("## ")[0] and "all six confirmed by the drafter's reruns (E36)" in B.split("## ")[0] and "proposed blueprint for" not in B.split("\n")[0] and "a CANDIDATE that has FAILED its seventh referee pass" in B and "**P1-P5 NOT MET, P6 MET**" in B and B.count("| **NOT MET.**") >= 5, "the title says v1.3-candidate, the status says it FAILED its eighth pass (v1.2's seventh is in History), and the referees' scores are in the table")
 # chain 6 run 1: every case against both pairs of targets (useful17.py), row by row against the table in the text
 UF = results('budget/useful17.results.json'); UC = UF["cases"]; USEC = B[B.index("## What a useful 17 nm machine must do"):B.index("## What v1.3 claims")]
 need(UF["targets"] == dict(strict_one=1.046, strict_two=1.177, useful_one=1.5, useful_two=2.5) and "**1.5 nm on one machine\nand 2.5 nm between two**" in USEC and "the strict pair is the recorded one" in USEC and "never widen the tolerance" in USEC, "the useful targets are 1.5 / 2.5 nm, stated as a proposal beside the strict pair, with the guard")
@@ -329,7 +329,7 @@ need("expected at %.3f-%.3f nm: %.1f%% to %.1f%% over the strict target, and %.1
 need("feature: %.3f-%.3f nm, outside both" % tuple(_t["one_coarse_lin"]["nm"]) in CLAIM13 and _t["one_coarse_lin"]["useful"][1] < 0, "claim: the coarse feature is outside both targets")
 need("zone by zone to %.1f%% and each zone\n  held steady to %.1f%%" % (_d15["knowledge_percent"], _d15["tightest_percent"]) in CLAIM13 and "(%d of the 11 cases tried)" % FL["mirrors"]["M1"]["states"]["S2u"]["covers"] in CLAIM13 and "no design" in CLAIM13, "claim: mirror heat figures are the 15 mm three-zone figures of flood17.results.json")
 need("expected at %.3f-%.3f nm against %.3f" % (*_t["two_like"]["nm"], UC["targets"]["strict_two"]) in CLAIM13 and "(%.3f-%.3f nm on one machine" % tuple(_t["one_contacts_mask"]["nm"]) in CLAIM13 and "which nothing read shows" in CLAIM13, "claim: the two-machine limit and the mask remedy as in usecase17.results.json")
-need("%d of the %d build tests need a" % (nw_, len(BTm.BT)) in CLAIM13 and "(%d walls" % len(BTm.WALLS) in CLAIM13 and "requirements only (G16, H15)" in CLAIM13, "claim: the count of tests at a wall and the missing designs")
+need("22 of the 30 build tests need a" in CLAIM13 and "(%d walls" % len(BTm.WALLS) in CLAIM13 and "requirements only (G16, H15)" in CLAIM13, "claim (v1.3 as refereed, the record): its count of tests at a wall and the missing designs")
 need("3.86\ndegrees" in CLAIM13 and "FAILED, and is kept here AS REFEREED" in CLAIM13 and "| P5 | " in B and "Eighth referee's score of v1.3, as amended (2026-12-10)" in B and "Drafter's reading of v1.3 before that review (2026-12-10; NOT a verdict)" in B and B.count("| **NOT MET.**") >= 15 and B.count("| **MET.**") + B.count("| **MET** ") == 3, "claim: the mask angle is the design's, the section says it failed its review and is kept as refereed, and the proposal table carries the eighth referee's scores beside the drafter's earlier reading")
 need(B[:B.index("## History")].count("**Read with the claim section.**") == 3 and _pm["design"]["wph_worst"] == 127.1 and _pm["reserve"]["wph_best"] == 141.9 and abs(UC["changing_along"]["grouped_with_new_rows"] - 1.079) < 1e-9 and abs(UC["changing_across"]["grouped_with_new_rows"] - 1.062) < 1e-9, "the three carried-over parts (acceptance table, design table, sheets) point to the claim section, and the figures in that note are the results files' own")
 import deps17 as DP
@@ -374,7 +374,7 @@ TWO = results('heat/two17.results.json'); S74 = " ".join(B[B.index("## Chain 7, 
 need(TWO["validation_ok"] is True and "| three zones (the lines' setting only) | %.1f | %.1f mW (%.2f%%) | %.2f%% / %.2f%% |" % (_z3["carried_W"], _z3["tightest_mW"], _z3["tightest_percent"], _z3["quadrature"]["knowledge_percent"], _z3["linear"]["knowledge_percent"]) in S74 and "| seven zones (both settings, all held) | %.1f | %.1f mW (%.2f%%) | %.2f%% / %.2f%% |" % (_z7["carried_W"], _z7["tightest_mW"], _z7["tightest_percent"], _z7["quadrature"]["knowledge_percent"], _z7["linear"]["knowledge_percent"]) in S74 and _z7["tightest_mW"] < _z3["tightest_mW"] / 4 and "%.4f nm of wavefront (row 0.035)" % TWO["third_way"]["wavefront_quadrature"] in S74 and TWO["third_way"]["wavefront_quadrature"] > 0.035 and "no design exists for either" in S74 and "M1" not in S74, "chain 7 run 4: the two heat states are two17.py's; seven zones are several times harder, unheated contact light breaks the row, and the text says no design exists")
 need(all("| %.3f | %+.1f%% / %+.1f%% | %.3f-%.3f | %+.1f%% / %+.1f%% |" % (v["changing"], v["identical_strict"], v["identical_useful"], v["pair_nm"][0], v["pair_nm"][1], v["pair_strict"][0], v["pair_useful"][0]) in S74 for v in _hs["cases"].values()) and "= %.3f nm, added linearly" % _hs["common_sum"] in S74 and "worth %.3f nm in one exposure, not 0.51" % _hs["group_equivalent"] in S74 and abs(_hs["cases"]["tables_condition/heat_linear"]["changing"] - GR["scan"]["changed_0p01"]["changing"]) < 0.0006 and "NOT adopted as the budget" in S74 and "Neither is a fifth" in S74 and _hs["cases"]["tables_condition/heat_split"]["identical_strict"] < 20 and "NOT reviewed" in B[B.index("## Chain 7, run 4"):B.index("## Chain 7, run 4") + 200], "chain 7 run 4: the heat split's cases are grouping17.py's; the text says the split is not the budget and that nothing keeps a fifth under the strict target")
 # chain 7 run 5: each layer's light and time, the floor, the per-wafer measurement, the tables over forty exposures
-LAY = results('budget/layer17.results.json'); S75 = " ".join(B[B.index("## Chain 7, run 5"):B.index("## What a useful 17 nm machine must do")].split()); _w, _vi, _me, _tb, _r5 = LAY["measure"]["wph"], LAY["vibration"], LAY["measure"], LAY["tables"], GR["run5"]
+LAY = results('budget/layer17.results.json'); S75 = " ".join(B[B.index("## Chain 7, run 5"):B.index("## Chain 7, run 6")].split()); _w, _vi, _me, _tb, _r5 = LAY["measure"]["wph"], LAY["vibration"], LAY["measure"], LAY["tables"], GR["run5"]
 need(LAY["validation_ok"] is True and all("| %.1f-%.1f | %.1f-%.1f | %+.1f%% to %+.1f%% | %.2f-%.2f W at the wafer, %d-%d W from the source |" % (*_w[k + "/design"]["wph"], *_w[k + "/reserve"]["wph"], *_w[k + "/reserve"]["margin_W"], *_w[k + "/reserve"]["watts_for_130"], *_w[k + "/reserve"]["source_for_130"]) in S75 for k in ("20", "30", "50"))
      and "fill %.1f%% of the pupil and the contacts' four %.1f%%" % (100 * LAY["poles"]["two_fill"], 100 * LAY["poles"]["four_fill"]) in S75 and "take %.2f s (three detector pairs on one plate) to %.2f s" % (_me["best_s"], _me["worst_s"]) in S75
      and "leaves %.3f nm" % _me["moves"]["20 mm"]["table"]["30/40"]["with_standing"] in S75, "chain 7 run 5: each layer's wafers/hour, watts and source power, the pole fills and the restated measurement times match layer17.results.json")
@@ -385,5 +385,78 @@ need(all("| %.3f / %.3f / %.3f | %.3f / %.3f / %.3f |" % (*[_tb[k]["one"][q] for
      and all("| %.3f (%+.1f%% / %+.1f%%) | %.3f (%+.1f%% / %+.1f%%) | %.3f-%.3f (%+.1f%%) | %.3f (%+.1f%%) |" % (v["along"], v["along_strict"], v["along_useful"], v["across"], v["across_strict"], v["across_useful"], v["pair_along"][0], v["pair_along"][1], v["pair_along_useful"][0], v["pair_across"], v["pair_across_useful"]) in S75 for k, v in _r5.items() if k != "vibration_unrestated")
      and "vibration row would be %.3f nm and the changing part %.3f nm" % (_r5["vibration_unrestated"]["row"], _r5["vibration_unrestated"]["along_condition"]) in S75 and abs(_r5["booked"]["along"] - GR["changing"]["five_groups_along"]) < 6e-4 and abs(_r5["booked"]["across"] - GR["changing"]["five_groups_across"]) < 6e-4,
      "chain 7 run 5: the tables over forty exposures and the five totals along and across the scan match layer17 and grouping17 results; the booked line equals the five-group totals")
+# chain 7 run 6 (eighth pass, finding 15): the ledger's labels, the proposal table, the present-point table, the sheets, the tests' marks
+print("\nCHAIN 7 RUN 6: labels against the ledger, the referee's scores, the present design point, the sheets and the build tests' marks")
+import csv as _csv
+sys.path.insert(0, HERE + '/budget'); import present17 as PRS
+LED = {r[0]: r for r in _csv.reader(open(HERE + '/../claim_ledger.csv', encoding='utf-8', newline=''))}
+BTMD = open(HERE + '/BUILD_TESTS.md', encoding='utf-8').read(); CUR = B[:B.index("## History")]
+TWO6, CON6, PT6, PF6, MK6 = results('heat/two17.results.json'), results('imaging/contact17.results.json'), results('budget/point17.results.json'), results('imaging/profile17.results.json'), results('imaging/marks17.results.json')
+def chk_labels(text, led):
+    """Every 'ID (LABEL' in the text must carry the ledger's label for that row, and every id on a line that starts 'Ledger ' must exist."""
+    out = []
+    for m in re.finditer(r"\b([A-Z]\d+[a-z]?)`? \((OPEN-CAVEATED|OPEN-UNVERIFIED|REPORTED|ESTABLISHED)\b", text):
+        if m.group(1) not in led: out.append("%s is labelled %s in the text and is not in the ledger" % m.groups())
+        elif led[m.group(1)][4] != m.group(2): out.append("%s is labelled %s in the text; the ledger says %s" % (m.group(1), m.group(2), led[m.group(1)][4]))
+    for line in text.split("\n"):
+        if line.startswith("Ledger "):
+            out += ["%s is cited on a 'Ledger' line and is not in the ledger" % i for i in re.findall(r"\b([A-Z]\d+[a-z]?)\b", line.split(". ")[0]) if i not in led]
+    return out
+def chk_proposal(text):
+    """The eighth referee's column of the proposal table: P1-P5 NOT MET, P6 MET."""
+    out = []; rows_ = {l.split("|")[1].strip(): l.split("|") for l in text.split("\n") if re.match(r"\| P[1-6] \|", l)}; head = [l for l in text.split("\n") if l.startswith("| # | Proposal condition |")]
+    if len(rows_) != 6 or len(head) != 1 or "Eighth referee's score of v1.3" not in head[0].split("|")[3]: return ["the proposal table or its eighth-referee column was not found"]
+    for k in ("P1", "P2", "P3", "P4", "P5"):
+        if not rows_[k][3].strip().startswith("**NOT MET"): out.append("the eighth referee's score of %s does not read NOT MET" % k)
+    if not rows_["P6"][3].strip().startswith("**MET."): out.append("the eighth referee's score of P6 does not read MET")
+    return out
+def chk_present(text):
+    i, j = text.find("<!-- PRESENT POINT BEGIN"), text.find("<!-- PRESENT POINT END -->")
+    if i < 0 or j < 0: return ["the present-point table is missing"]
+    return [] if text[text.index("\n", i) + 1:j].strip() == PRS.table().strip() else ["the present-point table differs from what budget/present17.py generates from the results"]
+_tb6, _g26, _vi6, _me6, _w6, _r56, _z76 = LAY["tables"], LAY["tables"]["group_two_layers"], LAY["vibration"], LAY["measure"], LAY["measure"]["wph"], GR["run5"], TWO6["seven_zones"]; _q6 = CON6["settings"]["four poles on the diagonals, radius 0.18"]
+SHEET_MARKS = [("pulses and dose", "%d pulses per point at 0.30 m/s; dose %.2f%% of an allowed 0.5%%" % (PT6["dose"]["reserve"]["pulses"], PT6["dose"]["reserve"]["total"])),
+    ("pole fills", "two poles filling %.1f%% of the pupil, for contacts four poles on the diagonals filling %.1f%%" % (100 * LAY["poles"]["two_fill"], 100 * LAY["poles"]["four_fill"])),
+    ("heater zones", "each steady to %.1f mW, with each mask's light in each zone known to %.2f%%" % (_z76["tightest_mW"], _z76["linear"]["knowledge_percent"])),
+    ("isolation", "resonant at %d Hz or more with the isolators' corner at 1.5 Hz" % _vi6["cases"]["design"]["carrier_for_corner_1.5_Hz"]["passive"]),
+    ("wafer table", "in nine exposures of ten %.2f nm in plane along the scan and %.2f nm after the sideways step" % (_tb6["wafer_along"]["one"]["p90"], _tb6["wafer_across"]["one"]["p90"])),
+    ("mask table", "table error %.2f nm at wafer scale in nine exposures of ten" % _tb6["mask_along"]["one"]["p90"]),
+    ("overlay", "changing errors %.3f nm along the scan and %.3f across it with the mass condition (%.3f and %.3f as booked)" % (_r56["condition_p90"]["along"], _r56["condition_p90"]["across"], _r56["booked"]["along"], _r56["booked"]["across"])),
+    ("the corrected pair", "lines over contacts corrected from device patterns %.3f-%.3f nm" % tuple(_r56["condition_p90"]["pair_along"])),
+    ("throughput", "%.1f-%.1f wafers/hour at 20 mJ/cm2 at the design level and %.1f-%.1f with the source's reserve spent, a contact layer %.1f-%.1f at 30 mJ/cm2 and %.1f-%.1f at 50" % (*_w6["20/design"]["wph"], *_w6["20/reserve"]["wph"], *_w6["30/reserve"]["wph"], *_w6["50/reserve"]["wph"])),
+    ("contact image", "under four poles %.2f at 70 nm of defocus" % min(_q6["allowances_70nm"]))]
+def chk_sheets(text):
+    i, j = text.find("<!-- SPEC SHEETS BEGIN"), text.find("<!-- SPEC SHEETS END -->"); blk = " ".join(text[i:j].split())
+    return ["sheets: the figure for %s does not match the results ('%s')" % (n, t) for n, t in SHEET_MARKS if t not in blk]
+TEST_MARKS = {3: ["steady to %.1f mW (%.2f%% of its power" % (_z76["tightest_mW"], _z76["tightest_percent"]), "carry %.1f W over the six mirrors" % _z76["carried_W"], "expected to add %.2f nm" % TWO6["third_way"]["wavefront_quadrature"]],
+    5: ["any %d consecutive pulses" % PT6["dose"]["reserve"]["pulses"], "repeats to %.2f%% at 3 sigma" % PT6["dose"]["reserve"]["at_point"]],
+    10: ["no more than %.3f nm along the scan and %.3f nm after the sideways step" % (_tb6["wafer_along"]["one"]["p90"], _tb6["wafer_across"]["one"]["p90"])],
+    11: ["no more than %.3f nm at wafer scale along the scan" % _tb6["mask_along"]["one"]["p90"]],
+    12: ["within %.1f%%, which at 1.56 W" % PT6["wafer"]["reserve"]["match_for_row_percent"]],
+    20: ["%.2f to %.2f s of measurement: at least %.1f wafers/hour" % (_me6["best_s"], _me6["worst_s"], _w6["20/reserve"]["wph"][0]), "at least %.1f, short of the author's requirement of 130" % _w6["20/design"]["wph"][0], "at least %.1f wafers/hour at 30 mJ/cm2 and %.1f at 50" % (_w6["30/reserve"]["wph"][0], _w6["50/reserve"]["wph"][0])],
+    21: ["(%.3f nm along the scan and %.3f across it with the mass condition of BT-31; %.3f and %.3f as booked)" % (_r56["condition_p90"]["along"], _r56["condition_p90"]["across"], _r56["booked"]["along"], _r56["booked"]["across"])],
+    24: ["first resonance of %d Hz or more" % _vi6["cases"]["design"]["carrier_for_corner_1.5_Hz"]["passive"], "the model gives %.3f nm" % _r56["vibration_unrestated"]["row"]],
+    27: ["light known to %.2f%% of that zone's light" % _z76["linear"]["knowledge_percent"]],
+    28: ["No more than %.2f s added to each wafer with three detector pairs on one plate, %.2f s with one pair" % (_me6["best_s"], _me6["worst_s"])],
+    30: ["%.3f nm or less (three standard deviations" % CON6["fixed"]["lin"][1], "no more than %.3f nm left between the points" % (3 * max(PF6[k]["sampled"]["17"] for k in ("f2", "f3")))],
+    31: ["no more than %.3f nm along the scan and %.3f nm across it in nine pairs of ten" % (_g26["p90"]["along"]["near"], _g26["p90"]["across"]["near"])],
+    32: ["the model expects %.2f there and %.2f in focus" % (min(_q6["allowances_70nm"]), min(_q6["in_focus"]))]}
+def chk_marks(md):
+    out = []; parts = re.split(r"\n## BT-(\d\d)  ", md); sec = {int(parts[k]): " ".join(parts[k + 1].split()) for k in range(1, len(parts), 2)}
+    for n, marks in TEST_MARKS.items():
+        out += ["BT-%02d: its mark does not match the results ('%s')" % (n, t) for t in marks if n not in sec or t not in sec[n]]
+    return out
+for name, probs_ in (("every label the current text gives a ledger row is the ledger's own, and every row on a 'Ledger' line exists", chk_labels(CUR, LED)), ("the eighth referee's scores in the proposal table read P1-P5 NOT MET, P6 MET", chk_proposal(CUR)),
+                     ("the present-point table equals what present17.py generates from the results", chk_present(B)), ("ten regenerated figures of the specification sheets match the results", chk_sheets(B)), ("the marks of the thirteen regenerated or new build tests match the results", chk_marks(BTMD))):
+    for pr in probs_: need(False, pr)
+    need(not probs_, name)
+PRJ = results('budget/present17.results.json'); need(PRJ["validation_ok"] is True and PRJ["table_sha256"] == hashlib.sha256(PRS.table().encode()).hexdigest() and "G18 (OPEN-UNVERIFIED" in B, "present17.results.json holds the same table, its four cross-checks passed, and the section cites G18 with its label")
+# self-test: each of the five must FAIL on a changed copy
+_p1 = [l for l in CUR.split("\n") if l.startswith("| P2 |")][0]; _c = _p1.split("|"); _c[3] = _c[3].replace("**NOT MET", "**MET", 1)
+_tamper = [("a label changed against the ledger", chk_labels(CUR.replace("G18 (OPEN-UNVERIFIED", "G18 (OPEN-CAVEATED", 1), LED)), ("a row that does not exist", chk_labels(CUR + "\nLedger Z99 (OPEN-CAVEATED: nothing).", LED)),
+           ("P2 changed to MET in the eighth referee's column", chk_proposal(CUR.replace(_p1, "|".join(_c)))), ("a figure of the present-point table changed", chk_present(B.replace("%.3f / %.3f nm with the mass condition" % (_r56["condition_p90"]["along"], _r56["condition_p90"]["across"]), "1.023 / 1.009 nm with the mass condition", 1))),
+           ("a sheet's overlay figure changed", chk_sheets(B.replace("changing errors %.3f nm along the scan" % _r56["condition_p90"]["along"], "changing errors 1.023 nm along the scan", 1))), ("a sheet's heater figure changed", chk_sheets(B.replace("each steady to %.1f mW, with each mask" % _z76["tightest_mW"], "each steady to 30.0 mW, with each mask", 1))),
+           ("a build test's mark changed", chk_marks(BTMD.replace("no more than %.3f nm along the scan and %.3f nm after" % (_tb6["wafer_along"]["one"]["p90"], _tb6["wafer_across"]["one"]["p90"]), "no more than 0.322 nm along the scan and 0.328 nm after", 1))), ("the measurement time changed in a test", chk_marks(BTMD.replace("No more than %.2f s added" % _me6["best_s"], "No more than 0.06 s added", 1)))]
+for name, probs_ in _tamper: need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

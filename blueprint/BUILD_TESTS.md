@@ -10,18 +10,20 @@ of the design it puts at risk. Level: what to test and the pass mark. No process
 could not be run or could not fail as written. Since then every pass mark is a number (the generator refuses one that is not), every
 test states the instrument and the reference it needs, BT-06 is restated for ONE machine with the machine as its own reference,
 BT-03, BT-12 to BT-16, BT-19 and BT-23 are restated so they can be run, and a test for placement across the scan exists (BT-26).
-What that work showed is the larger result: **22 of the 30 tests need a measurement that nothing on file in this dossier can make.**
+What that work showed is the larger result: **24 of the 32 tests need a measurement that nothing on file in this dossier can make.**
 They are listed under 'Metrology walls' at the end. A wall does not make a test wrong. It means the test cannot be run until someone
 shows the instrument, and until then the allowance it guards is unproven. Some of these may be reading debt, not physics: overlay
 tools and picometre interferometers are sold, by the drafter's recollection, and their figures have NOT been read into this dossier.
 The other 8 rest on instruments of an ordinary class, by the drafter's judgement, with no figure on file either.
 
-**Eighth referee pass, 2026-12-10: this list is v1.3's AS REFEREED and it FAILED.** The referee found that the tests still test v1.2's machine (BT-03 two spots in 50 mm of glass; BT-05 200 pulses; BT-10, BT-12 and BT-20 at 0.25 m/s and 246 ms; BT-21's 1.05 nm mark is failed by the present budget's 1.079) and that nothing tests the 18 mW steadiness of a heated zone, cooling 15 mm under the surface, the 69 mK trim, the 2.1% heat match, 1.44% pulse noise, the 1.5 Hz isolation corner or heater stray light. Confirmed (E36); NOT reworked. **State before that review.** Since the seventh referee pass the three tests it named were classed as walls, BT-21's half-dose mark was repaired and BT-27 to BT-30 were added. Still unrepaired: BT-03's mark for the fourth mirror and its two-spot wording (the heaters are now three zones per mirror), BT-06's power against a bad machine, the flare test's dark square, the particle bound, and BT-21's first mark, which the present budget (1.079 and 1.062 nm) is expected to fail. What the seventh referee found, for the record: no test at all has an instrument on file, that
+**Regenerated for the present design point (chain 7, run 6, 2026-12-10; the drafter's work, NOT reviewed).** The eighth referee pass found that this list still tested v1.2's machine. Since then BT-03 tests seven driven heater zones with the heat taken away 15 mm under the surface; BT-05, BT-10, BT-11, BT-12 and BT-20 are at 0.30 m/s, with the table marks at nine exposures in ten; BT-20 states throughput layer by layer with the per-wafer measurements; BT-21 says plainly that the strict overlay mark is not expected to be met; BT-24 tests the isolation as restated and measures how far the image moves; BT-27 and BT-28 are for seven zones and for a reading that waits 30 ms and lasts 40 ms; BT-30 is the absolute calibration on device patterns; BT-31 (the mass condition) and BT-32 (the contact layer's image under four poles) are new. The marks of these tests are written from the models' results files, and `consistency.py` checks them against those files. NOT regenerated: BT-06's power against a bad machine, BT-17's dark square, BT-22's particle bound, BT-03's response marks mirror by mirror (one mark now: within a fifth of the model), the 69 mK trim and heater stray light (no test).
+
+**Eighth referee pass, 2026-12-10 (the record): the list as it then stood was v1.3's and FAILED.** The referee found that the tests still test v1.2's machine (BT-03 two spots in 50 mm of glass; BT-05 200 pulses; BT-10, BT-12 and BT-20 at 0.25 m/s and 246 ms; BT-21's 1.05 nm mark is failed by the present budget's 1.079) and that nothing tests the 18 mW steadiness of a heated zone, cooling 15 mm under the surface, the 69 mK trim, the 2.1% heat match, 1.44% pulse noise, the 1.5 Hz isolation corner or heater stray light. Confirmed (E36); NOT reworked. **State before that review.** Since the seventh referee pass the three tests it named were classed as walls, BT-21's half-dose mark was repaired and BT-27 to BT-30 were added. Still unrepaired: BT-03's mark for the fourth mirror and its two-spot wording (the heaters are now three zones per mirror), BT-06's power against a bad machine, the flare test's dark square, the particle bound, and BT-21's first mark, which the present budget (1.079 and 1.062 nm) is expected to fail. What the seventh referee found, for the record: no test at all has an instrument on file, that
 three tests classed ordinary are plainly not (BT-10, BT-11, BT-18: 18 of 26 at a wall on its count), and that several marks cannot fail or
 cannot discriminate: BT-21's half-dose mark is wrong because the heaters hold mirror heat constant; BT-03's 0.43 nm fails a conforming machine
 at the lower loads (0.50) and its fourth-mirror mark exceeds that mirror's load; BT-06 fails one conforming machine in ten with no stated power
 against a bad one; BT-17's dark square does not measure all scattered light; BT-22 bounds the rate only below 3% per load; BT-20 has no time
-for the per-wafer scale measurement. Three stale figures were corrected as plain errors of text (BT-06 and BT-21); the rest is NOT reworked.
+for the per-wafer scale measurement. Three stale figures were corrected as plain errors of text (BT-06 and BT-21); the rest was not reworked before chain 7, run 6.
 
 ## BT-01  Illuminator geometric efficiency
 
@@ -41,14 +43,14 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 - **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: figure). Needs an interferometric test with an ABSOLUTE accuracy near 0.012 nm, a third of the mark, on a full-size off-axis aspheric mirror. One maker reports its figure test repeatable to 12 pm and reproducible to 20 pm (J3), another reproducible to 16 pm (J4): both are makers' reports of repeatability. Two independent methods agreeing to 0.02 nm is the check of absolute accuracy asked for here; no such comparison is on file. For the mid-scale roughness, makers report readings of 0.13 and 0.089 nm (J3, J4), so an instrument that reads this level is reported to exist.
 - **If it fails:** At 0.05 nm for the finished mirror the sharpness budget keeps 8% instead of 22%. At 0.06 nm the total is 0.32 nm and the 0.30 nm target is missed. Pattern position is a separate matter and is already not met at 0.04 nm (BT-06).
 
-## BT-03  Mirror heat: a steady load and a hot figure
+## BT-03  Mirror heat: seven driven zones, a steady load and a hot figure
 
-- **Settles:** ledger H8, H11, H6, H5, H15; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - fixed heater pattern for the reference masks; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb
-- **Test article:** Stage A, on a bench: a substrate of the mirror glass 50 mm thick, cooled at the back, in vacuum, with one heater that lays down the two-spot pattern of the reference mask at the mirror's load and a second that fills in the same pattern when the first is switched off. Stage B, in the machine: the assembled optics with real light, their fill-in heaters, and the image sensor on the wafer table.
-- **Measure:** Stage A: the surface by interferometry while the patterned load is stepped by a fifth and followed for an hour; the heat the substrate absorbs, from the heaters' meters and the coolant's heat balance; the glass's zero-expansion temperature, on witness pieces from the same blank and as the temperature at which the heated surface stops moving. Stage B: the sideways position of the image at the two ends of the arc, the position of 17 nm lines along the scan and best focus, when the machine switches between light and fill-in heaters at the same nominal absorbed power, and when the mask is changed for another of the reference family.
-- **Pass:** Stage A: for a step of a fifth of the load the wavefront changes, at its largest over the hour, by no more than the model's figure per watt (first mirror 0.19 nm per watt, 0.15 nm for 0.8 W; second 0.24; third 0.13; fourth 0.02; fifth 0.20; last 0.07), and the heaters hold the absorbed power, for the six mirrors in order at the upper and lower loads, to 0.11-0.24, 0.05-0.16, 0.11-0.23, 0.53-0.56, 0.05-0.10 and 0.12-0.13 W (heat/mask17.py). The surface change for such a step is 0.08 nm on the first mirror, six times the 0.012 nm repeatability one maker reports; on the fourth and last mirrors it is 0.003 and 0.005 nm, below that repeatability, so there the whole load is switched (0.014 and 0.023 nm of surface) and the test bounds the response without measuring it. The zero-expansion temperature is within 1 K of the value the mirror was figured for, over all the used area. Stage B: switching between light and heaters moves the image at the arc's ends by no more than 0.43 nm across the scan, the figure the model gives when every mirror is at its allowance; moves 17 nm lines by no more than 0.11 nm along the scan (the overlay row; the model expects 0.06 to 0.09); and moves best focus by no more than 15 nm (the focus budget's heat row). Stage B is a test of the whole set and cannot say which mirror is off. The frozen-in shape is measured and compared with the model's 0.27 to 4.1 nm. Each mirror's radius of curvature must hold to 0.3 ppb on the tightest mirror and 5.4 on the loosest: at its tolerance the used patch tilts by about 10 pm from edge to edge and curves by 0.6 to 9 pm, which no surface map on file resolves, so this mark is tested only in the machine, as the position and scale of the image (BT-06, BT-26).
-- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: hot). Stage A needs a surface test repeatable to about 0.012 nm while the mirror is heated in vacuum; one maker reports that repeatability for an unheated mirror (J3). ABSORBED power to 1.9% needs the coolant's heat balance good to 0.05 W: ordinary calorimetry in principle, no figure on file. No accuracy for the zero-expansion temperature of a blank is on file. Stage B needs the image sensor of BT-26.
-- **If it fails:** Without heaters the model gives 0.34 to 5.1 nm of wavefront coming and going with the light, 10 to 146 times the allowance. With heaters of a fixed pattern, a mask outside the reference family is not covered: 34 nm lines leave 0.5 to 1.8 nm of wavefront error, a mask half as bright again 0.8 nm or more. The choices are then heaters whose pattern follows the mask, less absorbed power (lower throughput), or cooling nearer the surface.
+- **Settles:** ledger H8, H11, H6, H5, H15, H13, H17; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - seven driven zones, two settings; heat - cooling 15 mm under the surface; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb
+- **Test article:** Stage A, on a bench: a substrate of the mirror glass with its heat taken away 15 mm under the surface, in vacuum, carrying seven independently driven heater zones: the two pole spots and the centre for the setting that prints lines, and the four corners of the pupil for the setting that prints contacts. A second set of heaters stands in for the exposure light. Stage B, in the machine: the assembled optics with real light, both pole settings, and the image sensor on the wafer table.
+- **Measure:** Stage A: the surface by interferometry while one zone at a time is stepped and followed until it settles (the slowest shape takes about 118 s at this depth); each zone's absorbed power, from the heaters' meters and the coolant's heat balance; the glass's zero-expansion temperature, on witness pieces from the same blank and as the temperature at which the heated surface stops moving. Stage B: the position of 17 nm lines along the scan, the wavefront and best focus when the machine changes between the two pole settings with all seven zones held, and when the exposure light is replaced by the heaters at the same nominal absorbed power.
+- **Pass:** Stage A: each zone's absorbed power steady to 3.0 mW (0.12% of its power; the second mirror binds, through the placement of fine lines) with the glass within 0.5 K of its zero-expansion temperature (2.7 mW), and to 2.2 mW anywhere within 2 K of it; the zones together carry 30.9 W over the six mirrors and the hottest surface sits 25.8 K above the cooled plane (heat/two17.py). The response of the surface to one watt in one zone agrees with the model within a fifth. The zero-expansion temperature is within 1 K of the value the mirror was figured for, over all the used area. Stage B: changing the pole setting with all zones held adds no more than 0.035 nm of wavefront (the heat row; left unheated, the contact layer's light is expected to add 0.44 nm), moves 17 nm lines by no more than 0.11 nm along the scan (the overlay row) and best focus by no more than 15 nm (the focus budget's heat row). Stage B tests the whole set and cannot say which mirror is off. Each mirror's radius of curvature must hold to 0.3 ppb on the tightest mirror and 5.4 on the loosest, which no surface map on file resolves, so that mark is tested only in the machine, as the position and scale of the image (BT-06, BT-26).
+- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: hot). Stage A needs a surface test repeatable to about 0.012 nm while the mirror is heated in vacuum (one maker reports that repeatability for an unheated mirror, J3), and each zone's ABSORBED power to 3 mW in about 2.5 W, a part in a thousand, where a coolant heat balance is ordinary at about a percent; no figure on file. Zero-expansion temperature: resolved to 0.14 K but absolute to 1-2 K in what was read (G14). Stage B needs the image sensor of BT-26.
+- **If it fails:** Without heaters the model gives 0.34 to 5.1 nm of wavefront coming and going with the light. With three zones only, the contact layer's light on the corners of the pupil is left unheated. If a zone cannot be held to 3.0 mW the choices are less absorbed power (lower throughput), cooling nearer the surface, or one pole setting. No heater design, no design for cooling 15 mm under the surface and no baffle for the 30 to 69 W of infrared the heaters reflect exist in this blueprint (H15, H17).
 
 ## BT-04  Light budget, element by element
 
@@ -64,9 +66,9 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 - **Settles:** ledger G1, G7, E15, G5; budget rows: light - source 300 W; light - dose margin 0.90; dose - pulse noise 1.5%
 - **Test article:** The source itself, at its maker's acceptance test.
 - **Measure:** In-band power at the doorway over an 8-hour run; repetition rate; the energy of every pulse, so that sums over any run of pulses can be formed afterwards; plasma size.
-- **Pass:** 300 W in band for 8 hours (the budget uses 250 W of it); 50 kHz; the energy summed over any 200 consecutive pulses, weighted as the strip weights them, repeats to 0.33% at 3 sigma - a mark on the SUM, because a single-pulse figure (1.5%, 1 sigma, if pulses are independent) does not bound the dose when the noise is correlated; plasma no larger than 0.2 mm.
+- **Pass:** 300 W in band for 8 hours (the budget uses 250 W of it); 50 kHz; the energy summed over any 167 consecutive pulses (those that land on a point at 0.30 m/s; 200 at 0.25 m/s), weighted as the strip weights them, repeats to 0.36% at 3 sigma - a mark on the SUM, because a single-pulse figure (1.5%, 1 sigma, if pulses are independent) does not bound the dose when the noise is correlated; plasma no larger than 0.2 mm.
 - **Instrument and reference:** Ordinary class, no figure on file. The source maker's own acceptance instruments: an in-band power meter absolute to 5% (the reserve is 20%), a pulse-energy monitor whose own error on a sum of 200 pulses is below 0.1%, and a pinhole camera for the plasma. No accuracy figure for any of them is on file.
-- **If it fails:** Below 250 W usable, throughput falls in proportion. Pulse noise of 2% takes dose repeatability from 0.39% to 0.48% of an allowed 0.5%. Plasma size: 0.2 mm fits the poles 4.3 times over, but 0.4 mm only 1.06 times, so 0.2 mm is the specification and 0.4 mm is not a fallback.
+- **If it fails:** Below 250 W usable, throughput falls in proportion. Pulse noise of 2% takes dose repeatability from 0.39% to 0.48% of an allowed 0.5%. Plasma size: 0.2 mm fits the poles 4.3 times over, but 0.4 mm only 1.06 times, so 0.2 mm is the specification and 0.4 mm is not a fallback. At the reserve's speed the dose repeats to 0.41% of the 0.5% allowed (17.4% to spare); a fifth to spare would ask for pulse noise of 1.44%.
 
 ## BT-06  As-built placement of the finest lines, and the bow that corrects part of it
 
@@ -106,28 +108,28 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-10  Wafer table
 
-- **Settles:** ledger E26, G3; budget rows: cross - wafer table after the step 0.19; overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2
+- **Settles:** ledger E26, G3, G17; budget rows: cross - wafer table after the step 0.19; overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - rows at nine exposures in ten
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
-- **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.25 m/s with 20 m/s2 reversals, read by the loop's own sensors and by a second set on the frame that the loop does not use.
-- **Pass:** 0.19 nm in plane, 0.2 nm of jitter and 15 nm vertically for every point that enters the strip 16 ms or more after the end of acceleration; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
+- **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.30 m/s with 20 m/s2 reversals and after the 26 mm sideways step, over at least forty exposures, read by the loop's own sensors and by a second set on the frame that the loop does not use.
+- **Pass:** The largest in-plane error of an exposure, for every point that enters the strip 16 ms or more after the end of acceleration: in nine exposures of ten no more than 0.222 nm along the scan and 0.228 nm after the sideways step, with medians no more than 0.189 and 0.195 nm (the budget's booked row of 0.19 nm is the median exposure, not the largest; budget/layer17.py); 0.2 nm of jitter and 15 nm vertically; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
 - **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: outofloop). Needs a position reading outside the control loop good to 0.06 nm at 20 kHz (G6): the loop's own error signal cannot show an error its sensors share. Mass to 0.03% is identified from the loop's force and acceleration; resonances from a measured frequency response. No out-of-loop figure for a table is on file.
-- **If it fails:** A longer settling time: each extra 10 ms per field costs about 5 wafers/hour.
+- **If it fails:** A longer settling time: each extra 10 ms per field costs about 5 wafers/hour. At these figures, with the two layers taken as unrelated, the changing errors are expected at 1.255 nm along the scan and 1.157 across it; the mass condition of BT-31 is what brings them down.
 
 ## BT-11  Mask table and mask height
 
-- **Settles:** ledger E26; budget rows: overlay - mask table 0.19; overlay - mask height 0.19; focus - mask 1
+- **Settles:** ledger E26, G17; budget rows: overlay - mask table 0.19; overlay - mask height 0.19; focus - mask 1
 - **Test article:** The mask stage at four times the wafer's speed, with a clamped mask.
-- **Measure:** Position error at wafer scale; height of the patterned surface over the lit strip.
-- **Pass:** 0.19 nm at wafer scale (0.76 nm at the mask), on sensors the loop does not use; height of the patterned surface within 11 nm over the lit strip.
+- **Measure:** Position error at wafer scale over at least forty exposures; height of the patterned surface over the lit strip.
+- **Pass:** In nine exposures of ten no more than 0.202 nm at wafer scale along the scan (0.81 nm at the mask; median 0.185) and 0.038 nm standing across it, on sensors the loop does not use (the booked row of 0.19 nm is the median exposure); height of the patterned surface within 11 nm over the lit strip.
 - **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: outofloop). As BT-10 for the table. The height of the patterned surface to 11 nm needs a height sensor at the mask good to about 4 nm; this blueprint specifies none and no figure is on file.
-- **If it fails:** At 16 nm, the earlier allowance, the margin on one machine falls from 21% to 17%.
+- **If it fails:** A longer settling time, as for the wafer table. A mask height of 16 nm, the earlier allowance, would raise its row in proportion, by 45%.
 
 ## BT-12  Wafer heating and the cooling plates
 
-- **Settles:** ledger E5, E15, H6, E26; budget rows: overlay - wafer heating 0.20; wafer heating - removal matched 5%
-- **Test article:** A wafer on the real table under a heat load equal to 20 mJ/cm2 at 0.25 m/s, with two cooled plates 2.5 mm long beside the strip.
+- **Settles:** ledger E5, E15, H6, E26; budget rows: overlay - wafer heating 0.20; wafer heating - removal matched 2.1%
+- **Test article:** A wafer on the real table under a heat load equal to 20 mJ/cm2 at 0.30 m/s, with two cooled plates 2.5 mm long beside the strip.
 - **Measure:** The position of marks printed at the full heat load against a reference layer printed on the same wafer and machine through a nearly dark mask, which heats the wafer by a few percent as much; before and after the per-field correction. The heat the plates remove, from their coolant's heat balance.
-- **Pass:** 0.20 nm (3 sigma) left after correction between the hot layer and the reference layer; the heat the plates remove equal to the heat the dose puts in within 5%, which at about 1.3 W is 0.07 W. With 400 Pa in a 0.1 mm gap the plates sit 11 to 22 K below the wafer, depending on how fully the gas takes up each wall's temperature (heat/plates17.py), read by thermometers in the plates; the gas raises the pressure around the optics by no more than 0.5 Pa (a mark proposed here, not computed: a tenth of the 5 Pa of hydrogen, which would cost 0.3% of the light).
+- **Pass:** 0.20 nm (3 sigma) left after correction between the hot layer and the reference layer; the heat the plates remove equal to the heat the dose puts in within 2.1%, which at 1.56 W is 0.033 W (budget/point17.py; 5% would do at 0.25 m/s). With 400 Pa in a 0.1 mm gap the plates sit 13.4 to 27.0 K below the wafer, depending on how fully the gas takes up each wall's temperature (heat/plates17.py), read by thermometers in the plates; the gas raises the pressure around the optics by no more than 0.5 Pa (a mark proposed here, not computed: a tenth of the 5 Pa of hydrogen, which would cost 0.3% of the light).
 - **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: print). Needs the overlay between two layers of marks on one wafer read to 0.07 nm after averaging, and a heat balance on the plates good to 0.07 W. Neither is on file.
 - **If it fails:** Without plates the simulation leaves 0.92 nm in one exposure against the 0.20 nm this row allows; two layers on one machine would then differ by 1.30 nm from this row alone, more than the whole 1.05 nm target: the machine then needs a lower dose rate or a better model.
 
@@ -196,21 +198,21 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-20  Throughput
 
-- **Settles:** ledger G5, G7, G9, G11; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms
+- **Settles:** ledger G5, G7, G9, G11, G13, G17; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms; throughput - per layer
 - **Test article:** The two tables and the wafer handler.
-- **Measure:** Time per field and time to exchange wafers over a full lot.
-- **Pass:** 246 ms per field at 20 mJ/cm2 (a scan of 36.96 mm at 0.25 m/s, a 72 ms sideways step, 26 ms of ramp and settling) and 4 s per exchange: 130 wafers/hour at 1.30 W, against the author's requirement of 130.
+- **Measure:** Time per field and time to exchange wafers over a full lot, for each layer at its own dose, with the per-wafer measurements of BT-28 included.
+- **Pass:** 221.3 ms per field at 20 mJ/cm2 and 1.56 W at the wafer (a scan of 36.96 mm at 0.30 m/s, a 72 ms sideways step, 26 ms of ramp and settling), 4 s per exchange and 0.16 to 0.84 s of measurement: at least 138.0 wafers/hour. At 1.30 W (0.25 m/s, 246 ms per field): at least 126.5, short of the author's requirement of 130, which was set at 20 mJ/cm2. A contact layer at its own dose, at 1.56 W: at least 112.5 wafers/hour at 30 mJ/cm2 and 82.1 at 50.
 - **Instrument and reference:** Ordinary class, no figure on file. A clock: field times to 1 ms and exchange times to 0.1 s from the machine's own logs.
-- **If it fails:** Each extra second of exchange costs about 5 wafers/hour.
+- **If it fails:** Each extra second of exchange or measurement costs about 5 wafers/hour. Light has no margin: the rates at 1.56 W spend the source's whole reserve, and 130 wafers/hour at 30 mJ/cm2 would ask the source for 377 W or more.
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E26, E29; budget rows: overlay - independence; cross - allowances shared with the scan direction
+- **Settles:** ledger E26, E29, E40, E42; budget rows: overlay - independence; cross - allowances shared with the scan direction
 - **Test article:** One machine against itself over days, with reference wafers carrying 17 nm lines and coarse marks. A second machine only to report the two-machine figure, which is a stated limit of this design and not a pass mark.
 - **Measure:** Overlay of a second layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 nm lines, and 17 nm lines over a coarse feature. Then the same with the second layer given half the dose, so that the heat in wafer and mask differs between the layers while the heaters hold the mirrors' heat as it was, and the overlay averaged over the wafers to leave the part that repeats. Then, at full dose, with every heater zone of every mirror stepped by its steadiness figure between the layers.
-- **Pass:** Mean plus three standard deviations, 17 nm lines over 17 nm lines on one machine: 1.05 nm or less along the scan and across it (the budget predicts 0.83 and 0.74). Independence of the wafer and mask heat rows: with half the dose in the second layer the repeating part of the overlay is no larger than 0.14 nm anywhere in the field along the scan (half of the two rows of 0.20 nm in quadrature); 0.20 nm, half their plain sum, means they act together. The mirrors' part is tested apart, because heaters hold their heat whatever the dose: with every zone stepped by its steadiness figure the repeating part is no larger than 0.11 nm (the mirror-heat row).
+- **Pass:** Mean plus three standard deviations on one machine. Identical layers of 17 nm lines: 1.05 nm or less along the scan and across it, the strict target and the recorded one, which the present budget is NOT expected to meet (1.123 nm along the scan and 1.109 across it with the mass condition of BT-31; 1.226 and 1.141 as booked); under the proposed target of 1.5 nm, not yet ruled on by the author, the same figures pass. Lines over contacts, each under its own pole setting and corrected as in BT-30: 1.166 nm or less along the scan (the budget's figure with the mass condition). Independence of the wafer and mask heat rows: with half the dose in the second layer the repeating part of the overlay is no larger than 0.14 nm anywhere in the field along the scan (half of the two rows of 0.20 nm in quadrature); 0.20 nm, half their plain sum, means they act together. The mirrors' part is tested apart, because heaters hold their heat whatever the dose: with every zone stepped by its steadiness figure the repeating part is no larger than 0.11 nm (the mirror-heat row).
 - **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: print). Needs the overlay of 17 nm lines over 17 nm lines read on the wafer to about 0.1 nm at three standard deviations and, for the half-dose test, a repeating error below 0.05 nm after averaging 20 wafers. The reference is the machine against itself. No overlay instrument figure is on file.
-- **If it fails:** If the heat rows act together the one-machine figure is 1.01 nm along the scan and 1.00 nm across it; with the frame and focus rows in step as well, 1.054 and 1.037 against a target of 1.046, a hair over it along the scan. The largest correlated pair must then be found and removed by design. 17 nm lines over a coarse feature are expected at 0.97 to 1.01 nm, inside the target without the margin.
+- **If it fails:** Counted by cause in five groups the budget expects 1.226 nm along the scan and 1.141 across it without the mass condition. The largest group must then be found and reduced by design: exposure heat (0.51 nm in one exposure if its three rows act together) and the scan (0.38 nm as booked).
 
 ## BT-22  Vacuum, hydrogen and particles on a mask with no membrane
 
@@ -230,14 +232,14 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 - **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: figure). The same figure test as BT-02, used as a difference of maps. Reflected phase for the two polarisations is computed from measured thickness and reflectivity, not measured.
 - **If it fails:** At 0.04 nm of added figure per coating the finished mirror is 0.053 nm and the sharpness budget keeps 4% (BT-02).
 
-## BT-24  Vibration: the rows met on a shaken floor
+## BT-24  Vibration: the floor, the isolation and how far the image moves
 
-- **Settles:** ledger G10, G6, E7, G16, G17; budget rows: isolation - rows met on a VC-D floor
+- **Settles:** ledger G10, G6, E7, G16, G17; budget rows: isolation - rows met on a VC-D floor; isolation - first resonance and corner restated
 - **Test article:** The assembled frame, tables and at least the last mirror on their isolators, on a floor that can be shaken.
-- **Measure:** Table error and mirror position against the frame, with both tables scanning at full acceleration, while the floor is driven to 6.25 micrometres per second in each third-octave band from 1 to 80 Hz; the frame's own motion as a spectrum.
-- **Pass:** The table rows (0.19 nm each, 0.2 nm of jitter) and the last mirror's tolerances of BT-08 are met under that floor. The floor level is ASSUMED: the real site's spectrum must be measured and the test repeated at it.
-- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: picometre). The sensors of BT-08 and BT-10 while the floor is driven, with accelerometers on floor and frame (ordinary). It inherits BT-08's wall for the mirror.
-- **If it fails:** Stiffer or softer isolation, or a quieter site; the table and mirror rows grow until then. No isolation design exists in this blueprint: only this requirement.
+- **Measure:** Table error and mirror position against the frame, with both tables scanning at full acceleration, while the floor is driven to 6.25 micrometres per second in each third-octave band from 0.25 to 80 Hz (the level below 1 Hz is an assumption carried down from above it); the frame's own motion as a spectrum; the first resonance of the structure that sets each mirror's tilt against the others; and how far the image moves for a known bending of that structure, read through the optics.
+- **Pass:** Image motion from the floor no more than 0.08 nm (three standard deviations; the overlay row), using the MEASURED ratio of image motion to bending, not the 3.24 assumed here for the last mirror on a 0.3 m carrier. By the model that asks for a first resonance of 926 Hz or more with the isolators' corner at 1.5 Hz or below (1338 Hz on the harshest reading tried), or a corner of 0.44 Hz with 500 Hz carriers (budget/layer17.py). The table marks of BT-10 and BT-11 and the last mirror's tolerances of BT-08 are met under the same floor. The floor level is ASSUMED: the real site's spectrum must be measured and the test repeated at it.
+- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: picometre). The sensors of BT-08 and BT-10 while the floor is driven, with accelerometers on floor and frame (ordinary); a floor shaker that reaches 0.25 Hz; and the image sensor of BT-26 to read how far the image moves for a known bending. It inherits BT-08's wall for the mirror.
+- **If it fails:** With the isolation first proposed (corner 1.5 Hz, carriers at 500 Hz) the model gives 0.274 nm, and the changing errors rise to 1.183 nm even with the mass condition. Stiffer carriers, a lower corner, or a quieter site. No isolation design exists in this blueprint: only this requirement.
 
 ## BT-25  Light outside the band
 
@@ -259,21 +261,21 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-27  Light in each heater zone, mask by mask
 
-- **Settles:** ledger H13, H12, H17; budget rows: heat - zone light known to 1.5%
-- **Test article:** The pupil sensor on the wafer table, a set of masks of known pattern, and each mirror's heater zones.
-- **Measure:** For each mask, the share of the light that lands in each of the three zones (two poles and the centre), read at the wafer through the whole optics; repeated after the mask is loaded again.
-- **Pass:** Each zone's light known to 1.5% of that zone's light, mask by mask, and repeated to 0.5% on reloading; for the reference mask the brighter pole found between 8% and 51% brighter than the other (the range the mask model gives over absorber thickness and angle).
-- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: zones). Needs the light in three parts of the pupil read to 1.5% for each mask, through the whole optics. No accuracy for a part of the pupil was read.
-- **If it fails:** At 2% the heat row of the wavefront budget (0.035 nm) is spent on this error alone, and 17 nm lines move by 0.9 nm unless their offset is measured at every wafer. If 1.5% cannot be reached the machine is limited to masks whose zone light was found some other way.
+- **Settles:** ledger H13, H12, H17; budget rows: heat - zone light known to 0.7-1.1%
+- **Test article:** The pupil sensor on the wafer table, a set of masks of known pattern for both pole settings, and each mirror's heater zones.
+- **Measure:** For each mask, the share of the light that lands in each of the seven zones (the two poles and the centre for the setting that prints lines, the four corners of the pupil for the setting that prints contacts), read at the wafer through the whole optics; repeated after the mask is loaded again.
+- **Pass:** Each zone's light known to 0.69% of that zone's light, mask by mask (1.12% would do if the six mirrors' errors were unrelated; they are not, because one mask's error is the same on every mirror), and repeated to 0.25% on reloading; for the reference mask of lines the brighter pole found between 8% and 51% brighter than the other (the range the mask model gives over absorber thickness and angle).
+- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: zones). Needs the light in seven parts of the pupil read to 0.7% for each mask, through the whole optics. No accuracy for a part of the pupil was read.
+- **If it fails:** At about twice that error the heat row of the wavefront budget (0.035 nm) is spent on this error alone. If it cannot be reached the machine is limited to masks whose zone light was found some other way.
 
 ## BT-28  Offset of fine lines through the optics, at every wafer
 
-- **Settles:** ledger H13, G13; budget rows: overlay - fine-line offset through the optics 0.04; throughput - per-wafer measurement 0.12 s
+- **Settles:** ledger H13, G13, G17; budget rows: overlay - fine-line offset through the optics 0.04; throughput - per-wafer measurement 0.16-0.84 s
 - **Test article:** A plate of three detector pairs on the wafer table, 20 mm off the path to the first field; marks at the product's pitch and coarse marks on the mask.
-- **Measure:** The position of the image of a mark of 34 nm pitch and of a coarse mark at three places across the arc, read inside each wafer exchange; the time the reading adds to each wafer.
-- **Pass:** Fine-line offset repeatable to 0.04 nm and the scale across the scan to 0.05 nm; 0.12 s or less added to each wafer (16 ms to settle and 10 ms to read at one position).
-- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: image). As BT-26: the article is the instrument. Patents describe grating sensors on the wafer table that read the image through the optics; no figure for their repeatability was read.
-- **If it fails:** Without it a 2% difference between the poles of the light moves 17 nm lines by 0.6 nm through mirror heat. If the reading takes 0.71 s (one detector, three positions) the machine is expected at 138.7 wafers an hour at the source's reserve and below 130 at the design level.
+- **Measure:** The position of the image of a mark of 34 nm pitch and of a coarse mark at three places across the arc, read inside each wafer exchange; the wafer table's own error during each reading, from sensors its loop does not use; the time the reading adds to each wafer.
+- **Pass:** Fine-line offset repeatable to 0.04 nm and the scale across the scan to 0.05 nm, of which the wafer table's own motion during the reading takes no more than 0.02 nm: the reading starts 30 ms after the table's move ends and lasts 40 ms (a 10 ms reading 16 ms after the move would carry 0.12 nm of the table's leftover motion, and a table at rest still averages to 0.036 nm over 10 ms; budget/layer17.py). No more than 0.16 s added to each wafer with three detector pairs on one plate, 0.84 s with one pair at three positions.
+- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: image). As BT-26: the article is the instrument. Patents describe grating sensors on the wafer table that read the image through the optics; no figure for their repeatability was read. The table's share of the reading needs the out-of-loop sensors of BT-10.
+- **If it fails:** Without it a 2% difference between the poles of the light moves 17 nm lines by 0.6 nm through mirror heat. At 0.84 s the machine is expected at 138.0 wafers an hour with the source's reserve spent and 126.5 at the design level. Not modelled: a turn of the table during the reading, and flexing between the table's sensors and the detector.
 
 ## BT-29  Three rows the budget lacked: floor vibration, mask clamping, hand-over
 
@@ -284,19 +286,37 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 - **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: image). Parts (b) and (c) need the image sensor of BT-26 at 0.05 nm; part (a) needs the sensors of BT-09 at a few picometres. No figure for either inside a machine was read.
 - **If it fails:** Each row above its allowance adds to an overlay budget with nothing to spare against the strict target: 0.15 nm in place of 0.10 nm for mask clamping takes the changing part along the scan from 1.079 to 1.091 nm.
 
-## BT-30  Masks written for the machine
+## BT-30  The difference between the two pole settings, measured on device patterns and written into the mask
 
-- **Settles:** ledger E34, E35, E38, E40, E42; budget rows: overlay - profile between unlike patterns measured to 0.05-0.10
-- **Test article:** A pair of masks: 17 nm lines, and a lower layer with contacts and a coarse mark; a test wafer; the same pair written again with the measured profile taken out.
-- **Measure:** The distance between the two patterns at 26 or more places along the arc, averaged over the fields of a test wafer; then again with the rewritten masks; then again a month later.
-- **Pass:** Before correction, after an offset and a rotation per layer: 0.47 nm or less for lines over contacts and 2.07 nm or less over the coarse mark (the model's upper figures). After correction 0.10 nm or less for both, and changed by no more than 0.05 nm a month later.
-- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: print). Needs the printed positions of unlike patterns read to 0.05 to 0.10 nm. The best figure read for an overlay instrument is a total measurement uncertainty of 0.3 nm on dedicated marks.
-- **If it fails:** If the measured profile is larger than the model's, the mirrors' figure is outside its specification or the model is wrong. If the correction cannot be held to 0.10 nm, a lower layer may carry no coarse feature whose position matters, the overlay marks included.
+- **Settles:** ledger E34, E35, E38, E40, E42; budget rows: overlay - absolute calibration on device patterns, 0.3 nm at 17 points
+- **Test article:** A pair of masks: 17 nm lines for the two-pole setting and contacts at 54 nm pitch for the four-pole setting, both carrying device patterns and plain overlay marks; test wafers; the same pair written again with the measured difference taken out.
+- **Measure:** The distance between the printed lines and the printed contacts themselves, not their marks, at 17 or more places along the arc, as an ABSOLUTE distance on the wafer, averaged over the fields of a test wafer; the same from the overlay marks, to show what marks miss; then again with the rewritten masks; then again a month later.
+- **Pass:** Before correction, after an offset and a rotation per layer: 1.365 nm or less (three standard deviations; the model's upper figure for lines under two poles against contacts under four). The marks disagree with the device patterns by no more than 1.50 nm (the model's upper figure; it is why marks cannot supply the correction). After correction from the device patterns at 17 points: the difference known to 0.3 nm, no more than 0.098 nm left between the points, and changed by no more than 0.05 nm a month later.
+- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: print). Needs the ABSOLUTE distance between unlike printed patterns read to 0.3 nm on the device patterns themselves. The best figure read for an overlay instrument is a total measurement uncertainty of 0.3 nm on DEDICATED MARKS (G14): at the mark, but not on device patterns, for which no figure was read.
+- **If it fails:** If the measured difference is larger than the model's, the mirrors' figure is outside its specification or the model is wrong. If the correction cannot be made to 0.3 nm from device patterns, the pair of layers is expected at 1.687 to 1.835 nm on one machine, outside both the strict and the proposed target. Masks corrected this way belong to one pair of pole settings; whether they serve a second machine is not shown.
+
+## BT-31  The mass condition: what the tables leave between the two layers of a pair
+
+- **Settles:** ledger E42, G17, G18; budget rows: stage - mass held to 0.01% between the layers of a pair
+- **Test article:** Both tables, with wafers and masks of weighed mass.
+- **Measure:** The tables' error over the strip in pairs of exposures, the second made with the mass the feedforward assumes changed by 0.01% of the moving mass (2 g on the wafer table, 1 g on the mask table), over at least forty pairs, along the scan and after the sideways step; and the mass the controller identifies, wafer by wafer, over a lot and after a wafer or mask of different weight is loaded.
+- **Pass:** Between the two exposures of a pair the two tables together differ by no more than 0.214 nm along the scan and 0.183 nm across it in nine pairs of ten (largest pair 0.283 and 0.258; budget/layer17.py). The assumed mass stays within 0.01% of the moving mass between the two layers of a pair, wafers and masks of different weight included.
+- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: outofloop). As BT-10: a position reading the loop does not use, good to 0.06 nm at 20 kHz. Weighing a wafer to 1 g is ordinary; identifying the moving mass to 0.01% from the loop's own force and acceleration is the drafter's suggestion, with no figure on file.
+- **If it fails:** If the mass error reverses between the layers the model gives 0.780 nm along the scan and 0.476 across it, and the changing errors rise to 1.350 and 1.193 nm; without the condition, at nine exposures in ten, they are 1.255 and 1.157 nm.
+
+## BT-32  The contact layer's image under four poles
+
+- **Settles:** ledger E38; budget rows: image - contacts under four poles, steepness 2.0
+- **Test article:** The illuminator set to four poles on the diagonals of the pupil (radius 0.18, centred at 0.5 of the pupil's radius along each axis) and a mask of contacts at 54 nm pitch.
+- **Measure:** Printed contact size through dose and focus in both directions; the position of the contacts through focus with the four poles deliberately unequal by 5%.
+- **Pass:** Image steepness 2.0 or more in both directions over 70 nm of defocus either way with 5% flare and 3 nm of blur (the model expects 2.56 there and 2.85 in focus; imaging/contact17.py); the contacts slide with focus by no more than 0.05 nm over 70 nm whatever the inequality of the poles (the model expects none).
+- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: linewidth). As BT-18: mean contact size read to about 0.03 nm over a dose ladder, in both directions; no figure on file.
+- **If it fails:** Under the lines' two poles the same contacts image at a steepness of 3.09 along the pole axis and 1.41 across it: the layer cannot be printed without the second setting. The model is a thin-mask one; no rigorous two-dimensional mask calculation exists in this dossier.
 
 ## Metrology walls: marks that nothing on file can resolve
 
 Each line is a measurement a build test needs and no source in this dossier shows. A figure 'on file' is one in `claim_ledger.csv`.
-22 of the 30 build tests stop at one of these 10 walls (ledger G12, OPEN-UNVERIFIED: the classing is the drafter's).
+24 of the 32 build tests stop at one of these 10 walls (ledger G12, OPEN-UNVERIFIED: the classing is the drafter's).
 
 - **Figure.** An ABSOLUTE test of mirror figure near 0.012 nm on a full-size aspheric mirror. On file: 12 to 20 pm of repeatability and reproducibility, reported by two makers (J3, J4), which say nothing of an error common to every measurement; and 0.038 nm absolute for a whole optic's wavefront inside a small aperture (J2). Read since (G14): a maker's own estimate of the absolute accuracy of its test of such mirrors, 0.20 nm RMS, against a need it put at 0.2 to 0.3 nm (2005); a university instrument aiming at 0.1 nm. Nothing read comes within eight times of 0.012 nm. Tests: BT-02, BT-23.
 - **Hot.** A surface test repeatable to 0.012 nm on a mirror carrying its heat load in vacuum, and the zero-expansion temperature of a mirror blank known to 1 K over the used area. On file: the 12 pm repeatability is for an unheated mirror (J3). Read since (G14): the zero-expansion temperature of this glass is reported resolved to 0.14 K by an ultrasonic method, but a glass maker's patent puts the error of that method against direct measurement at 1 to 2 K, and a blank called extremely even still varied by 1.6 K. So 1 K is at the edge of what is reported, and across one blank it is not reported met. Nothing was read on testing a heated mirror. Tests: BT-03.
@@ -305,9 +325,9 @@ Each line is a measurement a build test needs and no source in this dossier show
 - **Marks.** An independent reference for the true position of alignment marks on processed wafers, good to 0.07 nm. On file: nothing. Read since (G14): alignment repeatability of about 1 nm (three standard deviations) on shallow marks in an older report, and a maker's statement that position is needed to fractions of a nanometre. Repeatability and the agreement of two mark designs can be tested; accuracy cannot. Tests: BT-15.
 - **Picometre.** Displacement sensing steady to 4 pm over 11.5 minutes in vacuum and resolving about 1.3 pm, proved on a null article. Read since (G14): a standards laboratory's balanced interferometer for testing the stability of materials states an uncertainty under 10 pm over seconds to minutes, and a university instrument of the same kind measured drift of about 1 pm an hour in half-hour tests. So 4 pm is two and a half times inside the best stated uncertainty of a laboratory instrument, and nothing was read for a sensor inside a machine. Tests: BT-08, BT-09, BT-24.
 - **Image.** A sensor on the wafer table that reads the image's sideways position through the optics to 0.05 nm inside a wafer exchange, and the position of fine lines to 0.04 nm. Read since (G14): patents describe grating sensors on the wafer table that read the image through the optics; no repeatability was read. Tests: BT-26, BT-28, BT-29.
-- **Outofloop.** A reading of a table's position that its own control loop does not use, good to 0.06 nm at 20 kHz, and a height sensor at the mask good to about 4 nm. The seventh referee pass judged these not ordinary; nothing was read that shows either. Tests: BT-10, BT-11.
-- **Linewidth.** The mean width of printed 17 nm lines read to about 0.03 nm, enough to tell an image steepness of 2.0 from 1.92. The seventh referee pass judged this not ordinary; nothing was read that shows it. Tests: BT-18.
-- **Zones.** The light in each of three parts of the pupil read at the wafer to 1.5% for each mask. Makers' sensors that read the illumination profile through the optics are reported for earlier machines (G14); no accuracy for a part of the pupil was read. Tests: BT-27.
+- **Outofloop.** A reading of a table's position that its own control loop does not use, good to 0.06 nm at 20 kHz, and a height sensor at the mask good to about 4 nm. The seventh referee pass judged these not ordinary; nothing was read that shows either. Tests: BT-10, BT-11, BT-31.
+- **Linewidth.** The mean width of printed 17 nm lines read to about 0.03 nm, enough to tell an image steepness of 2.0 from 1.92. The seventh referee pass judged this not ordinary; nothing was read that shows it. Tests: BT-18, BT-32.
+- **Zones.** The light in each of seven parts of the pupil read at the wafer to 0.7% for each mask. Makers' sensors that read the illumination profile through the optics are reported for earlier machines (G14); no accuracy for a part of the pupil was read. Tests: BT-27.
 
 Allowances that are tested only in the machine, because no bench measurement on file resolves them: each mirror's radius of
 curvature (0.3 to 5.4 ppb: about 10 pm of tilt across the used patch; BT-03, then BT-06 and BT-26), the fourth and last mirrors'
@@ -328,9 +348,9 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E28 | OPEN-UNVERIFIED | BT-06, BT-26 |
 | E29 | OPEN-UNVERIFIED | BT-21, BT-26 |
 | E35 | OPEN-UNVERIFIED | BT-29, BT-30 |
-| E38 | OPEN-UNVERIFIED | BT-30 |
-| E40 | OPEN-UNVERIFIED | BT-30 |
-| E42 | OPEN-UNVERIFIED | BT-30 |
+| E38 | OPEN-UNVERIFIED | BT-30, BT-32 |
+| E40 | OPEN-UNVERIFIED | BT-21, BT-30 |
+| E42 | OPEN-UNVERIFIED | BT-21, BT-30, BT-31 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16, BT-24 |
@@ -339,17 +359,18 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G9 | OPEN-UNVERIFIED | BT-01, BT-20 |
 | G10 | OPEN-UNVERIFIED | BT-17, BT-22, BT-24, BT-25, BT-29 |
 | G11 | OPEN-UNVERIFIED | BT-01, BT-20 |
-| G13 | OPEN-UNVERIFIED | BT-28 |
+| G13 | OPEN-UNVERIFIED | BT-20, BT-28 |
 | G16 | OPEN-UNVERIFIED | BT-01, BT-24 |
-| G17 | OPEN-UNVERIFIED | BT-24 |
+| G17 | OPEN-UNVERIFIED | BT-10, BT-11, BT-20, BT-24, BT-28, BT-31 |
+| G18 | OPEN-UNVERIFIED | BT-31 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |
 | H8 | OPEN-UNVERIFIED | BT-03 |
 | H11 | OPEN-UNVERIFIED | BT-03, BT-26 |
-| H13 | OPEN-UNVERIFIED | BT-27, BT-28 |
+| H13 | OPEN-UNVERIFIED | BT-03, BT-27, BT-28 |
 | H15 | OPEN-UNVERIFIED | BT-03 |
-| H17 | OPEN-UNVERIFIED | BT-27 |
+| H17 | OPEN-UNVERIFIED | BT-03, BT-27 |
 | J3 | REPORTED | BT-02 |
 | J4 | REPORTED | BT-02 |
 | J8 | OPEN-UNVERIFIED | BT-23 |
@@ -406,12 +427,13 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 | placement - bow by mirror movements | BT-06 |
 | heat - load steady per mirror | BT-03 |
 | heat - hot figure | BT-03 |
-| heat - fixed heater pattern for the reference masks | BT-03 |
+| heat - seven driven zones, two settings | BT-03 |
+| heat - cooling 15 mm under the surface | BT-03 |
 | heat - zero-expansion temperature to 1 K | BT-03 |
 | frame - sensor 4 pm | BT-08 |
 | frame - mounts 5.6 pm | BT-09 |
 | frame - calibration every lot | BT-08 |
-| wafer heating - removal matched 5% | BT-12 |
+| wafer heating - removal matched 2.1% | BT-12 |
 | mirror - all six mirrors, tilt and sideways | BT-08 |
 | mirror - along the axis 0.3-4.0 nm | BT-08 |
 | mirror - radius 0.3-5.4 ppb | BT-03 |
@@ -458,10 +480,15 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 | image - pole balance 2% | BT-17 |
 | image - jitter 0.2 | BT-10 |
 | vacuum - particles without a membrane | BT-22 |
-| heat - zone light known to 1.5% | BT-27 |
+| heat - zone light known to 0.7-1.1% | BT-27 |
 | overlay - fine-line offset through the optics 0.04 | BT-28 |
-| throughput - per-wafer measurement 0.12 s | BT-28 |
+| throughput - per-wafer measurement 0.16-0.84 s | BT-28 |
 | overlay - floor vibration 0.08 | BT-29 |
 | overlay - mask clamping 0.10 | BT-29 |
 | overlay - hand-over 0.10 | BT-29 |
-| overlay - profile between unlike patterns measured to 0.05-0.10 | BT-30 |
+| overlay - absolute calibration on device patterns, 0.3 nm at 17 points | BT-30 |
+| stage - rows at nine exposures in ten | BT-10 |
+| stage - mass held to 0.01% between the layers of a pair | BT-31 |
+| isolation - first resonance and corner restated | BT-24 |
+| throughput - per layer | BT-20 |
+| image - contacts under four poles, steepness 2.0 | BT-32 |

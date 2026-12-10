@@ -85,6 +85,20 @@
   "on": "2026-12-09",
   "results": "f90cbc4da1bf9ba50a8866785b000144f72d47cfe2895783008d0efbf6d48e56"
  },
+ "budget/present17.results.json": {
+  "deps": {
+   "budget/grouping17.results.json": "bf69eaff1b7212ec4172441cb66294b4eebc5ec4d4e5f9cc318d919bd685c3e1",
+   "budget/layer17.results.json": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704",
+   "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
+   "budget/point17.results.json": "f90cbc4da1bf9ba50a8866785b000144f72d47cfe2895783008d0efbf6d48e56",
+   "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
+   "imaging/contact17.results.json": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5",
+   "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "d1b8363f3a527770f36e0353f34bf763f4ba19ff1d0a294db3e595847d569037"
+ },
  "budget/seventh17.results.json": {
   "deps": {
    "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",

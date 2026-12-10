@@ -4323,6 +4323,36 @@
     "hi": 1.19
    },
    {
+    "label": "First rung: 24 of the 32 build tests stop at a wall, three quarters",
+    "expr": "100 * 24 / 32",
+    "lo": 74.9,
+    "hi": 75.1
+   },
+   {
+    "label": "First rung: one field takes 221 ms at 0.30 m/s",
+    "expr": "1000 * ((0.034 + 0.03 - sqrt(0.03 ** 2 - 0.013 ** 2)) / 0.30 + 2 * sqrt(0.026 / 20) + 0.026)",
+    "lo": 221,
+    "hi": 221.6
+   },
+   {
+    "label": "First rung: heat matched within 2.1 percent at 1.56 W is 0.033 W",
+    "expr": "1.56 * 2.1 / 100",
+    "lo": 0.032,
+    "hi": 0.034
+   },
+   {
+    "label": "First rung: 3.0 mW is about a thousandth of the 2.5 W a zone carries",
+    "expr": "100 * 0.003 / 2.5",
+    "lo": 0.115,
+    "hi": 0.125
+   },
+   {
+    "label": "First rung: a mask height of 16 nm in place of 11 raises its row by 45 percent",
+    "expr": "100 * (16 / 11 - 1)",
+    "lo": 45,
+    "hi": 46
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

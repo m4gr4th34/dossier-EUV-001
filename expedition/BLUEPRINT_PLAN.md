@@ -429,7 +429,13 @@ Run 5. DONE (E43, G17; budget/layer17.py, grouping17.py run-5 block): per layer 
        LIGHT, TIME, VIBRATION (findings 4, 12, 19, 20): the contact layer's dose (30-50 mJ/cm2) and wafers per
        hour; the statement on light margin with the author's question (360 W) carried; image motion from the
        design's own tilt tolerances and the floor below 1 Hz; the per-wafer measurement's table error.
-Run 6. REGENERATE build tests, design table and sheets from the present design point (findings 6, 16, 17);
+Run 6. DONE (G18; budget/present17.py, build_tests.py, consistency.py): present design point in ONE generated
+       table (17 rows, present beside booked); 32 tests, 24 at a wall; 11 regenerated, BT-31 and BT-32 new; marks
+       and sheet figures written from results; checker reads labels, the referee's scores, the table, sheets,
+       marks (8 tamper self-tests). NOT done: overlay17.py ROWS not rebooked; three older tests; prose sections.
+       FOR RUN 7: decide booked vs present once (rebook overlay17 or generate the budget tables from present17).
+       Original text:
+       REGENERATE build tests, design table and sheets from the present design point (findings 6, 16, 17);
        consistency.py reads the ledger's labels, the proposal table, the design table, sheets, marks (15).
 Run 7. v1.4-candidate: one current claim, everything else History.
 Run 8. NINTH hostile-referee pass and verdict; STOP and report.

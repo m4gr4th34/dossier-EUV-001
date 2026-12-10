@@ -752,6 +752,26 @@ verification script, and its claim ledger all live here.
   (strict -7.3%, proposed +25.1%), 1.109 across (-6.0%, +26.1%); corrected pair 1.165-1.166 along, 1.149 across;
   reversed 1.350 / 1.193. Booked rows NOT yet changed (run 6 regenerates the design table). Findings 4, 12, 20
   noted, still open. 693 checks (690 numeric); 122 resolved / 106 open.
+  Chain 7 run 6 - **THE PRESENT DESIGN POINT IN ONE TABLE; BUILD TESTS AND SHEETS REGENERATED; THE CHECKER READS MORE.**
+  `G18` (OPEN-UNVERIFIED position; NO new model). `budget/present17.py` (+results) writes a 17-row table from the
+  models' results, each PRESENT figure beside the BOOKED or earlier one; BLUEPRINT.md carries it between the markers
+  PRESENT POINT BEGIN / END in the 'Chain 7, run 6' section and consistency.py fails if they differ. **overlay17.py's
+  ROWS and the budget tables are NOT rebooked (eight scripts assert on them): booked = v1.3's, present = the table;
+  run 7 (v1.4) must settle this.** BUILD TESTS: 32 (were 30), 24 at one of 10 walls (were 22), 8 'ordinary', 86
+  allowances. Regenerated: BT-03 (seven zones, 15 mm, 3.0 mW), BT-05 (167 pulses), BT-10/11 (0.30 m/s, marks at nine
+  exposures in ten), BT-12 (2.1%), BT-20 (per layer, measurements included), BT-21 (strict 1.05 nm mark stated as NOT
+  expected to be met), BT-24 (isolation restated, image-motion gain measured), BT-27, BT-28, BT-30 (absolute
+  calibration on device patterns); NEW BT-31 (mass condition: <= 0.214 / 0.183 nm, nine pairs in ten), BT-32
+  (contacts under four poles, steepness >= 2.0; model 2.56). **build_tests.py now LOADS results JSON (layer17,
+  two17, contact17, grouping17, point17, marks17, profile17) and formats the regenerated marks and sheet figures from
+  them - percent signs in those strings are doubled.** consistency.py: older checks tied to v1.2's test text were
+  re-pointed (the figures stay checked against BLUEPRINT.md's record); NEW: chk_labels (ledger label of every
+  'ID (LABEL' in the current text - 11 pairs - and ids on 'Ledger' lines), chk_proposal (eighth referee's column:
+  P1-P5 NOT MET, P6 MET), chk_present, chk_sheets (10 figures), chk_marks (13 tests), with eight tamper self-tests.
+  NOT re-run against the referee's 45 tamperings. NOT regenerated: BT-06's power, BT-17's dark square, BT-22's bound,
+  BT-03 per-mirror responses; no test for the 69 mK trim or heater stray light. Prose still v1.2/v1.3's (for run 7):
+  the claim, acceptance table, the four basis sections, design table, budgets, 'What this candidate is'. Eighth-pass
+  findings 6, 15, 16, 17 noted, still open. 698 checks (695 numeric); 122 resolved / 106 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design

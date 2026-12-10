@@ -722,9 +722,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: with the mass condition, 1.12 nm along the scan over forty exposures
 - [PASS] First rung: and 1.11 nm across the scan
 - [PASS] First rung: at the isolation first proposed, 1.18 nm even with the mass condition
+- [PASS] First rung: 24 of the 32 build tests stop at a wall, three quarters
+- [PASS] First rung: one field takes 221 ms at 0.30 m/s
+- [PASS] First rung: heat matched within 2.1 percent at 1.56 W is 0.033 W
+- [PASS] First rung: 3.0 mW is about a thousandth of the 2.5 W a zone carries
+- [PASS] First rung: a mask height of 16 nm in place of 11 raises its row by 45 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 693 checks · 693 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 698 checks · 698 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
