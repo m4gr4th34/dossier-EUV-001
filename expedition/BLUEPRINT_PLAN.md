@@ -305,3 +305,30 @@ WHAT A NEXT CHAIN WOULD DO, in order (each a calculation or a reading; none star
 8. Text: findings 7 and 8 (G7, G9 cites, 'five budgets', wording as fact), H10's label; the middle ripple band.
 9. v1.3-candidate, then an EIGHTH hostile-referee pass.
 WALLS unchanged: mirror making and absolute test at ~0.01 nm; a public light budget; real error budgets and spectra.
+
+## QUEUE 8 = CHAIN 6 (started 2026-12-09 16:25 PT on the author's "keep trying, think creatively")
+
+AUTHOR: "what is a 'useful' lithography machine... if it isn't useful, it isn't a blueprint. keep trying, think
+creatively, consider what you [haven't] considered." So: another chain; the machine must be USEFUL (real layer
+pairs, more than one mask and pole setting, time for its own measurements); rethink, do not just tighten rows.
+QUEUE 7's list stands as the referee's agenda; this queue reorders it around four rethinks.
+
+Run 1. THE REQUIREMENT: what "useful" means, from sources and not from the newest machine's spec sheet scaled.
+   Read the maker's published specifications by generation (22 / 16 / 13 nm machines: one-machine and matched
+   overlay, on-product overlay, focus, throughput) and what a 17-18 nm half-pitch layer stack needs (which layers,
+   which layer pairs, which illumination). Write the USE CASE. Propose targets beside the strict ones; recompute
+   every overlay case (like, unlike, grouped, both; across the scan; two machines) and the speed claim with time
+   for the scale measurement against BOTH. The re-basing is the AUTHOR's to rule on; say so on the page.
+Run 2. HEATERS RETHOUGHT: every mirror held at ONE constant heat state (the brightest state any mask, pole
+   setting or source level can produce, or a uniform flood), by heaters with independently driven zones. Model it
+   with heat/mask17.py's functions: sensitivity, steadiness, the zero-expansion temperature's static row, pole
+   imbalance against mask stack. Read what is public on mirror heating in real machines.
+Run 3. LIGHT, HEAT AND TABLES AS ONE DESIGN POINT at the reserve state (tables at 0.30 m/s re-simulated, wafer
+   heating at the higher power), so the reserve is a real margin; the measurement time inside the exchange.
+Run 4. PLACEMENT: masks written for the machine (the fixed pattern-dependent shift predicted from the measured
+   wavefront and taken out in mask data); the unlike-pattern figure by the direct method; rows for vibration,
+   mask clamping and table hand-over; the overlay budget for the use-case layer pair with groups.
+Run 5. METROLOGY READ: sources for the seven walls; reclass the tests; repair marks that cannot fail;
+   consistency.py made able to fail (tolerances tied to margins, every imported script hashed, a mutation test).
+Run 6. Vibration isolation and illuminator as design choices with numbers; text findings 7 and 8; H10's label.
+Run 7. v1.3-candidate, one current document. Run 8. EIGHTH hostile-referee pass and verdict; stop and report.

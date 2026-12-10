@@ -489,6 +489,24 @@ verification script, and its claim ledger all live here.
   referee says yes); whether a first-attempt blueprint may state 'no light margin'; plus the
   older ones ('release chapter 1' + F1-F5; the REPORTED doctrine question). 583 checks (580
   numeric).
+  **AUTHOR, 2026-12-09 16:21 PT, on the seventh verdict: "what is a 'useful' lithography
+  machine... if it isn't useful, it isn't a blueprint. keep trying, think creatively, consider
+  what you [haven't] considered." RULINGS READ FROM IT: (1) another chain IS wanted - CHAIN 6
+  (QUEUE 8 in the plan) is running; (2) the blueprint must be for a USEFUL machine, so P2's
+  margin must hold for the layer pair a real device uses (unlike layers, shared causes), more
+  than one mask and pole setting, and with time for the machine's own measurements - the
+  narrow like-on-like case no longer counts as closing. (3) He asked the drafter to rethink,
+  not to tighten rows. FIRST RETHINK (a PROPOSAL, the author's to adopt): the overlay targets
+  (1.05 / 1.18 nm) were scaled from the maker's NEWEST 13 nm machine (0.8 / 0.9 nm); the
+  machine the maker actually sold for 16 nm lines (NXE:3350B, 'supporting 7 nm logic') was
+  specified at 1.5 nm on one machine, 2.5 nm matched, 125 wafers/hour (REPORTED, ASML slides
+  2016). Defining 'useful' from what a 17 nm layer needs and what such a machine had to do is
+  NOT widening a tolerance to pass a check only if it is sourced, argued, kept beside the
+  strict target, and RULED ON BY THE AUTHOR - carry BOTH targets until he rules. Other
+  rethinks queued: heaters that hold every mirror at ONE constant heat state whatever the mask
+  or pole setting (so mask family, pole setting and the source reserve stop being limits);
+  masks written for the machine (the fixed, pattern-dependent placement is deterministic on
+  one machine); light, heat and tables designed as one point at the reserve state.**
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
