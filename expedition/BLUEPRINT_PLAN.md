@@ -419,7 +419,14 @@ Run 4. DONE (H16, H17; heat/two17.py, grouping17.py run-4 block): seven zones ne
        MIRROR HEAT FOR TWO SETTINGS (findings 8, 9, 10 and E38's open item): zones needed for the two poles
        AND the four diagonal poles; zone-light error added linearly; steadiness against the zero-expansion
        temperature; the transient on switching settings; where the reflected infrared goes.
-Run 5. LIGHT, TIME, VIBRATION (findings 4, 12, 19, 20): the contact layer's dose (30-50 mJ/cm2) and wafers per
+Run 5. DONE (E43, G17; budget/layer17.py, grouping17.py run-5 block): per layer 126.5-129.6 / 138.0-141.7 wph at
+       20 mJ/cm2, contacts 112.5-114.9 (30) and 82.1-83.4 (50) at the reserve; no light margin; isolation
+       restated (carriers ~930-1,340 Hz at a 1.5 Hz corner; G16's gives 0.27 nm); measurement 0.16-0.84 s
+       (wait 30 ms, read 40 ms; finding 19 resolved); CATCH: table rows of 0.19 are the median of forty
+       exposures (nine in ten 0.22 / 0.20 / 0.23) - mass condition needed along AND across (1.123 / 1.109 nm).
+       FOR RUN 6: rebook the table rows at nine in ten; tests for the mass condition, the isolation as
+       restated and the measurement's wait and read; throughput stated per layer. Original text:
+       LIGHT, TIME, VIBRATION (findings 4, 12, 19, 20): the contact layer's dose (30-50 mJ/cm2) and wafers per
        hour; the statement on light margin with the author's question (360 W) carried; image motion from the
        design's own tilt tolerances and the floor below 1 Hz; the per-wafer measurement's table error.
 Run 6. REGENERATE build tests, design table and sheets from the present design point (findings 6, 16, 17);

@@ -437,6 +437,150 @@
    "row": "floor vibration"
   }
  ],
+ "run5": {
+  "booked": {
+   "across": 1.141,
+   "across_strict": -9.1,
+   "across_useful": 23.9,
+   "along": 1.226,
+   "along_strict": -17.2,
+   "along_useful": 18.2,
+   "pair_across": 1.18,
+   "pair_across_strict": -12.8,
+   "pair_across_useful": 21.3,
+   "pair_along": [
+    1.265,
+    1.266
+   ],
+   "pair_along_strict": [
+    -21.0,
+    -20.9
+   ],
+   "pair_along_useful": [
+    15.6,
+    15.7
+   ],
+   "scan_group": [
+    0.537,
+    0.325
+   ]
+  },
+  "condition_largest": {
+   "across": 1.124,
+   "across_strict": -7.4,
+   "across_useful": 25.1,
+   "along": 1.138,
+   "along_strict": -8.8,
+   "along_useful": 24.1,
+   "pair_across": 1.163,
+   "pair_across_strict": -11.2,
+   "pair_across_useful": 22.5,
+   "pair_along": [
+    1.179,
+    1.181
+   ],
+   "pair_along_strict": [
+    -12.9,
+    -12.7
+   ],
+   "pair_along_useful": [
+    21.3,
+    21.4
+   ],
+   "scan_group": [
+    0.283,
+    0.258
+   ]
+  },
+  "condition_p90": {
+   "across": 1.109,
+   "across_strict": -6.0,
+   "across_useful": 26.1,
+   "along": 1.123,
+   "along_strict": -7.3,
+   "along_useful": 25.1,
+   "pair_across": 1.149,
+   "pair_across_strict": -9.8,
+   "pair_across_useful": 23.4,
+   "pair_along": [
+    1.165,
+    1.166
+   ],
+   "pair_along_strict": [
+    -11.5,
+    -11.3
+   ],
+   "pair_along_useful": [
+    22.2,
+    22.4
+   ],
+   "scan_group": [
+    0.214,
+    0.183
+   ]
+  },
+  "reversed_p90": {
+   "across": 1.193,
+   "across_strict": -14.0,
+   "across_useful": 20.5,
+   "along": 1.35,
+   "along_strict": -29.1,
+   "along_useful": 10.0,
+   "pair_across": 1.23,
+   "pair_across_strict": -17.6,
+   "pair_across_useful": 18.0,
+   "pair_along": [
+    1.385,
+    1.387
+   ],
+   "pair_along_strict": [
+    -32.6,
+    -32.4
+   ],
+   "pair_along_useful": [
+    7.5,
+    7.6
+   ],
+   "scan_group": [
+    0.78,
+    0.476
+   ]
+  },
+  "rows_p90": {
+   "across": 1.157,
+   "across_strict": -10.6,
+   "across_useful": 22.9,
+   "along": 1.255,
+   "along_strict": -20.0,
+   "along_useful": 16.3,
+   "pair_across": 1.195,
+   "pair_across_strict": -14.2,
+   "pair_across_useful": 20.3,
+   "pair_along": [
+    1.292,
+    1.294
+   ],
+   "pair_along_strict": [
+    -23.7,
+    -23.5
+   ],
+   "pair_along_useful": [
+    13.7,
+    13.8
+   ],
+   "scan_group": [
+    0.6,
+    0.376
+   ]
+  },
+  "vibration_unrestated": {
+   "along_booked": 1.281,
+   "along_condition": 1.183,
+   "condition_strict": -13.0,
+   "condition_useful": 21.2,
+   "row": 0.274
+  }
+ },
  "scan": {
   "changed_0p01": {
    "changing": 1.124,
@@ -493,6 +637,6 @@
    "scan_two_layers": 0.214
   }
  },
- "script_sha256": "ca13c6b025b96723c7c2f66f773d7ad7b599f59baae9ca66862f974e9b5972b4",
+ "script_sha256": "ce7a887bd384d25c09d569a7b6900c9fbf0debfa2a55ba0331813aff12179fe5",
  "validation_ok": true
 }

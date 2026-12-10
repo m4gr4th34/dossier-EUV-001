@@ -306,6 +306,79 @@ pair by 2.9%. Neither is a fifth, and the split is an argument, not a measuremen
 budget. The grouping by cause (heat rows added whole) stays the booked one until the split is reviewed or tested.**
 Not done: the same split across the scan.
 
+## Chain 7, run 5: light and time for each layer, the floor, the per-wafer measurement, and the tables over forty exposures (2026-12-10; the drafter's, NOT reviewed)
+
+Ledger E43 (OPEN-CAVEATED: the model) and G17 (OPEN-UNVERIFIED: the position). Scripts: `budget/layer17.py` and the
+run-5 block of `budget/grouping17.py`. Works on the eighth pass's findings 4, 12, 19 and 20. Six checks first: the
+referee's 115.5 and 83.7 wafers/hour, the sideways step of `crossrows17.py`, the corners of `missing17.py`, the
+measurement times on file and the six seeds of `stage/repeat17.py` are all reproduced.
+
+**Each layer** (96 fields, 20 m/s2, 4 s exchange, with the per-wafer measurements as restated below):
+
+| Layer and dose | Wafers/hour at 1.30 W (design level) | Wafers/hour at 1.56 W (reserve spent) | To spare in watts against 130, reserve spent | 130 wafers/hour would need |
+|---|---|---|---|---|
+| lines, or contacts, at 20 mJ/cm2 | 126.5-129.6 | 138.0-141.7 | +13.6% to +19.3% | 1.31-1.37 W at the wafer, 251-264 W from the source |
+| contacts at 30 mJ/cm2 | 101.3-103.2 | 112.5-114.9 | -24.3% to -20.5% | 1.96-2.06 W at the wafer, 377-396 W from the source |
+| contacts at 50 mJ/cm2 | 72.4-73.4 | 82.1-83.4 | -54.6% to -52.3% | 3.27-3.43 W at the wafer, 629-660 W from the source |
+
+The author's 130 wafers/hour was ruled for the machine at 20 mJ/cm2. Whether a contact layer at 30-50 mJ/cm2 counts
+against it is the AUTHOR's to say; it is not decided here. **Light has no margin on either layer**: the figures in
+the fourth column are what is left once the whole reserve is spent, with nothing behind the illuminator's 66%. The
+lines' two poles fill 13.3% of the pupil and the contacts' four 12.9%; a 0.2 mm plasma over 5 sr (ASSUMED) fits
+them 4.3 and 4.2 times. Steering the light to four places has no design; the 66% is an allocation for both.
+
+**The floor (finding 12).** The image moves 1.81 nm per nm the sixth mirror moves sideways and 0.97 nm per nrad
+it tilts (the design's own sensitivities). The floor is continued below 1 Hz to 0.25 Hz at the same velocity
+(ASSUMED, as the referee did); the lever arm over which a carrier's bending tilts its mirror is ASSUMED.
+
+| How the image is taken to move | Gain | The earlier isolation (corner 1.5 Hz, carriers 500 Hz) gives, nm; row 0.08 |
+|---|---|---|
+| all six tilted independently over 0.2 m | 6.76 | 0.573 |
+| all six tilted independently over 0.3 m | 4.51 | 0.382 |
+| as far as the carrier bends (missing17.py) | 1.00 | 0.085 |
+| sixth mirror moved sideways by the bending | 1.81 | 0.154 |
+| sixth mirror tilted by the bending over 0.2 m | 4.86 | 0.412 |
+| sixth mirror tilted by the bending over 0.3 m | 3.24 | 0.274 |
+
+The earlier corners for 200 and 300 Hz carriers lie below 1 Hz and give 0.19 and 0.13 nm (the referee: 0.19 and
+0.13). **Position (G17, conjecture): the 0.08 nm row is kept only if whatever sets a mirror's tilt against the
+others has its first resonance at or above 926 Hz with the isolators' corner at 1.5 Hz (882 Hz if damped against
+inertial space; 1338 Hz on the harshest reading tried), or the corner is 0.44 Hz with 500 Hz carriers. No design.**
+
+**The per-wafer measurement (finding 19).** After a move the table's own mean error over a 10 ms read starting
+16 ms later is 0.116 nm for a 20 mm move, nearly all of it the same every time (between seeds 0.004). A table at
+rest averages to 0.036 / 0.021 / 0.012 nm (3 sigma) over 10 / 20 / 40 ms, so a 10 ms read cannot reach 0.02 nm.
+Waiting 30 ms and reading 40 ms leaves 0.013 nm. The measurements take 0.16 s (three detector pairs on one plate)
+to 0.84 s (one pair at three positions) a wafer; 0.12-0.71 s before. Not modelled: a turn of the table, and flexing
+between the table's sensors and the detector.
+
+**The tables over forty exposures (a catch).** The rows of 0.19 nm were the largest of three simulated exposures.
+They are the MEDIAN exposure:
+
+| Table, 0.30 m/s, from 16 ms after the move | Largest error in one exposure: median / nine in ten / largest of 40, nm | Between two layers, mass moved 0.01%: median / nine in ten / largest pair, nm |
+|---|---|---|
+| wafer table, along the scan | 0.189 / 0.222 / 0.244 | 0.111 / 0.130 / 0.169 |
+| mask table, along the scan | 0.185 / 0.202 / 0.212 | 0.063 / 0.084 / 0.114 |
+| wafer table, after the 26 mm sideways step | 0.195 / 0.228 / 0.262 | 0.110 / 0.130 / 0.182 |
+| mask table, across the scan (standing) | 0.031 / 0.038 / 0.046 | 0.043 / 0.053 / 0.076 |
+
+The sideways step repeats between layers as the scan does. Changing part, two layers on one machine, five groups by
+cause, the two tables added linearly (strict 1.046 nm / proposed 1.5 nm):
+
+| The tables | Along the scan, nm | Across the scan, nm | Corrected pair along, nm (proposed) | Corrected pair across, nm (proposed) |
+|---|---|---|---|---|
+| rows of 0.19 nm, the two layers unrelated (as booked) | 1.226 (-17.2% / +18.2%) | 1.141 (-9.1% / +23.9%) | 1.265-1.266 (+15.6%) | 1.180 (+21.3%) |
+| rows at nine exposures in ten, the two layers unrelated | 1.255 (-20.0% / +16.3%) | 1.157 (-10.6% / +22.9%) | 1.292-1.294 (+13.7%) | 1.195 (+20.3%) |
+| mass held to 0.01% between the layers, nine pairs in ten | 1.123 (-7.3% / +25.1%) | 1.109 (-6.0% / +26.1%) | 1.165-1.166 (+22.2%) | 1.149 (+23.4%) |
+| the same, the largest pair of 1,560 | 1.138 (-8.8% / +24.1%) | 1.124 (-7.4% / +25.1%) | 1.179-1.181 (+21.3%) | 1.163 (+22.5%) |
+| mass error reversed between the layers, nine pairs in ten | 1.350 (-29.1% / +10.0%) | 1.193 (-14.0% / +20.5%) | 1.385-1.387 (+7.5%) | 1.230 (+18.0%) |
+
+**The mass condition of run 3 is now needed in both directions**: without it the honest rows (nine in ten) give
+1.255 and 1.157 nm, worse than booked. With it the changing part is expected to be 1.123 nm along the scan and 1.109
+across it. If the isolation stayed as first proposed the vibration row would be 0.274 nm and the changing part
+1.183 nm even with the condition. **Under the strict target nothing closes.** The booked rows are NOT yet changed;
+the design table and the build tests are regenerated in run 6.
+
 ## What a useful 17 nm machine must do (chain 6, run 1: a PROPOSAL for the author)
 
 **Superseded in part (chain 6, run 4): the figures in this section for fine lines over a coarse feature rest on a

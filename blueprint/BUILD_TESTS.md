@@ -232,7 +232,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-24  Vibration: the rows met on a shaken floor
 
-- **Settles:** ledger G10, G6, E7, G16; budget rows: isolation - rows met on a VC-D floor
+- **Settles:** ledger G10, G6, E7, G16, G17; budget rows: isolation - rows met on a VC-D floor
 - **Test article:** The assembled frame, tables and at least the last mirror on their isolators, on a floor that can be shaken.
 - **Measure:** Table error and mirror position against the frame, with both tables scanning at full acceleration, while the floor is driven to 6.25 micrometres per second in each third-octave band from 1 to 80 Hz; the frame's own motion as a spectrum.
 - **Pass:** The table rows (0.19 nm each, 0.2 nm of jitter) and the last mirror's tolerances of BT-08 are met under that floor. The floor level is ASSUMED: the real site's spectrum must be measured and the test repeated at it.
@@ -341,6 +341,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G11 | OPEN-UNVERIFIED | BT-01, BT-20 |
 | G13 | OPEN-UNVERIFIED | BT-28 |
 | G16 | OPEN-UNVERIFIED | BT-01, BT-24 |
+| G17 | OPEN-UNVERIFIED | BT-24 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |

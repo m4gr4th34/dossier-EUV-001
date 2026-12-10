@@ -732,6 +732,26 @@ verification script, and its claim ledger all live here.
   the grouping by cause (heat added whole: 1.124 nm with the mass condition, 1.226 without) stays the BOOKED
   one until the split is reviewed or tested.** Eighth-pass finding 8 RESOLVED; 9, 10 noted, open. H17 is
   listed under the zone-light build test until run 6. 680 checks (677 numeric); 121 resolved / 106 open.
+  Chain 7 run 5 - **EACH LAYER'S LIGHT AND TIME; THE FLOOR; THE TABLE ROWS ARE THE MEDIAN EXPOSURE.** `E43`
+  (OPEN-CAVEATED, `budget/layer17.py`, six checks incl. the referee's 115.5 / 83.7 wph) and `G17` (OPEN-UNVERIFIED
+  position; replaces G16's isolation figures and G13's single throughput). PER LAYER, with the per-wafer
+  measurements: lines (or contacts) at 20 mJ/cm2 126.5-129.6 wph at 1.30 W, 138.0-141.7 at the reserve (13.6-19.3%
+  in watts, the whole reserve spent: NO light margin); contacts at 30 mJ/cm2 112.5-114.9 and at 50 82.1-83.4 at the
+  reserve; 130 wph at 30 / 50 would ask the source for 377-396 / 629-660 W. **Whether contacts at 30-50 mJ/cm2
+  count against the author's 130 (ruled at 20) is HIS call - do not decide it.** Four poles fill 12.9% of the
+  pupil (two: 13.3%); etendue fits ~4x for an ASSUMED 0.2 mm plasma. FLOOR (finding 12 confirmed, referee's 0.19 /
+  0.13 reproduced): the image moves 3.24x as far as a 0.3 m carrier of the sixth mirror bends (1.8-6.8 over the
+  readings; lever arm and floor below 1 Hz ASSUMED); G16's isolation gives 0.274 nm (0.15-0.57), not 0.08; the row
+  needs carriers >= ~930 Hz (1,340 harshest) at a 1.5 Hz corner, or a 0.44 Hz corner at 500 Hz; no design.
+  MEASUREMENT (finding 19 RESOLVED): a 10 ms read 16 ms after a move carries 0.12-0.13 nm of table error and a
+  table at rest wanders 0.036 nm (3 sigma) over 10 ms; wait 30 ms + read 40 ms -> 0.013 nm; times 0.16-0.84 s
+  (were 0.12-0.71). **CATCH (open): the 0.19 nm table rows were the largest of THREE seeds; over forty exposures
+  they are the MEDIAN (nine in ten: wafer 0.222, mask 0.202, sideways step 0.228; largest 0.244 / 0.212 / 0.262).**
+  Rebooked at nine in ten, layers unrelated: changing part 1.255 along / 1.157 across (booked 1.226 / 1.141). The
+  step repeats between layers like the scan; WITH THE MASS CONDITION (now needed in BOTH directions): 1.123 along
+  (strict -7.3%, proposed +25.1%), 1.109 across (-6.0%, +26.1%); corrected pair 1.165-1.166 along, 1.149 across;
+  reversed 1.350 / 1.193. Booked rows NOT yet changed (run 6 regenerates the design table). Findings 4, 12, 20
+  noted, still open. 693 checks (690 numeric); 122 resolved / 106 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -757,7 +777,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 121 RESOLVED and 106 OPEN (including
+  `editions/dossier.source.html` publishes 122 RESOLVED and 106 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

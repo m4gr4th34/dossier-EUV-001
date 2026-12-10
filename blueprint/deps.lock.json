@@ -29,6 +29,7 @@
  },
  "budget/grouping17.results.json": {
   "deps": {
+   "budget/layer17.results.json": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704",
    "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
    "budget/usecase17.py": "016ded7702301d3668fb20a83e2d9fb684794457630f438f56b6285aa6ad8967",
    "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
@@ -39,7 +40,26 @@
   },
   "how": "re-run",
   "on": "2026-12-10",
-  "results": "46fb1d7b97fd6cb14c431404b5d166cc117442a9940333c5b8e7573eef1f9f30"
+  "results": "bf69eaff1b7212ec4172441cb66294b4eebc5ec4d4e5f9cc318d919bd685c3e1"
+ },
+ "budget/layer17.results.json": {
+  "deps": {
+   "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",
+   "budget/crossrows17.results.json": "3b8af97c34d52647d3ba7fa0d3f297d83936c13ab40b70e3a0e8f8b5a5333901",
+   "budget/frame17.results.json": "ecc6610d6cc51192ac9ca233f8223598c0946329174a693672762ffd1df95b43",
+   "budget/missing17.py": "8117fceb10c49f292cc93c14ea989ca40d7628b53c67ae1a8858b3679a6e0a94",
+   "budget/missing17.results.json": "3a8b519515bf36d12a4b8171f6865fa952f4d7f5378eccf7e67111ce2e9dde86",
+   "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
+   "budget/point17.py": "1a42e97c7d16ab474ef98156ffe699cc9ac292b5dcc5091bfab5c96e4183b3a6",
+   "budget/point17.results.json": "f90cbc4da1bf9ba50a8866785b000144f72d47cfe2895783008d0efbf6d48e56",
+   "light/budget.py": "eaf3edce609f98746ba0e97ac3cd46dd04600576592c098a6a2d4a57439fb433",
+   "stage/design17.py": "60509088901a4752ed67aeb657ce01777de6c2882f837e04d3f9add4d8854016",
+   "stage/flex.py": "d9237e313592fd81dbea6f45fbed8324965cdd5a8f00954e41caa34096485630",
+   "stage/repeat17.results.json": "e022978d559d1765b35a39d91e2848e21b3d85c2c9352abe606404ed01fb87f1"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704"
  },
  "budget/missing17.results.json": {
   "deps": {

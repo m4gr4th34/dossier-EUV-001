@@ -709,9 +709,22 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: inside the strict target by 8 percent
 - [PASS] First rung: the corrected pair then at 1.02 nm at the most
 - [PASS] First rung: inside the strict target by 3 percent
+- [PASS] First rung: a contact layer at 30 mJ/cm2 with the reserve spent, 115.5 wafers an hour before its measurements
+- [PASS] First rung: and 83.7 wafers an hour at 50 mJ/cm2
+- [PASS] First rung: 130 wafers an hour at 30 mJ/cm2 asks the source for about 380 W at the least
+- [PASS] First rung: four poles of radius 0.18 fill 13 percent of the pupil
+- [PASS] First rung: an assumed 0.2 mm plasma fits the four poles four times over
+- [PASS] First rung: the image moves 3.2 times as far as a 0.3 m carrier of the last mirror bends
+- [PASS] First rung: by the square-root rule a 500 Hz carrier must become a 900 Hz one
+- [PASS] First rung: the per-wafer measurement restated, 0.16 s at best
+- [PASS] First rung: and 0.84 s with one detector pair at three positions
+- [PASS] First rung: table rows at nine exposures in ten put the changing errors at 1.25 nm along the scan
+- [PASS] First rung: with the mass condition, 1.12 nm along the scan over forty exposures
+- [PASS] First rung: and 1.11 nm across the scan
+- [PASS] First rung: at the isolation first proposed, 1.18 nm even with the mass condition
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 680 checks · 680 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 693 checks · 693 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

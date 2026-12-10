@@ -88,6 +88,24 @@ def main():
             c2 = math.sqrt(ch ** 2 - booked2 + scan2 - 2 * var_lin + 2 * hv); pa, pb = (math.sqrt(c2 ** 2 + 0.09 + x ** 2) for x in s17b)
             RES["heat_split"]["cases"][key + "/" + hk] = dict(changing=round(c2, 3), identical_strict=round(spare(c2, S1), 1), identical_useful=round(spare(c2, U1), 1), pair_nm=[round(pa, 3), round(pb, 3)], pair_strict=[round(spare(pb, S1), 1), round(spare(pa, S1), 1)], pair_useful=[round(spare(pb, U1), 1), round(spare(pa, U1), 1)])
             print("   %-42s %-50s changing part %.3f nm (identical layers: strict %+.1f%%, proposed 1.5: %+.1f%%); corrected pair %.3f-%.3f nm (strict %+.1f%% to %+.1f%%; proposed %+.1f%% to %+.1f%%)" % (label + ",", hl + ":", c2, spare(c2, S1), spare(c2, U1), pa, pb, spare(pb, S1), spare(pa, S1), spare(pb, U1), spare(pa, U1)))
+    # chain 7 run 5: the tables over forty exposures in both directions (budget/layer17.py), and the vibration row if the isolation were left as proposed in G16
+    LY = json.load(open(HERE + "/layer17.results.json")); G2 = LY["tables"]["group_two_layers"]; cr5 = dict((r[0], r[1]) for r in OV.CROSS_ROWS); bookedx = 2 * (cr5["wafer table, after the sideways step"] + cr5["mask table, standing error"]) ** 2; RES["run5"] = {}
+    print("\nRUN 5. THE TABLES OVER %d EXPOSURES, ALONG AND ACROSS THE SCAN (budget/layer17.py). Changing part, two layers on one machine; strict %.3f nm, proposed %.1f nm" % (LY["tables"]["seeds"], S1, U1))
+    opts = (("booked", "rows of 0.19 nm, the two layers unrelated (as booked)", booked2, bookedx),
+            ("rows_p90", "rows at nine exposures in ten, the two layers unrelated", 2 * sum(G2["p90"]["along"]["rows"]) ** 2, 2 * sum(G2["p90"]["across"]["rows"]) ** 2),
+            ("condition_p90", "mass condition (moved 0.01%), nine pairs of exposures in ten", G2["p90"]["along"]["near"] ** 2, G2["p90"]["across"]["near"] ** 2),
+            ("condition_largest", "mass condition, the largest pair of 1,560", G2["largest"]["along"]["near"] ** 2, G2["largest"]["across"]["near"] ** 2),
+            ("reversed_p90", "mass error reversed between the layers, nine pairs in ten", G2["p90"]["along"]["flip"] ** 2, G2["p90"]["across"]["flip"] ** 2))
+    for key, label, va, vx in opts:
+        ca = math.sqrt(ch ** 2 - booked2 + va); cxx = math.sqrt(cx ** 2 - bookedx + vx); pa, pb = (math.sqrt(ca ** 2 + 0.09 + x ** 2) for x in s17b); px = math.hypot(cxx, 0.3)
+        RES["run5"][key] = dict(scan_group=[round(math.sqrt(va), 3), round(math.sqrt(vx), 3)], along=round(ca, 3), across=round(cxx, 3), along_strict=round(spare(ca, S1), 1), along_useful=round(spare(ca, U1), 1), across_strict=round(spare(cxx, S1), 1), across_useful=round(spare(cxx, U1), 1),
+                                pair_along=[round(pa, 3), round(pb, 3)], pair_along_strict=[round(spare(pb, S1), 1), round(spare(pa, S1), 1)], pair_along_useful=[round(spare(pb, U1), 1), round(spare(pa, U1), 1)], pair_across=round(px, 3), pair_across_strict=round(spare(px, S1), 1), pair_across_useful=round(spare(px, U1), 1))
+        print("   %-62s along %.3f nm (strict %+.1f%%, proposed %+.1f%%), across %.3f nm (%+.1f%%, %+.1f%%); corrected pair along %.3f-%.3f (%+.1f%% to %+.1f%% proposed), across %.3f (%+.1f%%)"
+              % (label + ":", ca, spare(ca, S1), spare(ca, U1), cxx, spare(cxx, S1), spare(cxx, U1), pa, pb, spare(pb, U1), spare(pa, U1), px, spare(px, U1)))
+    t = abs(RES["run5"]["booked"]["along"] - ch) < 6e-4 and abs(RES["run5"]["booked"]["across"] - cx) < 6e-4; ok &= t; print("   CHECK: the booked line reproduces the five-group totals above -> %s" % ("PASS" if t else "FAIL"))
+    vg = LY["vibration"]["gains"]["sixth mirror tilted by the bending over 0.3 m"]["row_from_0p25Hz"]; c0 = RES["run5"]["condition_p90"]["along"]; cv = math.sqrt(c0 ** 2 + 2 * (vg ** 2 - 0.08 ** 2)); cvb = math.sqrt(ch ** 2 + 2 * (vg ** 2 - 0.08 ** 2))
+    RES["run5"]["vibration_unrestated"] = dict(row=vg, along_booked=round(cvb, 3), along_condition=round(cv, 3), condition_strict=round(spare(cv, S1), 1), condition_useful=round(spare(cv, U1), 1))
+    print("   IF the isolation stayed as G16 proposed it (corner 1.5 Hz, carriers at 500 Hz) the vibration row would be %.3f nm, not 0.08: changing part %.3f nm booked, %.3f with the mass condition (strict %+.1f%%, proposed %+.1f%%)" % (vg, cvb, cv, spare(cv, S1), spare(cv, U1)))
     print("\nTHE THREE ALLOWANCES THE EIGHTH PASS CALLED PICKED")
     h = [L * 20e-9 * 0.010 * 1e9 for L in (0.25, 0.5)]; RES["handover_derived_nm"] = [round(h[0], 3), round(h[1], 3)]
     print("   hand-over: a sensor %.2f-%.2f m from the image on a frame of 20 ppb/K whose temperature moves 10 mK between calibrations: %.2f-%.2f nm (row 0.10). DERIVED, on the frame row's own premise; same cause as the frame rows" % (0.25, 0.5, h[0], h[1]))

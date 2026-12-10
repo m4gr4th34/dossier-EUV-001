@@ -4245,6 +4245,84 @@
     "hi": 3.2
    },
    {
+    "label": "First rung: a contact layer at 30 mJ/cm2 with the reserve spent, 115.5 wafers an hour before its measurements",
+    "expr": "3600 / (96 * ((0.034 + 0.03 - sqrt(0.03 ** 2 - 0.013 ** 2)) / (1.56 / (300 * 0.026)) + 2 * sqrt(0.026 / 20) + 0.026) + 4)",
+    "lo": 115.3,
+    "hi": 115.7
+   },
+   {
+    "label": "First rung: and 83.7 wafers an hour at 50 mJ/cm2",
+    "expr": "3600 / (96 * ((0.034 + 0.03 - sqrt(0.03 ** 2 - 0.013 ** 2)) / (1.56 / (500 * 0.026)) + 2 * sqrt(0.026 / 20) + 0.026) + 4)",
+    "lo": 83.5,
+    "hi": 83.9
+   },
+   {
+    "label": "First rung: 130 wafers an hour at 30 mJ/cm2 asks the source for about 380 W at the least",
+    "expr": "250 * 1.962 / 1.3",
+    "lo": 376,
+    "hi": 379
+   },
+   {
+    "label": "First rung: four poles of radius 0.18 fill 13 percent of the pupil",
+    "expr": "100 * 4 * 0.18 ** 2",
+    "lo": 12.9,
+    "hi": 13.0
+   },
+   {
+    "label": "First rung: an assumed 0.2 mm plasma fits the four poles four times over",
+    "expr": "26 * pi * 0.0625 * 4 * 0.18 ** 2 / (pi * 0.01 * 5)",
+    "lo": 4.1,
+    "hi": 4.3
+   },
+   {
+    "label": "First rung: the image moves 3.2 times as far as a 0.3 m carrier of the last mirror bends",
+    "expr": "0.2 / sqrt(24) / 0.042 / 0.3",
+    "lo": 3.2,
+    "hi": 3.3
+   },
+   {
+    "label": "First rung: by the square-root rule a 500 Hz carrier must become a 900 Hz one",
+    "expr": "500 * sqrt(0.2 / sqrt(24) / 0.042 / 0.3)",
+    "lo": 890,
+    "hi": 910
+   },
+   {
+    "label": "First rung: the per-wafer measurement restated, 0.16 s at best",
+    "expr": "2 * sqrt(0.02 / 20) + 0.03 + 0.04 + 0.03",
+    "lo": 0.16,
+    "hi": 0.165
+   },
+   {
+    "label": "First rung: and 0.84 s with one detector pair at three positions",
+    "expr": "2 * (0.2 / 1 + 1 / 20) + 2 * 2 * sqrt(0.013 / 20) + 3 * (0.03 + 0.04) + 0.03",
+    "lo": 0.84,
+    "hi": 0.845
+   },
+   {
+    "label": "First rung: table rows at nine exposures in ten put the changing errors at 1.25 nm along the scan",
+    "expr": "sqrt(1.2264 ** 2 - 2 * 0.38 ** 2 + 2 * (0.222 + 0.202) ** 2)",
+    "lo": 1.25,
+    "hi": 1.26
+   },
+   {
+    "label": "First rung: with the mass condition, 1.12 nm along the scan over forty exposures",
+    "expr": "sqrt(1.2264 ** 2 - 2 * 0.38 ** 2 + 0.214 ** 2)",
+    "lo": 1.12,
+    "hi": 1.13
+   },
+   {
+    "label": "First rung: and 1.11 nm across the scan",
+    "expr": "sqrt(1.1411 ** 2 - 2 * 0.23 ** 2 + 0.183 ** 2)",
+    "lo": 1.1,
+    "hi": 1.115
+   },
+   {
+    "label": "First rung: at the isolation first proposed, 1.18 nm even with the mass condition",
+    "expr": "sqrt(1.2264 ** 2 - 2 * 0.38 ** 2 + 0.214 ** 2 + 2 * (0.274 ** 2 - 0.08 ** 2))",
+    "lo": 1.18,
+    "hi": 1.19
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
