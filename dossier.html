@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 68 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>118 resolved · 79 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>119 resolved · 99 open</b></span>
   </div>
 
 <section>
@@ -1399,9 +1399,9 @@
     <div class="body">Made and found by the drafter. The second run of the new round stated that a new row of 0.035 nm would take the wavefront total from 0.23 to 0.233 nm. The table’s total is 0.234 nm, which had been rounded before the sum; the right statement is 0.234 to 0.236 nm. The chapter, the check, the ledger row and the blueprint were corrected in the third run. The check’s expression was changed to the right numbers; no tolerance was widened.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Drafting catch (major): the fixed error between fine lines and a coarse feature was understated about three and a half times</summary>
-    <div class="body">Found by the drafter in the fourth run of the new round. The figure on file for 17 nm lines over a coarse feature on one machine was 0.50 to 0.58 nm. It came from a model in which a coarse feature answered to a tilt of the wavefront and to nothing else. Computed directly on the mirror surfaces, with the coarse feature sitting where the slope of the wavefront at the two poles puts it, the figure is 1.79 to 2.07 nm, and the one-machine total is 2.09 to 2.34 nm, outside the strict target and the proposed one. For contacts at a pitch of 54 nm the figure is 0.37 to 0.47 nm. The direct method reproduces the earlier direct result for fine lines exactly and agrees with the image model within 4 percent on coma and trefoil, but its coarse-feature figure has no second, independent check.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch (major): the fixed error between fine lines and a coarse feature was understated about three and a half times</summary>
+    <div class="body">Found by the drafter in the fourth run of the new round. The figure on file for 17 nm lines over a coarse feature on one machine was 0.50 to 0.58 nm. It came from a model in which a coarse feature answered to a tilt of the wavefront and to nothing else. Computed directly on the mirror surfaces, with the coarse feature sitting where the slope of the wavefront at the two poles puts it, the figure is 1.79 to 2.07 nm, and the one-machine total is 2.09 to 2.34 nm, outside the strict target and the proposed one. For contacts at a pitch of 54 nm the figure is 0.37 to 0.47 nm. The direct method reproduces the earlier direct result for fine lines exactly and agrees with the image model within 4 percent on coma and trefoil, but its coarse-feature figure has no second, independent check. WITHDRAWN after the eighth referee pass (10 December 2026): this catch was itself the error. The model behind it placed a coarse feature by the slope of the lens error at the poles, which is not where its printed edges are. Found by the edges, through the same mirror maps, the term is 0.51 to 0.58 nm: the earlier figure of 0.50 to 0.58 nm was right. Claim E36.</div>
   </details>
 
   <details class="finding">
@@ -1422,6 +1422,111 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The missing designs now have numbers to be held to; none of them is a design</summary>
     <div class="body">Raised by the drafter in the sixth run of the new round. Isolation: an isolator that turns over at 0.8 to 1.5 cycles a second with everything it carries ringing at 300 to 500 or above, from a model with one isolator and one resonance that leaves out the tables’ own forces, sound and flow. Illuminator: five factors whose product reaches the 66 percent allocated, none with a source. Heaters: 21.6 W absorbed, 43 to 72 W shone, and all but a quarter of a percent of the reflected infrared kept from the wafer, with no source, wavelength or beam path chosen. Cooling: channels 5 mm wide or finer and 3.7 litres a minute through the first mirror, with the shaking from that flow not computed. The first proposal condition, a design choice for every subsystem, is not met by any of this.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (verdict): the v1.3 candidate fails the proposal test; five of six conditions not met</summary>
+    <div class="body">A fresh AI session, briefed as a hostile referee, read-only, with code of its own, went through version 1.3 on 10 December 2026 and scored the six proposal conditions as the author had amended them. Conditions one to five: not met. Condition six, the stated limits: met. Twenty findings: six major, eleven moderate, three minor. It rebuilt the arithmetic and found it sound: every throughput and overlay figure, the two-beam formula for fine patterns against an image model of its own, the heat conduction under the mirror surface, the vibration sum and the illuminator product. What it rejected is the reading. The drafter reran the six major findings and confirms each. Nothing has been reworked. Claim E36.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (major): the pair of layers the claim rests on cannot be printed inside the claim</summary>
+    <div class="body">The claim’s real case is 17 nm lines over contacts at a pitch of 54 nm, both modelled with the fine lines’ two-pole illumination. The referee imaged the contacts under that setting: steepness 3.09 along the axis of the poles and 1.40 across it, against the design’s own bar of 2.0. The dossier’s source for the use case says contacts take another setting, the claim stops at a second pole setting, and the heaters cover one. Confirmed by rerun: 3.09 and 1.41 in focus with perfect optics, 2.98 and 1.37 with 5 percent flare; with the same poles on both axes 2.12 both ways. To resolve: a second setting inside the claim, with heaters that cover it, and the pair recomputed with each layer under its own setting.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (major): the margin under the proposed useful target depends on which errors are grouped</summary>
+    <div class="body">The 21.4 to 23.9 percent to spare under 1.5 nm holds for the three groups the drafter chose. The referee regrouped by the dossier’s own conventions. Confirmed by rerun, to the digit: the two tables grouped as well, 17.4 to 19.8 percent; the hand-over grouped with mirror drift and frame, which share a temperature, 18.1 to 20.5; mask clamping with mask height as well, 16.1 to 18.4; all of these together, 12.3 to 14.5; against the 1.4 nm reported for the later machine, 15.8 to 18.5; with the fixed term added linearly, 1.45 to 1.55 nm, at the target. Against the recorded strict target nothing closes in any reading. To resolve: fix the grouping by argument before computing the margin, and show a fifth under it.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (major): the coarse-feature figure is wrong, and the label on its row was not true</summary>
+    <div class="body">The fourth run of this round placed a coarse feature by the slope of the lens error at the poles and found 1.79 to 2.07 nm between it and fine lines, outside both targets. The referee imaged a 675 nm line and found its edges move 0.29 to 0.41 of that. Confirmed in substance by a rerun with the same mirror maps and the same random machines: found by its printed edges, a slot 675 nm or 135 nm wide moves 0.45 to 0.48 of the slope model’s figure; the term is 0.51 to 0.58 nm and the pair 1.19 to 1.23 nm, which is 14 to 17 percent over the strict target and 18 to 20 percent inside the proposed one. The figure of 0.50 to 0.58 nm that the fourth run withdrew as three and a half times too small agrees with this. Not reconciled: for one nanometre of coma the drafter’s edge model gives 11 nm and the referee’s 27; the referee’s total is 1.19 to 1.37 nm. The coarse figures of claim E34 and the totals built on them in E35 are withdrawn; the claim section still carries them, as refereed.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (major): light has no margin</summary>
+    <div class="body">The requirement of 130 wafers an hour is met only by spending the whole reserve of the source. Confirmed by rerun: 14.7 to 19.7 percent to spare in watts; the illuminator may then pass 55.3 to 57.7 percent in place of its allocated 66 and no less; at the design level the machine makes 127.1 to 129.8 wafers an hour. The speed also rests on mirror heaters that have no design. The claim section says as much; the finding is that this is a failed budget, not a stated limit. To resolve: the author’s decision on asking the source for 360 watts, or a first-attempt blueprint that states it has no light margin.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (major): none of the missing designs is supplied</summary>
+    <div class="body">Vibration isolation, the illuminator, the mirror heaters and the cooling under the mirror surfaces have requirements with numbers and no design choice; the illuminator’s 66 percent remains an allocation. Confirmed by reading: the blueprint says so itself. The first proposal condition asks for a design choice for every subsystem. To resolve: designs, which this dossier’s reading has not found in public sources.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (major): the build tests test the machine of version 1.2</summary>
+    <div class="body">The generated tests still describe two heated spots in 50 mm of glass steady to 0.05 to 0.56 watts, 200 pulses per point, tables at 0.25 metres a second and a field time of 246 ms; the mark of 1.05 nm in the test of shared causes is failed by the present budget’s own 1.079. Nothing tests the 18 mW steadiness of a heated zone, cooling 15 mm under the surface, the 69 mK trim, the 2.1 percent heat match at the wafer, 1.44 percent pulse noise, the 1.5 Hz isolation corner or stray light from the heaters. Confirmed by a search of the text. To resolve: regenerate the tests from the design point of version 1.3.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): no row for the lower layer sliding with focus</summary>
+    <div class="body">With the mask’s two poles unequal by 8, 24 or 51 percent, the dossier’s own range, a pattern at a pitch of 54 nm is expected to slide 0.14, 0.39 or 0.73 nm at 46 nm of focus error, where 17 nm lines slide by nothing. At 24 percent the claimed pair would have 17.0 to 19.3 percent under the proposed target. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): a mask’s zone-light error is common to all six mirrors and should add linearly</summary>
+    <div class="body">The error in knowing a mask’s light zone by zone is the same error on every mirror, and the model adds the six in quadrature. Added linearly the wavefront is 0.115 nm, not 0.068, and the 1.5 percent the heaters ask for becomes about 1.1. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): the steadiness asked of a heated zone is a near-cancellation, not a stable figure</summary>
+    <div class="body">The referee’s own slab model gives 10.6, 11.0, 21.3 and 52.7 mW at cooling depths of 50, 25, 15 and 10 mm where the blueprint has 2.2, 6.6, 18.2 and 31.9. The response changes sign within one kelvin of the glass’s zero-expansion temperature, which is known to one or two kelvin. The statement that a watt of imbalance moves fine lines about 10 nm is therefore not a stable fact. The transient was not run. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): reflected heater light is counted only at the wafer</summary>
+    <div class="body">Between 22 and 50 watts of infrared is reflected off the mirrors, varying with the mask, and only the share that may reach the wafer is computed. A thousandth of it on another zone is 22 to 50 mW against a steadiness of 18; the frame is asked to hold 0.6 mK. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): across the scan the unlike term is zero only by the choice of upper layer</summary>
+    <div class="body">The budget has no fixed term across the scan because the upper layer, lines, has no feature in that direction. Contacts alone sit 0.26 to 0.30 nm off across the scan before any correction. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): the vibration requirement rests on a premise that understates image motion</summary>
+    <div class="body">The isolation figures assume the image moves as far as a mirror carrier bends. By the design’s own tilt tolerances a bend of 0.027 nm over 0.2 m is 0.09 to 0.37 nm at the image. Two of the corner frequencies quoted lie below the lowest band of the floor model; with the floor continued to 0.25 Hz they give 0.19 and 0.13 nm, not 0.08. The sum itself is right. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): the three new allowances and the mask-writing residual are picked, not derived</summary>
+    <div class="body">Floor vibration 0.08, mask clamping 0.10 and hand-over 0.10 nm are chosen numbers, and the test that would prove the last two needs a sensor good to 0.05 nm that nothing read shows to exist. The residual of 0.05 to 0.10 nm for masks written for the machine is the metrology wall itself; the best figure read is 0.3 nm.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): the proposed useful target is not a smuggled tolerance, but it is the loosest available</summary>
+    <div class="body">As carried, beside the strict pair and labelled a proposal, the useful pair does not breach the rule against widening a tolerance. But it takes the loosest of three sourced machines (the next is 1.4 nm on one machine and 2.0 or 1.5 between two, under which two machines keep 6 to 10 percent), applies a like-on-like vendor figure to unlike layers, and rests on excerpts and on an open share of 41 to 64 percent. For the author’s ruling.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): the checking script checks transcription, not models or labels</summary>
+    <div class="body">The referee tampered with a copy 45 times. The script caught 35, including all 17 changes in the claim section, every results file and every script. It missed: the second condition changed to met in the proposal table; the design table (150 wafers an hour, a mirror figure, 500 watts); a sheet’s overlay figure; the unisolated vibration figure moved a decimal place; the new rows set to 0.02; the measurement time set to 0.01 s; the heater power; marks in the build tests. It does not read the ledger.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): contradictions the notes do not declare</summary>
+    <div class="body">A line still calling the file version 1.2 as refereed; 15 of 26 tests against 22 of 30; the masked-pole illuminator figure of 0.20 against 0.094 in three other places; 250 watts and 200 pulses in the design table and sheets against the reserve’s figures; a 5 percent heat match against 2.1; heater steadiness as a share of load, and the reserve called the only margin, in the section on what the candidate is.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): wording above its label</summary>
+    <div class="body">The image line of the claim is stated flat although it rests on an unverified position and on a jitter of 0.2 nm where the design point has 0.21 and 0.20; the sensitivity to a watt of pole imbalance is given as fact; a requirement worded must be comes from estimates 3.5 to 250 times apart; and a claim labelled as verified within its scope carries times built on allowances.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (minor): the illuminator has no room in any factor</summary>
+    <div class="body">The steering factor is taken as 1.00, and the five factors may each fall only 1.5 percent before the 66 percent is lost.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (minor): the per-wafer measurement is budgeted for photons only</summary>
+    <div class="body">The image is to be read in 10 ms, 16 ms after a move, to 0.04 to 0.05 nm, while the table’s own row is 0.19 nm.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Eighth referee pass (minor): throughput at the doses contacts need</summary>
+    <div class="body">At the reserve a dose of 30 mJ/cm2 gives 115.5 wafers an hour and 50 gives 83.7; contacts rarely print at 20.</div>
   </details>
 </section>
 

@@ -356,4 +356,35 @@ Run 6. DONE (G16, H15; budget/missing17.py). Requirements with numbers for isola
 Run 7. DONE: BLUEPRINT.md is v1.3-candidate (one claim section built from results files and checked by
    consistency.py; proposal table with the drafter's reading; v1.2's record in History). NOT rewritten: the
    acceptance table, design table, budget tables and sheets (v1.2's, under notes); BT-03 / BT-06 / flare / particle
-   marks; the models at 3.86 degrees. Original brief: v1.3-candidate, one current document. Run 8. EIGHTH hostile-referee pass and verdict; stop and report.
+   marks; the models at 3.86 degrees. Original brief: v1.3-candidate, one current document. Run 8. DONE (E36; imaging/edge17.py, budget/eighth17.py): EIGHTH hostile-referee pass - v1.3 FAILED, P1-P5 NOT MET, P6 MET, 20 findings (6 major, all confirmed by rerun). CHAIN 6 ENDED; stopped and reported.
+
+## QUEUE 9 (NOT STARTED - written 2026-12-10 after the eighth referee pass; needs the author's word to run)
+
+CHAIN 6 ENDED with v1.3 failing its eighth pass. No chain is running. What a next chain would do, in the order
+the findings set (numbers are the eighth pass's findings):
+
+1. A SECOND POLE SETTING INSIDE THE CLAIM (1, 7, 11). Contacts at 54 nm pitch need their own setting (the
+   lines' poles give 1.41 across the pole axis; the same poles on both axes give 2.12). Image, mask shares and
+   heat state for it (five zones, or switched zones as H14's patents describe); the pair recomputed with each
+   layer under its OWN setting; a row for the lower layer sliding with focus; the cross-scan unlike term.
+2. THE OVERLAY GROUPING FIXED BY ARGUMENT BEFORE ANY MARGIN IS COMPUTED (2, 13). Which rows share a cause
+   (tables; hand-over with frame temperature; mask clamping with mask height), written down and defended; the
+   three picked allowances derived or tested; then the margin, against BOTH target pairs.
+3. THE COARSE FEATURE, PROPERLY (3). Reconcile the edge model with the referee's (coma 11 against 27 nm per
+   nm: threshold, tone, source); marks as well as edges; then rewrite E34/E35 and the limits. CHECK ANY NEW
+   MODEL AGAINST AN INDEPENDENT ANSWER BEFORE IT SUPERSEDES A FIGURE.
+4. LIGHT (4, 20): the author's ruling first - 360 W from the source, or a first-attempt blueprint that states
+   'no light margin'. Dose for contacts (30-50 mJ/cm2) in the throughput claim.
+5. MIRROR HEAT (8, 9, 10): zone-light error added linearly over the six mirrors; steadiness against the
+   zero-expansion temperature (a near-cancellation); the transient; where 22-50 W of reflected infrared goes.
+6. VIBRATION (12): image motion from the design's own tilt tolerances, floor spectrum below 1 Hz.
+7. REGENERATE THE BUILD TESTS, DESIGN TABLE AND SHEETS FROM v1.3's DESIGN POINT (6, 16, 17): 0.30 m/s, 167
+   pulses, three zones, 15 mm cooling, the 1.5 Hz corner; remove the contradictions rather than marking them.
+8. THE CHECKING SCRIPT (15): read the ledger's labels, the proposal table's scores, the design table, the
+   sheets and the build tests' marks.
+9. v1.4-candidate and a NINTH hostile-referee pass.
+
+WALLS that a chain cannot bring down by itself (5, and G14/G15): designs for the isolation, illuminator,
+heaters and near-surface cooling; the ten metrology walls. The AUTHOR's, before or instead of a chain: which
+overlay target pair defines 'useful' (U5); the source at 360 W; whether to go on.
+

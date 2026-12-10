@@ -1,0 +1,135 @@
+{
+ "contacts": {
+  "flare_0": {
+   "across": 1.41,
+   "along_pole_axis": 3.09
+  },
+  "flare_5": {
+   "across": 1.37,
+   "along_pole_axis": 2.98
+  },
+  "four_poles": {
+   "across": 2.12,
+   "along": 2.12
+  }
+ },
+ "direct17_sha256": "03afc2941236cdc6074fbd7c942dad4cb9764f9968a7c7e449300626c03e6075",
+ "f2": {
+  "17 nm lines": {
+   "bow": 0.1992,
+   "lin": 0.2685,
+   "raw": 0.4963
+  },
+  "coarse, by edges (135 nm slot)": {
+   "bow": 0.2273,
+   "lin": 0.3049,
+   "raw": 0.7268
+  },
+  "coarse, by edges (675 nm slot)": {
+   "bow": 0.222,
+   "lin": 0.2991,
+   "raw": 0.7188
+  },
+  "coarse, by slope": {
+   "bow": 0.4889,
+   "lin": 0.6626,
+   "raw": 1.9051
+  },
+  "edges over slope, coarse, by edges (135 nm slot)": {
+   "correlation": 0.689,
+   "ratio_rms": 0.46
+  },
+  "edges over slope, coarse, by edges (675 nm slot)": {
+   "correlation": 0.696,
+   "ratio_rms": 0.451
+  },
+  "n": 120,
+  "under 17 nm lines: coarse, by edges (135 nm slot)": {
+   "bow": 0.1455,
+   "lin": 0.1947,
+   "raw": 0.4964
+  },
+  "under 17 nm lines: coarse, by edges (675 nm slot)": {
+   "bow": 0.1438,
+   "lin": 0.1926,
+   "raw": 0.4959
+  },
+  "under 17 nm lines: coarse, by slope": {
+   "bow": 0.5143,
+   "lin": 0.6887,
+   "raw": 1.8613
+  }
+ },
+ "f3": {
+  "17 nm lines": {
+   "bow": 0.184,
+   "lin": 0.2589,
+   "raw": 0.5209
+  },
+  "coarse, by edges (135 nm slot)": {
+   "bow": 0.1979,
+   "lin": 0.2767,
+   "raw": 0.7163
+  },
+  "coarse, by edges (675 nm slot)": {
+   "bow": 0.1941,
+   "lin": 0.2727,
+   "raw": 0.7107
+  },
+  "coarse, by slope": {
+   "bow": 0.4163,
+   "lin": 0.5755,
+   "raw": 1.7554
+  },
+  "edges over slope, coarse, by edges (135 nm slot)": {
+   "correlation": 0.675,
+   "ratio_rms": 0.481
+  },
+  "edges over slope, coarse, by edges (675 nm slot)": {
+   "correlation": 0.679,
+   "ratio_rms": 0.474
+  },
+  "n": 80,
+  "under 17 nm lines: coarse, by edges (135 nm slot)": {
+   "bow": 0.1267,
+   "lin": 0.1708,
+   "raw": 0.4533
+  },
+  "under 17 nm lines: coarse, by edges (675 nm slot)": {
+   "bow": 0.1256,
+   "lin": 0.1695,
+   "raw": 0.4538
+  },
+  "under 17 nm lines: coarse, by slope": {
+   "bow": 0.446,
+   "lin": 0.6042,
+   "raw": 1.6834
+  }
+ },
+ "per_nm": {
+  "coma": {
+   "edges": [
+    11.09,
+    10.77
+   ],
+   "lines": 0.85,
+   "slope": 40.56
+  },
+  "trefoil": {
+   "edges": [
+    9.87,
+    9.79
+   ],
+   "lines": 6.44,
+   "slope": 19.68
+  }
+ },
+ "period_nm": 1350.0,
+ "script_sha256": "bbb72764dbebf0deddb72e05e6df468232b4d32d7adebeb27ce9e516e1a1ef87",
+ "source_points": 112,
+ "validation_ok": true,
+ "widths_nm": [
+  675.0,
+  135.0
+ ]
+}

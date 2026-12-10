@@ -1,0 +1,238 @@
+{
+ "finding2": {
+  "all": {
+   "changing": 1.226,
+   "nm": [
+    1.282,
+    1.315
+   ],
+   "spare": [
+    12.3,
+    14.5
+   ],
+   "strict": [
+    -25.7,
+    -22.5
+   ],
+   "target": 1.5
+  },
+  "as_claimed": {
+   "changing": 1.079,
+   "nm": [
+    1.141,
+    1.179
+   ],
+   "spare": [
+    21.4,
+    23.9
+   ],
+   "strict": [
+    -12.7,
+    -9.1
+   ],
+   "target": 1.5
+  },
+  "handover": {
+   "changing": 1.133,
+   "nm": [
+    1.193,
+    1.228
+   ],
+   "spare": [
+    18.1,
+    20.5
+   ],
+   "strict": [
+    -17.4,
+    -14.0
+   ],
+   "target": 1.5
+  },
+  "handover_clamp": {
+   "changing": 1.166,
+   "nm": [
+    1.224,
+    1.259
+   ],
+   "spare": [
+    16.1,
+    18.4
+   ],
+   "strict": [
+    -20.3,
+    -17.0
+   ],
+   "target": 1.5
+  },
+  "linear": {
+   "changing": 1.079,
+   "nm": [
+    1.451,
+    1.553
+   ],
+   "spare": [
+    -3.6,
+    3.2
+   ],
+   "strict": [
+    -48.5,
+    -38.7
+   ],
+   "target": 1.5
+  },
+  "tables": {
+   "changing": 1.144,
+   "nm": [
+    1.203,
+    1.238
+   ],
+   "spare": [
+    17.4,
+    19.8
+   ],
+   "strict": [
+    -18.4,
+    -15.0
+   ],
+   "target": 1.5
+  },
+  "target_1p4": {
+   "changing": 1.079,
+   "nm": [
+    1.141,
+    1.179
+   ],
+   "spare": [
+    15.8,
+    18.5
+   ],
+   "strict": [
+    -12.7,
+    -9.1
+   ],
+   "target": 1.4
+  }
+ },
+ "finding3": {
+  "coarse, by edges (135 nm slot)": {
+   "fixed": [
+    0.512,
+    0.584
+   ],
+   "fixed_bow": [
+    0.38,
+    0.436
+   ],
+   "nm": [
+    1.194,
+    1.227
+   ],
+   "strict": [
+    -17.3,
+    -14.2
+   ],
+   "useful": [
+    18.2,
+    20.4
+   ]
+  },
+  "coarse, by edges (675 nm slot)": {
+   "fixed": [
+    0.509,
+    0.578
+   ],
+   "fixed_bow": [
+    0.377,
+    0.431
+   ],
+   "nm": [
+    1.193,
+    1.224
+   ],
+   "strict": [
+    -17.0,
+    -14.0
+   ],
+   "useful": [
+    18.4,
+    20.5
+   ]
+  },
+  "coarse, by slope": {
+   "fixed": [
+    1.813,
+    2.066
+   ],
+   "fixed_bow": [
+    1.338,
+    1.543
+   ],
+   "nm": [
+    2.109,
+    2.331
+   ],
+   "strict": [
+    -122.8,
+    -101.6
+   ],
+   "useful": [
+    -55.4,
+    -40.6
+   ]
+  },
+  "on_file": [
+   2.088,
+   2.337
+  ],
+  "per_nm": {
+   "coma": {
+    "edges": [
+     11.09,
+     10.77
+    ],
+    "lines": 0.85,
+    "slope": 40.56
+   },
+   "trefoil": {
+    "edges": [
+     9.87,
+     9.79
+    ],
+    "lines": 6.44,
+    "slope": 19.68
+   }
+  },
+  "ratio": [
+   0.451,
+   0.474
+  ]
+ },
+ "finding4": {
+  "design_wph": [
+   127.1,
+   129.8
+  ],
+  "illuminator_floor_percent": [
+   55.3,
+   57.7
+  ],
+  "margin_W": [
+   14.7,
+   19.7
+  ]
+ },
+ "finding6": {
+  "0.25 m/s": 4,
+  "0.30 m/s": 0,
+  "1.5 Hz": 1,
+  "167 pulses": 0,
+  "18 mW": 1,
+  "200 pulses": 2,
+  "246 ms": 2,
+  "50 mm of glass or two spots": 1,
+  "69 mK": 1,
+  "mark of 1.05 nm in BT-21": 3
+ },
+ "script_sha256": "a045b786cb386434265c6c831137d1d78f722c4b59bc0473f6ba7fadc01b68c7",
+ "validation_ok": true
+}

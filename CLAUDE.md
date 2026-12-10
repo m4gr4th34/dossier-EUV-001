@@ -570,7 +570,7 @@ verification script, and its claim ledger all live here.
   (OPEN-UNVERIFIED, `budget/usecase17.py`; replaces E29/E32 for unlike layers). FIXED TERM on one machine after
   offset+rotation per layer (3 sigma): 17 nm lines over contacts at 54 nm pitch (ASSUMED pitch) 0.37-0.47 nm
   (0.27-0.35 with a bow); over a COARSE feature 1.79-2.07 nm - **E29's 0.50-0.58 is SUPERSEDED (3.5x too
-  small: its coarse feature answered to tilt alone); MAJOR CATCH, open.** THREE ROWS ADDED as allowances
+  small: its coarse feature answered to tilt alone); MAJOR CATCH, open.** [RUN 8: THIS CATCH IS ITSELF WITHDRAWN - E29 was right; see the eighth pass below.] THREE ROWS ADDED as allowances
   (floor vibration 0.08, mask clamping 0.10, alignment-sensor-to-image hand-over 0.10 nm; not computed, no
   build tests yet): shared-cause totals 1.054 -> 1.079 along, 1.037 -> 1.062 across (1.144 with tables
   grouped). **STRICT (recorded): identical layers 3% OVER - nothing closes.** Real pair (lines over contacts):
@@ -627,7 +627,39 @@ verification script, and its claim ledger all live here.
   'where the design stands' opens with a v1.3 paragraph; the rest is the record. Seventh-pass findings 7 and
   8 noted, still open (contradictions marked, not removed). No new claims; counts unchanged: 637 checks
   (634 numeric), 118 resolved / 79 open.
-  Next: run 8 (eighth hostile-referee pass), then STOP and report to the author.
+  **Chain 6 run 8, EIGHTH REFEREE PASS (2026-12-10): v1.3 FAILED - 20 findings, 6 major (11 moderate, 3 minor);
+  the referee scored P1-P5 NOT MET, P6 MET. It is a CANDIDATE, NOT a proposed blueprint; never say otherwise.**
+  Rebuilt independently and found to AGREE: scan length, wafer counts at 1.30 and 1.56 W with and without the
+  per-wafer measurements, every overlay total (as arithmetic), the two-beam formula for two-beam patterns, heat
+  conduction under the first mirror, the vibration sum, the illuminator product. What failed is the READING.
+  All six majors confirmed by the drafter's reruns (`E36`, OPEN-CAVEATED; `imaging/edge17.py`,
+  `budget/eighth17.py`): (1) the claimed pair cannot be printed inside the claim - contacts at 54 nm pitch
+  under the lines' two poles image at a steepness of 3.09 along the pole axis and 1.41 across it (bar 2.0);
+  they need a second pole setting, and the claim and the heaters cover one; (2) the 21.4-23.9% under the
+  proposed 1.5 nm depends on the grouping: tables grouped 17.4-19.8%, every grouping the referee named
+  12.3-14.5%, against 1.4 nm 15.8-18.5%, fixed term added linearly 1.45-1.55 nm; (3) **run 4's coarse-feature
+  figure (1.79-2.07 nm; totals 2.088-2.337, 'outside both') is WITHDRAWN - it was WRONG, on the high side**:
+  placed by its printed edges the feature is 0.51-0.58 nm from fine lines, the pair 1.193-1.227 nm (14-17%
+  over strict, 18.2-20.5% inside 1.5); E29's 0.50-0.58 was RIGHT; 'lower layers may not carry coarse features'
+  is withdrawn as stated; coma per nm is not reconciled with the referee (11 against 27 nm); E34's label
+  holds for two-beam patterns only; (4) light has no margin (14.7-19.7% in watts with the reserve spent;
+  illuminator floor 55.3-57.7%); (5) no missing design is supplied; (6) the build tests still test v1.2's
+  machine. Moderate, NOT rerun, NOT repaired: no row for the lower layer sliding with focus (0.14-0.73 nm);
+  a mask's zone-light error is common to six mirrors (1.5% becomes ~1.1%); zone steadiness is a
+  near-cancellation whose sign changes within 1 K of the zero-expansion temperature; 22-50 W of reflected
+  heater infrared; the cross-scan unlike term; the vibration premise; allowances picked, not derived; the
+  useful pair is the loosest of three sourced (NOT a smuggled tolerance as carried); `consistency.py` caught
+  35 of 45 tamperings (it misses the proposal table's scores, the design table, the sheets and build-test
+  marks, and does not read the ledger); undeclared contradictions; wording above label. BLUEPRINT.md is v1.3
+  AS REFEREED with the findings above the claim, NOT reworked (the claim section still carries the withdrawn
+  coarse-feature line, marked as such). LESSON (a fourth time): run 4's 'major catch' overturned a right
+  figure with a quick model nobody had checked - test a new model against an independent answer BEFORE it
+  supersedes anything. **CHAIN 6 ENDED. No chain is running: run 8 was set as the point to report to the
+  author and wait. QUEUE 9 in the plan lists what a next chain would do.** Author's decisions now pending:
+  which overlay target pair defines 'useful' (U5; the strict pair stays the recorded one); whether to ask the
+  source for 360 W or accept a first-attempt blueprint that states 'no light margin'; whether to run another
+  chain at all; plus the older ones ('release chapter 1' + F1-F5; the REPORTED doctrine question). 645 checks
+  (642 numeric); 119 resolved / 99 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -653,7 +685,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 118 RESOLVED and 79 OPEN (including
+  `editions/dossier.source.html` publishes 119 RESOLVED and 99 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

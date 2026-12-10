@@ -14,6 +14,19 @@
   "on": "2026-12-09",
   "results": "3b8af97c34d52647d3ba7fa0d3f297d83936c13ab40b70e3a0e8f8b5a5333901"
  },
+ "budget/eighth17.results.json": {
+  "deps": {
+   "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
+   "budget/point17.results.json": "f90cbc4da1bf9ba50a8866785b000144f72d47cfe2895783008d0efbf6d48e56",
+   "budget/usecase17.py": "016ded7702301d3668fb20a83e2d9fb684794457630f438f56b6285aa6ad8967",
+   "budget/usecase17.results.json": "5fc6107827ce9fc95943c4e808d987640156a8c800e9988829bbe6bdd037651e",
+   "imaging/edge17.results.json": "3df1720ad5d40f511575227b36b62b643c1474cd95c1264ce994d4a11671f10a",
+   "imaging/pair17.results.json": "3eacd0013b3bf9f7c4eeeeade666838aca7a4fcb366b4e06cd9c788debe70aa3"
+  },
+  "how": "re-run",
+  "on": "2026-12-09",
+  "results": "478c6654c9d17da2bc4e4af24c2b40c6d959a16b62bbd204e83d523f3f7477c1"
+ },
  "budget/missing17.results.json": {
   "deps": {
    "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",
@@ -106,6 +119,16 @@
   "how": "attested",
   "on": "2026-12-09",
   "results": "ffa62dd53eef0f8066785e3b266afb734fe855a8770533ec17d6bc42e8ecd26e"
+ },
+ "imaging/edge17.results.json": {
+  "deps": {
+   "imaging/direct17.py": "03afc2941236cdc6074fbd7c942dad4cb9764f9968a7c7e449300626c03e6075",
+   "imaging/margin17.py": "715a023221f06389bb887c4d1c381f6bc1e1e012f84de6db5100dfffa1146b6f",
+   "imaging/pair17.results.json": "3eacd0013b3bf9f7c4eeeeade666838aca7a4fcb366b4e06cd9c788debe70aa3"
+  },
+  "how": "re-run",
+  "on": "2026-12-09",
+  "results": "3df1720ad5d40f511575227b36b62b643c1474cd95c1264ce994d4a11671f10a"
  },
  "imaging/pair17.results.json": {
   "deps": {

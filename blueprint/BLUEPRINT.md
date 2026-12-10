@@ -1,21 +1,36 @@
 # Chapter 2 (draft) — toward a blueprint for a 17 nm EUV scanner — v1.3-candidate
 
-**Status, 2026-12-10: a CANDIDATE, NOT yet reviewed. Not a proposed blueprint.**
-Versions 1.0, 1.1 and 1.2 each failed a hostile referee (the fifth, sixth and
-seventh passes); the seventh scored v1.2 with five of six proposal conditions
-not met. The author then asked what a useful lithography machine is, and said
-that a design which is not for one is not a blueprint. Version 1.3, this file,
-is the rework on that basis: six runs of the drafter's own, nothing in them
-reviewed by anyone else. An eighth referee pass is the next step. In the
-drafter's own reading v1.3 does NOT meet the proposal test either: three
-subsystems still have requirements and no design, nothing closes against the
-strict overlay target, light has less than a fifth to spare, and 22 of the 30
-build tests cannot yet be run.
+**Status, 2026-12-10: a CANDIDATE that has FAILED its eighth referee pass. Not
+a proposed blueprint.** Versions 1.0, 1.1 and 1.2 each failed a hostile referee
+(the fifth, sixth and seventh passes). The author then asked what a useful
+lithography machine is, and said that a design which is not for one is not a
+blueprint. Version 1.3, this file, is the rework on that basis. An eighth
+hostile referee, a fresh session with code of its own, scored the proposal
+test as the author amended it: **P1-P5 NOT MET, P6 MET**; 20 findings, 6 major,
+all six confirmed by the drafter's reruns (E36). The referee rebuilt the
+arithmetic and it agrees; what fails is the reading. In short:
 
-One statement of the claim follows, in "What v1.3 claims, and where the claim
-stops". The four sections after the two tests give its basis, run by run. What
-earlier versions claimed, the seventh referee's findings and every withdrawn
-figure are in the last section, "History".
+- **The claimed pair cannot be printed inside the claim.** Contacts at a pitch
+  of 54 nm under the fine lines' two poles are expected to image with a
+  steepness of 3.09 along the pole axis and 1.41 across it, against a bar of
+  2.0. They need a second pole setting; the claim and the heaters cover one.
+- **The margin under the proposed useful target depends on the grouping.**
+  21.4-23.9% as claimed; 17.4-19.8% with the two tables grouped as well;
+  12.3-14.5% with every grouping the referee named. Against the strict target
+  nothing closes.
+- **The coarse-feature figure in the claim is wrong, on the high side.** Placed
+  by its printed edges, not by the local slope at the poles, a coarse feature is
+  expected 0.51-0.58 nm from fine lines, not 1.79-2.07: the pair 1.193-1.227 nm,
+  over the strict target and inside the proposed one (18.2-20.5%). The figure
+  in the claim section is WITHDRAWN.
+- **Light has no margin of a fifth, four subsystems have no design, and the
+  build tests still test v1.2's machine.**
+
+The sections below are v1.3 AS REFEREED. They are kept as the record the
+findings refer to and have NOT been reworked; read "What the eighth referee
+pass found" first. What earlier versions claimed, the seventh referee's
+findings and every figure withdrawn before this review are in the last
+section, "History".
 
 This is the working document of the dossier's second chapter, which is
 published as its own living page, `chapter-2.html`: open to amendment, no DOI.
@@ -27,6 +42,59 @@ It is drafted by an AI system from public sources and its own calculations. The
 author has not reviewed it. It is this dossier's own design; nothing here is
 ASML's budget or ASML's design. Every number carries the label of its row in
 `claim_ledger.csv`.
+
+## What the eighth referee pass found (2026-12-10)
+
+A fresh session, briefed as a hostile referee, read-only on the repository, with
+code of its own (throughput, the overlay sums, a two-beam and an edge image
+model, a contact image, a slab heat model, the vibration sum, 45 tamperings of
+a copy of this file). It scored the six proposal conditions as amended by the
+author: **P1-P5 NOT MET, P6 MET.** Every finding is published in the audit trail
+(`dossier.html`). The drafter reran the six major findings (E36;
+`imaging/edge17.py`, `budget/eighth17.py`); none was overturned, and nothing
+else was changed.
+
+Rebuilt by the referee and found to agree: the scan length and field times; the
+wafer counts at 1.30 W and 1.56 W, with and without the per-wafer measurements;
+the watts to spare; every overlay total from the rows (arithmetic only); the
+two-beam formula for two-beam patterns against its own image model (tilt 8.000;
+coma 0.725 against 0.722; trefoil 6.477 against 6.481; pitch 54 trefoil 5.113
+against 5.105); the 54 nm pitch as fair in size; heat conduction under the first
+mirror (8.79 W; hottest surface within 1% at four depths); unisolated vibration
+4.60 nm and the 500 Hz / 1.46 Hz case; the illuminator product 0.7148; and that
+the useful pair is carried beside the strict one as stated. Limits the referee
+stated for its own checks: thin mask, threshold resist, one field point; its
+heat model covers the first mirror only.
+
+| # | Severity | Finding | Drafter's rerun |
+|---|---|---|---|
+| 1 | major | The claimed pair (17 nm lines over contacts at 54 nm pitch) cannot be printed inside the claim: under the lines' two poles the contacts image with a steepness of 3.09 along the pole axis and 1.40 across it; the claim stops at a second pole setting | CONFIRMED (`imaging/edge17.py`): 3.09 along and 1.41 across in focus with perfect optics, 2.98 and 1.37 at 5% flare; the same poles on both axes give 2.12 both ways, a setting the heaters do not cover |
+| 2 | major | The 21.4-23.9% under 1.5 nm is not robust to the dossier's own grouping conventions, to the 1.4 nm of U2, or to adding the fixed term linearly | CONFIRMED to the digit (`budget/eighth17.py`): two tables grouped 17.4-19.8%; hand-over grouped with mirror drift and frame 18.1-20.5%; mask clamping with mask height as well 16.1-18.4%; all together 12.3-14.5%; against 1.4 nm 15.8-18.5%; fixed term added linearly 1.451-1.553 nm (-3.6 to +3.2%) |
+| 3 | major | The coarse-feature model (local slope at the poles) gives the image's fundamental, not its printed edges: the referee's image of a 675 nm line moves 0.29-0.41 of the formula; fixed term about 0.5-0.85 nm, total 1.19-1.37 nm, not 'outside both'; E34's label is not true for this figure | CONFIRMED in substance (`imaging/edge17.py`, the same mirror maps and random machines): by its edges a 675 or 135 nm slot moves 0.45-0.48 of the slope model's figure; fixed term 0.51-0.58 nm; the pair 1.193-1.227 nm, 14.0-17.3% over the strict target and 18.2-20.5% inside 1.5 nm. E29's 0.50-0.58 nm was right. Not reconciled: per nm of coma the drafter's edge model gives 11.1 nm, the referee's 26.8 (trefoil 9.9 against 10.3). The coarse figures of E34 and E35 are WITHDRAWN |
+| 4 | major | Light has no margin: the requirement is met only by spending the whole reserve; the illuminator floor is then 55-58% with nothing behind it; the speed rests on heaters with no design | CONFIRMED: 14.7-19.7% to spare in watts; illuminator floor 55.3-57.7%; 127.1-129.8 wafers/hour at the design level |
+| 5 | major | No missing design is supplied; the illuminator's 66% remains an allocation | CONFIRMED by reading: this file says so itself |
+| 6 | major | The build tests test v1.2's machine (two spots in 50 mm of glass, 200 pulses, 0.25 m/s, 246 ms; BT-21's 1.05 nm mark is failed by the present 1.079); no test for 18 mW zone steadiness, cooling at 15 mm, the 69 mK trim, the 2.1% heat match, 1.44% pulse noise, the 1.5 Hz corner, heater stray light | CONFIRMED by a search of `BUILD_TESTS.md`: 0.25 m/s three times, 200 pulses and 246 ms once each; 0.30 m/s, 167 pulses, 18 mW, 1.5 Hz and 69 mK nowhere |
+| 7 | moderate | Missing row: the lower layer's slide with focus. With a pole imbalance of 8/24/51% a pitch of 54 nm slides 0.14/0.39/0.73 nm at 46 nm of focus error; at 24% the pair has 17.0-19.3% | not rerun |
+| 8 | moderate | A mask's zone-light error is the same on all six mirrors but is added in quadrature: linear 0.115 nm against 0.068; the 1.5% becomes about 1.1% | not rerun |
+| 9 | moderate | Zone steadiness is a near-cancellation: the referee's slab model gives 10.6/11.0/21.3/52.7 mW at 50/25/15/10 mm against 2.2/6.6/18.2/31.9; the response changes sign within 1 K of the zero-expansion temperature, known to 1-2 K; transient not run | not rerun |
+| 10 | moderate | 22-50 W of reflected heater infrared, varying with the mask; only the wafer's share is computed | not rerun |
+| 11 | moderate | The cross-scan unlike term is zero only because the upper layer has no cross-scan feature; contacts alone sit 0.26-0.30 nm RMS off across the scan | not rerun |
+| 12 | moderate | Vibration: 'the image moves as far as the carrier bends' understates it by the design's own tilt tolerances (0.09-0.37 nm at 3 sigma); two corners lie below the floor model's lowest band (0.19 and 0.13 nm with the floor continued to 0.25 Hz) | not rerun; the sum itself was rebuilt by the referee and agrees |
+| 13 | moderate | The three new allowances are picked, not derived; BT-29 needs the 0.05 nm sensor to prove 0.10 nm; the mask-written residual 0.05-0.10 nm is the metrology wall itself | accepted |
+| 14 | moderate | The useful pair is not a smuggled tolerance as carried, but it takes the loosest of three sourced machines, applies a like-on-like vendor figure to unlike layers, and rests on excerpts and M5's open 41-64% | for the author's ruling |
+| 15 | moderate | `consistency.py`: 35 of 45 tamperings caught (all 17 in the claim section, every results file, every script); missed: P2 changed to MET in the proposal table, the design table, a sheet's overlay figure, 4.6 to 0.46 nm, the new rows, the measurement time, heater power, BUILD_TESTS.md marks. It checks transcription, not models or the ledger | accepted |
+| 16 | moderate | Undeclared contradictions: a line still saying 'v1.2 AS REFEREED'; 15 of 26 against 22 of 30; masked poles 0.20 against 0.094; 250 W and 200 pulses against the reserve's figures; 5% heat match against 2.1%; 1.9% of load and 'the only margin' in 'What this candidate is' | accepted; not repaired |
+| 17 | moderate | Wording above label: the image line stated flat on E22 and with 0.2 nm jitter where the design point has 0.21 and 0.20; the sensitivity to pole imbalance as fact; 'must be' from estimates 3.5-250 times apart; E33 carries allowance-based times | accepted; not repaired |
+| 18 | minor | Illuminator: steering factor 1.00; the five factors may each fall only 1.5% | accepted |
+| 19 | minor | The per-wafer measurement reads in 10 ms, 16 ms after a move, to 0.04-0.05 nm while the table's own row is 0.19 nm; only photons are budgeted | accepted |
+| 20 | minor | At the reserve 30 mJ/cm2 gives 115.5 wafers/hour and 50 gives 83.7; contacts rarely print at 20 | not rerun |
+
+What this does to the claim section below, which is kept as refereed: the line
+on overlay over a coarse feature (2.088-2.337 nm, "outside both") and the limit
+built on it ("lower layers that carry coarse features") are WITHDRAWN; the pair
+"17 nm lines over contacts" stands only as arithmetic, because its lower layer
+needs a pole setting the claim excludes; and its 21.4-23.9% is one reading of
+several.
 
 ## What a useful 17 nm machine must do (chain 6, run 1: a PROPOSAL for the author)
 
@@ -111,7 +179,9 @@ Those are the remaining runs of chain 6.
 ## What v1.3 claims, and where the claim stops
 
 **This section is the only place the claim is stated. It is the drafter's, built from the results files of the
-sections that follow, and has NOT been reviewed. Every figure marked 'expected' is unverified (ledger rows E33,
+sections that follow. It was reviewed on 2026-12-10 (the eighth referee pass), FAILED, and is kept here AS REFEREED:
+read 'What the eighth referee pass found' above first - the coarse-feature line below is withdrawn, and the claimed
+pair needs a pole setting the claim excludes. Every figure marked 'expected' is unverified (ledger rows E33,
 E34, E35, G13, G15, G16, H12, H13, H15).**
 
 A machine for 17 nm lines and spaces at a numerical aperture of 0.25, with six mirrors and the mask lit at 3.86
@@ -160,19 +230,19 @@ author's decision and not the drafter's: (1) the throughput requirement is 130 w
 (2) the overlay condition in P2 is overlay between layers printed on ONE machine, and
 two-machine overlay is a stated limit to be improved in later iterations. The sixth referee
 scored P2 as originally written, and that score stands in the table below as the record; the
-seventh pass scores P2 as amended here.
+seventh and eighth passes score P2 as amended here.
 
-| # | Proposal condition | Drafter's reading of v1.3 (2026-12-10; NOT a verdict, not reviewed) | Seventh referee's score of v1.2, as amended (2026-12-09) | Drafter's reading of v1.2 before that review | Sixth referee's score of v1.1 (the record) |
-|---|---|---|---|---|---|
-| P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | **Not met, in the drafter's reading.** Vibration isolation, the illuminator, the heaters and the cooling under the mirror surfaces now have requirements with numbers (G16, H15) and still no design. 22 of 30 tests cannot yet be run. | **NOT MET.** Heaters, vibration isolation and illuminator are requirements with no design choice or numbers; contamination has no number; BT-01's first stage is a ray trace not done; 15 (on the referee's count 18) of 26 pass marks cannot be read by anything on file | **NOT MET, in the drafter's reading.** Ten sheets and 26 tests; every pass mark is a number and every test states its instrument and reference. But the mirror heaters (H11), the vibration isolation (G10) and the illuminator (G4) are requirements with tests, not design choices with numbers; contamination has no number; and 15 of the 26 tests cannot be run with any measurement on file (G12) | **NOT MET.** Heaters, isolation and illuminator are requirements without a design choice; contamination has no number; several pass marks cannot be run (finding 9) |
-| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | **Not met under the strict targets, in the drafter's reading.** Overlay: identical layers are 3% over and nothing closes. Under the proposed useful target, on which the author has not ruled, lines over contacts have 21-24% and coarse features fail. Light: 15-20% in watts at the reserve with the whole reserve spent; the design level misses 130 wafers/hour. Dose 17% at the reserve. A row for the zero-expansion temperature has still to enter the wavefront table. | **NOT MET.** Wavefront (22.5%), focus (35%), dose (22%) and line width (57%) close. Light does not: 0.29% of its own, and the reserve cannot be the margin without breaking the sharpness budget. Overlay keeps 20% only for 17 nm lines over identical lines with independent rows; every other stated case has 0-7%, one is over the target, and the unstated combination is 12-15% over. The author's amendment narrowed two machines to one, not unlike layers to like | **MET ONLY IN A NARROW SCOPE, and for light only on a condition.** With 20% to spare: wavefront 0.23 of 0.30 nm (22%); focus 46 of 70 nm (35%); dose 0.39 of 0.5%; line width 0.15 of 0.34 nm; overlay on ONE machine as the author amended it, 0.83 of 1.05 nm along the scan (21%; fine lines over fine lines, rows independent) and 0.74 of 1.05 nm across it (29%; scale measured at every wafer). WITHOUT 20%: fine lines over a coarse feature (0.97-1.01 nm, 3-7%); rows sharing a cause added linearly (1.05 and 1.04 nm against 1.046: none, and along the scan a hair over); light counted in wafers/hour (0.3% of its own, 9.7% with the source reserve; 21% only in watts). Whether a budget that keeps its margin only in the narrow case satisfies the condition is for the referee and the author; the drafter does not read it as plainly met | **NOT MET.** Wavefront (22.2%), focus (34.9%), dose (22-24%) and line width (57%) close. Light does not: 1.5% as written, negative once the scan length is corrected (finding 1). Overlay does not: the condition says overlay, the budget carries the two-machine target and v1.0 was scored on it; the narrower one-machine claim DODGES the condition, and holds only under the conditions of finding 4 |
-| P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | **Not claimed.** The heat and image models light the mask at 4.0 degrees where the design says 3.86. The budget tables below are the v1.2 tables, with later sections superseding rows. `consistency.py` can now fail on stale inputs. | **NOT MET.** Eleven contradictions between this file, the build tests, the ledger and the scripts; `consistency.py` passes a design that misses the requirement; two results that could have been checked independently were not (the unlike-pattern figure by the direct method; time for the per-wafer scale measurement) | **Closer; not claimed met.** This file is one current document with its history apart; each budget has an owning script; `consistency.py` reads the tables, the sheets and the results the models wrote; the chapter opens with the current figures and marks the rest as the record. Weakness the drafter knows of: the script checks only what it names, and run 4 of this chain still found a stale sheet two runs after its figure was withdrawn | **NOT MET.** Contradictions between this file, the build tests, the chapter and the scripts (finding 7); unverified results worded as fact (finding 8); two calculations that could have been checked against an independent answer were not (scan length; the bow's cross-scan effect) |
-| P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | **Not claimed.** Every allowance, the new ones included, names a test (30 tests, 80 allowances), but 22 of those hooks cannot be pulled, and four marks the seventh referee faulted are not repaired. | **NOT MET.** A hook nobody can pull is not a hook. Besides the walls, several marks cannot fail or cannot discriminate, and wafer-alignment accuracy is admitted untestable | **In form yes, in substance NO.** 73 allowances and every unverified or reported row this file rests on are each settled by at least one of 26 tests, and each test says what to measure, with what, and which result confirms or kills it. But for 15 tests the instrument named is one that nothing on file shows to exist (G12). The hooks are specified; most cannot yet be pulled | **NOT MET.** Pass marks that are not numbers, marks below the metrology on file, statistically unfit marks, allowances with a test in name only, and no test for cross-scan placement or scan length (finding 9) |
-| P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | **NOT YET RUN on v1.3.** | **NOT MET.** Contradictions found and four major findings, none of which is a named build test | **NOT YET RUN on v1.2.** Of the sixth pass's four major findings, two are answered on paper (scan length; a cross-scan budget), one is closed because its claim is withdrawn (two machines), and one is answered by narrowing the claim (one machine). The rework's own major findings are open: the fixed placement of the finest lines (BT-06), no heater design (BT-03), one family of masks, and the metrology walls | **NOT MET.** Contradictions found; four major findings, of which three (1, 2, 4) are not named build tests |
-| P6 | Limits: not ASML's design; specification and test only; whether it competes is the author's FORECAST | Stated in 'What v1.3 claims, and where the claim stops': one machine; one dipole setting; masks up to half clear; lower layers without coarse features unless masks are written for the machine; two machines a limit. | **MET.** Limits are stated plainly. To add: heaters need independently driven spots; masks must be uniform along the strip; the reserve and the heat budget exclude each other | Stated, in 'Where the claim stops' above. Section 10 of the chapter (an older, slower two-mirror machine) is not part of this blueprint and has not been reviewed | **MET** as written. To add to the limits: like-on-like patterns in one direction; the scan direction only; mirror heat tied to the mask (added above) |
+| # | Proposal condition | Eighth referee's score of v1.3, as amended (2026-12-10) | Drafter's reading of v1.3 before that review (2026-12-10; NOT a verdict) | Seventh referee's score of v1.2, as amended (2026-12-09) | Drafter's reading of v1.2 before that review | Sixth referee's score of v1.1 (the record) |
+|---|---|---|---|---|---|---|
+| P1 | Complete: every subsystem has a design choice, numbers with tolerances, and an acceptance test with a pass mark a builder can run | **NOT MET.** Isolation, illuminator, heaters and the cooling under the mirror surfaces are requirements only; contamination has no number | **Not met, in the drafter's reading.** Vibration isolation, the illuminator, the heaters and the cooling under the mirror surfaces now have requirements with numbers (G16, H15) and still no design. 22 of 30 tests cannot yet be run. | **NOT MET.** Heaters, vibration isolation and illuminator are requirements with no design choice or numbers; contamination has no number; BT-01's first stage is a ray trace not done; 15 (on the referee's count 18) of 26 pass marks cannot be read by anything on file | **NOT MET, in the drafter's reading.** Ten sheets and 26 tests; every pass mark is a number and every test states its instrument and reference. But the mirror heaters (H11), the vibration isolation (G10) and the illuminator (G4) are requirements with tests, not design choices with numbers; contamination has no number; and 15 of the 26 tests cannot be run with any measurement on file (G12) | **NOT MET.** Heaters, isolation and illuminator are requirements without a design choice; contamination has no number; several pass marks cannot be run (finding 9) |
+| P2 | Closes on paper: wavefront, focus, overlay, light-and-throughput and dose-and-line-width budgets each add up with 20% to spare, every allowance counted as a specification on a named subsystem | **NOT MET.** Overlay 1.079 nm against the recorded 1.046 (3.1% over); light 14.7-19.7% in watts with the reserve spent; dose 17.4% at the design point | **Not met under the strict targets, in the drafter's reading.** Overlay: identical layers are 3% over and nothing closes. Under the proposed useful target, on which the author has not ruled, lines over contacts have 21-24% and coarse features fail. Light: 15-20% in watts at the reserve with the whole reserve spent; the design level misses 130 wafers/hour. Dose 17% at the reserve. A row for the zero-expansion temperature has still to enter the wavefront table. | **NOT MET.** Wavefront (22.5%), focus (35%), dose (22%) and line width (57%) close. Light does not: 0.29% of its own, and the reserve cannot be the margin without breaking the sharpness budget. Overlay keeps 20% only for 17 nm lines over identical lines with independent rows; every other stated case has 0-7%, one is over the target, and the unstated combination is 12-15% over. The author's amendment narrowed two machines to one, not unlike layers to like | **MET ONLY IN A NARROW SCOPE, and for light only on a condition.** With 20% to spare: wavefront 0.23 of 0.30 nm (22%); focus 46 of 70 nm (35%); dose 0.39 of 0.5%; line width 0.15 of 0.34 nm; overlay on ONE machine as the author amended it, 0.83 of 1.05 nm along the scan (21%; fine lines over fine lines, rows independent) and 0.74 of 1.05 nm across it (29%; scale measured at every wafer). WITHOUT 20%: fine lines over a coarse feature (0.97-1.01 nm, 3-7%); rows sharing a cause added linearly (1.05 and 1.04 nm against 1.046: none, and along the scan a hair over); light counted in wafers/hour (0.3% of its own, 9.7% with the source reserve; 21% only in watts). Whether a budget that keeps its margin only in the narrow case satisfies the condition is for the referee and the author; the drafter does not read it as plainly met | **NOT MET.** Wavefront (22.2%), focus (34.9%), dose (22-24%) and line width (57%) close. Light does not: 1.5% as written, negative once the scan length is corrected (finding 1). Overlay does not: the condition says overlay, the budget carries the two-machine target and v1.0 was scored on it; the narrower one-machine claim DODGES the condition, and holds only under the conditions of finding 4 |
+| P3 | One set of numbers: no two rows disagree; every number has a ledger row and a true label; every calculation that can be checked against an independent answer has been | **NOT MET.** The design table, sheets and build tests describe a 0.25 m/s, 1.30 W, two-spot-heater machine; the coarse-feature figure fails an independent check | **Not claimed.** The heat and image models light the mask at 4.0 degrees where the design says 3.86. The budget tables below are the v1.2 tables, with later sections superseding rows. `consistency.py` can now fail on stale inputs. | **NOT MET.** Eleven contradictions between this file, the build tests, the ledger and the scripts; `consistency.py` passes a design that misses the requirement; two results that could have been checked independently were not (the unlike-pattern figure by the direct method; time for the per-wafer scale measurement) | **Closer; not claimed met.** This file is one current document with its history apart; each budget has an owning script; `consistency.py` reads the tables, the sheets and the results the models wrote; the chapter opens with the current figures and marks the rest as the record. Weakness the drafter knows of: the script checks only what it names, and run 4 of this chain still found a stale sheet two runs after its figure was withdrawn | **NOT MET.** Contradictions between this file, the build tests, the chapter and the scripts (finding 7); unverified results worded as fact (finding 8); two calculations that could have been checked against an independent answer were not (scan length; the bow's cross-scan effect) |
+| P4 | Feedback hooks: every OPEN-UNVERIFIED number and every allowance names a build test (what to measure, with what, and which result confirms or kills it) | **NOT MET.** 22 of 30 hooks cannot be pulled; the numbers of H13, G13, G16 and H15 have no test | **Not claimed.** Every allowance, the new ones included, names a test (30 tests, 80 allowances), but 22 of those hooks cannot be pulled, and four marks the seventh referee faulted are not repaired. | **NOT MET.** A hook nobody can pull is not a hook. Besides the walls, several marks cannot fail or cannot discriminate, and wafer-alignment accuracy is admitted untestable | **In form yes, in substance NO.** 73 allowances and every unverified or reported row this file rests on are each settled by at least one of 26 tests, and each test says what to measure, with what, and which result confirms or kills it. But for 15 tests the instrument named is one that nothing on file shows to exist (G12). The hooks are specified; most cannot yet be pulled | **NOT MET.** Pass marks that are not numbers, marks below the metrology on file, statistically unfit marks, allowances with a test in name only, and no test for cross-scan placement or scan length (finding 9) |
+| P5 | A fresh hostile-referee pass finds no internal contradiction; a major finding may stay open only as a named build test | **NOT MET.** Contradictions, and six major findings none of which is a named build test | **NOT YET RUN on v1.3.** | **NOT MET.** Contradictions found and four major findings, none of which is a named build test | **NOT YET RUN on v1.2.** Of the sixth pass's four major findings, two are answered on paper (scan length; a cross-scan budget), one is closed because its claim is withdrawn (two machines), and one is answered by narrowing the claim (one machine). The rework's own major findings are open: the fixed placement of the finest lines (BT-06), no heater design (BT-03), one family of masks, and the metrology walls | **NOT MET.** Contradictions found; four major findings, of which three (1, 2, 4) are not named build tests |
+| P6 | Limits: not ASML's design; specification and test only; whether it competes is the author's FORECAST | **MET.** Limits are stated. To add: the lower layer of the claimed pair needs the second pole setting | Stated in 'What v1.3 claims, and where the claim stops': one machine; one dipole setting; masks up to half clear; lower layers without coarse features unless masks are written for the machine; two machines a limit. | **MET.** Limits are stated plainly. To add: heaters need independently driven spots; masks must be uniform along the strip; the reserve and the heat budget exclude each other | Stated, in 'Where the claim stops' above. Section 10 of the chapter (an older, slower two-mirror machine) is not part of this blueprint and has not been reviewed | **MET** as written. To add to the limits: like-on-like patterns in one direction; the scan direction only; mirror heat tied to the mask (added above) |
 
 What stands between v1.3 and a proposed blueprint, in the drafter's reading:
-(1) the eighth referee pass; (2) the author's ruling on which overlay target
+(1) the eighth referee pass, now run and FAILED: its six major findings, above; (2) the author's ruling on which overlay target
 defines a useful machine, the strict one being the recorded one until then;
 (3) designs, not requirements, for the isolation, the illuminator, the heaters
 and the cooling under the mirror surfaces; (4) a light margin, which on the

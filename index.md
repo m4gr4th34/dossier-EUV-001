@@ -666,9 +666,17 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the first mirror’s coolant warms 126 mK at a litre a minute
 - [PASS] First rung: 3.7 litres a minute keeps the rise to half the 69 mK trim
 - [PASS] First rung: the mask at the reserve moves its pattern by up to 0.69 nm
+- [PASS] First rung: the eighth review's 20 findings, six major, eleven moderate, three minor
+- [PASS] First rung: with the two tables added together the claimed pair has 17.4 percent to spare at the least
+- [PASS] First rung: and 19.8 percent at the most
+- [PASS] First rung: by its printed edges the coarse feature puts the pair at 1.19 nm at the least
+- [PASS] First rung: and 1.22 nm at the most
+- [PASS] First rung: 1.22 nm leaves 18 percent under the proposed 1.5 nm
+- [PASS] First rung: 1.19 nm leaves 20 percent
+- [PASS] First rung: 1.19 nm is 14 percent over the strict target
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 637 checks · 637 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 645 checks · 645 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
