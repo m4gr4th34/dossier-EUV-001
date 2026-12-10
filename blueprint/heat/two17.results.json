@@ -1,0 +1,294 @@
+{
+ "corner_share": 0.0309,
+ "depth_mm": 15.0,
+ "finding10": {
+  "seven zones": {
+   "absorbed_W": 29.6,
+   "by_absorption": {
+    "30%": {
+     "reflected_W": 69.1,
+     "shone_W": 98.7,
+     "stray_ppm_onto_a_zone": 43.0
+    },
+    "40%": {
+     "reflected_W": 44.4,
+     "shone_W": 74.0,
+     "stray_ppm_onto_a_zone": 68.0
+    },
+    "50%": {
+     "reflected_W": 29.6,
+     "shone_W": 59.2,
+     "stray_ppm_onto_a_zone": 101.0
+    }
+   }
+  },
+  "three zones": {
+   "absorbed_W": 21.6,
+   "by_absorption": {
+    "30%": {
+     "reflected_W": 50.5,
+     "shone_W": 72.1,
+     "stray_ppm_onto_a_zone": 361.0
+    },
+    "40%": {
+     "reflected_W": 32.5,
+     "shone_W": 54.1,
+     "stray_ppm_onto_a_zone": 561.0
+    },
+    "50%": {
+     "reflected_W": 21.6,
+     "shone_W": 43.3,
+     "stray_ppm_onto_a_zone": 841.0
+    }
+   }
+  }
+ },
+ "finding9": {
+  "seven_zones_mW": [
+   2.2,
+   4.3
+  ],
+  "within_half_kelvin_mW": 2.7,
+  "within_one_kelvin_mW": 2.5,
+  "within_two_kelvin_mW": 2.2
+ },
+ "script_sha256": "2e2a5df71a88a6ed48fafdbfc45e270e323ac97897a9d8f65768ee2f02ae34fc",
+ "seven_zones": {
+  "binds": "lines",
+  "carried_W": 30.9,
+  "hottest_K": 25.8,
+  "linear": {
+   "know2_contacts_corr": 0.028,
+   "know2_lines_corr": 0.199,
+   "know2_wf": 0.0714,
+   "knowledge_percent": 0.69
+  },
+  "quadrature": {
+   "know2_contacts_corr": 0.021,
+   "know2_lines_corr": 0.139,
+   "know2_wf": 0.0403,
+   "knowledge_percent": 1.12
+  },
+  "sweep": {
+   "+0.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 1.961,
+     "wf_nm_per_W": 0.2598
+    },
+    "mirror": "M2",
+    "tightest_mW": 2.9,
+    "tightest_percent": 0.12
+   },
+   "+0.2": {
+    "first_mirror": {
+     "lines_nm_per_W": 1.855,
+     "wf_nm_per_W": 0.2536
+    },
+    "mirror": "M2",
+    "tightest_mW": 3.0,
+    "tightest_percent": 0.12
+   },
+   "+0.5": {
+    "first_mirror": {
+     "lines_nm_per_W": 1.696,
+     "wf_nm_per_W": 0.2444
+    },
+    "mirror": "M2",
+    "tightest_mW": 3.2,
+    "tightest_percent": 0.13
+   },
+   "+1.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 1.431,
+     "wf_nm_per_W": 0.2294
+    },
+    "mirror": "M2",
+    "tightest_mW": 3.5,
+    "tightest_percent": 0.14
+   },
+   "+2.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 0.901,
+     "wf_nm_per_W": 0.2013
+    },
+    "mirror": "M2",
+    "tightest_mW": 4.3,
+    "tightest_percent": 0.17
+   },
+   "-0.2": {
+    "first_mirror": {
+     "lines_nm_per_W": 2.067,
+     "wf_nm_per_W": 0.2661
+    },
+    "mirror": "M2",
+    "tightest_mW": 2.8,
+    "tightest_percent": 0.12
+   },
+   "-0.5": {
+    "first_mirror": {
+     "lines_nm_per_W": 2.226,
+     "wf_nm_per_W": 0.2756
+    },
+    "mirror": "M2",
+    "tightest_mW": 2.7,
+    "tightest_percent": 0.11
+   },
+   "-1.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 2.491,
+     "wf_nm_per_W": 0.2918
+    },
+    "mirror": "M2",
+    "tightest_mW": 2.5,
+    "tightest_percent": 0.1
+   },
+   "-2.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 3.021,
+     "wf_nm_per_W": 0.3248
+    },
+    "mirror": "M2",
+    "tightest_mW": 2.2,
+    "tightest_percent": 0.09
+   }
+  },
+  "tightest_mW": 3.0,
+  "tightest_mirror": "M2",
+  "tightest_percent": 0.12,
+  "tightest_zone": "y+",
+  "trim_mK_min": 66.0,
+  "tz_nm_per_K": 0.325,
+  "zones": 7
+ },
+ "seven_zones_lines_only_reading": {
+  "binds": "lines",
+  "tightest_mW": 3.0,
+  "tightest_percent": 0.12
+ },
+ "third_way": {
+  "contacts_moved": 1.79,
+  "contacts_moved_after_offset_and_rotation": 1.711,
+  "light_W": 5.12,
+  "slowest_time_constant_s": [
+   118,
+   1311
+  ],
+  "wavefront_linear": 0.8016,
+  "wavefront_quadrature": 0.4405
+ },
+ "three_zones": {
+  "binds": "lines",
+  "carried_W": 25.8,
+  "extra": {
+   "contacts_moved": 1.79,
+   "contacts_moved_after_offset_and_rotation": 1.711,
+   "light_W": 5.12,
+   "wavefront_linear": 0.8016,
+   "wavefront_quadrature": 0.4405
+  },
+  "hottest_K": 22.9,
+  "linear": {
+   "know2_contacts_corr": 0.0,
+   "know2_lines_corr": 0.149,
+   "know2_wf": 0.0472,
+   "knowledge_percent": 1.04
+  },
+  "quadrature": {
+   "know2_contacts_corr": 0.0,
+   "know2_lines_corr": 0.104,
+   "know2_wf": 0.0263,
+   "knowledge_percent": 1.5
+  },
+  "sweep": {
+   "+0.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 0.994,
+     "wf_nm_per_W": 0.2142
+    },
+    "mirror": "M1",
+    "tightest_mW": 17.6,
+    "tightest_percent": 0.5
+   },
+   "+0.2": {
+    "first_mirror": {
+     "lines_nm_per_W": 0.888,
+     "wf_nm_per_W": 0.2095
+    },
+    "mirror": "M1",
+    "tightest_mW": 19.6,
+    "tightest_percent": 0.55
+   },
+   "+0.5": {
+    "first_mirror": {
+     "lines_nm_per_W": 0.921,
+     "wf_nm_per_W": 0.2027
+    },
+    "mirror": "M1",
+    "tightest_mW": 19.1,
+    "tightest_percent": 0.54
+   },
+   "+1.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 1.07,
+     "wf_nm_per_W": 0.1922
+    },
+    "mirror": "M1",
+    "tightest_mW": 16.5,
+    "tightest_percent": 0.47
+   },
+   "+2.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 1.367,
+     "wf_nm_per_W": 0.1753
+    },
+    "mirror": "M1",
+    "tightest_mW": 13.0,
+    "tightest_percent": 0.37
+   },
+   "-0.2": {
+    "first_mirror": {
+     "lines_nm_per_W": 1.1,
+     "wf_nm_per_W": 0.2191
+    },
+    "mirror": "M1",
+    "tightest_mW": 15.9,
+    "tightest_percent": 0.45
+   },
+   "-0.5": {
+    "first_mirror": {
+     "lines_nm_per_W": 1.259,
+     "wf_nm_per_W": 0.2266
+    },
+    "mirror": "M1",
+    "tightest_mW": 14.0,
+    "tightest_percent": 0.4
+   },
+   "-1.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 1.524,
+     "wf_nm_per_W": 0.2398
+    },
+    "mirror": "M1",
+    "tightest_mW": 11.6,
+    "tightest_percent": 0.33
+   },
+   "-2.0": {
+    "first_mirror": {
+     "lines_nm_per_W": 2.054,
+     "wf_nm_per_W": 0.268
+    },
+    "mirror": "M1",
+    "tightest_mW": 8.7,
+    "tightest_percent": 0.25
+   }
+  },
+  "tightest_mW": 18.2,
+  "tightest_mirror": "M1",
+  "tightest_percent": 0.51,
+  "tightest_zone": "y-",
+  "trim_mK_min": 69.0,
+  "tz_nm_per_K": 0.325,
+  "zones": 3
+ },
+ "validation_ok": true
+}

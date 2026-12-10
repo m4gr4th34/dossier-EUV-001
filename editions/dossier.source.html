@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 68 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>120 resolved · 106 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>121 resolved · 106 open</b></span>
   </div>
 
 <section>
@@ -1058,19 +1058,19 @@ active: dossier.html
     <div class="body">With the mask’s two poles unequal by 8, 24 or 51 percent, the dossier’s own range, a pattern at a pitch of 54 nm is expected to slide 0.14, 0.39 or 0.73 nm at 46 nm of focus error, where 17 nm lines slide by nothing. At 24 percent the claimed pair would have 17.0 to 19.3 percent under the proposed target. Not rerun. First run after the review: under four poles of its own the contact layer is expected not to slide with focus at all to first order, whatever the inequality of the poles, because each pole’s four beams sit at one radius in the pupil (thin mask; 0.000 nm computed). The referee’s figures were reproduced for lines of that pitch under the fine lines’ poles (0.14, 0.42, 0.89 nm). A rigorous mask model for contacts does not exist here. Still open on that account.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): a mask’s zone-light error is common to all six mirrors and should add linearly</summary>
-    <div class="body">The error in knowing a mask’s light zone by zone is the same error on every mirror, and the model adds the six in quadrature. Added linearly the wavefront is 0.115 nm, not 0.068, and the 1.5 percent the heaters ask for becomes about 1.1. Not rerun.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Eighth referee pass (moderate): a mask’s zone-light error is common to all six mirrors and should add linearly</summary>
+    <div class="body">The error in knowing a mask’s light zone by zone is the same error on every mirror, and the model adds the six in quadrature. Added linearly the wavefront is 0.115 nm, not 0.068, and the 1.5 percent the heaters ask for becomes about 1.1. Not rerun. Fourth run after the review: accepted and applied. With the six mirrors’ effects added, the knowledge needed is 1.04 percent for three zones (the referee estimated about 1.1) and 0.69 percent for seven. Claim H16.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): the steadiness asked of a heated zone is a near-cancellation, not a stable figure</summary>
-    <div class="body">The referee’s own slab model gives 10.6, 11.0, 21.3 and 52.7 mW at cooling depths of 50, 25, 15 and 10 mm where the blueprint has 2.2, 6.6, 18.2 and 31.9. The response changes sign within one kelvin of the glass’s zero-expansion temperature, which is known to one or two kelvin. The statement that a watt of imbalance moves fine lines about 10 nm is therefore not a stable fact. The transient was not run. Not rerun.</div>
+    <div class="body">The referee’s own slab model gives 10.6, 11.0, 21.3 and 52.7 mW at cooling depths of 50, 25, 15 and 10 mm where the blueprint has 2.2, 6.6, 18.2 and 31.9. The response changes sign within one kelvin of the glass’s zero-expansion temperature, which is known to one or two kelvin. The statement that a watt of imbalance moves fine lines about 10 nm is therefore not a stable fact. The transient was not run. Not rerun. Fourth run after the review: swept. With the glass two kelvin either side of its best temperature the tightest steadiness runs from 8.7 to 19.6 mW for three zones and 2.2 to 4.3 mW for seven, and the first mirror’s figure for one pole zone from 0.89 to 2.05 nm per watt. The requirement is now stated as a pair, steadiness together with how well that temperature is known. The transient is still not run. Still open.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): reflected heater light is counted only at the wafer</summary>
-    <div class="body">Between 22 and 50 watts of infrared is reflected off the mirrors, varying with the mask, and only the share that may reach the wafer is computed. A thousandth of it on another zone is 22 to 50 mW against a steadiness of 18; the frame is asked to hold 0.6 mK. Not rerun.</div>
+    <div class="body">Between 22 and 50 watts of infrared is reflected off the mirrors, varying with the mask, and only the share that may reach the wafer is computed. A thousandth of it on another zone is 22 to 50 mW against a steadiness of 18; the frame is asked to hold 0.6 mK. Not rerun. Fourth run after the review: a first bound. With seven zones 30 to 69 W is reflected, and no more than 43 to 101 parts per million of it may reach another zone unsteadily; with three zones 361 to 841. No baffle is designed. Still open.</div>
   </details>
 
   <details class="finding">
@@ -1135,7 +1135,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Drafting catch (major): counted by cause, the changing errors alone leave less than a fifth under the proposed target</summary>
-    <div class="body">Found by the drafter in the second run after the eighth review. The eighth review showed the claimed margin depended on which rows were grouped. Each of the 16 rows was given its cause and rows with one cause are now added together: two tables in one scan, three heat rows, three rows of frame temperature, two rows of mask seating, two focus rows. On that one grouping the changing errors of two layers on one machine are expected to total 1.23 nm along the scan: 17 percent over the strict target, and 18 percent under the proposed 1.5 nm, which is not the fifth the design asks for, even for identical layers. With the pair of unlike layers corrected as well as the design proposes, 1.27 nm, 16 percent. For a fifth the changing errors must fall by 5.6 percent; heat is the largest group. Open questions that could change the count: whether what three separate heat corrections leave really adds linearly, and whether the tables’ error repeats between layers. Claim E40. Third run after the review: one of the two open questions is answered by simulation. The tables’ error mostly repeats between layers. If the assumed mass is held to a hundredth of a percent between the layers of a pair, the changing errors are expected at 1.12 nm, 25 percent under the proposed target, and the corrected pair at 1.17 nm, 22 percent. If the mass error reverses they are 1.33 nm. Still open: the condition is not designed or tested, and the heat rows are not examined.</div>
+    <div class="body">Found by the drafter in the second run after the eighth review. The eighth review showed the claimed margin depended on which rows were grouped. Each of the 16 rows was given its cause and rows with one cause are now added together: two tables in one scan, three heat rows, three rows of frame temperature, two rows of mask seating, two focus rows. On that one grouping the changing errors of two layers on one machine are expected to total 1.23 nm along the scan: 17 percent over the strict target, and 18 percent under the proposed 1.5 nm, which is not the fifth the design asks for, even for identical layers. With the pair of unlike layers corrected as well as the design proposes, 1.27 nm, 16 percent. For a fifth the changing errors must fall by 5.6 percent; heat is the largest group. Open questions that could change the count: whether what three separate heat corrections leave really adds linearly, and whether the tables’ error repeats between layers. Claim E40. Third run after the review: one of the two open questions is answered by simulation. The tables’ error mostly repeats between layers. If the assumed mass is held to a hundredth of a percent between the layers of a pair, the changing errors are expected at 1.12 nm, 25 percent under the proposed target, and the corrected pair at 1.17 nm, 22 percent. If the mass error reverses they are 1.33 nm. Still open: the condition is not designed or tested, and the heat rows are not examined. Fourth run after the review: the other open question is argued, not settled. The heat rows share only the light level, known to half a percent; split that way the group is worth 0.31 nm, not 0.51, and with the mass condition the changing errors would be 0.97 nm, inside the strict target by 8 percent. The split is not adopted as the budget until it is reviewed or tested.</div>
   </details>
 
   <details class="finding">
@@ -1161,6 +1161,11 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Drafting catch (moderate): a mark cut into fine lines does not follow the device lines</summary>
     <div class="body">Found by the drafter in the third run after the eighth review. Cutting marks into lines of the device’s own pitch is the usual answer to marks being placed differently from devices. Modelled here as 20 lines of 17 nm in a 680 nm slot and read as a whole, the mark is expected to move 50 nm per nanometre of coma where the device lines move 0.8 and a plain mark 12: the lines at the two ends change width in opposite senses, far from the centre. On the mirror maps it sits 5.8 to 6.2 nm from the lines it was meant to follow. A mark with dummy end lines might do better; none is designed. Claim E41.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Drafting catch (major): a second illumination setting makes the mirror heaters about six times harder</summary>
+    <div class="body">Found by the drafter in the fourth run after the eighth review. The contact layer needs four poles on the diagonals of the pupil, and its light lands on the mirrors where the three heated zones of the design are not. Left unheated it is expected to add 0.44 nm of lens error against a row of 0.035. Held in one constant state with seven zones per mirror, each zone must be steady to 3 mW, about a thousandth of its power, where three zones asked for 18 mW; each mask’s light must be known zone by zone to 0.7 to 1.1 percent; and no more than 40 to 100 parts per million of the heaters’ reflected light may reach another zone unsteadily. No heater design exists for three zones, let alone seven. Claims H16 and H17.</div>
   </details>
 </section>
 

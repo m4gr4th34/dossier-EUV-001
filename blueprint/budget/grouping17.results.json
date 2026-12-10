@@ -238,6 +238,91 @@
   0.05,
   0.1
  ],
+ "heat_split": {
+  "booked_linear": 0.51,
+  "cases": {
+   "booked_tables/heat_linear": {
+    "changing": 1.226,
+    "identical_strict": -17.2,
+    "identical_useful": 18.2,
+    "pair_nm": [
+     1.265,
+     1.266
+    ],
+    "pair_strict": [
+     -21.0,
+     -20.9
+    ],
+    "pair_useful": [
+     15.6,
+     15.7
+    ]
+   },
+   "booked_tables/heat_split": {
+    "changing": 1.083,
+    "identical_strict": -3.5,
+    "identical_useful": 27.8,
+    "pair_nm": [
+     1.126,
+     1.128
+    ],
+    "pair_strict": [
+     -7.9,
+     -7.7
+    ],
+    "pair_useful": [
+     24.8,
+     24.9
+    ]
+   },
+   "tables_condition/heat_linear": {
+    "changing": 1.124,
+    "identical_strict": -7.4,
+    "identical_useful": 25.1,
+    "pair_nm": [
+     1.165,
+     1.167
+    ],
+    "pair_strict": [
+     -11.6,
+     -11.4
+    ],
+    "pair_useful": [
+     22.2,
+     22.3
+    ]
+   },
+   "tables_condition/heat_split": {
+    "changing": 0.965,
+    "identical_strict": 7.7,
+    "identical_useful": 35.6,
+    "pair_nm": [
+     1.014,
+     1.016
+    ],
+    "pair_strict": [
+     2.9,
+     3.1
+    ],
+    "pair_useful": [
+     32.3,
+     32.4
+    ]
+   }
+  },
+  "common": {
+   "mask": 0.0035,
+   "mirrors": 0.0372,
+   "wafer": 0.03
+  },
+  "common_sum": 0.071,
+  "group_equivalent": 0.308,
+  "own": {
+   "mask": 0.2,
+   "mirrors": 0.104,
+   "wafer": 0.198
+  }
+ },
  "rows": [
   {
    "across": 0.19,
@@ -408,6 +493,6 @@
    "scan_two_layers": 0.214
   }
  },
- "script_sha256": "93fe351b33a50e8940aba9977c8e7ea87dfc2c705d1f6625ccf7505e14c270e0",
+ "script_sha256": "ca13c6b025b96723c7c2f66f773d7ad7b599f59baae9ca66862f974e9b5972b4",
  "validation_ok": true
 }

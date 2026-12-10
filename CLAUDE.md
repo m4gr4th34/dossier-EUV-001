@@ -716,6 +716,22 @@ verification script, and its claim ledger all live here.
   Not examined: tables across the scan; feeding the wafer table's error to the mask table. E42 is listed
   under BT-30 only until run 6 regenerates the tests. Eighth-pass finding 3 noted, still open. 672 checks
   (669 numeric); 120 resolved / 106 open.
+  Chain 7 run 4 - **TWO SETTINGS MAKE THE HEATERS ~6x HARDER; THE HEAT ROWS SHARE LITTLE (a position, not the
+  budget).** `H16` (OPEN-CAVEATED, `heat/two17.py`, 15 mm cooled plane, checked against flood17.py) and `H17`
+  (OPEN-UNVERIFIED). The contact layer puts 0.123 of a bare mirror's light on the four pupil corners (lines:
+  0.319); LEFT UNHEATED it adds 0.44 nm of wavefront (row 0.035). SEVEN zones held (three + four corners):
+  30.9 W carried (three: 25.8), each zone steady to 3.0 mW = 0.12% (three: 18.2 mW; binds: fine-line
+  placement, second mirror), zone light known to 1.12% in quadrature / 0.69% with the six mirrors added
+  LINEARLY (finding 8, adopted; three zones 1.50 -> 1.04%), steadiness 2.2-4.3 mW over +-2 K of zero-expansion
+  temperature (2.7 mW at 0.5 K; finding 9: stated as a pair), heaters reflect 30-69 W of which <= 43-101 ppm may
+  reach another zone unsteadily (finding 10). H17 supersedes H13 where two settings are used; NO heater design.
+  HEAT ROWS: wafer/mask/mirror rows share only the light level (dose budget 0.5%): 0.030 + 0.0035 + 0.037 =
+  0.071 nm linear; the rest is each correction's own error -> group worth 0.308 nm, not 0.51. With that AND
+  run 3's mass condition: changing part 0.965 nm - identical layers 7.7% INSIDE STRICT (first time; not a
+  fifth), corrected pair 1.014-1.016 nm (2.9%), 32-36% under the proposed 1.5. **NOT ADOPTED AS THE BUDGET:
+  the grouping by cause (heat added whole: 1.124 nm with the mass condition, 1.226 without) stays the BOOKED
+  one until the split is reviewed or tested.** Eighth-pass finding 8 RESOLVED; 9, 10 noted, open. H17 is
+  listed under the zone-light build test until run 6. 680 checks (677 numeric); 121 resolved / 106 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -741,7 +757,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 120 RESOLVED and 106 OPEN (including
+  `editions/dossier.source.html` publishes 121 RESOLVED and 106 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

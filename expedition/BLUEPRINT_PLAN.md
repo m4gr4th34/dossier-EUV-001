@@ -411,7 +411,12 @@ Run 3. DONE (E41, E42; imaging/marks17.py, stage/repeat17.py): printed edges 9-1
        build test for the mass condition and for the absolute calibration. Original text:
        THE COARSE FEATURE AND THE MARKS (finding 3): reconcile the edge model with the referee's coma (11 vs 27
        nm/nm: threshold, tone, source); alignment and overlay marks under each setting; rewrite E34/E35's limits.
-Run 4. MIRROR HEAT FOR TWO SETTINGS (findings 8, 9, 10 and E38's open item): zones needed for the two poles
+Run 4. DONE (H16, H17; heat/two17.py, grouping17.py run-4 block): seven zones needed (3.0 mW, 0.7-1.1% light,
+       43-101 ppm stray) - about six times harder, no design; unheated contact light breaks the row; finding 8
+       adopted; heat rows share 0.071 nm -> group 0.308 (changing part 0.965 with the mass condition, inside
+       strict by 7.7%) - a POSITION, not the booked budget. FOR RUN 6: tests for seven zones and for the heat
+       split. Original text:
+       MIRROR HEAT FOR TWO SETTINGS (findings 8, 9, 10 and E38's open item): zones needed for the two poles
        AND the four diagonal poles; zone-light error added linearly; steadiness against the zero-expansion
        temperature; the transient on switching settings; where the reflected infrared goes.
 Run 5. LIGHT, TIME, VIBRATION (findings 4, 12, 19, 20): the contact layer's dose (30-50 mJ/cm2) and wafers per

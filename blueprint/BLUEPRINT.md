@@ -268,6 +268,44 @@ redone in between). On that condition the changing part is expected to be 1.124 
 yet), the absolute calibration on device patterns, linear addition inside the other four groups; one axis per
 table and six seeds; the tables across the scan are not examined.
 
+## Chain 7, run 4: mirror heat for two pole settings, and what the heat rows share (2026-12-10; the drafter's, NOT reviewed)
+
+Ledger H16 (OPEN-CAVEATED: the model) and H17 (OPEN-UNVERIFIED: the position). Scripts: `heat/two17.py` and the
+run-4 block of `budget/grouping17.py`. Answers the eighth pass's finding 8, works on findings 9 and 10, and takes
+up the open item of run 1 (the heaters must serve two settings).
+
+**The contact layer's light.** Each corner of the pupil takes 0.0309 of a bare mirror's light from dense contacts
+(0.124 in all; a half-clear mask of 17 nm lines: 0.319). Left unheated on a three-zone mirror it is expected to add
+0.4405 nm of wavefront (row 0.035) and to move contacts 1.79 nm: it cannot be let fall.
+
+| State, heat taken away 15 mm under the surface | Heat carried, W | Each zone steady to | Zone light known to (six mirrors in quadrature / added linearly) |
+|---|---|---|---|
+| three zones (the lines' setting only) | 25.8 | 18.2 mW (0.51%) | 1.50% / 1.04% |
+| seven zones (both settings, all held) | 30.9 | 3.0 mW (0.12%) | 1.12% / 0.69% |
+
+Adding the six mirrors linearly is the eighth pass's finding 8 (one mask's error is the same on every mirror);
+it is an upper bound. With the glass -2 to +2 K from its best temperature the tightest steadiness runs
+2.2-4.3 mW for seven zones (finding 9): 2.7 mW if that temperature is known to 0.5 K. With seven zones the
+heaters reflect 30-69 W, of which no more than 43-101 parts per million may reach another zone unsteadily
+(finding 10). **Position (H17, conjecture): seven driven zones per mirror, about six times harder than the three of
+H13; no design exists for either.**
+
+**What the heat rows share.** Wafer, mirror and mask heating share the light, known to the dose budget (0.5%):
+0.030 + 0.0035 + 0.037 = 0.071 nm, added linearly. The rest of each row (0.198 / 0.200 / 0.104 nm) is the error of its
+own correction; we conjecture the three are unrelated. The group is then worth 0.308 nm in one exposure, not 0.51.
+
+| Tables | Heat rows | Changing part, nm | Identical layers: strict / proposed 1.5 nm | Corrected pair, nm | Pair: strict / proposed 1.5 nm |
+|---|---|---|---|---|---|
+| as booked | added whole (the booked grouping) | 1.226 | -17.2% / +18.2% | 1.265-1.266 | -21.0% / +15.6% |
+| mass condition of run 3 | added whole (the booked grouping) | 1.124 | -7.4% / +25.1% | 1.165-1.167 | -11.6% / +22.2% |
+| as booked | split | 1.083 | -3.5% / +27.8% | 1.126-1.128 | -7.9% / +24.8% |
+| mass condition of run 3 | split | 0.965 | +7.7% / +35.6% | 1.014-1.016 | +2.9% / +32.3% |
+
+**With both, identical layers are expected inside the STRICT target for the first time (7.7%), and the corrected
+pair by 2.9%. Neither is a fifth, and the split is an argument, not a measurement: it is NOT adopted as the
+budget. The grouping by cause (heat rows added whole) stays the booked one until the split is reviewed or tested.**
+Not done: the same split across the scan.
+
 ## What a useful 17 nm machine must do (chain 6, run 1: a PROPOSAL for the author)
 
 **Superseded in part (chain 6, run 4): the figures in this section for fine lines over a coarse feature rest on a

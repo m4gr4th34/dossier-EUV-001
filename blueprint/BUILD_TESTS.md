@@ -259,7 +259,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-27  Light in each heater zone, mask by mask
 
-- **Settles:** ledger H13, H12; budget rows: heat - zone light known to 1.5%
+- **Settles:** ledger H13, H12, H17; budget rows: heat - zone light known to 1.5%
 - **Test article:** The pupil sensor on the wafer table, a set of masks of known pattern, and each mirror's heater zones.
 - **Measure:** For each mask, the share of the light that lands in each of the three zones (two poles and the centre), read at the wafer through the whole optics; repeated after the mask is loaded again.
 - **Pass:** Each zone's light known to 1.5% of that zone's light, mask by mask, and repeated to 0.5% on reloading; for the reference mask the brighter pole found between 8% and 51% brighter than the other (the range the mask model gives over absorber thickness and angle).
@@ -348,6 +348,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | H11 | OPEN-UNVERIFIED | BT-03, BT-26 |
 | H13 | OPEN-UNVERIFIED | BT-27, BT-28 |
 | H15 | OPEN-UNVERIFIED | BT-03 |
+| H17 | OPEN-UNVERIFIED | BT-27 |
 | J3 | REPORTED | BT-02 |
 | J4 | REPORTED | BT-02 |
 | J8 | OPEN-UNVERIFIED | BT-23 |

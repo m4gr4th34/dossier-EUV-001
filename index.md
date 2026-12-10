@@ -701,9 +701,17 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: if the mass error reverses, the changing errors are 1.33 nm
 - [PASS] First rung: a hundredth of a percent of the wafer table's 20 kg, in grams
 - [PASS] First rung: and of the mask table's 10 kg
+- [PASS] First rung: each corner of the pupil takes 3.1 percent of a bare mirror's light from dense contacts
+- [PASS] First rung: the contact layer's light is about 40 percent of a half-clear line mask's
+- [PASS] First rung: what the three heat rows share, 0.07 nm
+- [PASS] First rung: the heat group split, 0.31 nm in one exposure
+- [PASS] First rung: with the split and the mass condition the changing errors are 0.97 nm
+- [PASS] First rung: inside the strict target by 8 percent
+- [PASS] First rung: the corrected pair then at 1.02 nm at the most
+- [PASS] First rung: inside the strict target by 3 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 672 checks · 672 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 680 checks · 680 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

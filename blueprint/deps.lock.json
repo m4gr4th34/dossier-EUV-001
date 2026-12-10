@@ -31,6 +31,7 @@
   "deps": {
    "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
    "budget/usecase17.py": "016ded7702301d3668fb20a83e2d9fb684794457630f438f56b6285aa6ad8967",
+   "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
    "imaging/contact17.results.json": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5",
    "imaging/marks17.results.json": "13f44d71ad649939e4526930a33214877f0b7416e47f379e5e66e71eaa19d909",
    "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a",
@@ -38,7 +39,7 @@
   },
   "how": "re-run",
   "on": "2026-12-10",
-  "results": "fbae37a06e63dfae7a01732ecc80d4975b140ccde1d9b539b1a2bcc3be45c3b5"
+  "results": "46fb1d7b97fd6cb14c431404b5d166cc117442a9940333c5b8e7573eef1f9f30"
  },
  "budget/missing17.results.json": {
   "deps": {
@@ -132,6 +133,18 @@
   "how": "attested",
   "on": "2026-12-09",
   "results": "ffa62dd53eef0f8066785e3b266afb734fe855a8770533ec17d6bc42e8ecd26e"
+ },
+ "heat/two17.results.json": {
+  "deps": {
+   "budget/missing17.results.json": "3a8b519515bf36d12a4b8171f6865fa952f4d7f5378eccf7e67111ce2e9dde86",
+   "heat/flood17.py": "a3c02796526d55f913355455217d1d967f9e10a9c6f79ccfca2098b5208de84b",
+   "heat/flood17.results.json": "5f9d6e706886ef087bed30f438c3a75edf81355671d9bd35933df7c90d49805f",
+   "heat/mask17.py": "f910c8887582a033d0e2a2cadb3ef07672b12b9c39912620e1aa4478757ad95f",
+   "heat/mirror.py": "6b894899a00e4ed5faa54ca8a106038585721a1ec8c89fdd190e7e34fb319ff9"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc"
  },
  "imaging/contact17.results.json": {
   "deps": {

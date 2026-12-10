@@ -4197,6 +4197,54 @@
     "hi": 1
    },
    {
+    "label": "First rung: each corner of the pupil takes 3.1 percent of a bare mirror's light from dense contacts",
+    "expr": "100 * (0.25 + (1 / pi) ** 2) ** 2 / 4",
+    "lo": 3.0,
+    "hi": 3.2
+   },
+   {
+    "label": "First rung: the contact layer's light is about 40 percent of a half-clear line mask's",
+    "expr": "100 * (0.25 + (1 / pi) ** 2) ** 2 / 0.319",
+    "lo": 38,
+    "hi": 40
+   },
+   {
+    "label": "First rung: what the three heat rows share, 0.07 nm",
+    "expr": "0.005 * 6 + 0.005 * 0.693 + 0.25 * 0.149",
+    "lo": 0.07,
+    "hi": 0.072
+   },
+   {
+    "label": "First rung: the heat group split, 0.31 nm in one exposure",
+    "expr": "sqrt((0.005 * 6 + 0.005 * 0.693 + 0.25 * 0.149) ** 2 + 0.2 ** 2 - 0.03 ** 2 + 0.2 ** 2 - 0.0035 ** 2 + 0.11 ** 2 - 0.0373 ** 2)",
+    "lo": 0.3,
+    "hi": 0.31
+   },
+   {
+    "label": "First rung: with the split and the mass condition the changing errors are 0.97 nm",
+    "expr": "sqrt(1.2265 ** 2 - 2 * 0.38 ** 2 + 0.217 ** 2 - 2 * 0.51 ** 2 + 2 * 0.3079 ** 2)",
+    "lo": 0.96,
+    "hi": 0.97
+   },
+   {
+    "label": "First rung: inside the strict target by 8 percent",
+    "expr": "100 * (1 - sqrt(1.2265 ** 2 - 2 * 0.38 ** 2 + 0.217 ** 2 - 2 * 0.51 ** 2 + 2 * 0.3079 ** 2) / (0.8 * 17 / 13))",
+    "lo": 7.4,
+    "hi": 8.0
+   },
+   {
+    "label": "First rung: the corrected pair then at 1.02 nm at the most",
+    "expr": "sqrt(1.2265 ** 2 - 2 * 0.38 ** 2 + 0.217 ** 2 - 2 * 0.51 ** 2 + 2 * 0.3079 ** 2 + 0.3 ** 2 + (3 * 0.033) ** 2)",
+    "lo": 1.01,
+    "hi": 1.02
+   },
+   {
+    "label": "First rung: inside the strict target by 3 percent",
+    "expr": "100 * (1 - sqrt(1.2265 ** 2 - 2 * 0.38 ** 2 + 0.217 ** 2 - 2 * 0.51 ** 2 + 2 * 0.3079 ** 2 + 0.3 ** 2 + (3 * 0.033) ** 2) / (0.8 * 17 / 13))",
+    "lo": 2.6,
+    "hi": 3.2
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
