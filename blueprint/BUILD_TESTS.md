@@ -207,7 +207,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E26, E29, E40, E42; budget rows: overlay - independence; cross - allowances shared with the scan direction
+- **Settles:** ledger E26, E29, E40, E42, G19; budget rows: overlay - independence; cross - allowances shared with the scan direction
 - **Test article:** One machine against itself over days, with reference wafers carrying 17 nm lines and coarse marks. A second machine only to report the two-machine figure, which is a stated limit of this design and not a pass mark.
 - **Measure:** Overlay of a second layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 nm lines, and 17 nm lines over a coarse feature. Then the same with the second layer given half the dose, so that the heat in wafer and mask differs between the layers while the heaters hold the mirrors' heat as it was, and the overlay averaged over the wafers to leave the part that repeats. Then, at full dose, with every heater zone of every mirror stepped by its steadiness figure between the layers.
 - **Pass:** Mean plus three standard deviations on one machine. Identical layers of 17 nm lines: 1.05 nm or less along the scan and across it, the strict target and the recorded one, which the present budget is NOT expected to meet (1.123 nm along the scan and 1.109 across it with the mass condition of BT-31; 1.226 and 1.141 as booked); under the proposed target of 1.5 nm, not yet ruled on by the author, the same figures pass. Lines over contacts, each under its own pole setting and corrected as in BT-30: 1.166 nm or less along the scan (the budget's figure with the mass condition). Independence of the wafer and mask heat rows: with half the dose in the second layer the repeating part of the overlay is no larger than 0.14 nm anywhere in the field along the scan (half of the two rows of 0.20 nm in quadrature); 0.20 nm, half their plain sum, means they act together. The mirrors' part is tested apart, because heaters hold their heat whatever the dose: with every zone stepped by its steadiness figure the repeating part is no larger than 0.11 nm (the mirror-heat row).
@@ -363,6 +363,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G16 | OPEN-UNVERIFIED | BT-01, BT-24 |
 | G17 | OPEN-UNVERIFIED | BT-10, BT-11, BT-20, BT-24, BT-28, BT-31 |
 | G18 | OPEN-UNVERIFIED | BT-31 |
+| G19 | OPEN-UNVERIFIED | BT-21 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |

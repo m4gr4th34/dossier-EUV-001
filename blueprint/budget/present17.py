@@ -5,7 +5,8 @@ After the eighth referee pass the design moved in five runs (a second pole setti
 absolute calibration on device patterns, the isolation restated, the table rows counted over forty exposures), while the design
 table, the budget tables and blueprint/budget/overlay17.py still hold the BOOKED figures of v1.3. This script reads the results the
 models last wrote and puts every figure that has moved in ONE table, each beside the booked or earlier figure it replaces, so that
-no row has two unlabelled values. It computes nothing new except three cross-checks of arithmetic. BLUEPRINT.md carries the table
+no row has two unlabelled values. It computes nothing new except cross-checks of arithmetic. Since chain 7 run 7 it also writes the overlay budget of v1.4 by cause
+(overlay_by_cause), summed from the lines of its own table and compared with grouping17's totals. BLUEPRINT.md carries the table
 between the markers PRESENT POINT BEGIN / END; blueprint/consistency.py fails if the two differ. Writes present17.results.json."""
 import sys, os, json, math, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
@@ -47,12 +48,37 @@ def table(R=None):
     R = rows()[0] if R is None else R
     out = ["| What | Present design point | Booked in the tables below, or earlier | Ledger |", "|---|---|---|---|"] + ["| %s | %s | %s | %s |" % r for r in R]
     return "\n".join(out)
+def overlay_by_cause():
+    """The v1.4 overlay budget: the rows as held in overlay17.py and usecase17.py, grouped by cause (grouping17.FIVE), each group's
+    rows added linearly; between two layers every group counts the square root of two times, EXCEPT the scan, which is entered as
+    what the two tables are simulated to leave between the two layers of a pair when the assumed mass is held to 0.01% (layer17.py).
+    The totals are summed here from the lines of the table itself and compared with grouping17's run-5 figures."""
+    LY, GR, PF = _r("budget/layer17.results.json"), _r("budget/grouping17.results.json"), _r("imaging/profile17.results.json"); g2 = LY["tables"]["group_two_layers"]["p90"]; S1, U1 = OV.TARGET_ONE, OV.TARGET_USEFUL_ONE
+    lines = []; names = {"the scan": "The scan (the two tables)", "exposure heat": "Exposure heat", "frame temperature": "Frame temperature", "mask seating": "How the mask seats", "focus": "Focus"}
+    for g in ("the scan", "exposure heat", "frame temperature", "mask seating", "focus"):
+        rws = [r for r in GR["rows"] if r["group"] == g]; a1, x1 = sum(r["along"] for r in rws), sum(r["across"] for r in rws)
+        if g == "the scan": a2, x2, how = g2["along"]["near"], g2["across"]["near"], "as simulated between the two layers of a pair, mass held to 0.01% (nine pairs in ten)"
+        else: a2, x2, how = 2 ** 0.5 * a1, 2 ** 0.5 * x1, "rows added linearly; the two layers unrelated"
+        lines.append((names[g], "; ".join("%s %.3g / %.3g" % (r["row"], r["along"], r["across"]) for r in rws), a1, x1, a2, x2, how))
+    for r in GR["rows"]:
+        if r["group"] is None: lines.append((r["row"].capitalize(), "one row", r["along"], r["across"], 2 ** 0.5 * r["along"], 2 ** 0.5 * r["across"], "alone; the two layers unrelated"))
+    ta, tx = math.sqrt(sum(l[4] ** 2 for l in lines)), math.sqrt(sum(l[5] ** 2 for l in lines)); s17 = sorted(3 * PF[k]["sampled"]["17"] for k in ("f2", "f3"))
+    pa = [math.sqrt(ta ** 2 + 0.3 ** 2 + x ** 2) for x in s17]; px = math.hypot(tx, 0.3)
+    out = ["| Cause | Rows, one exposure, along / across (nm) | One exposure, along / across | Between two layers, along / across | How the two layers are counted |", "|---|---|---|---|---|"]
+    out += ["| %s | %s | %.3f / %.3f | %.3f / %.3f | %s |" % l for l in lines]
+    out += ["| **Changing errors, two layers on one machine (in quadrature)** | | | **%.3f / %.3f** | |" % (ta, tx),
+            "| against the strict target of %.3f nm (the recorded one) | | | %+.1f%% / %+.1f%%: NOT met | negative means over the target |" % (S1, 100 * (1 - ta / S1), 100 * (1 - tx / S1)),
+            "| against the proposed %.1f nm (the author has not ruled) | | | %+.1f%% / %+.1f%% to spare | the rule is a fifth |" % (U1, 100 * (1 - ta / U1), 100 * (1 - tx / U1)),
+            "| **17 nm lines over contacts, corrected** (fixed difference known to 0.3 nm at 17 points) | | | **%.3f-%.3f / %.3f** | strict %+.1f%% to %+.1f%% / %+.1f%%; proposed %+.1f%% to %+.1f%% / %+.1f%% |" % (pa[0], pa[1], px, 100 * (1 - pa[1] / S1), 100 * (1 - pa[0] / S1), 100 * (1 - px / S1), 100 * (1 - pa[1] / U1), 100 * (1 - pa[0] / U1), 100 * (1 - px / U1))]
+    c9 = GR["run5"]["condition_p90"]; checks = [("overlay by cause, along the scan, summed from the table's own lines", ta, c9["along"], 0.002), ("the same across the scan", tx, c9["across"], 0.002), ("the corrected pair along the scan", pa[1], c9["pair_along"][1], 0.002), ("the corrected pair across the scan", px, c9["pair_across"], 0.002)]
+    return "\n".join(out), checks, dict(along=round(ta, 3), across=round(tx, 3), pair_along=[round(pa[0], 3), round(pa[1], 3)], pair_across=round(px, 3), groups=[[l[0], round(l[2], 3), round(l[3], 3), round(l[4], 3), round(l[5], 3)] for l in lines])
 def main():
-    R, checks = rows(); ok = True
+    R, checks = rows(); ok = True; otab, ochecks, osum = overlay_by_cause(); checks = checks + ochecks
     print("VALIDATION")
     for name, got, want, tol in checks:
         t = abs(got - want) <= tol; ok &= t; print("   %s: %.3f against %.3f on file -> %s" % (name, got, want, "PASS" if t else "FAIL"))
     print("\nTHE PRESENT DESIGN POINT (%d rows)\n" % len(R)); print(table(R))
-    RES = dict(rows=[list(r) for r in R], validation_ok=bool(ok), table_sha256=hashlib.sha256(table(R).encode()).hexdigest(), script_sha256=hashlib.sha256(open(__file__, "rb").read()).hexdigest())
+    print("\nOVERLAY BY CAUSE\n"); print(otab)
+    RES = dict(rows=[list(r) for r in R], overlay=osum, overlay_sha256=hashlib.sha256(otab.encode()).hexdigest(), validation_ok=bool(ok), table_sha256=hashlib.sha256(table(R).encode()).hexdigest(), script_sha256=hashlib.sha256(open(__file__, "rb").read()).hexdigest())
     json.dump(RES, open(HERE + "/present17.results.json", "w"), indent=1, sort_keys=True, ensure_ascii=False); print("\nvalidation: %s" % ("ALL PASS" if ok else "FAIL")); return ok
 if __name__ == "__main__": sys.exit(0 if main() else 1)

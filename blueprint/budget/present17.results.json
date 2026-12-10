@@ -1,4 +1,79 @@
 {
+ "overlay": {
+  "across": 1.109,
+  "along": 1.123,
+  "groups": [
+   [
+    "The scan (the two tables)",
+    0.38,
+    0.23,
+    0.214,
+    0.183
+   ],
+   [
+    "Exposure heat",
+    0.51,
+    0.57,
+    0.721,
+    0.806
+   ],
+   [
+    "Frame temperature",
+    0.4,
+    0.38,
+    0.566,
+    0.537
+   ],
+   [
+    "How the mask seats",
+    0.29,
+    0.18,
+    0.41,
+    0.255
+   ],
+   [
+    "Focus",
+    0.084,
+    0.0,
+    0.119,
+    0.0
+   ],
+   [
+    "Wafer alignment",
+    0.2,
+    0.2,
+    0.283,
+    0.283
+   ],
+   [
+    "Wafer clamp",
+    0.2,
+    0.2,
+    0.283,
+    0.283
+   ],
+   [
+    "Mask alignment",
+    0.1,
+    0.1,
+    0.141,
+    0.141
+   ],
+   [
+    "Floor vibration",
+    0.08,
+    0.08,
+    0.113,
+    0.113
+   ]
+  ],
+  "pair_across": 1.149,
+  "pair_along": [
+   1.165,
+   1.166
+  ]
+ },
+ "overlay_sha256": "1ff3dd6cd659292b7bcc065d68a01d775f5aca733efdf8229598876bc0a3770b",
  "rows": [
   [
    "Scan speed, light at the wafer",
@@ -103,7 +178,7 @@
    "E33, H9"
   ]
  ],
- "script_sha256": "137d21a414f26b6e225f65d33b364c96e6a9f482cd1a17998702dfa948ad2917",
+ "script_sha256": "912dc3a96e5b2407496a1861db5951626e8eae91809a1f218ee2f23a8e8ca7bd",
  "table_sha256": "2599883c35221a0cbdd717ddfcbe4ff7808c21c55ec0df1f5954ed4af54a56de",
  "validation_ok": true
 }

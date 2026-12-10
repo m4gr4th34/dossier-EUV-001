@@ -727,9 +727,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: heat matched within 2.1 percent at 1.56 W is 0.033 W
 - [PASS] First rung: 3.0 mW is about a thousandth of the 2.5 W a zone carries
 - [PASS] First rung: a mask height of 16 nm in place of 11 raises its row by 45 percent
+- [PASS] First rung: overlay by cause, summed group by group, 1.12 nm along the scan
+- [PASS] First rung: and 1.11 nm across it
+- [PASS] First rung: the corrected pair, 1.17 nm along the scan
+- [PASS] First rung: and 1.15 nm across it
+- [PASS] First rung: ten of the sixteen overlay rows are allowances
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 698 checks · 698 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 703 checks · 703 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

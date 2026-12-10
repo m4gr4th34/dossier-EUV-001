@@ -437,6 +437,10 @@ Run 6. DONE (G18; budget/present17.py, build_tests.py, consistency.py): present 
        Original text:
        REGENERATE build tests, design table and sheets from the present design point (findings 6, 16, 17);
        consistency.py reads the ledger's labels, the proposal table, the design table, sheets, marks (15).
-Run 7. v1.4-candidate: one current claim, everything else History.
+Run 7. DONE (G19): BLUEPRINT.md is v1.4-candidate - one current part (claim checked against results; overlay
+       budget by cause, generated; design table; present design point) and History (v1.3's status and claim,
+       the eighth findings, chain 7's run records, superseded sections, withdrawn figures). overlay17.py's rows
+       NOT rebooked (shown as held, table rows marked as the median exposure); acceptance table NOT re-scored.
+       Original text: v1.4-candidate: one current claim, everything else History.
 Run 8. NINTH hostile-referee pass and verdict; STOP and report.
 
