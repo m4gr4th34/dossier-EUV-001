@@ -527,7 +527,30 @@ verification script, and its claim ledger all live here.
   designs, metrology walls, contradictions. New section in BLUEPRINT.md ('What a useful 17 nm
   machine must do') above the claim; the rest of the file is still v1.2 AS REFEREED. Five new
   citation cards in chapter 2. OPEN for the author: which pair defines 'useful'. 598 checks
-  (595 numeric). Next: run 2 (heaters rethought), then runs 3-8 of QUEUE 8.
+  (595 numeric).
+  Chain 6 run 2 - **MIRROR HEAT RETHOUGHT: 'ONE CONSTANT HEAT STATE' TESTED; THE FLOOD IS REJECTED.** `H12`
+  (OPEN-CAVEATED, `heat/flood17.py`, three internal checks; settled heat, upper loads, source at its reserve
+  1.2) and `H13` (OPEN-UNVERIFIED design position; supersedes H11's heater statement where they differ);
+  `H14` (REPORTED: two patents - heaters turned down during exposure to hold total heat constant; IR emitters
+  switched independently by pole setting; no powers or accuracies). Four states over six mirrors: two spots
+  13.2 W (covers 3 of 11 mask/pole cases), three zones 25.8 W (6 of 11: one dipole setting, masks up to half
+  clear), five zones 46.5 W (all 11), uniform flood 196.2 W (surfaces 78-131 K above the back, 18.6 nm frozen
+  in). MORE HEAT CARRIED = LARGER RESPONSE PER WATT: a 2% error in a zone's light leaves 0.032 / 0.068 /
+  0.189 / 0.320 nm of wavefront (row 0.035); zone light must be known to 1.55 / 0.67 / 0.23 / 0.15%.
+  NEW MAJOR CATCH (open): zones driven separately must each be steady to 2-41 mW (0.11% on M1) - one watt of
+  imbalance between the poles moves 17 nm lines ~10 nm on M1; H11's 0.05-0.56 W was for the whole pattern
+  moving together. NEW CATCH (open): 'poles equal to 2%' (E22) moves 17 nm lines 0.6 nm through mirror heat
+  unless the fine-line offset is measured through the optics at every wafer (then 0.04). THE LEVER THAT HELPS:
+  depth of the cooled plane - at 15 mm (not 50) three zones need light known to 1.5% and zones steady to 0.5%
+  (18 mW), trim 69 mK; at 10 mm 2.9% / 0.9%. POSITION H13: three driven zones per mirror, heat removed ~15 mm
+  under the surface, each mask's light MEASURED zone by zone (pole split swings 8-51% with absorber and
+  angle; 3.86 vs 4.0 degrees = 1% of light), fine-line offset measured per wafer, a NEW static row of 0.035 nm
+  for the zero-expansion temperature (wavefront total 0.23 -> 0.233, NOT yet in the table). Expected: mirrors
+  stop limiting the source reserve. NO heater design, NO near-surface cooling design, NO zone-light sensor;
+  four poles and masks over half clear NOT covered; transient not rerun; uncooled mirrors (as the patents
+  describe) not modelled. In BLUEPRINT.md write 'first mirror', never 'M1' (clashes with ledger ids).
+  Seventh-pass finding 12 RESOLVED; 1, 5, 6 noted, still open. 604 checks (601 numeric). Next: run 3 (light,
+  heat and tables as one design point at the reserve state), then runs 4-8 of QUEUE 8.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -553,7 +576,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 113 RESOLVED and 71 OPEN (including
+  `editions/dossier.source.html` publishes 115 RESOLVED and 72 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

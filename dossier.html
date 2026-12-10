@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 63 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>113 resolved · 71 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 65 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>115 resolved · 72 open</b></span>
   </div>
 
 <section>
@@ -1291,7 +1291,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Seventh referee pass (major): the source reserve cannot be the light margin, because spending it breaks the sharpness budget</summary>
-    <div class="body">The blueprint counted the fifth of source power held in reserve as a margin of 21 percent in watts. The referee showed from the dossier’s own per-watt figures that a fifth more load changes the wavefront by about 0.20 nm against a heat allowance of 0.035, and that the larger wafer count needs tables at 0.30 metres a second, which were never simulated. Confirmed by rerun: 0.202 nm at its largest, 0.189 settled; the wavefront budget then reads 0.307 nm, or 0.298 settled, of 0.30; the speed is 0.300 metres a second. One distinction the drafter adds: used only to make up a loss upstream of the mask, the reserve leaves the projection mirrors at their design loads, and prints no extra wafers. Either way the light budget has no margin. To resolve: design mirrors, heaters and tables for the 300 watt state, or state that light has no margin.</div>
+    <div class="body">The blueprint counted the fifth of source power held in reserve as a margin of 21 percent in watts. The referee showed from the dossier’s own per-watt figures that a fifth more load changes the wavefront by about 0.20 nm against a heat allowance of 0.035, and that the larger wafer count needs tables at 0.30 metres a second, which were never simulated. Confirmed by rerun: 0.202 nm at its largest, 0.189 settled; the wavefront budget then reads 0.307 nm, or 0.298 settled, of 0.30; the speed is 0.300 metres a second. One distinction the drafter adds: used only to make up a loss upstream of the mask, the reserve leaves the projection mirrors at their design loads, and prints no extra wafers. Either way the light budget has no margin. To resolve: design mirrors, heaters and tables for the 300 watt state, or state that light has no margin. Second run of the new round: if heaters hold every mirror at the heat state of the full reserve whatever the source is doing, the mirrors’ part of this finding (0.202 nm) is expected to go, at the price of zones known and held to about one percent. That is a position without a heater design. The tables and the wafer are next. Still open.</div>
   </details>
 
   <details class="finding">
@@ -1306,7 +1306,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Seventh referee pass (major): the heaters as described do not cover the family of masks claimed</summary>
-    <div class="body">The text says heaters with a fixed two-spot pattern cover 17 nm lines up to half clear and coarse features up to 28 percent clear. The model behind it tops the heat map up point by point, which is a heater able to add any amount anywhere. Confirmed by rerun with the dossier’s own heat functions: one heater channel in the reference pattern, restoring the total power, leaves 0.111 nm of wavefront over the six mirrors with a quarter-clear mask of coarse features, where 0.035 is allowed, and 0.137 nm of fine-line placement against a row of 0.11. On the second mirror alone the fine lines move 0.12 nm for a quarter-clear mask of lines and 0.53 for coarse features; the referee has 0.12 to 0.27 and 0.53 to 0.94. With two independently driven spots per mirror both masks are covered in the model. So the claim needs two driven spots per mirror and each mask’s split between the poles known. Neither was stated.</div>
+    <div class="body">The text says heaters with a fixed two-spot pattern cover 17 nm lines up to half clear and coarse features up to 28 percent clear. The model behind it tops the heat map up point by point, which is a heater able to add any amount anywhere. Confirmed by rerun with the dossier’s own heat functions: one heater channel in the reference pattern, restoring the total power, leaves 0.111 nm of wavefront over the six mirrors with a quarter-clear mask of coarse features, where 0.035 is allowed, and 0.137 nm of fine-line placement against a row of 0.11. On the second mirror alone the fine lines move 0.12 nm for a quarter-clear mask of lines and 0.53 for coarse features; the referee has 0.12 to 0.27 and 0.53 to 0.94. With two independently driven spots per mirror both masks are covered in the model. So the claim needs two driven spots per mirror and each mask’s split between the poles known. Neither was stated. Second run of the new round: taken further. Two spots driven separately cover only 3 of the 11 mask and pole cases tried. Three zones cover 6. The quantity that turns out tight is the difference between zones: milliwatts. The position now taken is three zones with the heat removed 15 mm under the surface, each mask’s light measured zone by zone. No heater design exists. Still open.</div>
   </details>
 
   <details class="finding">
@@ -1316,7 +1316,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Seventh referee pass (moderate): the tolerance on each mirror’s zero-expansion temperature is sized on steadiness alone</summary>
-    <div class="body">One kelvin was allowed because that keeps the response to a change of heat small. Its static effect on the shape the mirror is figured for is, by the referee’s solver, 0.23 nm of wavefront per kelvin on the first mirror at the upper loads, against 0.07 nm allowed per mirror, and no budget row holds it. The best temperature moves 4 kelvin per watt, so it would have to be chosen knowing each load to about 7 percent, while the loads are bracketed fourfold. Not rerun by the drafter.</div>
+    <div class="body">One kelvin was allowed because that keeps the response to a change of heat small. Its static effect on the shape the mirror is figured for is, by the referee’s solver, 0.23 nm of wavefront per kelvin on the first mirror at the upper loads, against 0.07 nm allowed per mirror, and no budget row holds it. The best temperature moves 4 kelvin per watt, so it would have to be chosen knowing each load to about 7 percent, while the loads are bracketed fourfold. Not rerun by the drafter. Second run of the new round: a static row is proposed (0.035 nm, taking the wavefront total from 0.23 to 0.233 nm) with a trim by coolant temperature to within 32 to 630 thousandths of a kelvin by mirror. The row is not yet in the budget table, and an error that varies across a blank has no figure. Still open.</div>
   </details>
 
   <details class="finding">
@@ -1344,9 +1344,9 @@
     <div class="body">Raised by the sixth review and not reworked: mass known to 0.03 percent is 6 grams against a wafer’s own tolerance of 3 to 4, and the error repeats from field to field and flips with scan direction, so it does not add as independent errors do. Not rerun.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Seventh referee pass (minor): the tightest heater figure belongs to one mask stack</summary>
-    <div class="body">The second mirror is bound by fine-line placement only because the mask sends more light to one pole. By the referee’s solver that imbalance is 9 percent for a 50 nm absorber, 26 percent at 70 nm and 51 percent at 6 degrees. With sharpness binding, the figure would be 2.6 percent, not 1.9. Not rerun.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Seventh referee pass (minor): the tightest heater figure belongs to one mask stack</summary>
+    <div class="body">The second mirror is bound by fine-line placement only because the mask sends more light to one pole. By the referee’s solver that imbalance is 9 percent for a 50 nm absorber, 26 percent at 70 nm and 51 percent at 6 degrees. With sharpness binding, the figure would be 2.6 percent, not 1.9. Not rerun. Second run of the new round: the dependence is now computed. The brighter pole gets 8 to 9 percent more light with a 50 nm absorber, 24 to 27 percent with 60 or 70 nm, 26 to 51 percent at 6 degrees; 3.86 against 4.0 degrees changes the total by 1 percent. The position taken is that each mask’s light is measured, not computed. Resolved as a stated dependence; the measuring sensor is not designed.</div>
   </details>
 
   <details class="finding">
@@ -1357,6 +1357,21 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>For the author: which overlay target defines a useful 17 nm machine</summary>
     <div class="body">Raised by the drafter in answer to the author’s question. The chapter’s targets, 1.05 nm on one machine and 1.18 nm between two, were scaled from the newest machine the maker sells for 13 nm lines. The machine the maker sold for 16 nm lines, and described as supporting 7 nm logic, was specified at under 1.5 and under 2.5 nm, and the industry roadmap’s need of a fifth of the half-pitch, with the machine’s share taken at 41 to 64 percent, gives 1.4 to 2.2 nm. The looser pair is proposed, with its sources, and every case is now computed against both pairs. This dossier’s rule is that a failed check is answered by fixing the paper and never by widening the tolerance, and a target moved after a budget failed is what that rule guards against; so the looser pair is only a proposal, the strict pair stays the recorded one, and nothing is called closed on the looser pair alone. Only the author can rule. Note also what the looser pair does not do: under it the real case sits at the fifth and not clear of it, and the light margin, the heaters, the missing designs and the metrology walls are untouched. Claims U1 to U5 and E32.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Rethink tested and rejected: holding every mirror at one uniform heat state makes the machine more sensitive, not less</summary>
+    <div class="body">Raised and answered by the drafter in the second run of the new round. The idea was to stop following the mask: flood every mirror to the brightest level any mask can produce and let heaters fill in. In this chapter’s heat model the flood carries 196 W over six mirrors against 13 W now, puts four mirror surfaces 78 to 131 K above their cooled backs, freezes in 18.6 nm of shape to be figured out, and needs each mask’s light known to 0.15 percent. Heat crossing 50 mm of glass leaves a slope of temperature, and more heat makes the slope steeper. Makers’ patents describe constant-heat schemes on mirrors that are heated and not cooled through the back; that arrangement was not modelled. The negative result is published; the flood is not adopted.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Drafting catch (major): heater zones driven separately must each be steady to milliwatts</summary>
+    <div class="body">Found by the drafter in the second run of the new round. The steadiness figures on file, 0.05 to 0.56 W by mirror, were computed for the whole heat pattern rising and falling together. The seventh review showed the two pole spots must be driven separately. Then what matters is the difference between them: on the first mirror one watt of imbalance is expected to move 17 nm lines by about 10 nm. Each zone must be steady to 2 to 41 milliwatts, a tenth of a percent on the first mirror, or three to nine times looser if the offset of fine lines is measured through the optics at every wafer. Removing the heat 15 mm under the surface is expected to loosen it to half a percent. No heater on file is shown to hold that.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Drafting catch: poles equal to 2 percent is not enough once mirror heat is counted</summary>
+    <div class="body">Found by the drafter in the second run of the new round. The requirement that the two poles of the light be equal to 2 percent was set for the image. Through mirror heat the same 2 percent is expected to move 17 nm lines by 0.6 nm, more than the whole row for mirror heat, unless the offset of fine lines is measured through the optics at every wafer with a mark at the product’s pitch; then 0.04 nm is left. That measurement is the one the cross-scan claim already needs and has no sensor on file.</div>
   </details>
 </section>
 
@@ -1657,6 +1672,16 @@ const cites = [
   "wikichip2018",
   "Schor (WikiChip Fuse, 2018), reporting Samsung at the VLSI Symposium — ‘VLSI 2018: Samsung’s 2nd Gen 7nm, EUV Goes HVM’, WikiChip Fuse, 2018, https://fuse.wikichip.org/?p=1479",
   "R"
+ ],
+ [
+  "berner2022",
+  "Berner, Beder, Dirauf, Stiepan and Klopfleisch (US patent application, 2022) — ‘Optical System, Heating Arrangement, and Method for Heating an Optical Element in an Optical System’, US 2022/0299732 A1, published 22 September 2022, https://patents.justia.com/patent/20220299732",
+  "RS"
+ ],
+ [
+  "us10317802",
+  "US Patent 10,317,802 (continuing US 9,746,778 of 2017) — US Patent 10,317,802 B2, ‘EUV exposure apparatus with reflective elements having reduced influence of temperature variation’, a continuation of US 9,746,778 (issued 29 August 2017), https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10317802",
+  "RS"
  ],
  [
   "lowisch2007",

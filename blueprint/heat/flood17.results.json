@@ -1,0 +1,2387 @@
+{
+ "depth": {
+  "10 mm": {
+   "S1": {
+    "frozen": 0.485,
+    "hottest_K": 12.8,
+    "know2_lines": 0.038,
+    "know2_wf": 0.005,
+    "knowledge_percent": 9.82,
+    "knowledge_percent_no_offset": 4.07,
+    "tightest_W": 0.0399,
+    "tightest_mirror": "M1",
+    "tightest_percent": 2.0,
+    "trim_mK_min": 147.0,
+    "tz_nm_per_K": 0.148
+   },
+   "S2u": {
+    "frozen": 0.682,
+    "hottest_K": 18.1,
+    "know2_lines": 0.068,
+    "know2_wf": 0.0136,
+    "knowledge_percent": 2.92,
+    "knowledge_percent_no_offset": 2.29,
+    "tightest_W": 0.0319,
+    "tightest_mirror": "M1",
+    "tightest_percent": 0.9,
+    "trim_mK_min": 106.0,
+    "tz_nm_per_K": 0.212
+   }
+  },
+  "15 mm": {
+   "S1": {
+    "frozen": 0.938,
+    "hottest_K": 16.1,
+    "know2_lines": 0.083,
+    "know2_wf": 0.0103,
+    "knowledge_percent": 4.79,
+    "knowledge_percent_no_offset": 1.88,
+    "tightest_W": 0.0175,
+    "tightest_mirror": "M1",
+    "tightest_percent": 0.88,
+    "trim_mK_min": 93.0,
+    "tz_nm_per_K": 0.229
+   },
+   "S2u": {
+    "frozen": 1.364,
+    "hottest_K": 22.9,
+    "know2_lines": 0.121,
+    "know2_wf": 0.0263,
+    "knowledge_percent": 1.5,
+    "knowledge_percent_no_offset": 1.29,
+    "tightest_W": 0.0182,
+    "tightest_mirror": "M1",
+    "tightest_percent": 0.51,
+    "trim_mK_min": 69.0,
+    "tz_nm_per_K": 0.325
+   }
+  },
+  "25 mm": {
+   "S1": {
+    "frozen": 1.688,
+    "hottest_K": 19.8,
+    "know2_lines": 0.201,
+    "know2_wf": 0.0198,
+    "knowledge_percent": 2.5,
+    "knowledge_percent_no_offset": 0.77,
+    "tightest_W": 0.0069,
+    "tightest_mirror": "M1",
+    "tightest_percent": 0.35,
+    "trim_mK_min": 64.0,
+    "tz_nm_per_K": 0.334
+   },
+   "S2u": {
+    "frozen": 2.712,
+    "hottest_K": 29.0,
+    "know2_lines": 0.309,
+    "know2_wf": 0.0463,
+    "knowledge_percent": 0.87,
+    "knowledge_percent_no_offset": 0.5,
+    "tightest_W": 0.0066,
+    "tightest_mirror": "M1",
+    "tightest_percent": 0.19,
+    "trim_mK_min": 44.0,
+    "tz_nm_per_K": 0.477
+   }
+  },
+  "50 mm": {
+   "S1": {
+    "frozen": 2.627,
+    "hottest_K": 23.6,
+    "know2_lines": 0.499,
+    "know2_wf": 0.0314,
+    "knowledge_percent": 1.58,
+    "knowledge_percent_no_offset": 0.31,
+    "tightest_W": 0.0028,
+    "tightest_mirror": "M1",
+    "tightest_percent": 0.14,
+    "trim_mK_min": 50.0,
+    "tz_nm_per_K": 0.424
+   },
+   "S2u": {
+    "frozen": 4.765,
+    "hottest_K": 36.2,
+    "know2_lines": 0.931,
+    "know2_wf": 0.0676,
+    "knowledge_percent": 0.67,
+    "knowledge_percent_no_offset": 0.17,
+    "tightest_W": 0.0022,
+    "tightest_mirror": "M1",
+    "tightest_percent": 0.06,
+    "trim_mK_min": 32.0,
+    "tz_nm_per_K": 0.615
+   }
+  }
+ },
+ "envelope_weights": {
+  "c": 0.1209,
+  "x+": 0.125,
+  "x-": 0.125,
+  "y+": 0.375,
+  "y-": 0.375
+ },
+ "mirrors": {
+  "M1": {
+   "area_cm2": 132.1,
+   "check_per_watt": [
+    0.1764,
+    0.17641
+   ],
+   "states": {
+    "S1": {
+     "covers": 3,
+     "frozen_not_focus": 2.41,
+     "frozen_rms": 2.56,
+     "heater_max_W": 3.09,
+     "know": {
+      "0.02": 0.0244,
+      "0.05": 0.0611,
+      "0.1": 0.1222
+     },
+     "know2_lines": 0.556,
+     "know2_lines_corr": 0.038,
+     "power_W": 4.51,
+     "spread_K": 22.3,
+     "surface_K": 23.6,
+     "tightest_W": 0.0022,
+     "tightest_W_1K_off": 0.002,
+     "tightest_W_offset_measured": 0.0168,
+     "tightest_mK": 20.1,
+     "tightest_percent": 0.11,
+     "trim_mK": 52.1,
+     "tz_K": 17.64,
+     "tz_nm_per_K": 0.274,
+     "worst_wf_per_watt": 0.4258,
+     "zones": {
+      "y+": {
+       "W": 0.0022,
+       "W_1K_off": 0.002,
+       "W_offset_measured": 0.0168,
+       "binds": "lines",
+       "mK": 20.1,
+       "per_watt": {
+        "cross_scale": 1.8006,
+        "cross_shape": 1.6044,
+        "lines": 10.1193,
+        "wf": 0.4258
+       },
+       "percent": 0.11
+      },
+      "y-": {
+       "W": 0.003,
+       "W_1K_off": 0.0027,
+       "W_offset_measured": 0.0178,
+       "binds": "lines",
+       "mK": 26.8,
+       "per_watt": {
+        "cross_scale": 2.0941,
+        "cross_shape": 2.4085,
+        "lines": 7.5816,
+        "wf": 0.3487
+       },
+       "percent": 0.12
+      }
+     }
+    },
+    "S2": {
+     "covers": 11,
+     "frozen_not_focus": 2.133,
+     "frozen_rms": 5.99,
+     "heater_max_W": 14.45,
+     "know": {
+      "0.02": 0.1286,
+      "0.05": 0.3216,
+      "0.1": 0.6432
+     },
+     "know2_lines": 1.313,
+     "know2_lines_corr": 0.651,
+     "power_W": 15.87,
+     "spread_K": 49.3,
+     "surface_K": 56.6,
+     "tightest_W": 0.0015,
+     "tightest_W_1K_off": 0.0014,
+     "tightest_W_offset_measured": 0.0029,
+     "tightest_mK": 13.8,
+     "tightest_percent": 0.03,
+     "trim_mK": 36.4,
+     "tz_K": 33.88,
+     "tz_nm_per_K": 0.393,
+     "worst_wf_per_watt": 1.2086,
+     "zones": {
+      "c": {
+       "W": 0.0058,
+       "W_1K_off": 0.0057,
+       "W_offset_measured": 0.0058,
+       "binds": "wf",
+       "mK": 52.9,
+       "per_watt": {
+        "cross_scale": 9.1152,
+        "cross_shape": 2.3101,
+        "lines": 0.6563,
+        "wf": 0.7731
+       },
+       "percent": 0.34
+      },
+      "x+": {
+       "W": 0.0037,
+       "W_1K_off": 0.0036,
+       "W_offset_measured": 0.0037,
+       "binds": "wf",
+       "mK": 33.8,
+       "per_watt": {
+        "cross_scale": 19.0891,
+        "cross_shape": 3.8409,
+        "lines": 1.433,
+        "wf": 1.2086
+       },
+       "percent": 0.21
+      },
+      "x-": {
+       "W": 0.0037,
+       "W_1K_off": 0.0036,
+       "W_offset_measured": 0.0037,
+       "binds": "wf",
+       "mK": 33.8,
+       "per_watt": {
+        "cross_scale": 19.0891,
+        "cross_shape": 3.8409,
+        "lines": 1.433,
+        "wf": 1.2086
+       },
+       "percent": 0.21
+      },
+      "y+": {
+       "W": 0.0017,
+       "W_1K_off": 0.0016,
+       "W_offset_measured": 0.0039,
+       "binds": "lines",
+       "mK": 15.8,
+       "per_watt": {
+        "cross_scale": 18.511,
+        "cross_shape": 5.5306,
+        "lines": 8.1174,
+        "wf": 0.8478
+       },
+       "percent": 0.03
+      },
+      "y-": {
+       "W": 0.0015,
+       "W_1K_off": 0.0014,
+       "W_offset_measured": 0.0029,
+       "binds": "lines",
+       "mK": 13.8,
+       "per_watt": {
+        "cross_scale": 17.6845,
+        "cross_shape": 6.4926,
+        "lines": 9.3243,
+        "wf": 0.8651
+       },
+       "percent": 0.03
+      }
+     }
+    },
+    "S2u": {
+     "covers": 6,
+     "frozen_not_focus": 2.694,
+     "frozen_rms": 4.22,
+     "heater_max_W": 7.37,
+     "know": {
+      "0.02": 0.0527,
+      "0.05": 0.1318,
+      "0.1": 0.2636
+     },
+     "know2_lines": 0.828,
+     "know2_lines_corr": 0.223,
+     "power_W": 8.79,
+     "spread_K": 33.4,
+     "surface_K": 36.2,
+     "tightest_W": 0.0022,
+     "tightest_W_1K_off": 0.002,
+     "tightest_W_offset_measured": 0.0069,
+     "tightest_mK": 19.8,
+     "tightest_percent": 0.06,
+     "trim_mK": 38.5,
+     "tz_K": 23.81,
+     "tz_nm_per_K": 0.371,
+     "worst_wf_per_watt": 0.8469,
+     "zones": {
+      "c": {
+       "W": 0.0069,
+       "W_1K_off": 0.0066,
+       "W_offset_measured": 0.0069,
+       "binds": "wf",
+       "mK": 62.3,
+       "per_watt": {
+        "cross_scale": 4.4262,
+        "cross_shape": 1.5524,
+        "lines": 0.9917,
+        "wf": 0.8469
+       },
+       "percent": 0.4
+      },
+      "y+": {
+       "W": 0.0022,
+       "W_1K_off": 0.002,
+       "W_offset_measured": 0.0088,
+       "binds": "lines",
+       "mK": 20.4,
+       "per_watt": {
+        "cross_scale": 9.4261,
+        "cross_shape": 3.7413,
+        "lines": 8.1535,
+        "wf": 0.5346
+       },
+       "percent": 0.06
+      },
+      "y-": {
+       "W": 0.0022,
+       "W_1K_off": 0.002,
+       "W_offset_measured": 0.0077,
+       "binds": "lines",
+       "mK": 19.8,
+       "per_watt": {
+        "cross_scale": 8.7054,
+        "cross_shape": 4.1712,
+        "lines": 8.3887,
+        "wf": 0.5182
+       },
+       "percent": 0.06
+      }
+     }
+    },
+    "S3": {
+     "covers": 11,
+     "frozen_not_focus": 16.119,
+     "frozen_rms": 41.46,
+     "heater_max_W": 58.76,
+     "know": {
+      "0.02": 0.2632,
+      "0.05": 0.6581,
+      "0.1": 1.3161
+     },
+     "know2_lines": 4.875,
+     "know2_lines_corr": 0.671,
+     "pixels": {
+      "16": {
+       "count": 471,
+       "lines": 0.222,
+       "wf": 0.0509
+      },
+      "4": {
+       "count": 23,
+       "lines": 3.344,
+       "wf": 1.3331
+      },
+      "8": {
+       "count": 118,
+       "lines": 1.055,
+       "wf": 0.2229
+      }
+     },
+     "power_W": 60.18,
+     "spread_K": 67.5,
+     "surface_K": 131.2,
+     "tightest_W": 0.0004,
+     "tightest_W_1K_off": 0.0004,
+     "tightest_W_offset_measured": 0.0023,
+     "tightest_mK": 3.5,
+     "tightest_percent": 0.01,
+     "trim_mK": 25.4,
+     "tz_K": 100.23,
+     "tz_nm_per_K": 0.563,
+     "worst_wf_per_watt": 1.8594,
+     "zones": {
+      "c": {
+       "W": 0.0034,
+       "W_1K_off": 0.0036,
+       "W_offset_measured": 0.0034,
+       "binds": "wf",
+       "mK": 30.8,
+       "per_watt": {
+        "cross_scale": 5.6027,
+        "cross_shape": 0.1385,
+        "lines": 1.6059,
+        "wf": 1.3259
+       },
+       "percent": 0.06
+      },
+      "x+": {
+       "W": 0.0046,
+       "W_1K_off": 0.0046,
+       "W_offset_measured": 0.0046,
+       "binds": "wf",
+       "mK": 41.7,
+       "per_watt": {
+        "cross_scale": 21.3828,
+        "cross_shape": 0.4296,
+        "lines": 2.6479,
+        "wf": 0.9807
+       },
+       "percent": 0.08
+      },
+      "x-": {
+       "W": 0.0046,
+       "W_1K_off": 0.0046,
+       "W_offset_measured": 0.0046,
+       "binds": "wf",
+       "mK": 41.7,
+       "per_watt": {
+        "cross_scale": 21.3828,
+        "cross_shape": 0.4296,
+        "lines": 2.6479,
+        "wf": 0.9807
+       },
+       "percent": 0.08
+      },
+      "y+": {
+       "W": 0.0004,
+       "W_1K_off": 0.0004,
+       "W_offset_measured": 0.0023,
+       "binds": "lines",
+       "mK": 3.5,
+       "per_watt": {
+        "cross_scale": 9.2022,
+        "cross_shape": 0.5111,
+        "lines": 36.3336,
+        "wf": 1.8594
+       },
+       "percent": 0.01
+      },
+      "y-": {
+       "W": 0.0005,
+       "W_1K_off": 0.0005,
+       "W_offset_measured": 0.0028,
+       "binds": "lines",
+       "mK": 4.6,
+       "per_watt": {
+        "cross_scale": 15.7571,
+        "cross_shape": 1.1657,
+        "lines": 28.0524,
+        "wf": 1.6389
+       },
+       "percent": 0.01
+      }
+     }
+    }
+   },
+   "tz_nm_per_K_reference_design_level": 0.228
+  },
+  "M2": {
+   "area_cm2": 150.7,
+   "check_per_watt": [
+    0.2427,
+    0.24271
+   ],
+   "states": {
+    "S1": {
+     "covers": 3,
+     "frozen_not_focus": 1.553,
+     "frozen_rms": 1.61,
+     "heater_max_W": 2.15,
+     "know": {
+      "0.02": 0.0188,
+      "0.05": 0.0469,
+      "0.1": 0.0938
+     },
+     "know2_lines": 0.129,
+     "know2_lines_corr": 0.0,
+     "power_W": 3.14,
+     "spread_K": 20.0,
+     "surface_K": 20.7,
+     "tightest_W": 0.0049,
+     "tightest_W_1K_off": 0.0037,
+     "tightest_W_offset_measured": 0.0155,
+     "tightest_mK": 58.0,
+     "tightest_percent": 0.36,
+     "trim_mK": 49.9,
+     "tz_K": 10.74,
+     "tz_nm_per_K": 0.286,
+     "worst_wf_per_watt": 0.4601,
+     "zones": {
+      "y+": {
+       "W": 0.0049,
+       "W_1K_off": 0.0037,
+       "W_offset_measured": 0.0207,
+       "binds": "lines",
+       "mK": 58.0,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 4.5387,
+        "wf": 0.3458
+       },
+       "percent": 0.36
+      },
+      "y-": {
+       "W": 0.0155,
+       "W_1K_off": 0.009,
+       "W_offset_measured": 0.0155,
+       "binds": "wf",
+       "mK": 182.0,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 0.8801,
+        "wf": 0.4601
+       },
+       "percent": 0.89
+      }
+     }
+    },
+    "S2": {
+     "covers": 11,
+     "frozen_not_focus": 1.751,
+     "frozen_rms": 3.53,
+     "heater_max_W": 10.04,
+     "know": {
+      "0.02": 0.1327,
+      "0.05": 0.3316,
+      "0.1": 0.6633
+     },
+     "know2_lines": 0.76,
+     "know2_lines_corr": 0.0,
+     "power_W": 11.03,
+     "spread_K": 39.9,
+     "surface_K": 45.6,
+     "tightest_W": 0.0019,
+     "tightest_W_1K_off": 0.0025,
+     "tightest_W_offset_measured": 0.0036,
+     "tightest_mK": 22.8,
+     "tightest_percent": 0.05,
+     "trim_mK": 27.9,
+     "tz_K": 19.17,
+     "tz_nm_per_K": 0.513,
+     "worst_wf_per_watt": 1.271,
+     "zones": {
+      "c": {
+       "W": 0.0085,
+       "W_1K_off": 0.0081,
+       "W_offset_measured": 0.0085,
+       "binds": "wf",
+       "mK": 99.7,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 0.0,
+        "wf": 0.5315
+       },
+       "percent": 0.71
+      },
+      "x+": {
+       "W": 0.0047,
+       "W_1K_off": 0.0042,
+       "W_offset_measured": 0.0047,
+       "binds": "wf",
+       "mK": 54.6,
+       "per_watt": {
+        "cross_scale": 3.9275,
+        "cross_shape": 0.0,
+        "lines": 0.0,
+        "wf": 0.9707
+       },
+       "percent": 0.38
+      },
+      "x-": {
+       "W": 0.0047,
+       "W_1K_off": 0.0042,
+       "W_offset_measured": 0.0047,
+       "binds": "wf",
+       "mK": 54.6,
+       "per_watt": {
+        "cross_scale": 3.9275,
+        "cross_shape": 0.0,
+        "lines": 0.0,
+        "wf": 0.9707
+       },
+       "percent": 0.38
+      },
+      "y+": {
+       "W": 0.0019,
+       "W_1K_off": 0.0025,
+       "W_offset_measured": 0.0036,
+       "binds": "lines",
+       "mK": 22.8,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 7.2855,
+        "wf": 1.271
+       },
+       "percent": 0.05
+      },
+      "y-": {
+       "W": 0.0019,
+       "W_1K_off": 0.0025,
+       "W_offset_measured": 0.0036,
+       "binds": "lines",
+       "mK": 22.8,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 7.2855,
+        "wf": 1.271
+       },
+       "percent": 0.05
+      }
+     }
+    },
+    "S2u": {
+     "covers": 6,
+     "frozen_not_focus": 3.803,
+     "frozen_rms": 4.67,
+     "heater_max_W": 5.12,
+     "know": {
+      "0.02": 0.0393,
+      "0.05": 0.0983,
+      "0.1": 0.1966
+     },
+     "know2_lines": 0.282,
+     "know2_lines_corr": 0.0,
+     "power_W": 6.11,
+     "spread_K": 28.4,
+     "surface_K": 30.1,
+     "tightest_W": 0.0045,
+     "tightest_W_1K_off": 0.0032,
+     "tightest_W_offset_measured": 0.0103,
+     "tightest_mK": 53.0,
+     "tightest_percent": 0.18,
+     "trim_mK": 32.1,
+     "tz_K": 17.77,
+     "tz_nm_per_K": 0.445,
+     "worst_wf_per_watt": 0.565,
+     "zones": {
+      "c": {
+       "W": 0.0108,
+       "W_1K_off": 0.01,
+       "W_offset_measured": 0.0108,
+       "binds": "wf",
+       "mK": 127.0,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 0.0,
+        "wf": 0.5387
+       },
+       "percent": 0.91
+      },
+      "y+": {
+       "W": 0.0045,
+       "W_1K_off": 0.0032,
+       "W_offset_measured": 0.0103,
+       "binds": "lines",
+       "mK": 53.0,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 4.0573,
+        "wf": 0.565
+       },
+       "percent": 0.18
+      },
+      "y-": {
+       "W": 0.0045,
+       "W_1K_off": 0.0032,
+       "W_offset_measured": 0.0103,
+       "binds": "lines",
+       "mK": 53.0,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 4.0573,
+        "wf": 0.565
+       },
+       "percent": 0.18
+      }
+     }
+    },
+    "S3": {
+     "covers": 11,
+     "frozen_not_focus": 6.501,
+     "frozen_rms": 33.77,
+     "heater_max_W": 56.85,
+     "know": {
+      "0.02": 0.153,
+      "0.05": 0.3826,
+      "0.1": 0.7652
+     },
+     "know2_lines": 1.824,
+     "know2_lines_corr": 0.0,
+     "pixels": {
+      "16": {
+       "count": 277,
+       "lines": 0.065,
+       "wf": 0.0529
+      },
+      "4": {
+       "count": 13,
+       "lines": 5.028,
+       "wf": 1.2318
+      },
+      "8": {
+       "count": 51,
+       "lines": 1.255,
+       "wf": 0.3485
+      }
+     },
+     "power_W": 57.84,
+     "spread_K": 57.8,
+     "surface_K": 115.9,
+     "tightest_W": 0.0008,
+     "tightest_W_1K_off": 0.0008,
+     "tightest_W_offset_measured": 0.0022,
+     "tightest_mK": 9.5,
+     "tightest_percent": 0.02,
+     "trim_mK": 266.4,
+     "tz_K": 74.21,
+     "tz_nm_per_K": 0.054,
+     "worst_wf_per_watt": 2.101,
+     "zones": {
+      "c": {
+       "W": 0.0022,
+       "W_1K_off": 0.0022,
+       "W_offset_measured": 0.0022,
+       "binds": "wf",
+       "mK": 25.2,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 0.0,
+        "wf": 2.101
+       },
+       "percent": 0.06
+      },
+      "x+": {
+       "W": 0.0031,
+       "W_1K_off": 0.003,
+       "W_offset_measured": 0.0031,
+       "binds": "wf",
+       "mK": 36.1,
+       "per_watt": {
+        "cross_scale": 10.7397,
+        "cross_shape": 0.0,
+        "lines": 0.0,
+        "wf": 1.4664
+       },
+       "percent": 0.08
+      },
+      "x-": {
+       "W": 0.0031,
+       "W_1K_off": 0.003,
+       "W_offset_measured": 0.0031,
+       "binds": "wf",
+       "mK": 36.1,
+       "per_watt": {
+        "cross_scale": 10.7397,
+        "cross_shape": 0.0,
+        "lines": 0.0,
+        "wf": 1.4664
+       },
+       "percent": 0.08
+      },
+      "y+": {
+       "W": 0.0008,
+       "W_1K_off": 0.0008,
+       "W_offset_measured": 0.0031,
+       "binds": "lines",
+       "mK": 9.5,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 17.474,
+        "wf": 1.4664
+       },
+       "percent": 0.02
+      },
+      "y-": {
+       "W": 0.0008,
+       "W_1K_off": 0.0008,
+       "W_offset_measured": 0.0031,
+       "binds": "lines",
+       "mK": 9.5,
+       "per_watt": {
+        "cross_scale": 0.0,
+        "cross_shape": 0.0,
+        "lines": 17.474,
+        "wf": 1.4664
+       },
+       "percent": 0.02
+      }
+     }
+    }
+   },
+   "tz_nm_per_K_reference_design_level": 0.239
+  },
+  "M3": {
+   "area_cm2": 80.9,
+   "check_per_watt": [
+    0.0913,
+    0.0913
+   ],
+   "states": {
+    "S1": {
+     "covers": 3,
+     "frozen_not_focus": 0.617,
+     "frozen_rms": 0.7,
+     "heater_max_W": 1.52,
+     "know": {
+      "0.02": 0.0072,
+      "0.05": 0.018,
+      "0.1": 0.036
+     },
+     "know2_lines": 0.214,
+     "know2_lines_corr": 0.014,
+     "power_W": 2.22,
+     "spread_K": 12.2,
+     "surface_K": 13.4,
+     "tightest_W": 0.0028,
+     "tightest_W_1K_off": 0.0025,
+     "tightest_W_offset_measured": 0.0249,
+     "tightest_mK": 29.0,
+     "tightest_percent": 0.29,
+     "trim_mK": 140.7,
+     "tz_K": 12.22,
+     "tz_nm_per_K": 0.102,
+     "worst_wf_per_watt": 0.2865,
+     "zones": {
+      "y+": {
+       "W": 0.0028,
+       "W_1K_off": 0.0025,
+       "W_offset_measured": 0.0249,
+       "binds": "lines",
+       "mK": 29.0,
+       "per_watt": {
+        "cross_scale": 2.8606,
+        "cross_shape": 0.7065,
+        "lines": 7.8903,
+        "wf": 0.2865
+       },
+       "percent": 0.29
+      },
+      "y-": {
+       "W": 0.0038,
+       "W_1K_off": 0.0032,
+       "W_offset_measured": 0.0393,
+       "binds": "lines",
+       "mK": 38.1,
+       "per_watt": {
+        "cross_scale": 1.5553,
+        "cross_shape": 1.0716,
+        "lines": 5.9791,
+        "wf": 0.182
+       },
+       "percent": 0.3
+      }
+     }
+    },
+    "S2": {
+     "covers": 11,
+     "frozen_not_focus": 0.571,
+     "frozen_rms": 1.85,
+     "heater_max_W": 7.1,
+     "know": {
+      "0.02": 0.0274,
+      "0.05": 0.0686,
+      "0.1": 0.1371
+     },
+     "know2_lines": 0.543,
+     "know2_lines_corr": 0.148,
+     "power_W": 7.8,
+     "spread_K": 28.6,
+     "surface_K": 34.5,
+     "tightest_W": 0.0018,
+     "tightest_W_1K_off": 0.0017,
+     "tightest_W_offset_measured": 0.0057,
+     "tightest_mK": 18.4,
+     "tightest_percent": 0.07,
+     "trim_mK": 123.1,
+     "tz_K": 23.86,
+     "tz_nm_per_K": 0.116,
+     "worst_wf_per_watt": 0.6851,
+     "zones": {
+      "c": {
+       "W": 0.0095,
+       "W_1K_off": 0.009,
+       "W_offset_measured": 0.0095,
+       "binds": "wf",
+       "mK": 96.8,
+       "per_watt": {
+        "cross_scale": 4.4121,
+        "cross_shape": 1.3385,
+        "lines": 0.5254,
+        "wf": 0.4757
+       },
+       "percent": 1.13
+      },
+      "x+": {
+       "W": 0.0066,
+       "W_1K_off": 0.0063,
+       "W_offset_measured": 0.0066,
+       "binds": "wf",
+       "mK": 67.2,
+       "per_watt": {
+        "cross_scale": 12.1234,
+        "cross_shape": 2.1556,
+        "lines": 1.3518,
+        "wf": 0.6851
+       },
+       "percent": 0.76
+      },
+      "x-": {
+       "W": 0.0066,
+       "W_1K_off": 0.0063,
+       "W_offset_measured": 0.0066,
+       "binds": "wf",
+       "mK": 67.2,
+       "per_watt": {
+        "cross_scale": 12.1234,
+        "cross_shape": 2.1556,
+        "lines": 1.3518,
+        "wf": 0.6851
+       },
+       "percent": 0.76
+      },
+      "y+": {
+       "W": 0.0021,
+       "W_1K_off": 0.0019,
+       "W_offset_measured": 0.0102,
+       "binds": "lines",
+       "mK": 21.2,
+       "per_watt": {
+        "cross_scale": 6.9693,
+        "cross_shape": 2.3509,
+        "lines": 6.8318,
+        "wf": 0.3132
+       },
+       "percent": 0.08
+      },
+      "y-": {
+       "W": 0.0018,
+       "W_1K_off": 0.0017,
+       "W_offset_measured": 0.0057,
+       "binds": "lines",
+       "mK": 18.4,
+       "per_watt": {
+        "cross_scale": 5.9157,
+        "cross_shape": 3.1221,
+        "lines": 7.8496,
+        "wf": 0.4218
+       },
+       "percent": 0.07
+      }
+     }
+    },
+    "S2u": {
+     "covers": 6,
+     "frozen_not_focus": 0.423,
+     "frozen_rms": 0.84,
+     "heater_max_W": 3.62,
+     "know": {
+      "0.02": 0.0132,
+      "0.05": 0.0331,
+      "0.1": 0.0661
+     },
+     "know2_lines": 0.242,
+     "know2_lines_corr": 0.061,
+     "power_W": 4.32,
+     "spread_K": 18.8,
+     "surface_K": 21.3,
+     "tightest_W": 0.0037,
+     "tightest_W_1K_off": 0.0032,
+     "tightest_W_offset_measured": 0.0129,
+     "tightest_mK": 37.1,
+     "tightest_percent": 0.21,
+     "trim_mK": 122.1,
+     "tz_K": 14.73,
+     "tz_nm_per_K": 0.117,
+     "worst_wf_per_watt": 0.4535,
+     "zones": {
+      "c": {
+       "W": 0.0129,
+       "W_1K_off": 0.0118,
+       "W_offset_measured": 0.0129,
+       "binds": "wf",
+       "mK": 131.1,
+       "per_watt": {
+        "cross_scale": 2.5285,
+        "cross_shape": 0.8722,
+        "lines": 0.6186,
+        "wf": 0.4535
+       },
+       "percent": 1.53
+      },
+      "y+": {
+       "W": 0.0038,
+       "W_1K_off": 0.0033,
+       "W_offset_measured": 0.0165,
+       "binds": "lines",
+       "mK": 38.8,
+       "per_watt": {
+        "cross_scale": 4.3338,
+        "cross_shape": 1.6683,
+        "lines": 4.8258,
+        "wf": 0.2717
+       },
+       "percent": 0.22
+      },
+      "y-": {
+       "W": 0.0037,
+       "W_1K_off": 0.0032,
+       "W_offset_measured": 0.0137,
+       "binds": "lines",
+       "mK": 37.1,
+       "per_watt": {
+        "cross_scale": 3.5965,
+        "cross_shape": 1.9151,
+        "lines": 5.0141,
+        "wf": 0.2658
+       },
+       "percent": 0.21
+      }
+     }
+    },
+    "S3": {
+     "covers": 11,
+     "frozen_not_focus": 5.295,
+     "frozen_rms": 12.84,
+     "heater_max_W": 24.48,
+     "know": {
+      "0.02": 0.0757,
+      "0.05": 0.1892,
+      "0.1": 0.3785
+     },
+     "know2_lines": 1.627,
+     "know2_lines_corr": 0.235,
+     "pixels": {
+      "16": {
+       "count": 358,
+       "lines": 0.165,
+       "wf": 0.0203
+      },
+      "4": {
+       "count": 29,
+       "lines": 1.423,
+       "wf": 0.321
+      },
+      "8": {
+       "count": 89,
+       "lines": 0.34,
+       "wf": 0.0984
+      }
+     },
+     "power_W": 25.18,
+     "spread_K": 40.6,
+     "surface_K": 77.5,
+     "tightest_W": 0.0006,
+     "tightest_W_1K_off": 0.0006,
+     "tightest_W_offset_measured": 0.0032,
+     "tightest_mK": 5.9,
+     "tightest_percent": 0.02,
+     "trim_mK": 49.5,
+     "tz_K": 63.06,
+     "tz_nm_per_K": 0.289,
+     "worst_wf_per_watt": 1.0803,
+     "zones": {
+      "c": {
+       "W": 0.0075,
+       "W_1K_off": 0.0082,
+       "W_offset_measured": 0.0075,
+       "binds": "wf",
+       "mK": 76.2,
+       "per_watt": {
+        "cross_scale": 5.4314,
+        "cross_shape": 0.2783,
+        "lines": 1.2381,
+        "wf": 0.6047
+       },
+       "percent": 0.27
+      },
+      "x+": {
+       "W": 0.0055,
+       "W_1K_off": 0.005,
+       "W_offset_measured": 0.0076,
+       "binds": "lines",
+       "mK": 55.9,
+       "per_watt": {
+        "cross_scale": 12.0501,
+        "cross_shape": 1.122,
+        "lines": 2.587,
+        "wf": 0.592
+       },
+       "percent": 0.2
+      },
+      "x-": {
+       "W": 0.0055,
+       "W_1K_off": 0.005,
+       "W_offset_measured": 0.0076,
+       "binds": "lines",
+       "mK": 55.9,
+       "per_watt": {
+        "cross_scale": 12.0501,
+        "cross_shape": 1.122,
+        "lines": 2.587,
+        "wf": 0.592
+       },
+       "percent": 0.2
+      },
+      "y+": {
+       "W": 0.0006,
+       "W_1K_off": 0.0006,
+       "W_offset_measured": 0.0032,
+       "binds": "lines",
+       "mK": 5.9,
+       "per_watt": {
+        "cross_scale": 6.5859,
+        "cross_shape": 0.1099,
+        "lines": 24.5256,
+        "wf": 1.0803
+       },
+       "percent": 0.02
+      },
+      "y-": {
+       "W": 0.0007,
+       "W_1K_off": 0.0007,
+       "W_offset_measured": 0.0047,
+       "binds": "lines",
+       "mK": 7.5,
+       "per_watt": {
+        "cross_scale": 11.3784,
+        "cross_shape": 0.6605,
+        "lines": 19.2319,
+        "wf": 0.9674
+       },
+       "percent": 0.03
+      }
+     }
+    }
+   },
+   "tz_nm_per_K_reference_design_level": 0.085
+  },
+  "M4": {
+   "area_cm2": 505.4,
+   "check_per_watt": [
+    0.0202,
+    0.02024
+   ],
+   "states": {
+    "S1": {
+     "covers": 3,
+     "frozen_not_focus": 0.026,
+     "frozen_rms": 0.02,
+     "heater_max_W": 1.05,
+     "know": {
+      "0.02": 0.0006,
+      "0.05": 0.0015,
+      "0.1": 0.003
+     },
+     "know2_lines": 0.015,
+     "know2_lines_corr": 0.003,
+     "power_W": 1.53,
+     "spread_K": 1.9,
+     "surface_K": 2.0,
+     "tightest_W": 0.0302,
+     "tightest_W_1K_off": 0.0234,
+     "tightest_W_offset_measured": 0.1511,
+     "tightest_mK": 68.0,
+     "tightest_percent": 4.11,
+     "trim_mK": 562.0,
+     "tz_K": 1.84,
+     "tz_nm_per_K": 0.025,
+     "worst_wf_per_watt": 0.0312,
+     "zones": {
+      "y+": {
+       "W": 0.0302,
+       "W_1K_off": 0.0234,
+       "W_offset_measured": 0.1511,
+       "binds": "lines",
+       "mK": 68.0,
+       "per_watt": {
+        "cross_scale": 0.3334,
+        "cross_shape": 0.1186,
+        "lines": 0.743,
+        "wf": 0.0312
+       },
+       "percent": 4.47
+      },
+      "y-": {
+       "W": 0.0351,
+       "W_1K_off": 0.026,
+       "W_offset_measured": 0.1677,
+       "binds": "lines",
+       "mK": 78.9,
+       "per_watt": {
+        "cross_scale": 0.3053,
+        "cross_shape": 0.1088,
+        "lines": 0.6391,
+        "wf": 0.0253
+       },
+       "percent": 4.11
+      }
+     }
+    },
+    "S2": {
+     "covers": 11,
+     "frozen_not_focus": 0.028,
+     "frozen_rms": 0.04,
+     "heater_max_W": 4.9,
+     "know": {
+      "0.02": 0.0013,
+      "0.05": 0.0033,
+      "0.1": 0.0067
+     },
+     "know2_lines": 0.028,
+     "know2_lines_corr": 0.004,
+     "power_W": 5.38,
+     "spread_K": 4.9,
+     "surface_K": 5.3,
+     "tightest_W": 0.0245,
+     "tightest_W_1K_off": 0.0194,
+     "tightest_W_offset_measured": 0.0735,
+     "tightest_mK": 54.9,
+     "tightest_percent": 1.36,
+     "trim_mK": 624.4,
+     "tz_K": 3.3,
+     "tz_nm_per_K": 0.023,
+     "worst_wf_per_watt": 0.0615,
+     "zones": {
+      "c": {
+       "W": 0.1193,
+       "W_1K_off": 0.0949,
+       "W_offset_measured": 0.1193,
+       "binds": "wf",
+       "mK": 268.6,
+       "per_watt": {
+        "cross_scale": 0.049,
+        "cross_shape": 0.0666,
+        "lines": 0.0984,
+        "wf": 0.0379
+       },
+       "percent": 20.55
+      },
+      "x+": {
+       "W": 0.0435,
+       "W_1K_off": 0.0358,
+       "W_offset_measured": 0.0735,
+       "binds": "lines",
+       "mK": 98.0,
+       "per_watt": {
+        "cross_scale": 0.2295,
+        "cross_shape": 0.113,
+        "lines": 0.3267,
+        "wf": 0.0615
+       },
+       "percent": 7.24
+      },
+      "x-": {
+       "W": 0.0435,
+       "W_1K_off": 0.0358,
+       "W_offset_measured": 0.0735,
+       "binds": "lines",
+       "mK": 98.0,
+       "per_watt": {
+        "cross_scale": 0.2295,
+        "cross_shape": 0.113,
+        "lines": 0.3267,
+        "wf": 0.0615
+       },
+       "percent": 7.24
+      },
+      "y+": {
+       "W": 0.0273,
+       "W_1K_off": 0.0206,
+       "W_offset_measured": 0.1831,
+       "binds": "lines",
+       "mK": 61.3,
+       "per_watt": {
+        "cross_scale": 0.0463,
+        "cross_shape": 0.1246,
+        "lines": 0.5209,
+        "wf": 0.0247
+       },
+       "percent": 1.51
+      },
+      "y-": {
+       "W": 0.0245,
+       "W_1K_off": 0.0194,
+       "W_offset_measured": 0.1367,
+       "binds": "lines",
+       "mK": 54.9,
+       "per_watt": {
+        "cross_scale": 0.1174,
+        "cross_shape": 0.1763,
+        "lines": 0.5802,
+        "wf": 0.0276
+       },
+       "percent": 1.36
+      }
+     }
+    },
+    "S2u": {
+     "covers": 6,
+     "frozen_not_focus": 0.013,
+     "frozen_rms": 0.01,
+     "heater_max_W": 2.5,
+     "know": {
+      "0.02": 0.0005,
+      "0.05": 0.0013,
+      "0.1": 0.0026
+     },
+     "know2_lines": 0.012,
+     "know2_lines_corr": 0.001,
+     "power_W": 2.98,
+     "spread_K": 2.9,
+     "surface_K": 3.0,
+     "tightest_W": 0.0538,
+     "tightest_W_1K_off": 0.0381,
+     "tightest_W_offset_measured": 0.153,
+     "tightest_mK": 121.1,
+     "tightest_percent": 4.48,
+     "trim_mK": 633.6,
+     "tz_K": 1.75,
+     "tz_nm_per_K": 0.023,
+     "worst_wf_per_watt": 0.0381,
+     "zones": {
+      "c": {
+       "W": 0.153,
+       "W_1K_off": 0.11,
+       "W_offset_measured": 0.153,
+       "binds": "wf",
+       "mK": 344.4,
+       "per_watt": {
+        "cross_scale": 0.0575,
+        "cross_shape": 0.0319,
+        "lines": 0.0785,
+        "wf": 0.0381
+       },
+       "percent": 26.35
+      },
+      "y+": {
+       "W": 0.0538,
+       "W_1K_off": 0.0382,
+       "W_offset_measured": 0.3619,
+       "binds": "lines",
+       "mK": 121.1,
+       "per_watt": {
+        "cross_scale": 0.0147,
+        "cross_shape": 0.0793,
+        "lines": 0.3407,
+        "wf": 0.0161
+       },
+       "percent": 4.48
+      },
+      "y-": {
+       "W": 0.0542,
+       "W_1K_off": 0.0381,
+       "W_offset_measured": 0.4081,
+       "binds": "lines",
+       "mK": 121.6,
+       "per_watt": {
+        "cross_scale": 0.0716,
+        "cross_shape": 0.0803,
+        "lines": 0.3385,
+        "wf": 0.0143
+       },
+       "percent": 4.51
+      }
+     }
+    },
+    "S3": {
+     "covers": 11,
+     "frozen_not_focus": 0.191,
+     "frozen_rms": 0.26,
+     "heater_max_W": 12.56,
+     "know": {
+      "0.02": 0.0024,
+      "0.05": 0.0061,
+      "0.1": 0.0121
+     },
+     "know2_lines": 0.054,
+     "know2_lines_corr": 0.013,
+     "pixels": {
+      "16": {
+       "count": 486,
+       "lines": 0.006,
+       "wf": 0.0011
+      },
+      "4": {
+       "count": 40,
+       "lines": 0.046,
+       "wf": 0.014
+      },
+      "8": {
+       "count": 216,
+       "lines": 0.01,
+       "wf": 0.0022
+      }
+     },
+     "power_W": 13.05,
+     "spread_K": 4.7,
+     "surface_K": 8.8,
+     "tightest_W": 0.0127,
+     "tightest_W_1K_off": 0.0092,
+     "tightest_W_offset_measured": 0.0454,
+     "tightest_mK": 28.5,
+     "tightest_percent": 0.66,
+     "trim_mK": 157.4,
+     "tz_K": 6.95,
+     "tz_nm_per_K": 0.091,
+     "worst_wf_per_watt": 0.0497,
+     "zones": {
+      "c": {
+       "W": 0.1417,
+       "W_1K_off": 0.0912,
+       "W_offset_measured": 0.1929,
+       "binds": "lines",
+       "mK": 319.0,
+       "per_watt": {
+        "cross_scale": 0.2892,
+        "cross_shape": 0.0086,
+        "lines": 0.1002,
+        "wf": 0.0165
+       },
+       "percent": 7.51
+      },
+      "x+": {
+       "W": 0.0441,
+       "W_1K_off": 0.0297,
+       "W_offset_measured": 0.1028,
+       "binds": "lines",
+       "mK": 99.5,
+       "per_watt": {
+        "cross_scale": 0.3301,
+        "cross_shape": 0.1337,
+        "lines": 0.3219,
+        "wf": 0.0249
+       },
+       "percent": 2.32
+      },
+      "x-": {
+       "W": 0.0441,
+       "W_1K_off": 0.0297,
+       "W_offset_measured": 0.1028,
+       "binds": "lines",
+       "mK": 99.5,
+       "per_watt": {
+        "cross_scale": 0.3301,
+        "cross_shape": 0.1337,
+        "lines": 0.3219,
+        "wf": 0.0249
+       },
+       "percent": 2.32
+      },
+      "y+": {
+       "W": 0.0127,
+       "W_1K_off": 0.0092,
+       "W_offset_measured": 0.0454,
+       "binds": "lines",
+       "mK": 28.5,
+       "per_watt": {
+        "cross_scale": 0.182,
+        "cross_shape": 0.1522,
+        "lines": 1.1213,
+        "wf": 0.0456
+       },
+       "percent": 0.66
+      },
+      "y-": {
+       "W": 0.0141,
+       "W_1K_off": 0.0099,
+       "W_offset_measured": 0.0859,
+       "binds": "lines",
+       "mK": 31.6,
+       "per_watt": {
+        "cross_scale": 0.744,
+        "cross_shape": 0.0633,
+        "lines": 1.0076,
+        "wf": 0.0497
+       },
+       "percent": 0.73
+      }
+     }
+    }
+   },
+   "tz_nm_per_K_reference_design_level": 0.021
+  },
+  "M5": {
+   "area_cm2": 41.3,
+   "check_per_watt": [
+    0.1567,
+    0.15674
+   ],
+   "states": {
+    "S1": {
+     "covers": 3,
+     "frozen_not_focus": 0.453,
+     "frozen_rms": 0.51,
+     "heater_max_W": 0.73,
+     "know": {
+      "0.02": 0.0042,
+      "0.05": 0.0105,
+      "0.1": 0.021
+     },
+     "know2_lines": 0.104,
+     "know2_lines_corr": 0.007,
+     "power_W": 1.07,
+     "spread_K": 12.9,
+     "surface_K": 14.2,
+     "tightest_W": 0.0028,
+     "tightest_W_1K_off": 0.0023,
+     "tightest_W_offset_measured": 0.0258,
+     "tightest_mK": 62.9,
+     "tightest_percent": 0.58,
+     "trim_mK": 151.9,
+     "tz_K": 9.58,
+     "tz_nm_per_K": 0.094,
+     "worst_wf_per_watt": 0.2765,
+     "zones": {
+      "y+": {
+       "W": 0.0028,
+       "W_1K_off": 0.0023,
+       "W_offset_measured": 0.0258,
+       "binds": "lines",
+       "mK": 62.9,
+       "per_watt": {
+        "cross_scale": 2.1599,
+        "cross_shape": 0.9529,
+        "lines": 8.145,
+        "wf": 0.2765
+       },
+       "percent": 0.58
+      },
+      "y-": {
+       "W": 0.0039,
+       "W_1K_off": 0.0031,
+       "W_offset_measured": 0.0261,
+       "binds": "lines",
+       "mK": 88.4,
+       "per_watt": {
+        "cross_scale": 6.0551,
+        "cross_shape": 1.4445,
+        "lines": 5.8069,
+        "wf": 0.2737
+       },
+       "percent": 0.65
+      }
+     }
+    },
+    "S2": {
+     "covers": 11,
+     "frozen_not_focus": 0.4,
+     "frozen_rms": 1.3,
+     "heater_max_W": 3.43,
+     "know": {
+      "0.02": 0.0295,
+      "0.05": 0.0738,
+      "0.1": 0.1475
+     },
+     "know2_lines": 0.13,
+     "know2_lines_corr": 0.081,
+     "power_W": 3.77,
+     "spread_K": 27.1,
+     "surface_K": 33.5,
+     "tightest_W": 0.0037,
+     "tightest_W_1K_off": 0.0027,
+     "tightest_W_offset_measured": 0.0054,
+     "tightest_mK": 85.2,
+     "tightest_percent": 0.3,
+     "trim_mK": 91.2,
+     "tz_K": 17.89,
+     "tz_nm_per_K": 0.157,
+     "worst_wf_per_watt": 0.8363,
+     "zones": {
+      "c": {
+       "W": 0.0081,
+       "W_1K_off": 0.008,
+       "W_offset_measured": 0.0081,
+       "binds": "wf",
+       "mK": 185.3,
+       "per_watt": {
+        "cross_scale": 10.78,
+        "cross_shape": 1.3725,
+        "lines": 0.177,
+        "wf": 0.5561
+       },
+       "percent": 2.0
+      },
+      "x+": {
+       "W": 0.0054,
+       "W_1K_off": 0.0049,
+       "W_offset_measured": 0.0054,
+       "binds": "wf",
+       "mK": 123.1,
+       "per_watt": {
+        "cross_scale": 15.4855,
+        "cross_shape": 1.8871,
+        "lines": 0.2378,
+        "wf": 0.8363
+       },
+       "percent": 1.29
+      },
+      "x-": {
+       "W": 0.0054,
+       "W_1K_off": 0.0049,
+       "W_offset_measured": 0.0054,
+       "binds": "wf",
+       "mK": 123.1,
+       "per_watt": {
+        "cross_scale": 15.4855,
+        "cross_shape": 1.8871,
+        "lines": 0.2378,
+        "wf": 0.8363
+       },
+       "percent": 1.29
+      },
+      "y+": {
+       "W": 0.0041,
+       "W_1K_off": 0.0029,
+       "W_offset_measured": 0.0054,
+       "binds": "lines",
+       "mK": 93.9,
+       "per_watt": {
+        "cross_scale": 24.2709,
+        "cross_shape": 4.0436,
+        "lines": 3.4525,
+        "wf": 0.8327
+       },
+       "percent": 0.33
+      },
+      "y-": {
+       "W": 0.0037,
+       "W_1K_off": 0.0027,
+       "W_offset_measured": 0.0055,
+       "binds": "lines",
+       "mK": 85.2,
+       "per_watt": {
+        "cross_scale": 23.9614,
+        "cross_shape": 4.223,
+        "lines": 3.8139,
+        "wf": 0.8233
+       },
+       "percent": 0.3
+      }
+     }
+    },
+    "S2u": {
+     "covers": 6,
+     "frozen_not_focus": 0.897,
+     "frozen_rms": 1.3,
+     "heater_max_W": 1.75,
+     "know": {
+      "0.02": 0.0087,
+      "0.05": 0.0217,
+      "0.1": 0.0433
+     },
+     "know2_lines": 0.207,
+     "know2_lines_corr": 0.021,
+     "power_W": 2.09,
+     "spread_K": 18.9,
+     "surface_K": 21.6,
+     "tightest_W": 0.0021,
+     "tightest_W_1K_off": 0.0018,
+     "tightest_W_offset_measured": 0.0102,
+     "tightest_mK": 48.0,
+     "tightest_percent": 0.25,
+     "trim_mK": 100.0,
+     "tz_K": 15.0,
+     "tz_nm_per_K": 0.143,
+     "worst_wf_per_watt": 0.5716,
+     "zones": {
+      "c": {
+       "W": 0.0102,
+       "W_1K_off": 0.0098,
+       "W_offset_measured": 0.0102,
+       "binds": "wf",
+       "mK": 232.7,
+       "per_watt": {
+        "cross_scale": 5.1725,
+        "cross_shape": 0.8421,
+        "lines": 0.54,
+        "wf": 0.5716
+       },
+       "percent": 2.51
+      },
+      "y+": {
+       "W": 0.0021,
+       "W_1K_off": 0.0018,
+       "W_offset_measured": 0.0161,
+       "binds": "lines",
+       "mK": 48.0,
+       "per_watt": {
+        "cross_scale": 9.9344,
+        "cross_shape": 2.1607,
+        "lines": 8.7102,
+        "wf": 0.3612
+       },
+       "percent": 0.25
+      },
+      "y-": {
+       "W": 0.0021,
+       "W_1K_off": 0.0018,
+       "W_offset_measured": 0.0158,
+       "binds": "lines",
+       "mK": 48.0,
+       "per_watt": {
+        "cross_scale": 9.7326,
+        "cross_shape": 2.2178,
+        "lines": 8.7342,
+        "wf": 0.368
+       },
+       "percent": 0.25
+      }
+     }
+    },
+    "S3": {
+     "covers": 11,
+     "frozen_not_focus": 4.077,
+     "frozen_rms": 22.96,
+     "heater_max_W": 23.49,
+     "know": {
+      "0.02": 0.0623,
+      "0.05": 0.1558,
+      "0.1": 0.3116
+     },
+     "know2_lines": 1.255,
+     "know2_lines_corr": 0.118,
+     "pixels": {
+      "16": {
+       "count": 300,
+       "lines": 0.04,
+       "wf": 0.0182
+      },
+      "4": {
+       "count": 19,
+       "lines": 0.93,
+       "wf": 0.3111
+      },
+      "8": {
+       "count": 75,
+       "lines": 0.168,
+       "wf": 0.0669
+      }
+     },
+     "power_W": 23.83,
+     "spread_K": 53.9,
+     "surface_K": 118.1,
+     "tightest_W": 0.0004,
+     "tightest_W_1K_off": 0.0004,
+     "tightest_W_offset_measured": 0.0025,
+     "tightest_mK": 8.6,
+     "tightest_percent": 0.03,
+     "trim_mK": 86.5,
+     "tz_K": 89.04,
+     "tz_nm_per_K": 0.165,
+     "worst_wf_per_watt": 1.8383,
+     "zones": {
+      "c": {
+       "W": 0.0026,
+       "W_1K_off": 0.0027,
+       "W_offset_measured": 0.0026,
+       "binds": "wf",
+       "mK": 59.3,
+       "per_watt": {
+        "cross_scale": 2.4529,
+        "cross_shape": 0.2571,
+        "lines": 2.3778,
+        "wf": 1.7385
+       },
+       "percent": 0.22
+      },
+      "x+": {
+       "W": 0.0039,
+       "W_1K_off": 0.0039,
+       "W_offset_measured": 0.0039,
+       "binds": "wf",
+       "mK": 89.7,
+       "per_watt": {
+        "cross_scale": 31.2558,
+        "cross_shape": 0.7427,
+        "lines": 1.5913,
+        "wf": 1.1471
+       },
+       "percent": 0.34
+      },
+      "x-": {
+       "W": 0.0039,
+       "W_1K_off": 0.0039,
+       "W_offset_measured": 0.0039,
+       "binds": "wf",
+       "mK": 89.7,
+       "per_watt": {
+        "cross_scale": 31.2558,
+        "cross_shape": 0.7427,
+        "lines": 1.5913,
+        "wf": 1.1471
+       },
+       "percent": 0.34
+      },
+      "y+": {
+       "W": 0.0004,
+       "W_1K_off": 0.0004,
+       "W_offset_measured": 0.0025,
+       "binds": "lines",
+       "mK": 8.6,
+       "per_watt": {
+        "cross_scale": 1.1018,
+        "cross_shape": 0.9213,
+        "lines": 37.5518,
+        "wf": 1.8383
+       },
+       "percent": 0.03
+      },
+      "y-": {
+       "W": 0.0004,
+       "W_1K_off": 0.0004,
+       "W_offset_measured": 0.0027,
+       "binds": "lines",
+       "mK": 9.9,
+       "per_watt": {
+        "cross_scale": 0.7703,
+        "cross_shape": 1.6151,
+        "lines": 32.72,
+        "wf": 1.6538
+       },
+       "percent": 0.04
+      }
+     }
+    }
+   },
+   "tz_nm_per_K_reference_design_level": 0.078
+  },
+  "M6": {
+   "area_cm2": 507.4,
+   "check_per_watt": [
+    0.0729,
+    0.07294
+   ],
+   "states": {
+    "S1": {
+     "covers": 3,
+     "frozen_not_focus": 0.034,
+     "frozen_rms": 0.03,
+     "heater_max_W": 0.52,
+     "know": {
+      "0.02": 0.0005,
+      "0.05": 0.0011,
+      "0.1": 0.0023
+     },
+     "know2_lines": 0.004,
+     "know2_lines_corr": 0.0,
+     "power_W": 0.77,
+     "spread_K": 2.6,
+     "surface_K": 2.6,
+     "tightest_W": 0.0414,
+     "tightest_W_1K_off": 0.016,
+     "tightest_W_offset_measured": 0.1641,
+     "tightest_mK": 253.9,
+     "tightest_percent": 12.26,
+     "trim_mK": 260.4,
+     "tz_K": 1.23,
+     "tz_nm_per_K": 0.055,
+     "worst_wf_per_watt": 0.0435,
+     "zones": {
+      "y+": {
+       "W": 0.0414,
+       "W_1K_off": 0.016,
+       "W_offset_measured": 0.1641,
+       "binds": "lines",
+       "mK": 253.9,
+       "per_watt": {
+        "cross_scale": 0.1939,
+        "cross_shape": 0.0184,
+        "lines": 0.5424,
+        "wf": 0.0435
+       },
+       "percent": 12.26
+      },
+      "y-": {
+       "W": 0.0906,
+       "W_1K_off": 0.0209,
+       "W_offset_measured": 0.1739,
+       "binds": "lines",
+       "mK": 555.8,
+       "per_watt": {
+        "cross_scale": 0.6109,
+        "cross_shape": 0.0276,
+        "lines": 0.2478,
+        "wf": 0.0411
+       },
+       "percent": 21.2
+      }
+     }
+    },
+    "S2": {
+     "covers": 11,
+     "frozen_not_focus": 0.043,
+     "frozen_rms": 0.06,
+     "heater_max_W": 2.45,
+     "know": {
+      "0.02": 0.003,
+      "0.05": 0.0075,
+      "0.1": 0.0149
+     },
+     "know2_lines": 0.021,
+     "know2_lines_corr": 0.003,
+     "power_W": 2.69,
+     "spread_K": 5.4,
+     "surface_K": 5.6,
+     "tightest_W": 0.0175,
+     "tightest_W_1K_off": 0.0258,
+     "tightest_W_offset_measured": 0.0385,
+     "tightest_mK": 107.6,
+     "tightest_percent": 1.95,
+     "trim_mK": 140.3,
+     "tz_K": 2.08,
+     "tz_nm_per_K": 0.102,
+     "worst_wf_per_watt": 0.1173,
+     "zones": {
+      "c": {
+       "W": 0.0797,
+       "W_1K_off": 0.0411,
+       "W_offset_measured": 0.0797,
+       "binds": "wf",
+       "mK": 488.5,
+       "per_watt": {
+        "cross_scale": 0.2667,
+        "cross_shape": 0.0122,
+        "lines": 0.0103,
+        "wf": 0.0567
+       },
+       "percent": 27.44
+      },
+      "x+": {
+       "W": 0.0448,
+       "W_1K_off": 0.0258,
+       "W_offset_measured": 0.0448,
+       "binds": "wf",
+       "mK": 274.8,
+       "per_watt": {
+        "cross_scale": 0.3441,
+        "cross_shape": 0.0191,
+        "lines": 0.0049,
+        "wf": 0.1008
+       },
+       "percent": 14.95
+      },
+      "x-": {
+       "W": 0.0448,
+       "W_1K_off": 0.0258,
+       "W_offset_measured": 0.0448,
+       "binds": "wf",
+       "mK": 274.8,
+       "per_watt": {
+        "cross_scale": 0.3441,
+        "cross_shape": 0.0191,
+        "lines": 0.0049,
+        "wf": 0.1008
+       },
+       "percent": 14.95
+      },
+      "y+": {
+       "W": 0.0176,
+       "W_1K_off": 0.0429,
+       "W_offset_measured": 0.0385,
+       "binds": "lines",
+       "mK": 108.0,
+       "per_watt": {
+        "cross_scale": 2.3102,
+        "cross_shape": 0.1012,
+        "lines": 0.8062,
+        "wf": 0.1173
+       },
+       "percent": 1.96
+      },
+      "y-": {
+       "W": 0.0175,
+       "W_1K_off": 0.0411,
+       "W_offset_measured": 0.0385,
+       "binds": "lines",
+       "mK": 107.6,
+       "per_watt": {
+        "cross_scale": 2.2798,
+        "cross_shape": 0.0752,
+        "lines": 0.8093,
+        "wf": 0.1173
+       },
+       "percent": 1.95
+      }
+     }
+    },
+    "S2u": {
+     "covers": 6,
+     "frozen_not_focus": 0.08,
+     "frozen_rms": 0.09,
+     "heater_max_W": 1.25,
+     "know": {
+      "0.02": 0.0009,
+      "0.05": 0.0023,
+      "0.1": 0.0047
+     },
+     "know2_lines": 0.005,
+     "know2_lines_corr": 0.001,
+     "power_W": 1.49,
+     "spread_K": 3.7,
+     "surface_K": 3.7,
+     "tightest_W": 0.0606,
+     "tightest_W_1K_off": 0.015,
+     "tightest_W_offset_measured": 0.0965,
+     "tightest_mK": 371.9,
+     "tightest_percent": 10.1,
+     "trim_mK": 168.2,
+     "tz_K": 1.95,
+     "tz_nm_per_K": 0.085,
+     "worst_wf_per_watt": 0.0605,
+     "zones": {
+      "c": {
+       "W": 0.0965,
+       "W_1K_off": 0.0517,
+       "W_offset_measured": 0.0965,
+       "binds": "wf",
+       "mK": 591.6,
+       "per_watt": {
+        "cross_scale": 0.1182,
+        "cross_shape": 0.0069,
+        "lines": 0.0177,
+        "wf": 0.0605
+       },
+       "percent": 33.23
+      },
+      "y+": {
+       "W": 0.0627,
+       "W_1K_off": 0.0151,
+       "W_offset_measured": 0.1059,
+       "binds": "lines",
+       "mK": 384.7,
+       "per_watt": {
+        "cross_scale": 0.9387,
+        "cross_shape": 0.0498,
+        "lines": 0.2923,
+        "wf": 0.0551
+       },
+       "percent": 10.45
+      },
+      "y-": {
+       "W": 0.0606,
+       "W_1K_off": 0.015,
+       "W_offset_measured": 0.1059,
+       "binds": "lines",
+       "mK": 371.9,
+       "per_watt": {
+        "cross_scale": 0.9184,
+        "cross_shape": 0.0411,
+        "lines": 0.3024,
+        "wf": 0.0551
+       },
+       "percent": 10.1
+      }
+     }
+    },
+    "S3": {
+     "covers": 11,
+     "frozen_not_focus": 0.12,
+     "frozen_rms": 0.41,
+     "heater_max_W": 15.83,
+     "know": {
+      "0.02": 0.0033,
+      "0.05": 0.0083,
+      "0.1": 0.0165
+     },
+     "know2_lines": 0.042,
+     "know2_lines_corr": 0.003,
+     "pixels": {
+      "16": {
+       "count": 224,
+       "lines": 0.001,
+       "wf": 0.0022
+      },
+      "4": {
+       "count": 14,
+       "lines": 0.04,
+       "wf": 0.0321
+      },
+      "8": {
+       "count": 56,
+       "lines": 0.006,
+       "wf": 0.0083
+      }
+     },
+     "power_W": 16.07,
+     "spread_K": 6.0,
+     "surface_K": 11.4,
+     "tightest_W": 0.0082,
+     "tightest_W_1K_off": 0.0058,
+     "tightest_W_offset_measured": 0.0328,
+     "tightest_mK": 50.5,
+     "tightest_percent": 0.95,
+     "trim_mK": 377.8,
+     "tz_K": 7.59,
+     "tz_nm_per_K": 0.038,
+     "worst_wf_per_watt": 0.1376,
+     "zones": {
+      "c": {
+       "W": 0.0466,
+       "W_1K_off": 0.0807,
+       "W_offset_measured": 0.0466,
+       "binds": "wf",
+       "mK": 285.8,
+       "per_watt": {
+        "cross_scale": 0.0432,
+        "cross_shape": 0.0008,
+        "lines": 0.0167,
+        "wf": 0.097
+       },
+       "percent": 5.39
+      },
+      "x+": {
+       "W": 0.0402,
+       "W_1K_off": 0.0314,
+       "W_offset_measured": 0.0402,
+       "binds": "wf",
+       "mK": 246.2,
+       "per_watt": {
+        "cross_scale": 0.5216,
+        "cross_shape": 0.0083,
+        "lines": 0.0095,
+        "wf": 0.1124
+       },
+       "percent": 4.58
+      },
+      "x-": {
+       "W": 0.0402,
+       "W_1K_off": 0.0314,
+       "W_offset_measured": 0.0402,
+       "binds": "wf",
+       "mK": 246.2,
+       "per_watt": {
+        "cross_scale": 0.5216,
+        "cross_shape": 0.0083,
+        "lines": 0.0095,
+        "wf": 0.1124
+       },
+       "percent": 4.58
+      },
+      "y+": {
+       "W": 0.0082,
+       "W_1K_off": 0.0058,
+       "W_offset_measured": 0.0328,
+       "binds": "lines",
+       "mK": 50.5,
+       "per_watt": {
+        "cross_scale": 0.4301,
+        "cross_shape": 0.0504,
+        "lines": 1.7262,
+        "wf": 0.1376
+       },
+       "percent": 0.95
+      },
+      "y-": {
+       "W": 0.0092,
+       "W_1K_off": 0.0063,
+       "W_offset_measured": 0.0372,
+       "binds": "lines",
+       "mK": 56.3,
+       "per_watt": {
+        "cross_scale": 0.354,
+        "cross_shape": 0.0473,
+        "lines": 1.5487,
+        "wf": 0.1215
+       },
+       "percent": 1.07
+      }
+     }
+    }
+   },
+   "tz_nm_per_K_reference_design_level": 0.046
+  }
+ },
+ "reserve_level": 1.2,
+ "script_sha256": "a3c02796526d55f913355455217d1d967f9e10a9c6f79ccfca2098b5208de84b",
+ "set": {
+  "dipole, 17 nm lines, 25% clear": {
+   "c": 0.0,
+   "y+": 0.041,
+   "y-": 0.0592
+  },
+  "dipole, 17 nm lines, 50% clear": {
+   "c": 0.0,
+   "y+": 0.1407,
+   "y-": 0.1781
+  },
+  "dipole, 17 nm lines, 75% clear": {
+   "c": 0.0,
+   "y+": 0.2679,
+   "y-": 0.3073
+  },
+  "dipole, 34 nm lines, 25% clear": {
+   "c": 0.0581,
+   "y+": 0.0299,
+   "y-": 0.0379
+  },
+  "dipole, 34 nm lines, 50% clear": {
+   "c": 0.1209,
+   "y+": 0.0951,
+   "y-": 0.1102
+  },
+  "dipole, 34 nm lines, 75% clear": {
+   "c": 0.0677,
+   "y+": 0.2572,
+   "y-": 0.283
+  },
+  "dipole, coarse features, 25% clear": {
+   "y+": 0.125,
+   "y-": 0.125
+  },
+  "dipole, coarse features, 50% clear": {
+   "y+": 0.25,
+   "y-": 0.25
+  },
+  "dipole, coarse features, 75% clear": {
+   "y+": 0.375,
+   "y-": 0.375
+  },
+  "four poles, coarse features, 25% clear": {
+   "x+": 0.0625,
+   "x-": 0.0625,
+   "y+": 0.0625,
+   "y-": 0.0625
+  },
+  "four poles, coarse features, 50% clear": {
+   "x+": 0.125,
+   "x-": 0.125,
+   "y+": 0.125,
+   "y-": 0.125
+  }
+ },
+ "six_S1": {
+  "frozen": 2.968,
+  "heaters_W": 9.1,
+  "know10": 0.16,
+  "know2": 0.032,
+  "know2_lines": 0.618,
+  "know2_lines_corr": 0.041,
+  "know5": 0.08,
+  "knowledge_percent": 1.55,
+  "knowledge_percent_no_offset": 0.25,
+  "power_W": 13.2,
+  "tz": 0.424
+ },
+ "six_S2": {
+  "frozen": 2.847,
+  "heaters_W": 42.4,
+  "know10": 0.946,
+  "know2": 0.189,
+  "know2_lines": 1.617,
+  "know2_lines_corr": 0.672,
+  "know5": 0.473,
+  "knowledge_percent": 0.23,
+  "knowledge_percent_no_offset": 0.1,
+  "power_W": 46.5,
+  "tz": 0.683
+ },
+ "six_S2u": {
+  "frozen": 4.765,
+  "heaters_W": 21.6,
+  "know10": 0.338,
+  "know2": 0.068,
+  "know2_lines": 0.931,
+  "know2_lines_corr": 0.232,
+  "know5": 0.169,
+  "knowledge_percent": 0.67,
+  "knowledge_percent_no_offset": 0.17,
+  "power_W": 25.8,
+  "tz": 0.615
+ },
+ "six_S3": {
+  "frozen": 18.622,
+  "heaters_W": 192.0,
+  "know10": 1.6,
+  "know2": 0.32,
+  "know2_lines": 5.596,
+  "know2_lines_corr": 0.721,
+  "know5": 0.8,
+  "knowledge_percent": 0.15,
+  "knowledge_percent_no_offset": 0.03,
+  "power_W": 196.2,
+  "tz": 0.664
+ },
+ "split": {
+  "3.86 deg, 50 nm": {
+   "imbalance_percent": 8.0,
+   "poles": [
+    0.1708,
+    0.1845
+   ],
+   "total": 0.3553
+  },
+  "3.86 deg, 60 nm": {
+   "imbalance_percent": 24.2,
+   "poles": [
+    0.1436,
+    0.1783
+   ],
+   "total": 0.3219
+  },
+  "3.86 deg, 70 nm": {
+   "imbalance_percent": 23.8,
+   "poles": [
+    0.1367,
+    0.1692
+   ],
+   "total": 0.3059
+  },
+  "4 deg, 50 nm": {
+   "imbalance_percent": 9.4,
+   "poles": [
+    0.1686,
+    0.1844
+   ],
+   "total": 0.353
+  },
+  "4 deg, 60 nm": {
+   "imbalance_percent": 26.6,
+   "poles": [
+    0.1407,
+    0.1781
+   ],
+   "total": 0.3188
+  },
+  "4 deg, 70 nm": {
+   "imbalance_percent": 26.2,
+   "poles": [
+    0.1336,
+    0.1687
+   ],
+   "total": 0.3024
+  },
+  "6 deg, 50 nm": {
+   "imbalance_percent": 25.5,
+   "poles": [
+    0.1418,
+    0.178
+   ],
+   "total": 0.3198
+  },
+  "6 deg, 60 nm": {
+   "imbalance_percent": 51.4,
+   "poles": [
+    0.1112,
+    0.1684
+   ],
+   "total": 0.2797
+  },
+  "6 deg, 70 nm": {
+   "imbalance_percent": 47.6,
+   "poles": [
+    0.1057,
+    0.1559
+   ],
+   "total": 0.2616
+  }
+ },
+ "useful_envelope": {
+  "c": 0.1209,
+  "x+": 0.0,
+  "x-": 0.0,
+  "y+": 0.25,
+  "y-": 0.25
+ },
+ "validation_ok": true
+}

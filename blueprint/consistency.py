@@ -216,7 +216,7 @@ need(UL["linearity"]["holds"] and UL["linearity"]["worst_cross_nm"] <= 0.0003 an
 import build_tests as BTM
 need(len(BTM.BT) == 26 and "26 build tests" in B, "26 build tests, and BLUEPRINT.md says so"); need("v1.2-candidate" in B.split("\n")[0] and "proposed blueprint for" not in B.split("\n")[0] and "a CANDIDATE that has FAILED its seventh referee pass" in B and "**P1-P5 NOT MET, P6 MET**" in B and B.count("| **NOT MET.**") >= 5, "the title says v1.2-candidate, the status says it failed its seventh pass, and the referee's scores are in the table")
 # chain 6 run 1: every case against both pairs of targets (useful17.py), row by row against the table in the text
-UF = results('budget/useful17.results.json'); UC = UF["cases"]; USEC = B[B.index("## What a useful 17 nm machine must do"):B.index("## What v1.2 claims")]
+UF = results('budget/useful17.results.json'); UC = UF["cases"]; USEC = B[B.index("## What a useful 17 nm machine must do"):B.index("## Mirror heat rethought")]
 need(UF["targets"] == dict(strict_one=1.046, strict_two=1.177, useful_one=1.5, useful_two=2.5) and "**1.5 nm on one machine\nand 2.5 nm between two**" in USEC and "the strict pair is the recorded one" in USEC and "never widen the tolerance" in USEC, "the useful targets are 1.5 / 2.5 nm, stated as a proposal beside the strict pair, with the guard")
 def urow_(label, key, nm, st, us):
     c_ = UC[key]; pr_ = lambda t: [float(x) for x in t.split(" to ")]; near_ = lambda t, v: all(abs(a_ - b_) < (0.06 if "." in t else 0.56) for a_, b_ in zip(pr_(t), (v if len(pr_(t)) == 2 else v[:1])))
@@ -262,5 +262,18 @@ na_s, na_c = sum(1 for r in OV.ROWS if r[2] == "ALLOWANCE"), sum(1 for r in OV.C
 need("15 of the 26 build tests need a" in CLAIM and "1.16-1.22 nm" in CLAIM and "0.89-1.26 nm" in CLAIM and "up to 28%" in CLAIM and "steepness 2.16" in CLAIM.replace("Steepness", "steepness") and "140 nm of focus" in CLAIM, "claim: the limits carry the figures checked elsewhere (walls, two machines, mask family, image)")
 dp_ = [3 * b_ for b_ in pub]; need(abs(min(dp_) - 0.57) < 0.006 and abs(max(dp_) - 0.64) < 0.006 and "0.57-0.64 nm per machine" in CUR and "0.22-0.67 nm over the" in CUR and "0.09 to\n0.28 nm for the middle 80%" in CUR, "per machine by the direct method (published spectra): %.2f-%.2f nm" % (min(dp_), max(dp_)))
 need(abs(CR["f2"]["bow_cross_ratio"] - 4.4) < 0.1 if "bow_cross_ratio" in CR["f2"] else abs(CR.get("bow_cross_ratio", 4.47) - 4.4) < 0.1, "1 nm of bow moves the image 4.4 nm across the scan")
+# chain 6 run 2: mirror heat held at one state (heat/flood17.py): the section's three tables, row by row, against the results file
+FL = results('heat/flood17.results.json'); FSEC = B[B.index("## Mirror heat rethought"):B.index("## What v1.2 claims")]; need(FL["validation_ok"] is True, "flood17.py: its three internal checks pass")
+for s_ in ("S1", "S2u", "S2", "S3"):
+    x_ = FL["six_" + s_]; cells = "| %.1f | %.1f |" % (x_["power_W"], x_["heaters_W"]); tail_ = "| %.3f | %.2f | %.2f | %.2f%% | %.2f | %.2f |" % (x_["know2"], x_["know2_lines"], x_["know2_lines_corr"], x_["knowledge_percent"], x_["tz"], x_["frozen"])
+    need(cells in FSEC and tail_ in FSEC, "mirror heat, state %s: heat carried, heaters, the 2%% figures, the knowledge requirement, zero-expansion and frozen-in figures as in flood17.results.json" % s_)
+for d_ in ("50 mm", "25 mm", "15 mm", "10 mm"):
+    a_, b_ = FL["depth"][d_]["S1"], FL["depth"][d_]["S2u"]; line_ = "| %s | %.2f%% | %.2f%% (%.1f mW) | %.2f%% | %.2f%% (%.1f mW) | %.0f mK |" % (d_, a_["knowledge_percent"], a_["tightest_percent"], 1e3 * a_["tightest_W"], b_["knowledge_percent"], b_["tightest_percent"], 1e3 * b_["tightest_W"], b_["trim_mK_min"])
+    need(line_ in FSEC, "mirror heat, cooled plane %s under the surface: knowledge, steadiness and trim as in flood17.results.json" % d_)
+for ang_ in ("3.86", "4", "6"):
+    need("| %s | %.1f%% | %.1f%% | %.1f%% |" % (ang_, *[FL["split"]["%s deg, %d nm" % (ang_, h_)]["imbalance_percent"] for h_ in (50, 60, 70)]) in FSEC, "pole split at %s degrees for three absorber thicknesses as in flood17.results.json" % ang_)
+d15 = FL["depth"]["15 mm"]["S2u"]; need(abs(d15["knowledge_percent"] - 1.5) < 0.03 and "to 1.5%;" in FSEC and abs(d15["tightest_percent"] - 0.5) < 0.03 and abs(1e3 * d15["tightest_W"] - 18) < 0.6 and "0.5% (18 mW at the tightest, the first mirror)" in FSEC and d15["trim_mK_min"] == 69 and "within 69 mK" in FSEC, "design position H13: 1.5%, 0.5% (18 mW), 69 mK are the 15 mm three-zone figures")
+need(abs(math.hypot(0.23, 0.035) - 0.233) < 0.001 and "0.23 -> 0.233 nm" in FSEC, "a static row of 0.035 nm takes the wavefront total from 0.23 to 0.233 nm")
+need("rejected" in FSEC and "No heater design" in FSEC and "OPEN-UNVERIFIED" in FSEC and "not yet rewritten" in FSEC, "the mirror-heat section states the flood is rejected, that no heater design exists, its label, and that BT-03 is not yet rewritten")
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

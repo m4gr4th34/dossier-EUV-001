@@ -627,9 +627,15 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: two machines across the scan with shared causes, a third to spare under 2.5 nm at the least
 - [PASS] First rung: two machines along the scan at the published spectra, a half to spare at the most
 - [PASS] First rung: 125 wafers an hour would leave 1.2 seconds per wafer
+- [PASS] First rung: three heated zones carry about twice the heat of the two spots
+- [PASS] First rung: a uniform flood carries about fifteen times the present heat
+- [PASS] First rung: two spots need each zone’s light known to 1.55 percent
+- [PASS] First rung: three zones need each zone’s light known to 0.67 percent
+- [PASS] First rung: a row for the glass temperature takes the wavefront total from 0.23 to 0.233 nm
+- [PASS] First rung: cooling 15 mm under the surface loosens zone steadiness about eightfold
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 598 checks · 598 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 604 checks · 604 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

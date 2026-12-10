@@ -3753,6 +3753,42 @@
     "hi": 1.25
    },
    {
+    "label": "First rung: three heated zones carry about twice the heat of the two spots",
+    "expr": "25.8 / 13.2",
+    "lo": 1.9,
+    "hi": 2.0
+   },
+   {
+    "label": "First rung: a uniform flood carries about fifteen times the present heat",
+    "expr": "196.2 / 13.2",
+    "lo": 14.5,
+    "hi": 15.5
+   },
+   {
+    "label": "First rung: two spots need each zone’s light known to 1.55 percent",
+    "expr": "2 * 0.035 / sqrt(2) / 0.032",
+    "lo": 1.5,
+    "hi": 1.6
+   },
+   {
+    "label": "First rung: three zones need each zone’s light known to 0.67 percent",
+    "expr": "2 * 0.11 / sqrt(2) / 0.232",
+    "lo": 0.66,
+    "hi": 0.68
+   },
+   {
+    "label": "First rung: a row for the glass temperature takes the wavefront total from 0.23 to 0.233 nm",
+    "expr": "sqrt(0.23 ** 2 + 0.035 ** 2)",
+    "lo": 0.232,
+    "hi": 0.234
+   },
+   {
+    "label": "First rung: cooling 15 mm under the surface loosens zone steadiness about eightfold",
+    "expr": "0.51 / 0.06",
+    "lo": 8,
+    "hi": 9
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

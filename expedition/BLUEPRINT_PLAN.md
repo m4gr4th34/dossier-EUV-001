@@ -319,7 +319,13 @@ Run 1. DONE (U1-U5, E32; budget/useful17.py): use case = fine metal over contact
    which layer pairs, which illumination). Write the USE CASE. Propose targets beside the strict ones; recompute
    every overlay case (like, unlike, grouped, both; across the scan; two machines) and the speed claim with time
    for the scale measurement against BOTH. The re-basing is the AUTHOR's to rule on; say so on the page.
-Run 2. HEATERS RETHOUGHT: every mirror held at ONE constant heat state (the brightest state any mask, pole
+Run 2. DONE (H12, H13, H14; heat/flood17.py). The flood is REJECTED (196 W, more sensitive). Position: three
+   driven zones per mirror, heat removed ~15 mm under the surface, each mask's light measured zone by zone
+   (1.5%), zones steady to 0.5%, fine-line offset measured per wafer, a static zero-expansion row of 0.035 nm
+   (to enter the table in run 7). New open catches: zones must be steady to milliwatts; 2% pole balance is not
+   enough through mirror heat. Left for later runs: BT-03 for three zones (run 7); transient for zones; an
+   uncooled mirror; a heater and a near-surface cooling design (run 6 at best: choices with numbers).
+   Original brief: HEATERS RETHOUGHT: every mirror held at ONE constant heat state (the brightest state any mask, pole
    setting or source level can produce, or a uniform flood), by heaters with independently driven zones. Model it
    with heat/mask17.py's functions: sensitivity, steadiness, the zero-expansion temperature's static row, pole
    imbalance against mask stack. Read what is public on mirror heating in real machines.

@@ -156,6 +156,86 @@ requirements and tests but no design (P1); 15 or more of the 26 build tests need
 measurement nothing on file can make (P4); and the file's contradictions (P3).
 Those are the remaining runs of chain 6.
 
+## Mirror heat rethought (chain 6, run 2): one constant heat state, tested
+
+**Status of this section: a model result (H12, OPEN-CAVEATED) and a design position taken from it (H13,
+OPEN-UNVERIFIED), both the drafter's and unreviewed. The tables, sheets and build tests below are still v1.2 AS
+REFEREED; BT-03 is not yet rewritten for it.**
+
+The seventh referee pass found that the heaters could not cover the family of masks claimed (finding 5), that the
+source reserve could not be spent without breaking the sharpness budget (finding 1), that the zero-expansion
+temperature had no static row (finding 6) and that the tightest heater figure belonged to one mask stack
+(finding 12). The rethink tested here: stop following the mask. Hold every mirror at ONE fixed heat state, at the
+level of the full source reserve, and let separately driven heaters supply whatever a mask's light does not.
+Patents describe the same idea on mirrors that are heated and not cooled (H14, REPORTED): total heat input held
+constant, infrared emitters switched independently by pole setting. They give no powers and no accuracies.
+
+**What the model says** (`heat/flood17.py`; settled heat, upper loads, source at 1.2 of its design level, cooled
+back 50 mm under the surface; six mirrors in quadrature; 11 mask and pole cases tried):
+
+| Heat state held | Cases covered | Heat carried (W) | Heaters, at most (W) | Hottest surface above the back (K) | 2% error in a zone's light: wavefront (nm; row 0.035) | ...moves 17 nm lines (nm) | ...after an offset and a rotation (nm; row 0.11) | Each zone's light must be known to | 1 K of zero-expansion error (nm) | Frozen-in shape to figure out (nm) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Two spots, driven separately (the present pattern) | 3 of 11 | 13.2 | 9.1 | 24 | 0.032 | 0.62 | 0.04 | 1.55% | 0.42 | 2.97 |
+| Three zones: one dipole setting, masks up to half clear | 6 of 11 | 25.8 | 21.6 | 36 | 0.068 | 0.93 | 0.23 | 0.67% | 0.61 | 4.76 |
+| Five zones: every case tried, four poles included | 11 of 11 | 46.5 | 42.4 | 57 | 0.189 | 1.62 | 0.67 | 0.23% | 0.68 | 2.85 |
+| Uniform flood at the brightest level | 11 of 11 | 196.2 | 192.0 | 131 | 0.320 | 5.60 | 0.72 | 0.15% | 0.66 | 18.62 |
+
+Holding more heat makes every figure worse, not better. The glass stops expanding at one temperature, and heat
+crossing 50 mm of glass leaves the front hotter than the back; more heat carried means a steeper slope and a
+larger movement of the surface per watt of error. **The uniform flood and the five-zone envelope are rejected.**
+
+**A requirement the earlier figures hid.** H11's steadiness figures (0.05-0.56 W by mirror) were for the whole
+pattern rising and falling together. With zones driven separately, the difference between them is what moves
+the image: on the first mirror one watt more in one pole than the other moves 17 nm lines by about 10 nm. Each of the two
+spots must be steady to 2.2, 4.9, 2.8, 30.2, 2.8, 41.4 mW (first to sixth mirror), 0.11% of the zone's heat at the tightest. If the offset
+of fine lines is measured through the optics at every wafer the figures are 17, 16, 25, 151, 26, 164 mW. The same sum
+applies to the light: 'poles equal to 2%' (E22) moves 17 nm lines by 0.62 nm through mirror heat unless that
+offset is measured, and by 0.04 nm if it is.
+
+**The lever that helps: how far the heat travels.** The cooled plane moved towards the surface (an idealised
+isothermal plane: no print-through of channels, no flow noise):
+
+| Cooled plane under the surface | Two spots: zone light known to | Two spots: tightest steadiness | Three zones: zone light known to | Three zones: tightest steadiness | Three zones: trim of the glass temperature, tightest mirror | Three zones: frozen-in shape (nm) | Three zones: hottest surface (K) |
+|---|---|---|---|---|---|---|---|
+| 50 mm | 1.58% | 0.14% (2.8 mW) | 0.67% | 0.06% (2.2 mW) | 32 mK | 4.76 | 36.2 |
+| 25 mm | 2.50% | 0.35% (6.9 mW) | 0.87% | 0.19% (6.6 mW) | 44 mK | 2.71 | 29.0 |
+| 15 mm | 4.79% | 0.88% (17.5 mW) | 1.50% | 0.51% (18.2 mW) | 69 mK | 1.36 | 22.9 |
+| 10 mm | 9.82% | 2.00% (39.9 mW) | 2.92% | 0.90% (31.9 mW) | 106 mK | 0.68 | 18.1 |
+
+**Each mask's light must be measured, not computed.** How much more light the brighter pole of the reference
+mask (17 nm lines, half clear) gets, from the rigorous mask solver:
+
+| Chief-ray angle at the mask (degrees) | 50 nm absorber | 60 nm absorber | 70 nm absorber |
+|---|---|---|---|
+| 3.86 | 8.0% | 24.2% | 23.8% |
+| 4 | 9.4% | 26.6% | 26.2% |
+| 6 | 25.5% | 51.4% | 47.6% |
+
+The design's 3.86 degrees and the 4.0 degrees the heat scripts use differ by 1% in total light and 2.4 points
+of imbalance at 60 nm.
+
+**Design position (H13, OPEN-UNVERIFIED; the drafter's choice).** We conjecture that the machine can hold its
+mirrors for more than one mask with:
+
+1. three separately driven heated zones per mirror (the two pole spots and the centre), holding the
+   reserve-level envelope of ONE dipole setting for masks up to half clear (6 of the 11 cases);
+2. heat removed about 15 mm under the reflecting surface, not 50 mm;
+3. each mask's light measured zone by zone when the mask is loaded, to 1.5%;
+4. the offset of fine lines measured through the optics at every wafer, with a mark at the product's pitch
+   (the sensor the cross-scan claim already needs, BT-26);
+5. each zone steady to 0.5% (18 mW at the tightest, the first mirror);
+6. each mirror's glass trimmed by its coolant temperature to within 69 mK of its best temperature at the
+   tightest mirror, under a NEW static row of 0.035 nm (wavefront total 0.23 -> 0.233 nm; not yet in the table).
+
+Expected consequence: the mirrors stop limiting the use of the source's reserve, because the heaters hold the
+reserve state whatever the source does. Whether the tables and the wafer allow it is the next run's question.
+
+**What is missing.** No heater design. No design for cooling 15 mm under a surface figured to 0.04 nm. No sensor
+for each zone's light. Four-pole settings and masks more than half clear are not covered (5 of the 11 cases). The
+figures are for settled heat: H10 found a step overshoots by a fifth to a half, and that was not repeated for
+zones. A zero-expansion temperature that varies across a blank cannot be trimmed and has no figure. An uncooled,
+radiatively cooled mirror, as the patents describe, was not modelled.
+
 ## What v1.2 claims, and where the claim stops
 
 For lines and spaces 17 nm wide, on paper. Every figure is this dossier's own
