@@ -660,6 +660,24 @@ verification script, and its claim ledger all live here.
   source for 360 W or accept a first-attempt blueprint that states 'no light margin'; whether to run another
   chain at all; plus the older ones ('release chapter 1' + F1-F5; the REPORTED doctrine question). 645 checks
   (642 numeric); 119 resolved / 99 open.
+  **AUTHOR, 2026-12-10 12:45 PT, on the eighth verdict: "yes, keep chipping away". RULING: another chain IS
+  wanted - CHAIN 7 (QUEUE 9 in the plan, eight runs, the last a NINTH referee pass) is running. He ruled on
+  NOTHING else: the strict overlay pair stays the recorded one, U5 is still a proposal, 360 W is still open.**
+  Chain 7 run 1 - **A SECOND POLE SETTING; THE PAIR WITH EACH LAYER UNDER ITS OWN IS OUTSIDE BOTH TARGETS.**
+  `E37` (OPEN-CAVEATED, `imaging/contact17.py`, thin mask, five checks) and `E38` (OPEN-UNVERIFIED position).
+  Contacts at 54 nm pitch under FOUR POLES ON THE DIAGONALS of the pupil, (+-0.5, +-0.5), radius 0.18: steepness
+  2.85 in focus, 2.56 with 5% flare, 3 nm blur and 70 nm of defocus (bar 2.0); no slide with focus whatever the
+  pole inequality (each pole's four beams sit at one radius). COST: lines (two poles) and contacts (four) use
+  different parts of every mirror - fixed term 1.16-1.36 nm (3 sigma, after offset + rotation per layer;
+  0.90-1.11 with a bow); **the pair is 1.582-1.740 nm on one machine: OUTSIDE strict AND outside the proposed
+  1.5** (1.627-1.781 tables grouped). E35's 1.141-1.179 is WITHDRAWN (pair17.py's 'contacts' were LINES of the
+  contacts' pitch under the lines' poles: trefoil 4.92 nm/nm; real contacts there 2.78). REMEDY (conjecture):
+  the term is fixed per machine and pair of settings - measure it once on printed wafers and take it out in
+  the mask; a fifth under 1.5 nm needs it known to 0.525 nm; at 0.3 nm (best figure read, G14) the pair is
+  1.120 nm (25.4%), 1.182 tables grouped (21.2%), 1.263 every grouping (15.8%: NOT a fifth). Strict: nothing
+  closes. OPEN: masks tied to one machine; heaters must hold TWO settings (H13's three zones do not); contacts
+  across the scan 1.30-1.32 nm (3 sigma) alone; contact-layer dose and wph; thin mask (no 2D rigorous solver).
+  Eighth-pass findings 1 and 7 noted, still open. 654 checks (651 numeric); 120 resolved / 100 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -685,7 +703,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 119 RESOLVED and 99 OPEN (including
+  `editions/dossier.source.html` publishes 120 RESOLVED and 100 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

@@ -358,7 +358,7 @@ Run 7. DONE: BLUEPRINT.md is v1.3-candidate (one claim section built from result
    acceptance table, design table, budget tables and sheets (v1.2's, under notes); BT-03 / BT-06 / flare / particle
    marks; the models at 3.86 degrees. Original brief: v1.3-candidate, one current document. Run 8. DONE (E36; imaging/edge17.py, budget/eighth17.py): EIGHTH hostile-referee pass - v1.3 FAILED, P1-P5 NOT MET, P6 MET, 20 findings (6 major, all confirmed by rerun). CHAIN 6 ENDED; stopped and reported.
 
-## QUEUE 9 (NOT STARTED - written 2026-12-10 after the eighth referee pass; needs the author's word to run)
+## QUEUE 9 = CHAIN 7 (RUNNING since 2026-12-10 12:45 PT: the author's 'yes, keep chipping away'; written after the eighth referee pass)
 
 CHAIN 6 ENDED with v1.3 failing its eighth pass. No chain is running. What a next chain would do, in the order
 the findings set (numbers are the eighth pass's findings):
@@ -387,4 +387,27 @@ the findings set (numbers are the eighth pass's findings):
 WALLS that a chain cannot bring down by itself (5, and G14/G15): designs for the isolation, illuminator,
 heaters and near-surface cooling; the ten metrology walls. The AUTHOR's, before or instead of a chain: which
 overlay target pair defines 'useful' (U5); the source at 360 W; whether to go on.
+
+### CHAIN 7 STATUS TABLE (eight self-scheduled runs; each ends by scheduling the next; the last is a referee pass and STOPS)
+
+Run 1. DONE (E37, E38; imaging/contact17.py): the contact layer's own setting (four poles on the diagonals; 2.56
+       with every allowance on; no slide with focus). The pair with each layer under its own setting: 1.582-1.740
+       nm on one machine, OUTSIDE both targets; E35's 1.141-1.179 withdrawn. Remedy conjectured: the fixed
+       difference measured once (0.3 nm) and written into the mask -> 1.120 nm (25%), 1.182 tables grouped (21%).
+Run 2. THE FIXED DIFFERENCE BETWEEN SETTINGS, PROPERLY (items 1-2 of the list above): more field points along the
+       arc than nine (how rough is the profile? what a mask writer or a per-pair correction must follow); how it
+       is measured (printed wafers averaged; what does not average); two machines; the cross-scan pair; THEN the
+       overlay grouping fixed by argument and the three picked allowances derived or tested (findings 2, 13).
+Run 3. THE COARSE FEATURE AND THE MARKS (finding 3): reconcile the edge model with the referee's coma (11 vs 27
+       nm/nm: threshold, tone, source); alignment and overlay marks under each setting; rewrite E34/E35's limits.
+Run 4. MIRROR HEAT FOR TWO SETTINGS (findings 8, 9, 10 and E38's open item): zones needed for the two poles
+       AND the four diagonal poles; zone-light error added linearly; steadiness against the zero-expansion
+       temperature; the transient on switching settings; where the reflected infrared goes.
+Run 5. LIGHT, TIME, VIBRATION (findings 4, 12, 19, 20): the contact layer's dose (30-50 mJ/cm2) and wafers per
+       hour; the statement on light margin with the author's question (360 W) carried; image motion from the
+       design's own tilt tolerances and the floor below 1 Hz; the per-wafer measurement's table error.
+Run 6. REGENERATE build tests, design table and sheets from the present design point (findings 6, 16, 17);
+       consistency.py reads the ledger's labels, the proposal table, the design table, sheets, marks (15).
+Run 7. v1.4-candidate: one current claim, everything else History.
+Run 8. NINTH hostile-referee pass and verdict; STOP and report.
 

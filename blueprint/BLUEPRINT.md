@@ -26,7 +26,8 @@ arithmetic and it agrees; what fails is the reading. In short:
 - **Light has no margin of a fifth, four subsystems have no design, and the
   build tests still test v1.2's machine.**
 
-The sections below are v1.3 AS REFEREED. They are kept as the record the
+Work done since the review is in the sections headed "Chain 7"; it is the
+drafter's and unreviewed. The other sections below are v1.3 AS REFEREED. They are kept as the record the
 findings refer to and have NOT been reworked; read "What the eighth referee
 pass found" first. What earlier versions claimed, the seventh referee's
 findings and every figure withdrawn before this review are in the last
@@ -95,6 +96,70 @@ built on it ("lower layers that carry coarse features") are WITHDRAWN; the pair
 "17 nm lines over contacts" stands only as arithmetic, because its lower layer
 needs a pole setting the claim excludes; and its 21.4-23.9% is one reading of
 several.
+
+## Chain 7, run 1: a second pole setting, and the pair with each layer under its own (2026-12-10; the drafter's, NOT reviewed)
+
+The author asked for the work to go on after the eighth verdict ("yes, keep chipping away", 2026-12-10). He
+ruled on nothing else: the strict overlay targets stay the recorded ones. This section answers the eighth pass's
+finding 1 and replaces the claim section's line on overlay over contacts. Ledger E37 (OPEN-CAVEATED: the models,
+thin mask) and E38 (OPEN-UNVERIFIED: the position taken). Script: `imaging/contact17.py`.
+
+**The contact layer's own setting.** Contacts at a pitch of 54 nm, 27 nm openings, thin mask, perfect optics.
+Steepness along the scan / across it:
+
+| Setting | In focus | 5% flare, 3 nm blur, 46 nm of defocus | The same at 70 nm |
+|---|---|---|---|
+| the lines' two poles | 3.09 / 1.41 | 2.68 / 1.25 | 2.54 / 1.21 |
+| the lines' poles on both axes | 2.12 / 2.12 | 1.86 / 1.86 | 1.79 / 1.79 |
+| a ring, 0.55-0.85 | 2.53 / 2.53 | 2.27 / 2.27 | 2.21 / 2.21 |
+| four poles on the diagonals, radius 0.12 | 2.85 / 2.85 | 2.60 / 2.60 | 2.58 / 2.58 |
+| four poles on the diagonals, radius 0.18 | 2.85 / 2.85 | 2.58 / 2.58 | 2.56 / 2.56 |
+| four poles on the diagonals, radius 0.25 | 2.85 / 2.85 | 2.56 / 2.56 | 2.51 / 2.51 |
+
+We conjecture the contact layer is printed under **four poles on the diagonals of the pupil, at (+-0.5, +-0.5),
+radius 0.18**. The contacts' first orders are one pupil radius apart, so each pole's light forms four beams on the
+corners of a square centred on the axis. Two things follow. The image is expected to hold a steepness of 2.56 both
+ways with every allowance on (bar 2.0). And it is not expected to slide with focus when the poles are unequal
+(0.000 nm at 46 nm of defocus for an inequality of 8, 24 or 51%; under the lines' two poles the contacts would
+slide 0.08 / 0.24 / 0.51 nm). That answers the eighth pass's finding 7 within a thin-mask model only.
+
+**What it costs: placement.** Fine lines under two poles and contacts under four use different parts of every
+mirror. Per nm of wavefront error the contacts are expected to move 4.56 nm for coma and 5.66 nm for trefoil
+(17 nm lines: 0.79 and 6.47). Through the mirror maps (the same random machines as `imaging/pair17.py`; 1 sigma
+along the strip after an offset and a rotation per layer): contacts alone 0.32-0.35 nm along the scan and
+0.43-0.44 nm across it; **17 nm lines against contacts, along the scan, 1.16-1.36 nm at 3 sigma** (0.90-1.11
+with a bow per layer as well).
+
+**The pair, one machine, along the scan** (changing part with shared causes, then the fixed term in quadrature):
+
+| Case | Total, nm | Against the strict 1.046 nm | Against the proposed 1.5 nm |
+|---|---|---|---|
+| the three groups of the claim | 1.582-1.740 | -66.3% to -51.3% | -16.0% to -5.5% |
+| the two tables grouped as well | 1.627-1.781 | -70.2% to -55.6% | -18.7% to -8.5% |
+| every grouping the eighth pass named | 1.687-1.835 | -75.4% to -61.2% | -22.3% to -12.4% |
+| a bow per layer as well (three groups) | 1.405-1.549 | -48.1% to -34.3% | -3.3% to +6.3% |
+
+**With each layer under its own setting the claimed pair is OUTSIDE both targets.** The claim section's
+1.141-1.179 nm for this pair is WITHDRAWN: it modelled both layers under the lines' poles, and the lower one as
+lines of the contacts' pitch (real contacts under those poles answer to trefoil with 2.78 nm per nm, lines of
+that pitch with 4.92).
+
+**A remedy, conjectured and not shown.** The term is fixed for a machine and a pair of settings. It could be
+measured once on printed wafers and removed when the mask is written. For a fifth under the proposed 1.5 nm the
+term may be 0.526 nm (3 sigma). The best figure read for measuring printed position is 0.3 nm (G14). With the
+profile known to that:
+
+| Grouping | Total, nm | Against the strict 1.046 nm | Against the proposed 1.5 nm |
+|---|---|---|---|
+| the three groups of the claim | 1.120 | -7.0% | +25.4% |
+| the two tables grouped as well | 1.182 | -13.0% | +21.2% |
+| every grouping the eighth pass named | 1.263 | -20.7% | +15.8% |
+
+Against the strict target nothing closes in any row. Open, all of it: masks would be tied to one machine;
+whether 0.3 nm holds for a fixed profile averaged over many fields is not known; the heaters must hold two
+settings, which the three zones of H13 do not; across the scan the contacts alone sit 1.30-1.32 nm (3 sigma) from
+where an upper layer with features in that direction would need them; the contact layer's dose and wafers per
+hour are not computed; the mask is thin (no shadowing).
 
 ## What a useful 17 nm machine must do (chain 6, run 1: a PROPOSAL for the author)
 

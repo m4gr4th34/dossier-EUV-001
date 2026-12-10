@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 68 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>119 resolved · 99 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>120 resolved · 100 open</b></span>
   </div>
 
 <section>
@@ -1025,7 +1025,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eighth referee pass (major): the pair of layers the claim rests on cannot be printed inside the claim</summary>
-    <div class="body">The claim’s real case is 17 nm lines over contacts at a pitch of 54 nm, both modelled with the fine lines’ two-pole illumination. The referee imaged the contacts under that setting: steepness 3.09 along the axis of the poles and 1.40 across it, against the design’s own bar of 2.0. The dossier’s source for the use case says contacts take another setting, the claim stops at a second pole setting, and the heaters cover one. Confirmed by rerun: 3.09 and 1.41 in focus with perfect optics, 2.98 and 1.37 with 5 percent flare; with the same poles on both axes 2.12 both ways. To resolve: a second setting inside the claim, with heaters that cover it, and the pair recomputed with each layer under its own setting.</div>
+    <div class="body">The claim’s real case is 17 nm lines over contacts at a pitch of 54 nm, both modelled with the fine lines’ two-pole illumination. The referee imaged the contacts under that setting: steepness 3.09 along the axis of the poles and 1.40 across it, against the design’s own bar of 2.0. The dossier’s source for the use case says contacts take another setting, the claim stops at a second pole setting, and the heaters cover one. Confirmed by rerun: 3.09 and 1.41 in focus with perfect optics, 2.98 and 1.37 with 5 percent flare; with the same poles on both axes 2.12 both ways. To resolve: a second setting inside the claim, with heaters that cover it, and the pair recomputed with each layer under its own setting. First run after the review: a second setting is now in the design on paper, four poles on the diagonals, under which the contacts image at 2.6 with every allowance on. The pair recomputed with each layer under its own setting is outside both targets (1.58 to 1.74 nm) unless the fixed difference is measured and written into the mask. The heaters do not yet cover two settings. Still open.</div>
   </details>
 
   <details class="finding">
@@ -1055,7 +1055,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): no row for the lower layer sliding with focus</summary>
-    <div class="body">With the mask’s two poles unequal by 8, 24 or 51 percent, the dossier’s own range, a pattern at a pitch of 54 nm is expected to slide 0.14, 0.39 or 0.73 nm at 46 nm of focus error, where 17 nm lines slide by nothing. At 24 percent the claimed pair would have 17.0 to 19.3 percent under the proposed target. Not rerun.</div>
+    <div class="body">With the mask’s two poles unequal by 8, 24 or 51 percent, the dossier’s own range, a pattern at a pitch of 54 nm is expected to slide 0.14, 0.39 or 0.73 nm at 46 nm of focus error, where 17 nm lines slide by nothing. At 24 percent the claimed pair would have 17.0 to 19.3 percent under the proposed target. Not rerun. First run after the review: under four poles of its own the contact layer is expected not to slide with focus at all to first order, whatever the inequality of the poles, because each pole’s four beams sit at one radius in the pupil (thin mask; 0.000 nm computed). The referee’s figures were reproduced for lines of that pitch under the fine lines’ poles (0.14, 0.42, 0.89 nm). A rigorous mask model for contacts does not exist here. Still open on that account.</div>
   </details>
 
   <details class="finding">
@@ -1121,6 +1121,16 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eighth referee pass (minor): throughput at the doses contacts need</summary>
     <div class="body">At the reserve a dose of 30 mJ/cm2 gives 115.5 wafers an hour and 50 gives 83.7; contacts rarely print at 20.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Drafting catch (major): with each layer under its own illumination the claimed pair is outside both targets</summary>
+    <div class="body">Found by the drafter in the first run after the eighth review. The eighth review showed that contacts cannot be printed under the fine lines’ two poles. Given four poles of their own, on the diagonals of the pupil, the contacts image well (a steepness of 2.6 with every allowance on). But the two layers then use different parts of every mirror, and the mirrors’ fixed errors are expected to place them 1.16 to 1.36 nm apart after an offset and a rotation per layer. The pair is expected at 1.58 to 1.74 nm on one machine, outside the strict target and outside the proposed 1.5 nm. Conjectured remedy: the difference is fixed, so measure it once on printed wafers and take it out in the mask; known to 0.3 nm it leaves the pair at 1.12 nm. That ties masks to one machine and has not been shown. Claims E37 and E38.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch (moderate): the contacts of the fourth run were lines at the contacts’ pitch</summary>
+    <div class="body">Found by the drafter in the first run after the eighth review. The model of the fourth run placed a pattern by two beams one diffraction order apart. That is right for lines. Contacts send light into diagonal orders as well, and under the fine lines’ poles some of those enter the pupil: for one nanometre of trefoil the contacts are expected to move 2.78 nm where the two-beam figure is 4.92. The figures given for lines over contacts (0.37 to 0.47 nm; 1.14 to 1.18 nm in total) described lines over coarser lines and are withdrawn. The contacts are now imaged as contacts, under their own setting. Claim E37.</div>
   </details>
 </section>
 

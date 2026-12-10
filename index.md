@@ -674,9 +674,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: 1.22 nm leaves 18 percent under the proposed 1.5 nm
 - [PASS] First rung: 1.19 nm leaves 20 percent
 - [PASS] First rung: 1.19 nm is 14 percent over the strict target
+- [PASS] First rung: lines under two poles over contacts under four, 1.58 nm at the least
+- [PASS] First rung: and 1.74 nm at the most
+- [PASS] First rung: the fixed difference between the two settings, 1.16 to 1.36 nm at three sigma
+- [PASS] First rung: its upper end
+- [PASS] First rung: a fifth under 1.5 nm lets the fixed term be 0.52 nm
+- [PASS] First rung: measured to 0.3 nm the pair is 1.12 nm
+- [PASS] First rung: which leaves 25 percent under 1.5 nm
+- [PASS] First rung: 1.18 nm with the two tables added together
+- [PASS] First rung: which leaves 21 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 645 checks · 645 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 654 checks · 654 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

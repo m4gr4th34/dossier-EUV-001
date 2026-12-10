@@ -120,6 +120,18 @@
   "on": "2026-12-09",
   "results": "ffa62dd53eef0f8066785e3b266afb734fe855a8770533ec17d6bc42e8ecd26e"
  },
+ "imaging/contact17.results.json": {
+  "deps": {
+   "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
+   "budget/usecase17.py": "016ded7702301d3668fb20a83e2d9fb684794457630f438f56b6285aa6ad8967",
+   "imaging/direct17.py": "03afc2941236cdc6074fbd7c942dad4cb9764f9968a7c7e449300626c03e6075",
+   "imaging/margin17.py": "715a023221f06389bb887c4d1c381f6bc1e1e012f84de6db5100dfffa1146b6f",
+   "imaging/pair17.results.json": "3eacd0013b3bf9f7c4eeeeade666838aca7a4fcb366b4e06cd9c788debe70aa3"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5"
+ },
  "imaging/edge17.results.json": {
   "deps": {
    "imaging/direct17.py": "03afc2941236cdc6074fbd7c942dad4cb9764f9968a7c7e449300626c03e6075",

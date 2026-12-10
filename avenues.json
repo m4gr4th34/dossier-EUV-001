@@ -4035,6 +4035,60 @@
     "hi": 14.4
    },
    {
+    "label": "First rung: lines under two poles over contacts under four, 1.58 nm at the least",
+    "expr": "sqrt(1.0788 ** 2 + (3 * 0.3859) ** 2)",
+    "lo": 1.58,
+    "hi": 1.59
+   },
+   {
+    "label": "First rung: and 1.74 nm at the most",
+    "expr": "sqrt(1.0788 ** 2 + (3 * 0.4549) ** 2)",
+    "lo": 1.73,
+    "hi": 1.75
+   },
+   {
+    "label": "First rung: the fixed difference between the two settings, 1.16 to 1.36 nm at three sigma",
+    "expr": "3 * 0.3859",
+    "lo": 1.15,
+    "hi": 1.17
+   },
+   {
+    "label": "First rung: its upper end",
+    "expr": "3 * 0.4549",
+    "lo": 1.36,
+    "hi": 1.37
+   },
+   {
+    "label": "First rung: a fifth under 1.5 nm lets the fixed term be 0.52 nm",
+    "expr": "sqrt((0.8 * 1.5) ** 2 - 1.0788 ** 2)",
+    "lo": 0.52,
+    "hi": 0.53
+   },
+   {
+    "label": "First rung: measured to 0.3 nm the pair is 1.12 nm",
+    "expr": "sqrt(1.0788 ** 2 + 0.3 ** 2)",
+    "lo": 1.115,
+    "hi": 1.125
+   },
+   {
+    "label": "First rung: which leaves 25 percent under 1.5 nm",
+    "expr": "100 * (1 - sqrt(1.0788 ** 2 + 0.3 ** 2) / 1.5)",
+    "lo": 25,
+    "hi": 25.6
+   },
+   {
+    "label": "First rung: 1.18 nm with the two tables added together",
+    "expr": "sqrt(1.1437 ** 2 + 0.3 ** 2)",
+    "lo": 1.18,
+    "hi": 1.19
+   },
+   {
+    "label": "First rung: which leaves 21 percent",
+    "expr": "100 * (1 - sqrt(1.1437 ** 2 + 0.3 ** 2) / 1.5)",
+    "lo": 21,
+    "hi": 21.5
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
