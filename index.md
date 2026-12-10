@@ -612,9 +612,24 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: and 1.20 nm at the most
 - [PASS] First rung: 1.17 nm is 12 percent over the target
 - [PASS] First rung: 1.20 nm is 15 percent over the target
+- [PASS] First rung: a 36 nm pitch is lines 18 nm wide
+- [PASS] First rung: 3.0 nm of overlay at a 15 nm half-pitch is a fifth
+- [PASS] First rung: five times 2.4 nm is the 12 nm half-pitch, a fifth as well
+- [PASS] First rung: by the same ratio 3.4 nm at 17 nm
+- [PASS] First rung: a 41 percent machine share of 3.4 nm is 1.4 nm
+- [PASS] First rung: a 64 percent share is 2.2 nm
+- [PASS] First rung: the real case has 19.8 percent to spare under the proposed 1.5 nm at the least
+- [PASS] First rung: and 22.2 percent at the most
+- [PASS] First rung: with the unlike-pattern figure a tenth higher, 18 percent at the least
+- [PASS] First rung: and 21 percent at the most
+- [PASS] First rung: with the two tables together as well, 16 percent at the least
+- [PASS] First rung: and 18 percent at the most
+- [PASS] First rung: two machines across the scan with shared causes, a third to spare under 2.5 nm at the least
+- [PASS] First rung: two machines along the scan at the published spectra, a half to spare at the most
+- [PASS] First rung: 125 wafers an hour would leave 1.2 seconds per wafer
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 583 checks · 583 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 598 checks · 598 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

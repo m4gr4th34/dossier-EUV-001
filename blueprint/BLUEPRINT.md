@@ -80,6 +80,82 @@ stage simulation, wafer heating, coatings, any source document.
 
 (The referee's verdict line speaks of five major findings; its list has four.)
 
+## What a useful 17 nm machine must do (chain 6, run 1: a PROPOSAL for the author)
+
+The author, 2026-12-09 16:21 PT, on the verdict above: "what is a 'useful'
+lithography machine... if it isn't useful, it isn't a blueprint. keep trying,
+think creatively, consider what you [haven't] considered." This section is the
+first answer. Everything else in this file is still v1.2 AS REFEREED.
+
+**The use case** (U4, REPORTED). The first logic generation made in volume
+with EUV light used it to print the finest metal wiring at a 36 nm pitch,
+lines 18 nm wide, in one exposure, and the contact and via layers those wires
+land on. A machine for 17 nm lines would be bought for that. So a useful
+machine must:
+
+1. overlay fine lines on an UNLIKE pattern, on processed wafers, with errors
+   that share a cause added together, and keep a fifth to spare;
+2. take more than one mask type and more than one setting of the illumination;
+3. print the author's 130 wafers/hour WITH the time for its own measurements
+   inside the cycle.
+
+**The overlay target, and a choice this file had made without arguing it.**
+The strict targets used so far, 1.046 nm on one machine and 1.18 nm between
+two, are the 0.8 and 0.9 nm of the maker's NEWEST 13 nm machine scaled by
+17/13. The machine the maker sold for 16 nm lines, and described as supporting
+7 nm logic, was specified at under 1.5 nm on one machine and under 2.5 nm
+between two, with a target of 125 wafers/hour or more (U1, REPORTED); the
+machine after it, for 13 nm lines, at 1.4 and 2 nm (U2, REPORTED). Stated
+without the maker: the industry roadmap asks for an overlay on finished wafers
+of a fifth of the finest metal half-pitch, which is 3.4 nm at 17 nm, and at
+the 41-64% machine share of ledger M5 the machine's part is 1.4-2.2 nm (U3).
+
+PROPOSED (U5, OPEN-UNVERIFIED): the useful targets are **1.5 nm on one machine
+and 2.5 nm between two**, the maker's figures for its 16 nm machine, unscaled.
+
+**The guard.** This dossier's rule is: when a check fails, fix the paper,
+never widen the tolerance. Moving a target after a budget has failed is what
+that rule exists to stop. The useful pair is put forward only because it is
+sourced, argued from use, and carried BESIDE the strict pair. Until the author
+rules, the strict pair is the recorded one, and nothing in this file is called
+closed on the useful pair alone.
+
+Every case against both pairs (E32; `budget/useful17.py`; per cent to spare,
+the rule is 20; negative means over the target):
+
+| Case | nm | against strict | against useful (proposed) |
+|---|---|---|---|
+| One machine along the scan: like lines, rows independent | 0.83 | 21 | 45 |
+| fine lines over a coarse feature, rows independent | 0.97-1.01 | 3 to 7 | 33 to 35 |
+| like lines, shared causes added linearly | 1.054 | -1 | 30 |
+| THE REAL CASE: fine over coarse WITH shared causes | 1.17-1.20 | -15 to -12 | 19.8 to 22.2 |
+| the real case, unlike-pattern figure a tenth higher | 1.19-1.23 | -18 to -14 | 17.9 to 20.7 |
+| the real case, the two tables grouped as well | 1.23-1.26 | -21 to -17 | 15.9 to 18.2 |
+| One machine across the scan: scale at every wafer | 0.74 | 29 | 51 |
+| the same, shared causes added linearly | 1.037 | 1 | 31 |
+| scale once a lot, rows independent | 0.96 | 9 | 36 |
+| scale once a lot, shared causes added linearly | 1.45 | -39 | 3 |
+| Two machines along the scan, published spectra | 1.16-1.22 | -4 to 1 | 51 to 54 |
+| the same, shared causes added linearly | 1.33-1.39 | -18 to -13 | 45 to 47 |
+| Two machines across the scan | 1.33-1.50 | -27 to -13 | 40 to 47 |
+| the same, shared causes added linearly | 1.51-1.66 | -41 to -28 | 33 to 40 |
+
+Read plainly: under the strict pair the real case fails by 12 to 15%. Under
+the useful pair it is expected to sit AT the fifth (19.8 to 22.2%), not clear
+of it, and short of it if the placement model reads a tenth low or the tables
+act together; two machines are expected inside 2.5 nm with a third to a half
+to spare. Not computed: unlike patterns across the scan, and between two
+machines. Speed: the design takes 27.612 s a wafer; 130 wafers/hour leaves
+0.080 s for the per-wafer scale measurement, and the comparator's 125 would
+leave 1.188 s.
+
+What the useful pair does NOT fix: the light budget has no margin (seventh
+pass, finding 1); the heaters have no design that covers more than one mask
+or pole setting (finding 5); heaters, isolation and illuminator have
+requirements and tests but no design (P1); 15 or more of the 26 build tests need a
+measurement nothing on file can make (P4); and the file's contradictions (P3).
+Those are the remaining runs of chain 6.
+
 ## What v1.2 claims, and where the claim stops
 
 For lines and spaces 17 nm wide, on paper. Every figure is this dossier's own

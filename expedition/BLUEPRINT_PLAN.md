@@ -313,7 +313,7 @@ creatively, consider what you [haven't] considered." So: another chain; the mach
 pairs, more than one mask and pole setting, time for its own measurements); rethink, do not just tighten rows.
 QUEUE 7's list stands as the referee's agenda; this queue reorders it around four rethinks.
 
-Run 1. THE REQUIREMENT: what "useful" means, from sources and not from the newest machine's spec sheet scaled.
+Run 1. DONE (U1-U5, E32; budget/useful17.py): use case = fine metal over contacts/vias; useful targets 1.5 / 2.5 nm PROPOSED beside the strict pair, the author to rule; the real case is 12-15% over strict and AT the fifth (19.8-22.2%) under useful; two machines inside 2.5 nm; 1.19 s per wafer for the scale measurement at 125 wph, 0.08 s at 130. So even on the useful target the fixed unlike-pattern term must come down (run 4) for a clear margin. As first written: THE REQUIREMENT: what "useful" means, from sources and not from the newest machine's spec sheet scaled.
    Read the maker's published specifications by generation (22 / 16 / 13 nm machines: one-machine and matched
    overlay, on-product overlay, focus, throughput) and what a 17-18 nm half-pitch layer stack needs (which layers,
    which layer pairs, which illumination). Write the USE CASE. Propose targets beside the strict ones; recompute

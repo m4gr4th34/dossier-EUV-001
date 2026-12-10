@@ -1,0 +1,261 @@
+{
+ "cases": {
+  "17 nm lines over 17 nm lines, rows independent": {
+   "nm": [
+    0.83,
+    0.83
+   ],
+   "strict": "keeps a fifth",
+   "strict_spare": [
+    20.7,
+    20.7
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    44.7,
+    44.7
+   ]
+  },
+  "17 nm lines over a coarse feature, rows independent": {
+   "nm": [
+    0.969,
+    1.012
+   ],
+   "strict": "inside, short of a fifth",
+   "strict_spare": [
+    3.2,
+    7.4
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    32.5,
+    35.4
+   ]
+  },
+  "THE REAL CASE: fine over coarse WITH shared causes": {
+   "nm": [
+    1.167,
+    1.203
+   ],
+   "strict": "OVER the target",
+   "strict_spare": [
+    -15.0,
+    -11.5
+   ],
+   "useful": "straddles a fifth to spare",
+   "useful_spare": [
+    19.8,
+    22.2
+   ]
+  },
+  "across the scan, fixed part 1.1-1.3 nm plus changing errors": {
+   "nm": [
+    1.326,
+    1.496
+   ],
+   "strict": "OVER the target",
+   "strict_spare": [
+    -27.1,
+    -12.6
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    40.2,
+    47.0
+   ]
+  },
+  "across the scan, the same with shared causes added linearly": {
+   "nm": [
+    1.512,
+    1.663
+   ],
+   "strict": "OVER the target",
+   "strict_spare": [
+    -41.3,
+    -28.4
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    33.5,
+    39.5
+   ]
+  },
+  "along the scan, like lines, every spectrum tried": {
+   "nm": [
+    0.886,
+    1.255
+   ],
+   "strict": "straddles the target",
+   "strict_spare": [
+    -6.7,
+    24.7
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    49.8,
+    64.6
+   ]
+  },
+  "along the scan, like lines, published polishing spectra": {
+   "nm": [
+    1.16,
+    1.224
+   ],
+   "strict": "straddles the target",
+   "strict_spare": [
+    -4.0,
+    1.5
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    51.1,
+    53.6
+   ]
+  },
+  "along the scan, like lines, shared causes added linearly": {
+   "nm": [
+    1.329,
+    1.386
+   ],
+   "strict": "OVER the target",
+   "strict_spare": [
+    -17.7,
+    -13.0
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    44.6,
+    46.8
+   ]
+  },
+  "like lines, rows that share a cause added linearly": {
+   "nm": [
+    1.054,
+    1.054
+   ],
+   "strict": "OVER the target",
+   "strict_spare": [
+    -0.7,
+    -0.7
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    29.7,
+    29.7
+   ]
+  },
+  "scale measured at every wafer, rows independent": {
+   "nm": [
+    0.74,
+    0.74
+   ],
+   "strict": "keeps a fifth",
+   "strict_spare": [
+    29.3,
+    29.3
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    50.7,
+    50.7
+   ]
+  },
+  "scale measured at every wafer, shared causes added linearly": {
+   "nm": [
+    1.037,
+    1.037
+   ],
+   "strict": "inside, short of a fifth",
+   "strict_spare": [
+    0.9,
+    0.9
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    30.9,
+    30.9
+   ]
+  },
+  "scale measured once a lot, rows independent": {
+   "nm": [
+    0.956,
+    0.956
+   ],
+   "strict": "inside, short of a fifth",
+   "strict_spare": [
+    8.6,
+    8.6
+   ],
+   "useful": "keeps a fifth",
+   "useful_spare": [
+    36.3,
+    36.3
+   ]
+  },
+  "scale measured once a lot, shared causes added linearly": {
+   "nm": [
+    1.452,
+    1.452
+   ],
+   "strict": "OVER the target",
+   "strict_spare": [
+    -38.8,
+    -38.8
+   ],
+   "useful": "inside, short of a fifth",
+   "useful_spare": [
+    3.2,
+    3.2
+   ]
+  },
+  "the real case, the two tables grouped as well": {
+   "nm": [
+    1.227,
+    1.262
+   ],
+   "strict": "OVER the target",
+   "strict_spare": [
+    -20.6,
+    -17.3
+   ],
+   "useful": "inside, short of a fifth",
+   "useful_spare": [
+    15.9,
+    18.2
+   ]
+  },
+  "the real case, unlike-pattern figure a tenth higher": {
+   "nm": [
+    1.189,
+    1.232
+   ],
+   "strict": "OVER the target",
+   "strict_spare": [
+    -17.8,
+    -13.6
+   ],
+   "useful": "straddles a fifth to spare",
+   "useful_spare": [
+    17.9,
+    20.7
+   ]
+  }
+ },
+ "room_real_case_useful": [
+  0.0,
+  0.199
+ ],
+ "script_sha256": "b7d31e23c8aef1e635bbfb7a520f560d33261e357de5389d5bd0ad8bcaeea2d3",
+ "speed": {
+  "design_wph": 130.38,
+  "seconds_per_wafer": 27.612,
+  "spare_at_125": 1.188,
+  "spare_at_130": 0.08
+ },
+ "targets": {
+  "strict_one": 1.046,
+  "strict_two": 1.177,
+  "useful_one": 1.5,
+  "useful_two": 2.5
+ }
+}

@@ -323,7 +323,13 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - K6: the maker's own figures for its machine
 - L1: a statement about what is public, not about the machine
 - M4: the maker's reported targets for another machine: the source of the scaling, not a claim about this one
+- M5: Chapter 1's estimate of the machine's share of on-product overlay, used here only to bracket a proposed requirement
 - R1: the maker's reported figures for another machine, used only to test the throughput model
+- U1: the maker's published specification for another machine: a requirement's source, settled by reading
+- U2: the maker's published specification for another machine: a requirement's source, settled by reading
+- U3: the roadmap's statement of need: a requirement's source, settled by reading
+- U4: the use case: a requirement's source, settled by reading
+- U5: a proposed requirement: settled by the author's ruling, not by a build test
 
 | Budget allowance | Build tests |
 |---|---|

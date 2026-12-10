@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 58 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>113 resolved · 70 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 63 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>113 resolved · 71 open</b></span>
   </div>
 
 <section>
@@ -1286,7 +1286,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Seventh referee pass (verdict): the v1.2 candidate fails the proposal test as the author amended it; five of six conditions not met</summary>
-    <div class="body">A fresh AI session, briefed as a hostile referee, read-only, with code of its own, went through version 1.2 on 9 December 2026 and scored the six proposal conditions as the author had amended them (one-machine overlay; 130 wafers an hour). Conditions one to five: not met. Condition six, the stated limits: met. It rebuilt every figure of the claim and they agree, along with the scan length, the rigorous mask shares, the image steepness and the heat steadiness of three mirrors to within 15 percent. What it rejected is what the figures were taken to mean. Thirteen findings, four of them major; its verdict line says five major and its list has four. The drafter reran the four and confirms each. Nothing has been reworked. Claim E31.</div>
+    <div class="body">A fresh AI session, briefed as a hostile referee, read-only, with code of its own, went through version 1.2 on 9 December 2026 and scored the six proposal conditions as the author had amended them (one-machine overlay; 130 wafers an hour). Conditions one to five: not met. Condition six, the stated limits: met. It rebuilt every figure of the claim and they agree, along with the scan length, the rigorous mask shares, the image steepness and the heat steadiness of three mirrors to within 15 percent. What it rejected is what the figures were taken to mean. Thirteen findings, four of them major; its verdict line says five major and its list has four. The drafter reran the four and confirms each. Nothing has been reworked. Claim E31. After this verdict the author asked what a useful lithography machine is, and said that a design which is not for one is not a blueprint. A new round of work began on that basis on 9 December 2026.</div>
   </details>
 
   <details class="finding">
@@ -1301,7 +1301,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Seventh referee pass (major): one-machine overlay keeps its fifth to spare only in a degenerate case</summary>
-    <div class="body">The margin holds for 17 nm lines over identical 17 nm lines with independent errors. The referee computed the case the blueprint had not stated, fine lines over a coarse feature with shared causes added together: 1.17 to 1.20 nm, 12 to 15 percent over the target. Confirmed by rerun, to the same digits. Also confirmed: with the two tables grouped as well, 1.12 nm; the margin has room for one omitted independent row of 0.077 nm, and vibration, in-plane distortion of the mask from clamping and the hand-over between tables have no row; and the unlike-pattern figure came from a model known to read a tenth low, which would put that case at 1.00 to 1.047 nm. The referee reads the author’s amendment as narrowing two machines to one, not unlike layers to like. To resolve: budget the pair of layers a real device uses, with the groups, and show the margin there.</div>
+    <div class="body">The margin holds for 17 nm lines over identical 17 nm lines with independent errors. The referee computed the case the blueprint had not stated, fine lines over a coarse feature with shared causes added together: 1.17 to 1.20 nm, 12 to 15 percent over the target. Confirmed by rerun, to the same digits. Also confirmed: with the two tables grouped as well, 1.12 nm; the margin has room for one omitted independent row of 0.077 nm, and vibration, in-plane distortion of the mask from clamping and the hand-over between tables have no row; and the unlike-pattern figure came from a model known to read a tenth low, which would put that case at 1.00 to 1.047 nm. The referee reads the author’s amendment as narrowing two machines to one, not unlike layers to like. To resolve: budget the pair of layers a real device uses, with the groups, and show the margin there. First run of the new round: the case the referee computed is now treated as the real one, and it is set against a second, proposed pair of targets taken from the maker’s own specification for its 16 nm machine. Under 1.5 nm it has 19.8 to 22.2 percent to spare, at the fifth and not clear of it; under the strict target it stays 12 to 15 percent over. The strict target remains the recorded one until the author rules, so this stays open. Claims E32 and U5.</div>
   </details>
 
   <details class="finding">
@@ -1352,6 +1352,11 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Seventh referee pass (minor): the overlay rows mix kinds of statistic</summary>
     <div class="body">Some rows are largest values and some are three standard deviations; the table rows are the largest of three random runs; and the unlike-pattern term is a figure for many machines applied to one. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>For the author: which overlay target defines a useful 17 nm machine</summary>
+    <div class="body">Raised by the drafter in answer to the author’s question. The chapter’s targets, 1.05 nm on one machine and 1.18 nm between two, were scaled from the newest machine the maker sells for 13 nm lines. The machine the maker sold for 16 nm lines, and described as supporting 7 nm logic, was specified at under 1.5 and under 2.5 nm, and the industry roadmap’s need of a fifth of the half-pitch, with the machine’s share taken at 41 to 64 percent, gives 1.4 to 2.2 nm. The looser pair is proposed, with its sources, and every case is now computed against both pairs. This dossier’s rule is that a failed check is answered by fixing the paper and never by widening the tolerance, and a target moved after a budget failed is what that rule guards against; so the looser pair is only a proposal, the strict pair stays the recorded one, and nothing is called closed on the looser pair alone. Only the author can rule. Note also what the looser pair does not do: under it the real case sits at the fifth and not clear of it, and the light margin, the heaters, the missing designs and the metrology walls are untouched. Claims U1 to U5 and E32.</div>
   </details>
 </section>
 
@@ -1627,6 +1632,31 @@ const cites = [
   "cymer2008",
   "Cymer (patent on EUV source metrology, granted 2008) — US Patent 7,394,083, ‘Systems and methods for EUV light source metrology’, https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/7394083",
   "RV"
+ ],
+ [
+  "fomenkov2016",
+  "Fomenkov (ASML / Cymer, 2016) — ‘EUV Exposure Tools for HVM: Status and Outlook’, 2016 International Workshop on EUV Lithography, Berkeley, 16 June 2016, https://www.euvlitho.com/2016/P2.pdf",
+  "RS"
+ ],
+ [
+  "fukuda2015",
+  "Fukuda (EE Times Japan, 2015), reporting Lercel (ASML) — ‘ASML ga EUV risogurafi kaihatsu no saishin jokyo o kohyo (4)’, EE Times Japan, 1 September 2015, https://eetimes.itmedia.co.jp/ee/articles/1509/01/news040.html",
+  "R"
+ ],
+ [
+  "asml3400b",
+  "ASML (product page, read Dec 2026) — ASML, ‘TWINSCAN NXE:3400B’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400b",
+  "RS"
+ ],
+ [
+  "irds2022",
+  "IEEE International Roadmap for Devices and Systems, lithography team (2022) — ‘Line Edge Roughness’ white paper, Table 1, IRDS 2022 edition, https://irds.ieee.org/images/files/pdf/2022/LER_white_paper.pdf",
+  "R"
+ ],
+ [
+  "wikichip2018",
+  "Schor (WikiChip Fuse, 2018), reporting Samsung at the VLSI Symposium — ‘VLSI 2018: Samsung’s 2nd Gen 7nm, EUV Goes HVM’, WikiChip Fuse, 2018, https://fuse.wikichip.org/?p=1479",
+  "R"
  ],
  [
   "lowisch2007",

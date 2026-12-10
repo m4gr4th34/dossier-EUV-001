@@ -215,6 +215,29 @@ need(abs(OV.with_fixed(OV.same_machine(), 0.50) - 0.97) < 0.006 and abs(OV.with_
 need(UL["linearity"]["holds"] and UL["linearity"]["worst_cross_nm"] <= 0.0003 and "0.0003 nm" in B and abs(UL["linearity"]["largest_move"] - 3.1) < 0.06 and "3.1 micro" in B, "the both-axes corrector holds in the real ray trace to 0.0003 nm at 3.1 micro-units")
 import build_tests as BTM
 need(len(BTM.BT) == 26 and "26 build tests" in B, "26 build tests, and BLUEPRINT.md says so"); need("v1.2-candidate" in B.split("\n")[0] and "proposed blueprint for" not in B.split("\n")[0] and "a CANDIDATE that has FAILED its seventh referee pass" in B and "**P1-P5 NOT MET, P6 MET**" in B and B.count("| **NOT MET.**") >= 5, "the title says v1.2-candidate, the status says it failed its seventh pass, and the referee's scores are in the table")
+# chain 6 run 1: every case against both pairs of targets (useful17.py), row by row against the table in the text
+UF = results('budget/useful17.results.json'); UC = UF["cases"]; USEC = B[B.index("## What a useful 17 nm machine must do"):B.index("## What v1.2 claims")]
+need(UF["targets"] == dict(strict_one=1.046, strict_two=1.177, useful_one=1.5, useful_two=2.5) and "**1.5 nm on one machine\nand 2.5 nm between two**" in USEC and "the strict pair is the recorded one" in USEC and "never widen the tolerance" in USEC, "the useful targets are 1.5 / 2.5 nm, stated as a proposal beside the strict pair, with the guard")
+def urow_(label, key, nm, st, us):
+    c_ = UC[key]; pr_ = lambda t: [float(x) for x in t.split(" to ")]; near_ = lambda t, v: all(abs(a_ - b_) < (0.06 if "." in t else 0.56) for a_, b_ in zip(pr_(t), (v if len(pr_(t)) == 2 else v[:1])))
+    line = "| %s | %s | %s | %s |" % (label, nm, st, us)
+    ok_ = line in USEC and near_(st, c_["strict_spare"]) and near_(us, c_["useful_spare"]) and (len(pr_(st)) == 2 or abs(c_["strict_spare"][1] - c_["strict_spare"][0]) < 0.5)
+    lo_, hi_ = c_["nm"]; nums = [float(x) for x in nm.split("-")]; ok_ &= abs(nums[0] - lo_) < 0.006 and abs(nums[-1] - hi_) < 0.006
+    need(ok_, "useful table: %s = %s nm, %s / %s%% to spare" % (key[:48], nm, st, us))
+urow_("One machine along the scan: like lines, rows independent", "17 nm lines over 17 nm lines, rows independent", "0.83", "21", "45")
+urow_("fine lines over a coarse feature, rows independent", "17 nm lines over a coarse feature, rows independent", "0.97-1.01", "3 to 7", "33 to 35")
+urow_("like lines, shared causes added linearly", "like lines, rows that share a cause added linearly", "1.054", "-1", "30")
+urow_("THE REAL CASE: fine over coarse WITH shared causes", "THE REAL CASE: fine over coarse WITH shared causes", "1.17-1.20", "-15 to -12", "19.8 to 22.2")
+urow_("the real case, unlike-pattern figure a tenth higher", "the real case, unlike-pattern figure a tenth higher", "1.19-1.23", "-18 to -14", "17.9 to 20.7")
+urow_("the real case, the two tables grouped as well", "the real case, the two tables grouped as well", "1.23-1.26", "-21 to -17", "15.9 to 18.2")
+urow_("One machine across the scan: scale at every wafer", "scale measured at every wafer, rows independent", "0.74", "29", "51")
+urow_("the same, shared causes added linearly", "scale measured at every wafer, shared causes added linearly", "1.037", "1", "31")
+urow_("scale once a lot, rows independent", "scale measured once a lot, rows independent", "0.96", "9", "36")
+urow_("scale once a lot, shared causes added linearly", "scale measured once a lot, shared causes added linearly", "1.45", "-39", "3")
+urow_("Two machines along the scan, published spectra", "along the scan, like lines, published polishing spectra", "1.16-1.22", "-4 to 1", "51 to 54")
+urow_("Two machines across the scan", "across the scan, fixed part 1.1-1.3 nm plus changing errors", "1.33-1.50", "-27 to -13", "40 to 47")
+need(UC["THE REAL CASE: fine over coarse WITH shared causes"]["useful"] == "straddles a fifth to spare" and UC["THE REAL CASE: fine over coarse WITH shared causes"]["strict"] == "OVER the target" and "expected to sit AT the fifth (19.8 to 22.2%), not clear\nof it" in USEC, "the real case: over the strict target, AT the fifth under the useful one - and the text says so")
+need(abs(UF["speed"]["spare_at_130"] - 0.080) < 0.0006 and abs(UF["speed"]["spare_at_125"] - 1.188) < 0.0006 and "0.080 s for the per-wafer scale measurement" in USEC and "leave 1.188 s" in USEC, "time for the machine's own measurement: 0.080 s at 130 wafers/hour, 1.188 s at 125")
 # chain 5 run 6: the drafter's reruns of the seventh referee's major findings, against the text
 S7, HT = results('budget/seventh17.results.json'), results('heat/heater17.results.json')
 need(abs(S7["reserve"]["quadrature"] - 0.202) < 0.0006 and "0.202 nm" in B and abs(S7["reserve"]["wavefront_total"] - 0.307) < 0.0006 and abs(S7["reserve"]["wavefront_total_settled"] - 0.298) < 0.0006 and "0.307 nm (0.298 settled)" in B and abs(S7["reserve"]["speed_with_reserve"] - 0.300) < 0.0006 and "0.300 m/s" in B, "seventh pass 1: a fifth more load is 0.202 nm; wavefront 0.307 (0.298) of 0.30; 0.300 m/s")

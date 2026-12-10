@@ -507,6 +507,27 @@ verification script, and its claim ledger all live here.
   or pole setting (so mask family, pole setting and the source reserve stop being limits);
   masks written for the machine (the fixed, pattern-dependent placement is deterministic on
   one machine); light, heat and tables designed as one point at the reserve state.**
+  Chain 6 run 1 - **THE REQUIREMENT: WHAT 'USEFUL' MEANS, AND TWO PAIRS OF TARGETS.** Rows
+  `U1`-`U4` (REPORTED): the maker's NXE:3350B for 16 nm lines ('supporting 7 nm logic'): under
+  1.5 nm on one machine, under 2.5 nm matched, focus under 70 nm, 125 wph target (85
+  demonstrated mid-2016) - Fomenkov, EUVL Workshop 2016, and EE Times Japan 2015; NXE:3400B
+  1.4 / 2 nm, 125 wph at 20 mJ/cm2; roadmap need = a fifth of the finest metal half-pitch
+  (IRDS 2022 table: 3.0 nm at 15, 2.4 at 12) -> 3.4 nm at 17 nm, machine share 41-64% (M5) ->
+  1.4-2.2 nm; use case = 36 nm pitch metal over contacts/vias (Samsung 7 nm, via WikiChip).
+  `U5` (OPEN-UNVERIFIED) PROPOSES 1.5 / 2.5 nm as the USEFUL targets (`TARGET_USEFUL_ONE/TWO`
+  in `overlay17.py`), carried BESIDE the strict 1.046 / 1.18. **THE STRICT PAIR STAYS THE
+  RECORDED ONE UNTIL THE AUTHOR RULES; never call anything closed on the useful pair alone;
+  the guard ('fix the paper, never widen the tolerance') is written on the page.** `E32`
+  (OPEN-CAVEATED, `budget/useful17.py`): THE REAL CASE (fine over coarse WITH shared causes,
+  1.17-1.20 nm) is 12-15% OVER strict and 19.8-22.2% to spare under useful - AT the fifth,
+  not clear (17.9-20.7% if the placement model reads a tenth low; 15.9-18.2% with the tables
+  grouped). Two machines: inside 2.5 nm with 33-54% to spare. Not computed: unlike patterns
+  across the scan and between two machines. Time for the per-wafer scale measurement: 0.080 s
+  at 130 wph, 1.188 s at 125. The useful pair fixes NONE of: light margin, heaters, missing
+  designs, metrology walls, contradictions. New section in BLUEPRINT.md ('What a useful 17 nm
+  machine must do') above the claim; the rest of the file is still v1.2 AS REFEREED. Five new
+  citation cards in chapter 2. OPEN for the author: which pair defines 'useful'. 598 checks
+  (595 numeric). Next: run 2 (heaters rethought), then runs 3-8 of QUEUE 8.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -532,7 +553,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 113 RESOLVED and 70 OPEN (including
+  `editions/dossier.source.html` publishes 113 RESOLVED and 71 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

@@ -19,6 +19,11 @@ import numpy as np
 SCALE = 17.0 / 13.0
 TARGET_ONE, TARGET_TWO = 0.8 * SCALE, 0.9 * SCALE          # 1.05 and 1.18 nm
 TARGET = TARGET_TWO                                        # the name older code uses
+# Chain 6 run 1 (ledger U1-U5): a second pair of targets, carried BESIDE the strict pair and never in place of it until the
+# author rules. The strict pair above is scaled from the maker's NEWEST 13 nm machine. The 'useful' pair is what the maker
+# specified for the machine it sold for 16 nm lines and described as supporting 7 nm logic (NXE:3350B: under 1.5 nm on one
+# machine, under 2.5 nm matched; REPORTED), taken as it stands with no scaling up to 17 nm.
+TARGET_USEFUL_ONE, TARGET_USEFUL_TWO = 1.5, 2.5
 MASK_HEIGHT_NM = 11.0
 ROWS = [  # name, nm, kind, specification on, ledger
  ("wafer table, when exposure starts",            0.19, "SIMULATED", "wafer stage: 300 Hz loop, 16 ms settling, mass to 0.03% (simulated: 0.18)", "E4, E19"),
