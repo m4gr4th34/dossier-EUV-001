@@ -3849,6 +3849,66 @@
     "hi": 361
    },
    {
+    "label": "First rung: three missing rows take the shared-cause overlay along the scan from 1.054 to 1.079 nm",
+    "expr": "sqrt(1.054 ** 2 + 2 * (0.08 ** 2 + 0.10 ** 2 + 0.10 ** 2))",
+    "lo": 1.078,
+    "hi": 1.08
+   },
+   {
+    "label": "First rung: and across the scan from 1.037 to 1.062 nm",
+    "expr": "sqrt(1.037 ** 2 + 2 * (0.08 ** 2 + 0.10 ** 2 + 0.10 ** 2))",
+    "lo": 1.061,
+    "hi": 1.063
+   },
+   {
+    "label": "First rung: identical layers are then 3 percent over the strict target",
+    "expr": "100 * (1.079 / 1.046 - 1)",
+    "lo": 3,
+    "hi": 3.5
+   },
+   {
+    "label": "First rung: 17 nm lines over contacts reach 1.14 nm at the low end",
+    "expr": "sqrt(1.079 ** 2 + 0.373 ** 2)",
+    "lo": 1.135,
+    "hi": 1.145
+   },
+   {
+    "label": "First rung: and 1.18 nm at the high end",
+    "expr": "sqrt(1.079 ** 2 + 0.475 ** 2)",
+    "lo": 1.175,
+    "hi": 1.185
+   },
+   {
+    "label": "First rung: that leaves 21 percent under the proposed 1.5 nm",
+    "expr": "100 * (1 - 1.179 / 1.5)",
+    "lo": 21,
+    "hi": 22
+   },
+   {
+    "label": "First rung: 17 nm lines over a coarse feature reach 2.34 nm",
+    "expr": "sqrt(1.079 ** 2 + 2.073 ** 2)",
+    "lo": 2.33,
+    "hi": 2.35
+   },
+   {
+    "label": "First rung: the earlier coarse-feature figure was about three and a half times too small",
+    "expr": "1.79 / 0.50",
+    "lo": 3.5,
+    "hi": 3.7
+   },
+   {
+    "label": "First rung: a mask written for the machine leaves 1.08 nm",
+    "expr": "sqrt(1.079 ** 2 + 0.10 ** 2)",
+    "lo": 1.08,
+    "hi": 1.09
+   },
+   {
+    "label": "First rung: two machines with identical layers reach 1.39 nm",
+    "expr": "sqrt(1.079 ** 2 + 0.872 ** 2)",
+    "lo": 1.38,
+    "hi": 1.39
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

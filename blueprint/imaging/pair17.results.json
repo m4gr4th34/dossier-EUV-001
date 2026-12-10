@@ -1,0 +1,187 @@
+{
+ "direct17_sha256": "03afc2941236cdc6074fbd7c942dad4cb9764f9968a7c7e449300626c03e6075",
+ "f2": {
+  "alone": {
+   "17 nm lines": {
+    "bow": 0.2056,
+    "lin": 0.275,
+    "lin_p90": 0.7124,
+    "o3": 0.1516,
+    "o4": 0.1141,
+    "o6": 0.0595,
+    "raw": 0.5258
+   },
+   "34 nm lines (first pair of beams)": {
+    "bow": 0.2056,
+    "lin": 0.275,
+    "lin_p90": 0.7124,
+    "o3": 0.1516,
+    "o4": 0.1141,
+    "o6": 0.0595,
+    "raw": 0.5258
+   },
+   "coarse feature": {
+    "bow": 0.484,
+    "lin": 0.6732,
+    "lin_p90": 1.7276,
+    "o3": 0.3687,
+    "o4": 0.2772,
+    "o6": 0.1491,
+    "raw": 1.8874
+   },
+   "contacts at 54 nm pitch": {
+    "bow": 0.219,
+    "lin": 0.2961,
+    "lin_p90": 0.7499,
+    "o3": 0.1612,
+    "o4": 0.125,
+    "o6": 0.0678,
+    "raw": 0.5291
+   }
+  },
+  "n": 300,
+  "two_machines": {
+   "17 nm lines": {
+    "bow3": 0.872,
+    "lin3": 1.167
+   },
+   "34 nm lines (first pair of beams)": {
+    "bow3": 0.872,
+    "lin3": 1.167
+   },
+   "coarse feature": {
+    "bow3": 1.578,
+    "lin3": 2.182
+   },
+   "contacts at 54 nm pitch": {
+    "bow3": 0.901,
+    "lin3": 1.212
+   }
+  },
+  "under_17nm_lines": {
+   "34 nm lines (first pair of beams)": {
+    "bow": 0.0,
+    "lin": 0.0,
+    "lin_p90": 0.0,
+    "o3": 0.0,
+    "o4": 0.0,
+    "o6": 0.0,
+    "raw": 0.0
+   },
+   "coarse feature": {
+    "bow": 0.5141,
+    "lin": 0.6911,
+    "lin_p90": 1.734,
+    "o3": 0.3903,
+    "o4": 0.2976,
+    "o6": 0.1603,
+    "raw": 1.8015
+   },
+   "contacts at 54 nm pitch": {
+    "bow": 0.1173,
+    "lin": 0.1582,
+    "lin_p90": 0.41,
+    "o3": 0.0879,
+    "o4": 0.0654,
+    "o6": 0.0362,
+    "raw": 0.3713
+   }
+  }
+ },
+ "f3": {
+  "alone": {
+   "17 nm lines": {
+    "bow": 0.1908,
+    "lin": 0.2776,
+    "lin_p90": 0.7006,
+    "o3": 0.1312,
+    "o4": 0.0933,
+    "o6": 0.0454,
+    "raw": 0.5531
+   },
+   "34 nm lines (first pair of beams)": {
+    "bow": 0.1908,
+    "lin": 0.2776,
+    "lin_p90": 0.7006,
+    "o3": 0.1312,
+    "o4": 0.0933,
+    "o6": 0.0454,
+    "raw": 0.5531
+   },
+   "coarse feature": {
+    "bow": 0.4014,
+    "lin": 0.5739,
+    "lin_p90": 1.4112,
+    "o3": 0.2894,
+    "o4": 0.2094,
+    "o6": 0.1042,
+    "raw": 1.8416
+   },
+   "contacts at 54 nm pitch": {
+    "bow": 0.2056,
+    "lin": 0.2995,
+    "lin_p90": 0.8022,
+    "o3": 0.142,
+    "o4": 0.1023,
+    "o6": 0.0528,
+    "raw": 0.5627
+   }
+  },
+  "n": 150,
+  "two_machines": {
+   "17 nm lines": {
+    "bow3": 0.809,
+    "lin3": 1.178
+   },
+   "34 nm lines (first pair of beams)": {
+    "bow3": 0.809,
+    "lin3": 1.178
+   },
+   "coarse feature": {
+    "bow3": 1.333,
+    "lin3": 1.913
+   },
+   "contacts at 54 nm pitch": {
+    "bow3": 0.841,
+    "lin3": 1.225
+   }
+  },
+  "under_17nm_lines": {
+   "34 nm lines (first pair of beams)": {
+    "bow": 0.0,
+    "lin": 0.0,
+    "lin_p90": 0.0,
+    "o3": 0.0,
+    "o4": 0.0,
+    "o6": 0.0,
+    "raw": 0.0
+   },
+   "coarse feature": {
+    "bow": 0.4315,
+    "lin": 0.5959,
+    "lin_p90": 1.4105,
+    "o3": 0.309,
+    "o4": 0.2275,
+    "o6": 0.115,
+    "raw": 1.7584
+   },
+   "contacts at 54 nm pitch": {
+    "bow": 0.0914,
+    "lin": 0.1242,
+    "lin_p90": 0.3045,
+    "o3": 0.0663,
+    "o4": 0.0478,
+    "o6": 0.0254,
+    "raw": 0.3256
+   }
+  }
+ },
+ "patterns": {
+  "17 nm lines": 1.5882,
+  "34 nm lines (first pair of beams)": 0.7941,
+  "coarse feature": 0.04,
+  "contacts at 54 nm pitch": 1.0
+ },
+ "script_sha256": "0e26cb84e32d9b52f7f3917e23da8ae15e3bff76d8734161b1d1c799020072da",
+ "validation_ok": true
+}

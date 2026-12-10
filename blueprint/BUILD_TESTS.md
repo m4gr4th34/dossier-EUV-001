@@ -315,6 +315,7 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - E16: the first overlay table, replaced row for row by E26, which the tests settle
 - E18: the drafter's reruns of the fifth referee's points
 - E27: the drafter's reruns of the sixth referee's points
+- E35: a proposed budget of chain 6 run 4 (three new rows, the unlike-layer term, masks written for the machine); its build tests are written when the tables are reworked (run 7)
 - E8: superseded by the rigorous image calculation (E10, E13)
 - G12: a classing of the tests themselves against the measurements on file: settled by reading metrology sources, not by a build test
 - G13: a design position of chain 6 run 3 (one design point at the source's reserve); the tests are rewritten for it when the tables are reworked (run 7)

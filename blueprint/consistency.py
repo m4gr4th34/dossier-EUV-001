@@ -276,7 +276,7 @@ d15 = FL["depth"]["15 mm"]["S2u"]; need(abs(d15["knowledge_percent"] - 1.5) < 0.
 need(abs(math.hypot(0.2335, 0.035) - 0.236) < 0.0006 and "0.234 -> 0.236 nm" in FSEC and "0.233 nm" not in FSEC, "a static row of 0.035 nm takes the wavefront total from 0.234 to 0.236 nm")
 need("rejected" in FSEC and "No heater design" in FSEC and "OPEN-UNVERIFIED" in FSEC and "not yet rewritten" in FSEC, "the mirror-heat section states the flood is rejected, that no heater design exists, its label, and that BT-03 is not yet rewritten")
 # chain 6 run 3: the machine at the source's reserve (budget/point17.py): the section's tables, row by row, against the results file
-PT = results('budget/point17.results.json'); PSEC = B[B.index("## One design point at the source's reserve"):B.index("## What v1.2 claims")]; need(PT["validation_ok"] is True, "point17.py: its four internal checks pass")
+PT = results('budget/point17.results.json'); PSEC = B[B.index("## One design point at the source's reserve"):B.index("## The layer pair a device uses")]; need(PT["validation_ok"] is True, "point17.py: its four internal checks pass")
 for tag_, name_ in (("design, 20 m/s2", "Design level, 20 m/s2"), ("reserve, 20 m/s2", "Reserve, 20 m/s2"), ("design, 30 m/s2", "Design level, 30 m/s2"), ("reserve, 30 m/s2", "Reserve, 30 m/s2")):
     t_ = PT["tables"][tag_]; need("| %s | %.3f | %.3f | %.2f | %.2f | %s | %.3f |" % (name_, t_["wafer"], t_["mask"], t_["wafer_blur"], t_["mask_blur"], "inside" if t_["inside"] else "OUTSIDE", t_["one_exposure"]) in PSEC, "tables, %s: as in point17.results.json" % tag_)
 need(PT["tables"]["reserve, 20 m/s2"]["inside"] and max(PT["tables"]["reserve, 20 m/s2"][k_] for k_ in ("wafer", "mask")) <= 0.19 and not PT["tables"]["reserve, 30 m/s2"]["inside"] and not PT["tables"]["design, 30 m/s2"]["inside"] and "the option is withdrawn" in PSEC, "tables hold at the reserve at 20 m/s2 and not at 30 m/s2, and the text withdraws the option")
@@ -288,5 +288,23 @@ mr_ = PT["measure"]["reserve"]; md_ = PT["measure"]["design"]; need(md_["wph_bes
 need(6.5 <= mr_["margin_worst"] and mr_["margin_best"] <= 9.5 and 14.5 <= mr_["margin_W_worst"] and mr_["margin_W_best"] < 20.0 and "7-9% to spare in wafers and 15-20% in watts" in PSEC and "not a margin of a\nfifth" in PSEC, "light at the reserve: 7-9% in wafers, 15-20% in watts, stated as not a fifth")
 dz_ = PT["dose"]; need("%d pulses land on each point where %d did: %.3f of 0.5%%, %.1f%% to spare" % (dz_["reserve"]["pulses"], dz_["design"]["pulses"], dz_["reserve"]["total"], dz_["reserve"]["spare_percent"]) in PSEC and "noise of %.2f%%" % dz_["pulse_noise_for_a_fifth"] in PSEC, "dose at the reserve as in point17.results.json")
 need("%d W in place of %d W" % (PT["light"]["source_for_both"], PT["light"]["source_asked"]) in PSEC and "NOT adopted; it is put to the author" in PSEC and "still an allocation" in PSEC, "the 360 W source is stated as not adopted and the illuminator's share as an allocation")
+# chain 6 run 4: the layer pair a device uses (imaging/pair17.py, budget/usecase17.py): tables row by row, and the scripts they were built on
+import hashlib as _hl, os
+PR = results('imaging/pair17.results.json'); UC = results('budget/usecase17.results.json'); LSEC = B[B.index("## The layer pair a device uses"):B.index("## What v1.2 claims")]
+_h = lambda p_: _hl.sha256(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), p_), 'rb').read()).hexdigest()
+need(PR["validation_ok"] is True and UC["validation_ok"] is True, "pair17.py and usecase17.py: their internal checks pass")
+need(PR["direct17_sha256"] == _h('imaging/direct17.py') and UC["pair17_sha256"] == PR["script_sha256"] and UC["overlay17_sha256"] == _h('budget/overlay17.py'), "the layer-pair results were built on the scripts as they now stand (direct17.py, pair17.py, overlay17.py)")
+for lab_, key_ in (("contacts at a pitch of 54 nm", "contacts at 54 nm pitch"), ("a coarse feature", "coarse feature")):
+    f_ = UC["fixed"][key_]; need("| %s | %.2f-%.2f | %.2f-%.2f | %.2f-%.2f | %.2f-%.2f | %.2f-%.2f |" % (lab_, *f_["lin"], *f_["bow"], *f_["o4"], *f_["o6"], *f_["two_bow"]) in LSEC, "fixed term, 17 nm lines over %s: as in usecase17.results.json" % lab_)
+    p_ = [3 * PR[k_]["under_17nm_lines"][key_]["lin"] for k_ in ("f2", "f3")]; need(abs(min(p_) - f_["lin"][0]) < 0.002 and abs(max(p_) - f_["lin"][1]) < 0.002, "fixed term over %s is three times pair17's figure, low and high" % lab_)
+for lab_, key_ in (("One machine, identical 17 nm layers", "one_like"), ("One machine, 17 nm lines over contacts: offset and rotation per layer", "one_contacts_lin"), ("...profile written into the mask", "one_contacts_mask"), ("One machine, 17 nm lines over a coarse feature: offset and rotation per layer", "one_coarse_lin"),
+                   ("One machine, across the scan", "one_across"), ("Two machines, identical 17 nm layers, a bow each", "two_like"), ("Two machines, every mask written for its machine", "two_mask")):
+    t_ = UC["totals"][key_]; need("| %s | %.3f-%.3f | %+.1f%% to %+.1f%% | %+.1f%% to %+.1f%% |" % (lab_, *t_["nm"], *t_["strict"], *t_["useful"]) in LSEC, "total, %s: as in usecase17.results.json" % lab_)
+_ol = UC["totals"]["one_like"]; _oc = UC["totals"]["one_contacts_lin"]; _og = UC["totals"]["one_coarse_lin"]
+need(_ol["strict"][1] < 0 and "nothing closes on one machine: identical layers are 3% over" in LSEC and abs(_ol["strict"][0] + 3.1) < 0.2, "under the strict target identical layers are over (3%), and the text says nothing closes")
+need(-13.5 < _oc["strict"][0] and _oc["strict"][1] < -8.5 and 21 <= _oc["useful"][0] and _oc["useful"][1] < 24.5 and "9-13% over the strict target and has 21-24% to spare under the proposed one" in LSEC, "fine lines over contacts: 9-13% over strict, 21-24% under the proposed target")
+need(_og["useful"][1] < 0 and "outside both" in LSEC and "0.50-0.58 nm,\nis superseded" in LSEC, "the coarse feature is outside both targets and the earlier figure is marked superseded")
+need("stay the recorded ones" in LSEC and "nothing is called closed on them alone" in LSEC and "Nothing on file shows printed positions measured" in LSEC and "cannot be moved to another" in LSEC, "the layer-pair section keeps the strict targets as the record and states the mask remedy's wall and cost")
+need("Superseded in part (chain 6, run 4)" in USEC, "the run-1 useful-machine section is marked superseded in part")
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

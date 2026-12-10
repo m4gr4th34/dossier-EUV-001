@@ -1,0 +1,316 @@
+{
+ "changing_across": {
+  "grouped": 1.037,
+  "grouped_tables_too": 1.076,
+  "grouped_with_new_rows": 1.062,
+  "rows_on_file": 0.74,
+  "with_new_rows": 0.775
+ },
+ "changing_along": {
+  "grouped": 1.054,
+  "grouped_tables_too": 1.144,
+  "grouped_with_new_rows": 1.079,
+  "rows_on_file": 0.83,
+  "with_new_rows": 0.861
+ },
+ "fixed": {
+  "17 nm lines": {
+   "two_bow": [
+    0.809,
+    0.872
+   ],
+   "two_lin": [
+    1.167,
+    1.178
+   ]
+  },
+  "coarse feature": {
+   "bow": [
+    1.294,
+    1.542
+   ],
+   "lin": [
+    1.788,
+    2.073
+   ],
+   "o4": [
+    0.682,
+    0.893
+   ],
+   "o6": [
+    0.345,
+    0.481
+   ],
+   "two_bow": [
+    1.333,
+    1.578
+   ],
+   "two_lin": [
+    1.913,
+    2.182
+   ]
+  },
+  "contacts at 54 nm pitch": {
+   "bow": [
+    0.274,
+    0.352
+   ],
+   "lin": [
+    0.373,
+    0.475
+   ],
+   "o4": [
+    0.143,
+    0.196
+   ],
+   "o6": [
+    0.076,
+    0.109
+   ],
+   "two_bow": [
+    0.841,
+    0.901
+   ],
+   "two_lin": [
+    1.212,
+    1.225
+   ]
+  }
+ },
+ "heat_row": {
+  "high": {
+   "coarse_scan": 0.14,
+   "lines": 0.092
+  },
+  "low": {
+   "coarse_scan": 0.129,
+   "lines": 0.059
+  }
+ },
+ "measurement_nm": [
+  0.05,
+  0.1
+ ],
+ "new_rows": [
+  [
+   "floor vibration reaching the mirrors and frame",
+   0.08
+  ],
+  [
+   "mask clamping, load to load, at wafer scale",
+   0.1
+  ],
+  [
+   "alignment sensor to image (hand-over)",
+   0.1
+  ]
+ ],
+ "overlay17_sha256": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
+ "pair17_sha256": "0e26cb84e32d9b52f7f3917e23da8ae15e3bff76d8734161b1d1c799020072da",
+ "script_sha256": "016ded7702301d3668fb20a83e2d9fb684794457630f438f56b6285aa6ad8967",
+ "targets": {
+  "strict_one": 1.046,
+  "strict_two": 1.177,
+  "useful_one": 1.5,
+  "useful_two": 2.5
+ },
+ "totals": {
+  "one_across": {
+   "nm": [
+    1.062,
+    1.062
+   ],
+   "strict": [
+    -1.5,
+    -1.5
+   ],
+   "useful": [
+    29.2,
+    29.2
+   ]
+  },
+  "one_coarse_bow": {
+   "nm": [
+    1.685,
+    1.882
+   ],
+   "strict": [
+    -79.9,
+    -61.0
+   ],
+   "useful": [
+    -25.5,
+    -12.3
+   ]
+  },
+  "one_coarse_lin": {
+   "nm": [
+    2.088,
+    2.337
+   ],
+   "strict": [
+    -123.4,
+    -99.6
+   ],
+   "useful": [
+    -55.8,
+    -39.2
+   ]
+  },
+  "one_coarse_mask": {
+   "nm": [
+    1.08,
+    1.083
+   ],
+   "strict": [
+    -3.6,
+    -3.2
+   ],
+   "useful": [
+    27.8,
+    28.0
+   ]
+  },
+  "one_coarse_mask_tables": {
+   "nm": [
+    1.145,
+    1.148
+   ],
+   "strict": [
+    -9.7,
+    -9.4
+   ],
+   "useful": [
+    23.5,
+    23.7
+   ]
+  },
+  "one_contacts_bow": {
+   "nm": [
+    1.113,
+    1.135
+   ],
+   "strict": [
+    -8.5,
+    -6.4
+   ],
+   "useful": [
+    24.4,
+    25.8
+   ]
+  },
+  "one_contacts_lin": {
+   "nm": [
+    1.141,
+    1.179
+   ],
+   "strict": [
+    -12.7,
+    -9.1
+   ],
+   "useful": [
+    21.4,
+    23.9
+   ]
+  },
+  "one_contacts_mask": {
+   "nm": [
+    1.08,
+    1.083
+   ],
+   "strict": [
+    -3.6,
+    -3.2
+   ],
+   "useful": [
+    27.8,
+    28.0
+   ]
+  },
+  "one_contacts_mask_tables": {
+   "nm": [
+    1.145,
+    1.148
+   ],
+   "strict": [
+    -9.7,
+    -9.4
+   ],
+   "useful": [
+    23.5,
+    23.7
+   ]
+  },
+  "one_like": {
+   "nm": [
+    1.079,
+    1.079
+   ],
+   "strict": [
+    -3.1,
+    -3.1
+   ],
+   "useful": [
+    28.1,
+    28.1
+   ]
+  },
+  "two_coarse_bow": {
+   "nm": [
+    1.715,
+    1.911
+   ],
+   "strict": [
+    -62.4,
+    -45.7
+   ],
+   "useful": [
+    23.5,
+    31.4
+   ]
+  },
+  "two_contacts_bow": {
+   "nm": [
+    1.368,
+    1.406
+   ],
+   "strict": [
+    -19.4,
+    -16.2
+   ],
+   "useful": [
+    43.8,
+    45.3
+   ]
+  },
+  "two_like": {
+   "nm": [
+    1.348,
+    1.387
+   ],
+   "strict": [
+    -17.9,
+    -14.6
+   ],
+   "useful": [
+    44.5,
+    46.1
+   ]
+  },
+  "two_mask": {
+   "nm": [
+    1.081,
+    1.088
+   ],
+   "strict": [
+    7.6,
+    8.1
+   ],
+   "useful": [
+    56.5,
+    56.8
+   ]
+  }
+ },
+ "validation_ok": true
+}

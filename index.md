@@ -643,9 +643,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the quick measurement takes the design level to 129.8 wafers an hour
 - [PASS] First rung: about 94,000 photons place a 34 nm fringe to 0.05 nm
 - [PASS] First rung: a margin and a reserve of a fifth each ask the source for 360 W
+- [PASS] First rung: three missing rows take the shared-cause overlay along the scan from 1.054 to 1.079 nm
+- [PASS] First rung: and across the scan from 1.037 to 1.062 nm
+- [PASS] First rung: identical layers are then 3 percent over the strict target
+- [PASS] First rung: 17 nm lines over contacts reach 1.14 nm at the low end
+- [PASS] First rung: and 1.18 nm at the high end
+- [PASS] First rung: that leaves 21 percent under the proposed 1.5 nm
+- [PASS] First rung: 17 nm lines over a coarse feature reach 2.34 nm
+- [PASS] First rung: the earlier coarse-feature figure was about three and a half times too small
+- [PASS] First rung: a mask written for the machine leaves 1.08 nm
+- [PASS] First rung: two machines with identical layers reach 1.39 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 614 checks · 614 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 624 checks · 624 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

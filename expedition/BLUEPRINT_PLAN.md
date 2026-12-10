@@ -336,7 +336,11 @@ Run 3. DONE (E33, G13; budget/point17.py). Tables hold at 0.30 m/s with nothing 
    with 0.21 nm blur; rewrite of the claim and the light table (run 7).
    Original brief: LIGHT, HEAT AND TABLES AS ONE DESIGN POINT at the reserve state (tables at 0.30 m/s re-simulated, wafer
    heating at the higher power), so the reserve is a real margin; the measurement time inside the exchange.
-Run 4. PLACEMENT: masks written for the machine (the fixed pattern-dependent shift predicted from the measured
+Run 4. DONE (E34, E35; imaging/pair17.py, budget/usecase17.py). Coarse-feature term was 3.5x understated
+   (1.79-2.07 nm); contacts at 54 nm pitch 0.37-0.47; three rows added (0.08/0.10/0.10); strict: nothing closes
+   (identical layers 3% over); real pair 1.14-1.18 (21-24% under the proposed 1.5); masks written for the
+   machine -> 1.08 if position metrology reaches 0.05-0.10 nm (a wall). Left for run 7: the rows into the
+   table, build tests for them, cross-scan and heat rows under H13. Original brief: PLACEMENT: masks written for the machine (the fixed pattern-dependent shift predicted from the measured
    wavefront and taken out in mask data); the unlike-pattern figure by the direct method; rows for vibration,
    mask clamping and table hand-over; the overlay budget for the use-case layer pair with groups.
 Run 5. METROLOGY READ: sources for the seven walls; reclass the tests; repair marks that cannot fail;

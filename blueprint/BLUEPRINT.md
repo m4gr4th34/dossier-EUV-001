@@ -82,6 +82,10 @@ stage simulation, wafer heating, coatings, any source document.
 
 ## What a useful 17 nm machine must do (chain 6, run 1: a PROPOSAL for the author)
 
+**Superseded in part (chain 6, run 4): the figures in this section for fine lines over a coarse feature rest on a
+fixed term of 0.50-0.58 nm that the direct model has since replaced (1.79-2.07 nm), and they lack three rows. The
+current figures are in 'The layer pair a device uses' below. The table here is kept as the record of run 1.**
+
 The author, 2026-12-09 16:21 PT, on the verdict above: "what is a 'useful'
 lithography machine... if it isn't useful, it isn't a blueprint. keep trying,
 think creatively, consider what you [haven't] considered." This section is the
@@ -303,6 +307,72 @@ NOT adopted; it is put to the author.
 **What is missing.** Mask heating with a fifth more load was not modelled. The table model has one axis. The
 measurement times are allowances, not a sensor design. The heaters of H13 do not exist. Nobody but the drafter has
 checked any of this.
+
+## The layer pair a device uses (chain 6, run 4)
+
+**Status of this section: a model result (E34, OPEN-CAVEATED) and a proposed budget with a design position (E35,
+OPEN-UNVERIFIED), both the drafter's and unreviewed. It supersedes the unlike-layer figures in the sections above
+and below it. The strict targets (1.046 nm on one machine, 1.177 nm between two) stay the recorded ones; the
+proposed useful ones (1.5 and 2.5 nm) are the author's to rule on, and nothing is called closed on them alone.**
+
+The seventh referee pass found that the one-machine overlay claim kept its fifth only for identical layers with
+independent rows, and that vibration, mask clamping and the hand-over had no rows (finding 3).
+
+**The fixed term between unlike patterns, recomputed directly** (`imaging/pair17.py`: the path difference
+between a pattern's two beams on the mirror maps, for patterns of different pitch; nm, 3 sigma along the strip,
+low-high over two polishing spectra; along the scan):
+
+| 17 nm lines over... | One machine: offset and rotation per layer | ...with a bow per layer | ...a curve of order 4 also removed | ...of order 6 | Two machines, a bow each |
+|---|---|---|---|---|---|
+| contacts at a pitch of 54 nm | 0.37-0.47 | 0.27-0.35 | 0.14-0.20 | 0.08-0.11 | 0.84-0.90 |
+| a coarse feature | 1.79-2.07 | 1.29-1.54 | 0.68-0.89 | 0.34-0.48 | 1.33-1.58 |
+
+The contact pitch is an ASSUMED, representative one. **The earlier figure for the coarse feature, 0.50-0.58 nm,
+is superseded: that model let a coarse feature respond to wavefront tilt alone.** Across the scan both patterns
+use the same pupil points in this picture and no difference appears; both layers are taken to use the one dipole
+setting the heaters hold.
+
+**Three rows added** (allowances, none computed): floor vibration reaching the mirrors and frame 0.08 nm; mask
+clamping, load to load, 0.10 nm at wafer scale; alignment sensor to image (the hand-over) 0.10 nm. With shared
+causes added linearly the changing part of two layers on one machine goes from 1.054 to 1.079 nm along the
+scan and from 1.037 to 1.062 nm across it (1.144 nm along the scan if the two tables are added together
+as well).
+
+**Totals** (nm; changing part with shared causes added and the new rows in; to spare against each target):
+
+| Case | Expected (nm) | Against the strict target | Against the proposed useful target |
+|---|---|---|---|
+| One machine, identical 17 nm layers | 1.079-1.079 | -3.1% to -3.1% | +28.1% to +28.1% |
+| One machine, 17 nm lines over contacts: offset and rotation per layer | 1.141-1.179 | -12.7% to -9.1% | +21.4% to +23.9% |
+| ...with a bow per layer | 1.113-1.135 | -8.5% to -6.4% | +24.4% to +25.8% |
+| ...profile written into the mask | 1.080-1.083 | -3.6% to -3.2% | +27.8% to +28.0% |
+| ...the same, the two tables added together | 1.145-1.148 | -9.7% to -9.4% | +23.5% to +23.7% |
+| One machine, 17 nm lines over a coarse feature: offset and rotation per layer | 2.088-2.337 | -123.4% to -99.6% | -55.8% to -39.2% |
+| ...with a bow per layer | 1.685-1.882 | -79.9% to -61.0% | -25.5% to -12.3% |
+| One machine, across the scan | 1.062-1.062 | -1.5% to -1.5% | +29.2% to +29.2% |
+| Two machines, identical 17 nm layers, a bow each | 1.348-1.387 | -17.9% to -14.6% | +44.5% to +46.1% |
+| Two machines, 17 nm lines over contacts, a bow each | 1.368-1.406 | -19.4% to -16.2% | +43.8% to +45.3% |
+| Two machines, every mask written for its machine | 1.081-1.088 | +7.6% to +8.1% | +56.5% to +56.8% |
+
+**Under the strict targets nothing closes on one machine: identical layers are 3% over.** The real pair, fine
+lines over contacts, is 9-13% over the strict target and has 21-24% to spare under the proposed one. Over a
+coarse feature it is outside both.
+
+**Design position (E35, OPEN-UNVERIFIED; the drafter's choice).**
+
+1. The three rows above enter the overlay table (build tests for them are not yet written).
+2. A lower layer may not carry coarse features whose position matters, the marks used to measure overlay
+   included, unless its profile is corrected: such features must be made at a pitch near the layer's own.
+3. MASKS WRITTEN FOR THE MACHINE: we conjecture that the fixed profile between a pair of masks can be measured
+   once on a test wafer, along the arc, and written into the mask. What is left is the measurement, taken as
+   0.05-0.10 nm. Then one machine is expected at 1.08 nm for any pair, and two machines, each with masks
+   written for it, at 1.08-1.09 nm.
+
+**What is missing.** Nothing on file shows printed positions measured to 0.05-0.10 nm: it is one of the
+metrology walls. A mask written for one machine cannot be moved to another. The direct model weighs a
+pattern's two beams equally and ignores the mask's thickness; its coarse-feature figure has no second,
+independent check. Mirror heat moves a coarse feature 0.13-0.14 nm along the scan against a row of 0.11 nm
+(earlier heaters, not recomputed). The tables in the sections below are still v1.2 AS REFEREED.
 
 ## What v1.2 claims, and where the claim stops
 

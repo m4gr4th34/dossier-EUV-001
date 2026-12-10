@@ -18,6 +18,7 @@ EXEMPT = {"D5": "second rung (13 nm), not this machine", "D6": "third rung (8 nm
           "U1": "the maker's published specification for another machine: a requirement's source, settled by reading", "U2": "the maker's published specification for another machine: a requirement's source, settled by reading",
           "U3": "the roadmap's statement of need: a requirement's source, settled by reading", "U4": "the use case: a requirement's source, settled by reading",
           "U5": "a proposed requirement: settled by the author's ruling, not by a build test",
+          "E35": "a proposed budget of chain 6 run 4 (three new rows, the unlike-layer term, masks written for the machine); its build tests are written when the tables are reworked (run 7)",
           "G13": "a design position of chain 6 run 3 (one design point at the source's reserve); the tests are rewritten for it when the tables are reworked (run 7)",
           "H13": "a design position of chain 6 run 2 (three heater zones, heat removed 15 mm under the surface); BT-03 is rewritten for it when the tables are reworked (run 7)", "H14": "patents on mirror heating: background, nothing this machine is tested against",
           "M5": "Chapter 1's estimate of the machine's share of on-product overlay, used here only to bracket a proposed requirement", "J1": "a maker's report on another optics set", "K6": "the maker's own figures for its machine"}

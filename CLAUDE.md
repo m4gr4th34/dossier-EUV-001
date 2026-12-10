@@ -564,8 +564,25 @@ verification script, and its claim ledger all live here.
   spent (the illuminator's 66% is still an allocation with no cover). A margin AND a reserve of a fifth
   each would ask the source for 360 W (wafer capped at 1.56 W): NOT adopted, PUT TO THE AUTHOR. Mask heating
   at the reserve not modelled. Seventh-pass findings 1 and 2 noted, still open. 614 checks (611 numeric).
-  Next: run 4 (placement: masks written for the machine; unlike patterns by the direct method; missing rows;
-  the use-case overlay budget against both target pairs), then runs 5-8 of QUEUE 8.
+  Chain 6 run 4 - **THE LAYER PAIR A DEVICE USES; UNDER THE STRICT TARGET NOTHING CLOSES.** `E34`
+  (OPEN-CAVEATED, `imaging/pair17.py`: the two-beam path difference on the mirror maps for patterns of any
+  pitch; agrees with the image model on coma/trefoil within 4%, reproduces direct17.py exactly) and `E35`
+  (OPEN-UNVERIFIED, `budget/usecase17.py`; replaces E29/E32 for unlike layers). FIXED TERM on one machine after
+  offset+rotation per layer (3 sigma): 17 nm lines over contacts at 54 nm pitch (ASSUMED pitch) 0.37-0.47 nm
+  (0.27-0.35 with a bow); over a COARSE feature 1.79-2.07 nm - **E29's 0.50-0.58 is SUPERSEDED (3.5x too
+  small: its coarse feature answered to tilt alone); MAJOR CATCH, open.** THREE ROWS ADDED as allowances
+  (floor vibration 0.08, mask clamping 0.10, alignment-sensor-to-image hand-over 0.10 nm; not computed, no
+  build tests yet): shared-cause totals 1.054 -> 1.079 along, 1.037 -> 1.062 across (1.144 with tables
+  grouped). **STRICT (recorded): identical layers 3% OVER - nothing closes.** Real pair (lines over contacts):
+  1.14-1.18 nm = 9-13% over strict, 21-24% to spare under the proposed useful 1.5 (U5, author's ruling
+  pending). Over a coarse feature 2.09-2.34: outside both -> lower layers may not carry coarse features whose
+  position matters (overlay marks included) unless corrected. MASKS WRITTEN FOR THE MACHINE (conjecture):
+  profile measured once per mask pair and written into the mask; left = the measurement (0.05-0.10 nm, a
+  metrology WALL); then 1.08 nm on one machine, 1.08-1.09 between two (8% inside strict 1.177); masks are tied
+  to a machine. Two machines, identical layers, no such masks: 1.35-1.39. Minor (open): heat moves a coarse
+  feature 0.13-0.14 nm along the scan vs the 0.11 row. `consistency.py` now checks the hashes of imported
+  scripts for these two results. Seventh-pass finding 3 noted, still open. 624 checks (621 numeric).
+  Next: run 5 (metrology sources for the walls; repair marks; consistency able to fail), then runs 6-8.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -591,7 +608,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 117 RESOLVED and 75 OPEN (including
+  `editions/dossier.source.html` publishes 117 RESOLVED and 78 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
