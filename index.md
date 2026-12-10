@@ -631,11 +631,21 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: a uniform flood carries about fifteen times the present heat
 - [PASS] First rung: two spots need each zone’s light known to 1.55 percent
 - [PASS] First rung: three zones need each zone’s light known to 0.67 percent
-- [PASS] First rung: a row for the glass temperature takes the wavefront total from 0.23 to 0.233 nm
+- [PASS] First rung: a row for the glass temperature takes the wavefront total from 0.234 to 0.236 nm
 - [PASS] First rung: cooling 15 mm under the surface loosens zone steadiness about eightfold
+- [PASS] First rung: the source’s reserve gives 1.56 W at the wafer
+- [PASS] First rung: 1.56 W asks the wafer table for 0.30 m/s
+- [PASS] First rung: 167 pulses land on each point at the reserve
+- [PASS] First rung: the dose budget at the reserve is 0.41 of 0.5 percent, 17 percent to spare
+- [PASS] First rung: each cooling plate removes 12,000 W/m² at the reserve
+- [PASS] First rung: 2.45 s to spare in each wafer at the reserve
+- [PASS] First rung: the slow measurement leaves 138.7 wafers an hour at the reserve
+- [PASS] First rung: the quick measurement takes the design level to 129.8 wafers an hour
+- [PASS] First rung: about 94,000 photons place a 34 nm fringe to 0.05 nm
+- [PASS] First rung: a margin and a reserve of a fifth each ask the source for 360 W
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 604 checks · 604 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 614 checks · 614 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

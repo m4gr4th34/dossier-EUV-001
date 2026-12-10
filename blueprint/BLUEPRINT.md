@@ -225,7 +225,7 @@ mirrors for more than one mask with:
    (the sensor the cross-scan claim already needs, BT-26);
 5. each zone steady to 0.5% (18 mW at the tightest, the first mirror);
 6. each mirror's glass trimmed by its coolant temperature to within 69 mK of its best temperature at the
-   tightest mirror, under a NEW static row of 0.035 nm (wavefront total 0.23 -> 0.233 nm; not yet in the table).
+   tightest mirror, under a NEW static row of 0.035 nm (wavefront total 0.234 -> 0.236 nm; not yet in the table).
 
 Expected consequence: the mirrors stop limiting the use of the source's reserve, because the heaters hold the
 reserve state whatever the source does. Whether the tables and the wafer allow it is the next run's question.
@@ -235,6 +235,74 @@ for each zone's light. Four-pole settings and masks more than half clear are not
 figures are for settled heat: H10 found a step overshoots by a fifth to a half, and that was not repeated for
 zones. A zero-expansion temperature that varies across a blank cannot be trimmed and has no figure. An uncooled,
 radiatively cooled mirror, as the patents describe, was not modelled.
+
+## One design point at the source's reserve (chain 6, run 3)
+
+**Status of this section: a model result (E33, OPEN-CAVEATED) and a design position taken from it (G13,
+OPEN-UNVERIFIED), both the drafter's and unreviewed. The tables, sheets and build tests below are still v1.2 AS
+REFEREED.**
+
+The seventh referee pass found that the source's reserve could not be called the light margin, because spending
+it broke the sharpness budget and asked the tables for a speed they were never simulated at (finding 1), and that
+the cross-scan claim needs a measurement at every wafer for which the speed claim left 0.08 s (finding 2). With
+heaters meant to hold the mirrors at the reserve state (H13), the rest of the machine was run at the reserve:
+1.56 W at the wafer and 0.30 m/s, where the design level is 1.30 W and 0.25 m/s (`budget/point17.py`).
+
+**Tables** (16 ms of settling, moving mass known to 0.03%; worst of three notch errors and three noise seeds; rows
+of 0.19 nm each):
+
+| Case | Wafer table (nm) | Mask table, at wafer scale (nm) | Wafer table blur (nm) | Mask table blur (nm) | Against the rows | One exposure's rows with these figures (nm; 0.587 as budgeted) |
+|---|---|---|---|---|---|---|
+| Design level, 20 m/s2 | 0.180 | 0.171 | 0.21 | 0.19 | inside | 0.578 |
+| Reserve, 20 m/s2 | 0.188 | 0.189 | 0.21 | 0.20 | inside | 0.586 |
+| Design level, 30 m/s2 | 0.244 | 0.231 | 0.29 | 0.28 | OUTSIDE | 0.620 |
+| Reserve, 30 m/s2 | 0.266 | 0.262 | 0.34 | 0.32 | OUTSIDE | 0.641 |
+
+The tables hold at the reserve's speed with nothing left inside their rows. **Tables at 30 m/s2, kept open as an
+option until now, do not hold their rows; the option is withdrawn.** The wafer table's worst blur, 0.21 nm, is a
+hair over the 0.2 nm the image budget assumes, at both speeds.
+
+**Wafer heat** (the dose is unchanged, so each field takes the same energy a fifth faster; 400 Pa of hydrogen in a
+0.1 mm gap):
+
+| Level | Each plate removes (W/m2) | Plates below the wafer (K) | ...if half the molecules take the wall's temperature (K) | Left after the per-field correction, removal matched to 100 / 95 / 90% (nm; row 0.20) | The row asks removal matched within |
+|---|---|---|---|---|---|
+| Design level | 10000 | 11.2 | 22.5 | 0.18 / 0.20 / 0.22 | 5.4% |
+| Reserve | 12000 | 13.4 | 27.0 | 0.19 / 0.21 / 0.23 | 2.1% |
+
+**Dose.** At the reserve 167 pulses land on each point where 200 did: 0.413 of 0.5%, 17.4% to spare where the
+design level has 22.8%. Keeping a fifth needs pulse-to-pulse noise of 1.44% where 1.5% is allowed.
+
+**Time for the per-wafer measurements through the optics** (the cross-scan scale to 0.05 nm; the offset of fine
+lines). Photons are not the limit: 9.4e+04 photons place a 34 nm fringe of contrast 0.5 to 0.05 nm, and a 20 um
+mark passing 1% of its light to a detector collects them in microseconds. Table moves are the limit: 0.12 s with
+a plate of three detector pairs 20 mm off the path to the first field, 0.71 s with one detector pair taken to
+three positions 200 mm away and back (allowances: 16 ms to settle and 10 ms to read at each position, 30 ms for
+the mask table, moves at 20 m/s2 up to 1 m/s). What the 4 s exchange already contains is not broken down on file,
+so the time is counted as extra.
+
+| Level | Spare time per wafer against 130 wafers/hour (s) | Wafers/hour with the measurement | To spare in wafers | To spare in watts |
+|---|---|---|---|---|
+| Design level | 0.08 | 127.1 to 129.8 | -2.2% to -0.1% | -4.4% to -0.3% |
+| Reserve | 2.45 | 138.7 to 141.9 | +6.7% to +9.2% | +14.7% to +19.7% |
+
+**At the design level the machine, with the measurements its own claims need, is expected to fall short of the
+author's 130 wafers/hour.**
+
+**Design position (G13, OPEN-UNVERIFIED; the drafter's choice).** We conjecture the first-attempt machine should
+be specified as ONE design point at the reserve: 1.56 W at the wafer, 0.30 m/s, tables at 20 m/s2 with 16 ms of
+settling, mirror heaters holding the reserve state (H13), wafer cooling matched to the dose within
+2.1%, pulse-to-pulse noise 1.44%, and a plate of three detector pairs for the per-wafer measurements.
+
+**Light then has 7-9% to spare in wafers and 15-20% in watts against 130 wafers/hour. That is not a margin of a
+fifth, and it spends the whole reserve:** nothing then covers an illuminator that passes less than the 66% it has
+been allocated, which is still an allocation and not a design. A margin of a fifth and a reserve of a fifth
+together would ask the source for 360 W in place of 300 W, with the wafer never given more than 1.56 W. That is
+NOT adopted; it is put to the author.
+
+**What is missing.** Mask heating with a fifth more load was not modelled. The table model has one axis. The
+measurement times are allowances, not a sensor design. The heaters of H13 do not exist. Nobody but the drafter has
+checked any of this.
 
 ## What v1.2 claims, and where the claim stops
 

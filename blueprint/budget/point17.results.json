@@ -1,0 +1,167 @@
+{
+ "dose": {
+  "design": {
+   "at_point": 0.33,
+   "pulses": 200,
+   "spare_percent": 22.8,
+   "total": 0.386
+  },
+  "pulse_noise_for_a_fifth": 1.44,
+  "reserve": {
+   "at_point": 0.361,
+   "pulses": 167,
+   "spare_percent": 17.4,
+   "total": 0.413
+  }
+ },
+ "light": {
+  "P_design": 1.3,
+  "P_reserve": 1.56,
+  "margin_W_design": 0.6,
+  "margin_W_reserve": 20.7,
+  "margin_wph_reserve": 9.7,
+  "power_needed": 1.293,
+  "source_asked": 300,
+  "source_for_both": 360,
+  "v_design": 0.25,
+  "v_reserve": 0.3,
+  "wph_design": 130.4,
+  "wph_design_30": 136.7,
+  "wph_reserve": 142.6,
+  "wph_reserve_30": 150.1
+ },
+ "measure": {
+  "best_s": 0.12,
+  "coarse mark": {
+   "photons": 1270000.0,
+   "seconds": 9.3e-05
+  },
+  "design": {
+   "margin_W_best": -0.3,
+   "margin_W_worst": -4.4,
+   "margin_best": -0.1,
+   "margin_worst": -2.2,
+   "spare_s": 0.08,
+   "wph_best": 129.8,
+   "wph_worst": 127.1
+  },
+  "mark at the product's pitch": {
+   "photons": 93700.0,
+   "seconds": 6.9e-06
+  },
+  "reserve": {
+   "margin_W_best": 19.7,
+   "margin_W_worst": 14.7,
+   "margin_best": 9.2,
+   "margin_worst": 6.7,
+   "spare_s": 2.45,
+   "wph_best": 141.9,
+   "wph_worst": 138.7
+  },
+  "worst_s": 0.71
+ },
+ "script_sha256": "1a42e97c7d16ab474ef98156ffe699cc9ac292b5dcc5091bfab5c96e4183b3a6",
+ "tables": {
+  "design, 20 m/s2": {
+   "budgeted": 0.587,
+   "inside": true,
+   "mask": 0.171,
+   "mask_blur": 0.19,
+   "one_exposure": 0.578,
+   "two_layers": 0.817,
+   "wafer": 0.18,
+   "wafer_blur": 0.21
+  },
+  "design, 30 m/s2": {
+   "budgeted": 0.587,
+   "inside": false,
+   "mask": 0.231,
+   "mask_blur": 0.28,
+   "one_exposure": 0.62,
+   "two_layers": 0.877,
+   "wafer": 0.244,
+   "wafer_blur": 0.29
+  },
+  "reserve, 20 m/s2": {
+   "budgeted": 0.587,
+   "inside": true,
+   "mask": 0.189,
+   "mask_blur": 0.2,
+   "one_exposure": 0.586,
+   "two_layers": 0.828,
+   "wafer": 0.188,
+   "wafer_blur": 0.21
+  },
+  "reserve, 30 m/s2": {
+   "budgeted": 0.587,
+   "inside": false,
+   "mask": 0.262,
+   "mask_blur": 0.32,
+   "one_exposure": 0.641,
+   "two_layers": 0.907,
+   "wafer": 0.266,
+   "wafer_blur": 0.34
+  }
+ },
+ "validation_ok": true,
+ "wafer": {
+  "design": {
+   "400_0.5_100": {
+    "left_nm": 0.185,
+    "plate_K": 22.5
+   },
+   "400_0.5_90": {
+    "left_nm": 0.22,
+    "plate_K": 20.2
+   },
+   "400_0.5_95": {
+    "left_nm": 0.199,
+    "plate_K": 21.4
+   },
+   "400_1.0_100": {
+    "left_nm": 0.185,
+    "plate_K": 11.2
+   },
+   "400_1.0_90": {
+    "left_nm": 0.219,
+    "plate_K": 10.1
+   },
+   "400_1.0_95": {
+    "left_nm": 0.199,
+    "plate_K": 10.6
+   },
+   "flux_each": 10000,
+   "match_for_row_percent": 5.4,
+   "no_plates": 0.917
+  },
+  "reserve": {
+   "400_0.5_100": {
+    "left_nm": 0.194,
+    "plate_K": 27.0
+   },
+   "400_0.5_90": {
+    "left_nm": 0.229,
+    "plate_K": 24.3
+   },
+   "400_0.5_95": {
+    "left_nm": 0.208,
+    "plate_K": 25.6
+   },
+   "400_1.0_100": {
+    "left_nm": 0.194,
+    "plate_K": 13.4
+   },
+   "400_1.0_90": {
+    "left_nm": 0.228,
+    "plate_K": 12.1
+   },
+   "400_1.0_95": {
+    "left_nm": 0.208,
+    "plate_K": 12.8
+   },
+   "flux_each": 12000,
+   "match_for_row_percent": 2.1,
+   "no_plates": 0.928
+  }
+ }
+}

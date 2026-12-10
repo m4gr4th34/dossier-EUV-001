@@ -545,12 +545,27 @@ verification script, and its claim ledger all live here.
   (18 mW), trim 69 mK; at 10 mm 2.9% / 0.9%. POSITION H13: three driven zones per mirror, heat removed ~15 mm
   under the surface, each mask's light MEASURED zone by zone (pole split swings 8-51% with absorber and
   angle; 3.86 vs 4.0 degrees = 1% of light), fine-line offset measured per wafer, a NEW static row of 0.035 nm
-  for the zero-expansion temperature (wavefront total 0.23 -> 0.233, NOT yet in the table). Expected: mirrors
+  for the zero-expansion temperature (wavefront total 0.234 -> 0.236, NOT yet in the table; run 2's '0.23 -> 0.233' was a rounding error, corrected in run 3). Expected: mirrors
   stop limiting the source reserve. NO heater design, NO near-surface cooling design, NO zone-light sensor;
   four poles and masks over half clear NOT covered; transient not rerun; uncooled mirrors (as the patents
   describe) not modelled. In BLUEPRINT.md write 'first mirror', never 'M1' (clashes with ledger ids).
-  Seventh-pass finding 12 RESOLVED; 1, 5, 6 noted, still open. 604 checks (601 numeric). Next: run 3 (light,
-  heat and tables as one design point at the reserve state), then runs 4-8 of QUEUE 8.
+  Seventh-pass finding 12 RESOLVED; 1, 5, 6 noted, still open. 604 checks (601 numeric).
+  Chain 6 run 3 - **THE MACHINE AS ONE DESIGN POINT AT THE SOURCE'S RESERVE (1.56 W, 0.30 m/s).** `E33`
+  (OPEN-CAVEATED, `budget/point17.py`, four internal checks) and `G13` (OPEN-UNVERIFIED design position;
+  replaces G11's reading). TABLES at 0.30 m/s (20 m/s2, 16 ms, mass 0.03%): 0.188 / 0.189 nm against rows of
+  0.19 - hold, NOTHING left in the rows; **30 m/s2 tables break the rows (0.23-0.27 nm): that option is
+  WITHDRAWN.** Worst wafer-table blur 0.21 nm vs 0.2 assumed (open, minor). WAFER HEAT: plates remove
+  12,000 W/m2, 13.4 K below the wafer (27.0 at half accommodation); the 0.20 row asks removal matched within
+  2.1% (5.4% at the design level). DOSE: 167 pulses, 17.4% to spare (<20%); a fifth needs pulse noise 1.44%.
+  MEASUREMENT TIME per wafer (cross-scan scale + fine-line offset through the optics): photons are not the
+  limit, table moves are: 0.12 s (three-detector plate) to 0.71 s. **NEW MAJOR CATCH (open): at the design
+  level (1.30 W) the machine WITH those measurements makes 127.1-129.8 wph - SHORT of the author's 130.** At
+  the reserve 138.7-141.9 wph: 7-9% in wafers, 15-20% in watts - NOT a fifth, and the WHOLE reserve is
+  spent (the illuminator's 66% is still an allocation with no cover). A margin AND a reserve of a fifth
+  each would ask the source for 360 W (wafer capped at 1.56 W): NOT adopted, PUT TO THE AUTHOR. Mask heating
+  at the reserve not modelled. Seventh-pass findings 1 and 2 noted, still open. 614 checks (611 numeric).
+  Next: run 4 (placement: masks written for the machine; unlike patterns by the direct method; missing rows;
+  the use-case overlay budget against both target pairs), then runs 5-8 of QUEUE 8.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -576,7 +591,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 115 RESOLVED and 72 OPEN (including
+  `editions/dossier.source.html` publishes 117 RESOLVED and 75 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

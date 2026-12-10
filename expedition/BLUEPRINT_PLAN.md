@@ -329,7 +329,12 @@ Run 2. DONE (H12, H13, H14; heat/flood17.py). The flood is REJECTED (196 W, more
    setting or source level can produce, or a uniform flood), by heaters with independently driven zones. Model it
    with heat/mask17.py's functions: sensitivity, steadiness, the zero-expansion temperature's static row, pole
    imbalance against mask stack. Read what is public on mirror heating in real machines.
-Run 3. LIGHT, HEAT AND TABLES AS ONE DESIGN POINT at the reserve state (tables at 0.30 m/s re-simulated, wafer
+Run 3. DONE (E33, G13; budget/point17.py). Tables hold at 0.30 m/s with nothing left in their rows; 30 m/s2
+   WITHDRAWN; wafer cooling to 2.1%; pulse noise 1.44%; measurement time 0.12-0.71 s per wafer. With it the
+   design level makes 127.1-129.8 wph (SHORT of 130); the reserve 138.7-141.9 (7-9% wafers, 15-20% watts, the
+   whole reserve spent). For the AUTHOR: ask the source for 360 W? Left: mask heating at the reserve; the image
+   with 0.21 nm blur; rewrite of the claim and the light table (run 7).
+   Original brief: LIGHT, HEAT AND TABLES AS ONE DESIGN POINT at the reserve state (tables at 0.30 m/s re-simulated, wafer
    heating at the higher power), so the reserve is a real margin; the measurement time inside the exchange.
 Run 4. PLACEMENT: masks written for the machine (the fixed pattern-dependent shift predicted from the measured
    wavefront and taken out in mask data); the unlike-pattern figure by the direct method; rows for vibration,

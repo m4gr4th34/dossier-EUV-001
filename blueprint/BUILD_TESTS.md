@@ -317,6 +317,7 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - E27: the drafter's reruns of the sixth referee's points
 - E8: superseded by the rigorous image calculation (E10, E13)
 - G12: a classing of the tests themselves against the measurements on file: settled by reading metrology sources, not by a build test
+- G13: a design position of chain 6 run 3 (one design point at the source's reserve); the tests are rewritten for it when the tables are reworked (run 7)
 - H13: a design position of chain 6 run 2 (three heater zones, heat removed 15 mm under the surface); BT-03 is rewritten for it when the tables are reworked (run 7)
 - H14: patents on mirror heating: background, nothing this machine is tested against
 - H3: a risk ranking, the drafter's judgment: nothing to measure

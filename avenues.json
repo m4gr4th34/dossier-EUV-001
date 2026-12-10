@@ -3777,16 +3777,76 @@
     "hi": 0.68
    },
    {
-    "label": "First rung: a row for the glass temperature takes the wavefront total from 0.23 to 0.233 nm",
-    "expr": "sqrt(0.23 ** 2 + 0.035 ** 2)",
-    "lo": 0.232,
-    "hi": 0.234
+    "label": "First rung: a row for the glass temperature takes the wavefront total from 0.234 to 0.236 nm",
+    "expr": "sqrt(0.2335 ** 2 + 0.035 ** 2)",
+    "lo": 0.2355,
+    "hi": 0.2365
    },
    {
     "label": "First rung: cooling 15 mm under the surface loosens zone steadiness about eightfold",
     "expr": "0.51 / 0.06",
     "lo": 8,
     "hi": 9
+   },
+   {
+    "label": "First rung: the source’s reserve gives 1.56 W at the wafer",
+    "expr": "1.30 * 1.2",
+    "lo": 1.55,
+    "hi": 1.57
+   },
+   {
+    "label": "First rung: 1.56 W asks the wafer table for 0.30 m/s",
+    "expr": "1.56 / (200 * 0.026)",
+    "lo": 0.299,
+    "hi": 0.301
+   },
+   {
+    "label": "First rung: 167 pulses land on each point at the reserve",
+    "expr": "0.001 / 0.30 * 50000",
+    "lo": 166,
+    "hi": 168
+   },
+   {
+    "label": "First rung: the dose budget at the reserve is 0.41 of 0.5 percent, 17 percent to spare",
+    "expr": "100 * (1 - sqrt((0.33 * sqrt(200 / 167)) ** 2 + 0.2 ** 2) / 0.5)",
+    "lo": 17,
+    "hi": 18
+   },
+   {
+    "label": "First rung: each cooling plate removes 12,000 W/m² at the reserve",
+    "expr": "200 * 0.30 / (2 * 0.0025)",
+    "lo": 11900,
+    "hi": 12100
+   },
+   {
+    "label": "First rung: 2.45 s to spare in each wafer at the reserve",
+    "expr": "3600 / 130 - 3600 / 142.6",
+    "lo": 2.4,
+    "hi": 2.5
+   },
+   {
+    "label": "First rung: the slow measurement leaves 138.7 wafers an hour at the reserve",
+    "expr": "3600 / (3600 / 142.6 + 0.71)",
+    "lo": 138.5,
+    "hi": 138.9
+   },
+   {
+    "label": "First rung: the quick measurement takes the design level to 129.8 wafers an hour",
+    "expr": "3600 / (3600 / 130.38 + 0.12)",
+    "lo": 129.7,
+    "hi": 129.9
+   },
+   {
+    "label": "First rung: about 94,000 photons place a 34 nm fringe to 0.05 nm",
+    "expr": "2 * (34 / (2 * pi * 0.5 * 0.05)) ** 2",
+    "lo": 93000,
+    "hi": 95000
+   },
+   {
+    "label": "First rung: a margin and a reserve of a fifth each ask the source for 360 W",
+    "expr": "250 * 1.2 * 1.2",
+    "lo": 359,
+    "hi": 361
    },
    {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
