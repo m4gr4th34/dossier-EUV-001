@@ -1,0 +1,245 @@
+{
+ "booked": {
+  "across": 1.141,
+  "along": 1.226,
+  "group_across": 0.325,
+  "group_along": 0.537
+ },
+ "calibration": {
+  "mask": {
+   "beta_ppm": 9.4,
+   "left_3sigma_ppm": 0.66,
+   "recovered_other_ppm": -100.09,
+   "sigma_noise_only_ppm": 0.4,
+   "sigma_one_scan_ppm": 0.44,
+   "white_bound_ppm": 0.09,
+   "window_ms": 50.0
+  },
+  "step": {
+   "beta_ppm": 1.8,
+   "left_3sigma_ppm": 0.83,
+   "recovered_other_ppm": -100.19,
+   "sigma_noise_only_ppm": 0.59,
+   "sigma_one_scan_ppm": 0.55,
+   "white_bound_ppm": 0.21,
+   "window_ms": 107.2
+  },
+  "wafer": {
+   "beta_ppm": 9.4,
+   "left_3sigma_ppm": 1.48,
+   "recovered_other_ppm": -100.17,
+   "sigma_noise_only_ppm": 0.86,
+   "sigma_one_scan_ppm": 0.99,
+   "white_bound_ppm": 0.36,
+   "window_ms": 50.0
+  }
+ },
+ "changing": {
+  "across": 1.112,
+  "across_opposite": 1.112,
+  "along": 1.121,
+  "along_drift": 1.132,
+  "along_opposite": 1.121
+ },
+ "comparison": {
+  "across": -6.3,
+  "across_opposite": -6.3,
+  "along": -7.1,
+  "along_drift": -8.2,
+  "along_opposite": -7.2
+ },
+ "drift_ppm": 100,
+ "group": {
+  "across": 0.201,
+  "across_opposite": 0.203,
+  "along": 0.203,
+  "along_drift": 0.258,
+  "along_opposite": 0.205
+ },
+ "other_table_spare": 43.4,
+ "pair": {
+  "offset": [
+   1.423,
+   1.425
+  ],
+  "offset_spare": [
+   -1.8,
+   -1.7
+  ],
+  "random": [
+   1.163,
+   1.164
+  ],
+  "random_spare": [
+   16.8,
+   17.0
+  ]
+ },
+ "requirement": {
+  "one": 1.4,
+  "two": 2.0
+ },
+ "room_for_table_differences": 1.13,
+ "rule": {
+  "calibration_s": 5.0,
+  "lot": 25,
+  "wph": {
+   "20/design": {
+    "best": [
+     125.6,
+     128.7
+    ],
+    "exchange": [
+     124.9,
+     127.9
+    ],
+    "idle_slot": [
+     120.8,
+     123.8
+    ],
+    "no_rule": [
+     126.5,
+     129.6
+    ]
+   },
+   "20/reserve": {
+    "best": [
+     137.0,
+     140.6
+    ],
+    "exchange": [
+     136.1,
+     139.7
+    ],
+    "idle_slot": [
+     131.7,
+     135.2
+    ],
+    "no_rule": [
+     138.0,
+     141.7
+    ]
+   }
+  }
+ },
+ "same_mass_error_p90": {
+  "here": 0.167,
+  "ninth17": 0.167
+ },
+ "scans": 4,
+ "script_sha256": "fc467069a56cd2db9063f97b54bdc0d851d612b39f7dbc0740df370433a5eb97",
+ "seeds": 120,
+ "spare": {
+  "across": 20.6,
+  "across_opposite": 20.5,
+  "along": 19.9,
+  "along_drift": 19.1,
+  "along_opposite": 19.9
+ },
+ "tables": {
+  "mask": {
+   "drift": {
+    "largest": 0.122,
+    "mean3": 0.105,
+    "median": 0.063,
+    "p90": 0.083,
+    "p997": 0.106
+   },
+   "one": {
+    "largest": 0.045,
+    "mean3": 0.048,
+    "median": 0.032,
+    "p90": 0.04,
+    "p997": 0.045
+   },
+   "opposite": {
+    "largest": 0.074,
+    "mean3": 0.067,
+    "median": 0.046,
+    "p90": 0.055,
+    "p997": 0.069
+   },
+   "pair": {
+    "largest": 0.078,
+    "mean3": 0.065,
+    "median": 0.044,
+    "p90": 0.053,
+    "p997": 0.067
+   }
+  },
+  "mask_standing": {
+   "one": {
+    "largest": 0.048,
+    "mean3": 0.047,
+    "median": 0.03,
+    "p90": 0.038,
+    "p997": 0.048
+   },
+   "pair": {
+    "largest": 0.076,
+    "mean3": 0.065,
+    "median": 0.043,
+    "p90": 0.053,
+    "p997": 0.069
+   }
+  },
+  "step": {
+   "one": {
+    "largest": 0.089,
+    "mean3": 0.094,
+    "median": 0.065,
+    "p90": 0.081,
+    "p997": 0.089
+   },
+   "opposite": {
+    "largest": 0.172,
+    "mean3": 0.137,
+    "median": 0.095,
+    "p90": 0.114,
+    "p997": 0.141
+   },
+   "pair": {
+    "largest": 0.155,
+    "mean3": 0.136,
+    "median": 0.093,
+    "p90": 0.113,
+    "p997": 0.139
+   }
+  },
+  "wafer": {
+   "drift": {
+    "largest": 0.194,
+    "mean3": 0.153,
+    "median": 0.1,
+    "p90": 0.124,
+    "p997": 0.164
+   },
+   "one": {
+    "largest": 0.094,
+    "mean3": 0.096,
+    "median": 0.067,
+    "p90": 0.081,
+    "p997": 0.092
+   },
+   "opposite": {
+    "largest": 0.157,
+    "mean3": 0.139,
+    "median": 0.095,
+    "p90": 0.115,
+    "p997": 0.143
+   },
+   "pair": {
+    "largest": 0.159,
+    "mean3": 0.138,
+    "median": 0.094,
+    "p90": 0.114,
+    "p997": 0.143
+   }
+  }
+ },
+ "uncalibrated_rows": {
+  "mask": 0.221,
+  "wafer": 0.262
+ },
+ "validation_ok": true
+}

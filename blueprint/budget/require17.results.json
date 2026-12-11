@@ -271,6 +271,111 @@
    "verdict": "OUTSIDE"
   },
   {
+   "across": 1.112,
+   "along": [
+    1.121,
+    1.121
+   ],
+   "comparison": [
+    -7.2,
+    -7.2
+   ],
+   "label": "the tables' gain re-identified before each lot, identical layers, three standard deviations",
+   "ledger": "E46",
+   "requirement": 1.4,
+   "scope": "one",
+   "spare": [
+    19.9,
+    19.9
+   ],
+   "spare_across": 20.6,
+   "verdict": "inside, less than a fifth"
+  },
+  {
+   "across": 1.112,
+   "along": [
+    1.121,
+    1.121
+   ],
+   "comparison": [
+    -7.2,
+    -7.2
+   ],
+   "label": "the same, the second layer scanned and stepped the opposite way",
+   "ledger": "E46",
+   "requirement": 1.4,
+   "scope": "one",
+   "spare": [
+    19.9,
+    19.9
+   ],
+   "spare_across": 20.6,
+   "verdict": "inside, less than a fifth"
+  },
+  {
+   "across": null,
+   "along": [
+    1.132,
+    1.132
+   ],
+   "comparison": [
+    -8.2,
+    -8.2
+   ],
+   "label": "the same, the gain drifting 100 ppm inside the lot (the figure carried)",
+   "ledger": "E46, G22",
+   "requirement": 1.4,
+   "scope": "one",
+   "spare": [
+    19.1,
+    19.1
+   ],
+   "spare_across": null,
+   "verdict": "inside, less than a fifth"
+  },
+  {
+   "across": null,
+   "along": [
+    1.163,
+    1.164
+   ],
+   "comparison": [
+    -11.3,
+    -11.2
+   ],
+   "label": "lines over contacts with those tables, 0.3 nm counted as random",
+   "ledger": "E46",
+   "requirement": 1.4,
+   "scope": "one",
+   "spare": [
+    16.9,
+    16.9
+   ],
+   "spare_across": null,
+   "verdict": "inside, less than a fifth"
+  },
+  {
+   "across": null,
+   "along": [
+    1.423,
+    1.425
+   ],
+   "comparison": [
+    -36.2,
+    -36.0
+   ],
+   "label": "lines over contacts with those tables, 0.3 nm counted as the offset it is",
+   "ledger": "E46",
+   "requirement": 1.4,
+   "scope": "one",
+   "spare": [
+    -1.8,
+    -1.6
+   ],
+   "spare_across": null,
+   "verdict": "OUTSIDE"
+  },
+  {
    "across": null,
    "along": [
     1.182,
@@ -287,6 +392,27 @@
    "spare": [
     39.3,
     40.9
+   ],
+   "spare_across": null,
+   "verdict": "keeps a fifth"
+  },
+  {
+   "across": null,
+   "along": [
+    1.121,
+    1.132
+   ],
+   "comparison": [
+    3.8,
+    4.8
+   ],
+   "label": "the other wafer table, gain re-identified on each table (errors fixed to a table are in no row)",
+   "ledger": "E46",
+   "requirement": 2.0,
+   "scope": "two",
+   "spare": [
+    43.4,
+    44.0
    ],
    "spare_across": null,
    "verdict": "keeps a fifth"
@@ -404,12 +530,12 @@
  "counts": {
   "one": {
    "fifth": 0,
-   "n": 12,
-   "outside": 2
+   "n": 17,
+   "outside": 3
   },
   "two": {
-   "fifth": 4,
-   "n": 6,
+   "fifth": 5,
+   "n": 7,
    "outside": 0
   }
  },
@@ -417,7 +543,7 @@
   "one": 1.4,
   "two": 2.0
  },
- "script_sha256": "a72c4b4c132899636f92b7067ccee4dd20cac72768fe4577b07e73cc22968b1b",
+ "script_sha256": "131f7b040641a508344a1186ef5dce5187c67101dc3d7ad76ad10d79ab63692c",
  "source": {
   "for_a_full_fifth": {
    "ceiling_W": [
@@ -466,6 +592,6 @@
    129.6
   ]
  },
- "table_sha256": "e1b50be60eca68ecf70fcbc852a72358bf145041239d4f76b58823c9502a1675",
+ "table_sha256": "bb13d609f9edf7415435b7e9975027a20d1c9a112fd93e678026df768db70b08",
  "validation_ok": true
 }

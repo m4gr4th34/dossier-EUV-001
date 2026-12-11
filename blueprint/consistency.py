@@ -446,7 +446,7 @@ TEST_MARKS = {3: ["steady to %.1f mW (%.2f%% of its power" % (_z76["tightest_mW"
     27: ["light known to %.2f%% of that zone's light" % _z76["linear"]["knowledge_percent"]],
     28: ["No more than %.2f s added to each wafer with three detector pairs on one plate, %.2f s with one pair" % (_me6["best_s"], _me6["worst_s"])],
     30: ["%.3f nm or less (three standard deviations" % CON6["fixed"]["lin"][1], "no more than %.3f nm left between the points" % (3 * max(PF6[k]["sampled"]["17"] for k in ("f2", "f3")))],
-    31: ["no more than %.3f nm along the scan and %.3f nm across it in nine pairs of ten" % (_g26["p90"]["along"]["near"], _g26["p90"]["across"]["near"])],
+    31: ["differ by no more than %.2f nm along the scan and %.2f nm across it at the mean plus three standard deviations (the model expects %.3f and %.3f" % (1.1 * results('budget/tables17.results.json')["group"]["along_drift"], 1.1 * results('budget/tables17.results.json')["group"]["across"], results('budget/tables17.results.json')["group"]["along_drift"], results('budget/tables17.results.json')["group"]["across"])],
     32: ["the model expects %.2f there and %.2f in focus" % (min(_q6["allowances_70nm"]), min(_q6["in_focus"]))]}
 def chk_marks(md):
     out = []; parts = re.split(r"\n## BT-(\d\d)  ", md); sec = {int(parts[k]): " ".join(parts[k + 1].split()) for k in range(1, len(parts), 2)}
@@ -550,13 +550,13 @@ def chk_require(text, flat):
     i, j = text.find("<!-- REQUIREMENT CASES BEGIN"), text.find("<!-- REQUIREMENT CASES END -->")
     if i < 0 or j < 0: out.append("the table of cases against the requirement is missing")
     elif text[text.index("\n", i) + 1:j].strip() != RQ17.table().strip(): out.append("the table of cases differs from what budget/require17.py generates from the results")
-    mc, m3, off = _case("mass condition (same table"), _case("at three standard deviations"), _case("counted as the offset it is"); f5 = _S["for_a_full_fifth"]
+    _T = results('budget/tables17.results.json'); _offs = [c for c in RQ["cases"] if "offset it is" in c["label"] and c["scope"] == "one"]; f5 = _S["for_a_full_fifth"]
     want = [("the requirement", "**1.4 nm of the layer beneath it when both are exposed on one machine and the same wafer table, and within 2.0 nm when the wafer table or the machine differs**"),
             ("who decided", "The choice of the overlay requirement was delegated to the drafter, who made it the same evening from published figures; the author may overrule it."),
             ("the comparison pair", "1.046 nm and 1.177 nm, is the 0.8 and 0.9 nm of the maker's NEWEST machine scaled by 17/13"), ("the guard", "never widen the tolerance"),
             ("one machine", ("none of the %d cases keeps a fifth" % _CN["one"]["n"]) if _CN["one"]["fifth"] == 0 else ("%d of the %d cases keeps a fifth" % (_CN["one"]["fifth"], _CN["one"]["n"]))),
-            ("the nearest case", "expected at %.3f nm along the scan (%+.1f%%) and %.3f nm at three standard deviations (%+.1f%%)" % (mc["along"][0], mc["spare"][0], m3["along"][0], m3["spare"][0])),
-            ("the pair as an offset", "is expected at %.3f-%.3f nm: OUTSIDE the requirement" % tuple(off["along"])),
+            ("the nearest case", "expected at %.3f nm along the scan (%+.1f%%) and %.3f nm with a drift of 100 ppm inside the lot (%+.1f%%)" % (_T["changing"]["along"], _T["spare"]["along"], _T["changing"]["along_drift"], _T["spare"]["along_drift"])),
+            ("the pair as an offset", "is expected at %.3f-%.3f nm: OUTSIDE the requirement" % (min(c["along"][0] for c in _offs), max(c["along"][1] for c in _offs))),
             ("other table or machine", "For another table or another machine %d of %d cases keep a fifth" % (_CN["two"]["fifth"], _CN["two"]["n"])),
             ("the verdict", "**The design as refereed does NOT meet the requirement, and the figure that binds is the one-machine 1.4 nm.**"),
             ("source in reserve", "leaves %.1f%% in reserve there, so the illuminator may pass %.1f%% of its light where 66%% is allotted" % (_S["reserve_percent"], _S["illuminator_floor_percent"])),
@@ -575,6 +575,33 @@ need("the requirement was set, under the author's delegation: overlay 1.4 nm on 
      "the status states the requirement and that the refereed design does not meet it; the current part no longer calls the requirement a proposal")
 for name, probs_ in (("a figure of the generated case table changed", chk_require(REQS.replace("| 1.122 |", "| 1.022 |", 1), REQF)), ("'none keeps a fifth' changed to a claim", chk_require(REQS, REQF.replace("none of the %d cases keeps a fifth" % _CN["one"]["n"], "9 of the %d cases keep a fifth" % _CN["one"]["n"], 1))),
                      ("the requirement loosened to 1.5 nm in the text", chk_require(REQS, REQF.replace("**1.4 nm of the layer beneath it", "**1.5 nm of the layer beneath it", 1)))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 8 run 2: the tables between two layers - the rule, the calibration, one statistic
+print("\nCHAIN 8 RUN 2: the section on the tables against tables17.results.json and the ledger")
+TB8 = results('budget/tables17.results.json'); TSEC = " ".join(B[B.index("## Since the ninth review: the tables between two layers"):B.index("## What v1.4 claims")].split())
+def chk_tables(flat):
+    c, t, g, ch, sp_, w = TB8["calibration"], TB8["tables"], TB8["group"], TB8["changing"], TB8["spare"], TB8["rule"]["wph"]
+    def row(key, name):
+        x_ = t[key]; return "| %s | %.2f | %.2f | %.3f (%.3f) | %.3f | %.3f | %s |" % (name, c[key]["sigma_one_scan_ppm"], c[key]["left_3sigma_ppm"], x_["one"]["mean3"], x_["one"]["median"], x_["pair"]["mean3"], x_["opposite"]["mean3"], ("%.3f" % x_["drift"]["mean3"]) if "drift" in x_ else "not run")
+    want = [("wafer row", row("wafer", "wafer table, along the scan")), ("mask row", row("mask", "mask table, along the scan")), ("step row", row("step", "wafer table, across the scan (after the 26 mm step)")),
+            ("two-layer group", "The two tables between two layers: %.3f nm along the scan and %.3f nm across it (booked %.3f and %.3f; %.3f along with the 100 ppm drift)" % (g["along"], g["across"], TB8["booked"]["group_along"], TB8["booked"]["group_across"], g["along_drift"])),
+            ("changing errors", "Changing errors between identical layers: %.3f nm along the scan, %+.1f%% under 1.4 nm; %.3f nm across it, %+.1f%%" % (ch["along"], sp_["along"], ch["across"], sp_["across"])),
+            ("the figure carried", "**%.3f nm along the scan, %+.1f%% - NOT a fifth.**" % (ch["along_drift"], sp_["along_drift"])),
+            ("the pair", "%.3f-%.3f nm with the 0.3 nm of its calibration counted as random; %.3f-%.3f nm counted as the offset it is, OUTSIDE the requirement" % (*TB8["pair"]["random"], *TB8["pair"]["offset"])),
+            ("the check of the result", "come to %.3f nm in nine pairs of ten, and the 'same mass error' figure of the ninth-pass reruns, computed without any calibration, is %.3f nm" % (TB8["same_mass_error_p90"]["here"], TB8["same_mass_error_p90"]["ninth17"])),
+            ("cost at the design level", "| Design level, 1.30 W at the wafer | %.1f-%.1f | %.1f-%.1f | %.1f-%.1f | %.1f-%.1f |" % (*w["20/design"]["no_rule"], *w["20/design"]["best"], *w["20/design"]["exchange"], *w["20/design"]["idle_slot"])),
+            ("cost at the ceiling", "| Ceiling, 1.56 W at the wafer | %.1f-%.1f | %.1f-%.1f | %.1f-%.1f | %.1f-%.1f |" % (*w["20/reserve"]["no_rule"], *w["20/reserve"]["best"], *w["20/reserve"]["exchange"], *w["20/reserve"]["idle_slot"])),
+            ("not reviewed", "**Not reviewed.**"), ("what is not modelled", "is not in the model; it is carried as the 100 ppm of drift, which is an allowance and not a result")]
+    return ["tables section: %s does not match tables17.results.json ('%s')" % (n, s_) for n, s_ in want if s_ not in flat]
+_pt = chk_tables(TSEC)
+for pr in _pt: need(False, pr)
+need(not _pt and TB8["validation_ok"] is True and TB8["requirement"] == dict(one=1.4, two=2.0) and TB8["seeds"] >= 120, "the section on the tables reads as tables17.results.json has it (twelve statements); the model's four checks passed; 120 seeds; the requirement it scores against is 1.4 / 2.0 nm")
+need(TB8["spare"]["along_drift"] < 20.0 and TB8["spare"]["along"] < 20.0 and "NOT a fifth" in TSEC and "It does not rescue the budget" in TSEC, "with the calibrated tables the changing errors along the scan still keep less than a fifth, and the section says so")
+need(abs(TB8["same_mass_error_p90"]["here"] / TB8["same_mass_error_p90"]["ninth17"] - 1) < 0.15 and all(0.6 < TB8["calibration"][k]["sigma_one_scan_ppm"] / TB8["calibration"][k]["sigma_noise_only_ppm"] < 1.67 and TB8["calibration"][k]["sigma_one_scan_ppm"] >= 0.9 * TB8["calibration"][k]["white_bound_ppm"] and abs(TB8["calibration"][k]["recovered_other_ppm"] + 100) < 2 for k in TB8["calibration"]),
+     "tables17: the estimator recovers another gain error, its scatter matches noise-only runs and lies above the white-noise bound, and the result agrees with ninth17's uncalibrated 'same mass error' figure")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E46", "G22")) and "SUPERSEDED 2026-12-11" in LED["E42"][1] and "E46 (OPEN-UNVERIFIED" in TSEC and "G22 (OPEN-UNVERIFIED" in TSEC, "ledger: E46 and G22 are OPEN-UNVERIFIED, E42's mass condition is marked superseded, and the section gives the same labels")
+for name, probs_ in (("the carried figure changed in the tables section", chk_tables(TSEC.replace("**%.3f nm along the scan, %+.1f%% - NOT a fifth.**" % (TB8["changing"]["along_drift"], TB8["spare"]["along_drift"]), "**1.032 nm along the scan, +26.3% - a fifth.**", 1))),
+                     ("a row of the tables' table changed", chk_tables(TSEC.replace("| wafer table, along the scan | %.2f |" % TB8["calibration"]["wafer"]["sigma_one_scan_ppm"], "| wafer table, along the scan | 0.09 |", 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

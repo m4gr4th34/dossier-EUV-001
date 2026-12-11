@@ -123,12 +123,13 @@
    "budget/layer17.results.json": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704",
    "budget/ninth17.results.json": "e270b598b8079d1b4f04578da5189a86554bf0c413c04eb800f2b130e610404c",
    "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
+   "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
    "budget/usecase17.results.json": "5fc6107827ce9fc95943c4e808d987640156a8c800e9988829bbe6bdd037651e",
    "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a"
   },
   "how": "re-run",
   "on": "2026-12-10",
-  "results": "391023251fd23531d145e42bfeffa6f9dd066e9cdfad1354432bc36a50f4506c"
+  "results": "f1f4dfc75c5b4fa288e47979d12a56d09c84ce84884753e00dff588ea4d86fa9"
  },
  "budget/seventh17.results.json": {
   "deps": {
@@ -140,6 +141,23 @@
   "how": "attested",
   "on": "2026-12-09",
   "results": "fca3606a89520417308102c1a530b962bc6192d27401b38d80fbeede0a22d382"
+ },
+ "budget/tables17.results.json": {
+  "deps": {
+   "budget/grouping17.py": "ce7a887bd384d25c09d569a7b6900c9fbf0debfa2a55ba0331813aff12179fe5",
+   "budget/layer17.py": "acbe7a1994b1ab48d9ffcbfac2b4a87976e63027ef5beed4313be2943aed809c",
+   "budget/layer17.results.json": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704",
+   "budget/ninth17.py": "70ccd811c3afdf7758d1db05e9ff87d31bf11667eb8e5ea64138f2660c2d5d42",
+   "budget/ninth17.results.json": "e270b598b8079d1b4f04578da5189a86554bf0c413c04eb800f2b130e610404c",
+   "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
+   "budget/usecase17.py": "016ded7702301d3668fb20a83e2d9fb684794457630f438f56b6285aa6ad8967",
+   "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a",
+   "stage/design17.py": "60509088901a4752ed67aeb657ce01777de6c2882f837e04d3f9add4d8854016",
+   "stage/flex.py": "d9237e313592fd81dbea6f45fbed8324965cdd5a8f00954e41caa34096485630"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363"
  },
  "budget/usecase17.results.json": {
   "deps": {

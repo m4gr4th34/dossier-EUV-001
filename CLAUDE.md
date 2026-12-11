@@ -897,6 +897,40 @@ verification script, and its claim ledger all live here.
   review' (overlay explained in plain words), the old proposal paragraph marked superseded. Audit: two
   decisions RESOLVED, the eighth pass's 'loosest target' finding RESOLVED, two OPEN (no fifth under the
   requirement; 360 W is not a fifth of margin). 726 checks (723 numeric); 125 resolved / 126 open.
+  Chain 8 run 2 - **THE TABLES BETWEEN TWO LAYERS: A RULE, A CALIBRATION IN PLACE OF THE MASS CONDITION, ONE
+  STATISTIC; THE BUDGET STILL DOES NOT KEEP A FIFTH.** `E46` (OPEN-UNVERIFIED, `budget/tables17.py` + results; 120
+  seeds, mean + 3 sigma, field length; stage runs through ninth17.traces) and `G22` (OPEN-UNVERIFIED design
+  position; SUPERSEDES E42's mass condition). DESIGN CHANGE: do not HOLD the tables' feedforward gain, MEASURE it -
+  before each lot each table re-identifies it from 4 ordinary moves per axis (one least-squares step on its own
+  following error). In the model: scatter of one move 0.99 / 0.44 / 0.55 ppm (wafer scan, mask scan, wafer step),
+  0.7-1.5 ppm left at 3 sigma (the old condition: 100 ppm held over days). Estimator checked three ways (recovers
+  -100 ppm as -100.2 / -100.1 / -100.2; scatter = noise-only runs; above the white-noise bound) and the result
+  once (0.167 nm at nine in ten = ninth17's uncalibrated 'same mass error' 0.167). TABLES at mean + 3 sigma: one
+  exposure 0.096 (wafer along), 0.048 (mask along), 0.094 (wafer after the step), 0.047 (mask standing) - an
+  uncalibrated table gives 0.262 / 0.221; two tables between two layers 0.203 along / 0.201 across (booked 0.537
+  / 0.325); the opposite scan direction makes NO difference (0.206 / 0.202: no repeating transient left); with
+  100 ppm of drift inside a lot 0.258 along. **BUDGET BY CAUSE with these tables, other groups as booked:
+  identical layers 1.121 nm along (+19.9% under 1.4), 1.112 across (+20.6%); WITH THE DRIFT, THE FIGURE CARRIED,
+  1.132 nm (+19.1%) - NOT A FIFTH.** Pair random 1.163-1.164, as an offset 1.423-1.425: OUTSIDE. Other table: the
+  same as far as the gain goes; errors FIXED TO A TABLE (clamp, table mirrors) have NO ROW - 1.13 nm of them
+  would fit before a fifth is lost under 2.0 nm. THE RULE (written into the wafer-table sheet and BT-31): both
+  layers of a critical pair on the same wafer table, same field layout and starting corner. COST with the
+  calibration (5.0 s a lot): design level 125.6-128.7 wph (best) to 120.8-123.8 (a whole slot idles); ceiling
+  137.0-140.6 to 131.7-135.2 - above 130 in every case; same direction costs nothing. NOT MODELLED: what limits
+  the calibration in hardware (position-dependent force, warming) - carried as the 100 ppm drift, an ALLOWANCE;
+  drift on the step axis. **DRAFTER'S DECISIONS: (1) `budget/overlay17.py` is FROZEN as v1.4's record (its ROWS
+  still 0.19, its TARGET_* = comparison pair + dead 1.5 / 2.5) - eight scripts and the History checks assert on
+  it; the requirement constants live in `require17.py` (and are repeated, asserted equal, in `tables17.py`); the
+  v1.5 budget of record must be generated from tables17 / require17, not by editing overlay17. (2) The light
+  margin is STATED as 13.6-19.3% in watts, not closed by a 1.65 W re-sizing.** require17's table now has 24
+  cases: one machine 0 of 17 keep a fifth, 3 outside; other table or machine 5 of 7. BLUEPRINT.md: new section
+  '## Since the ninth review: the tables between two layers (chain 8, run 2)' before the claim (chk_tables: twelve
+  statements, two tamper self-tests); the requirement section's 'Read' paragraph regenerated. BT-31 rewritten
+  (gain scatter <= 5 ppm, drift <= 100 ppm in a lot, pair marks 0.28 / 0.22 nm = a tenth above the model, the
+  other table as a control); allowance key 'stage:gain re-identified before each lot, drift 100 ppm inside it'.
+  Ninth-pass finding 1 RESOLVED on paper; finding 2 noted, open (v1.4's booked rows unchanged). Two new OPEN (no
+  fifth along the scan; the calibration's hardware limit is an allowance). 735 checks (732 numeric); 126
+  resolved / 127 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -922,7 +956,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 125 RESOLVED and 126 OPEN (including
+  `editions/dossier.source.html` publishes 126 RESOLVED and 127 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

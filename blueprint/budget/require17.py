@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Chapter 2, chain 8 run 1 (ledger U9, G20, E45): THE REQUIREMENT, AND EVERY CASE ON FILE AGAINST IT.
+"""Chapter 2, chain 8 run 1 (ledger U9, G20, E45; since run 2 with the cases of tables17.results.json, E46): THE REQUIREMENT, AND EVERY CASE ON FILE AGAINST IT.
 
 On 2026-12-10 the author delegated the choice of the overlay target to the drafter ('do research and make an informed decision
 on what "useful" is for overlay') and asked that a 360 W source be adopted if such a source is reasonable. The drafter decided,
@@ -28,6 +28,7 @@ def verdict(lo):
     return "keeps a fifth" if lo >= FIFTH else ("inside, less than a fifth" if lo >= 0 else "OUTSIDE")
 def cases():
     N, GR, UC, PF = _r("budget/ninth17.results.json"), _r("budget/grouping17.results.json"), _r("budget/usecase17.results.json"), _r("imaging/profile17.results.json")
+    TB = _r("budget/tables17.results.json"); assert TB["requirement"] == dict(one=REQUIREMENT_ONE, two=REQUIREMENT_TWO) and TB["validation_ok"]; tc = TB["changing"]
     f1, f2, f3, md, r5 = N["finding1"], N["finding2"], N["finding3"], N["moderate"], GR["run5"]
     s17 = sorted(3 * PF[k]["sampled"]["17"] for k in ("f2", "f3"))                    # left between 17 points, 3 sigma
     two_lin, two_bow = UC["fixed"]["17 nm lines"]["two_lin"], UC["fixed"]["17 nm lines"]["two_bow"]
@@ -47,7 +48,13 @@ def cases():
      ("one", "lines over contacts, the 0.3 nm counted as the offset it is (nine in ten / 3 sigma)", [f3["as_bias"][0], f3["as_bias_3sigma"][1]], None, "E44"),
      ("one", "lines over contacts, 0.5 nm of mask placement in place of the 0.3 nm (one mask / two masks)", [f3["mask_placement_0p5"], f3["two_masks_0p71"]], None, "E44"),
      ("one", "lines over contacts, the difference between settings left in", list(md["uncorrected_pair_on_one_basis"]), None, "E38, E44"),
+     ("one", "the tables' gain re-identified before each lot, identical layers, three standard deviations", [tc["along"]] * 2, tc["across"], "E46"),
+     ("one", "the same, the second layer scanned and stepped the opposite way", [tc["along_opposite"]] * 2, tc["across_opposite"], "E46"),
+     ("one", "the same, the gain drifting 100 ppm inside the lot (the figure carried)", [tc["along_drift"]] * 2, None, "E46, G22"),
+     ("one", "lines over contacts with those tables, 0.3 nm counted as random", list(TB["pair"]["random"]), None, "E46"),
+     ("one", "lines over contacts with those tables, 0.3 nm counted as the offset it is", list(TB["pair"]["offset"]), None, "E46"),
      ("two", "the other wafer table, identical layers (nine in ten / 3 sigma)", [ot, ot3], None, "E44"),
+     ("two", "the other wafer table, gain re-identified on each table (errors fixed to a table are in no row)", [tc["along"], tc["along_drift"]], None, "E46"),
      ("two", "the other wafer table, lines over contacts, 0.3 nm counted as random", list(f1["other_table"]["p90"]["pair"]), None, "E44"),
      ("two", "the other wafer table, lines over contacts, 0.3 nm counted as an offset", [0.3 + h(ot, s17[0]), 0.3 + h(ot, s17[1])], None, "E44, E45"),
      ("two", "two machines, identical layers, offset and rotation corrected per layer", [h(ot, two_lin[0]), h(ot, two_lin[1])], None, "E27, E35, E45"),

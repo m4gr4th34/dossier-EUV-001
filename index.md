@@ -755,9 +755,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: 1.56 W at the wafer is at most about 19 percent more than 130 wafers an hour needs
 - [PASS] First rung: a full fifth of margin at the slow end needs about 1.65 W at the wafer
 - [PASS] First rung: and a source of about 380 W
+- [PASS] First rung: with their response measured before each lot the two tables differ by about 0.20 nm between two layers
+- [PASS] First rung: the changing errors are then about 1.12 nm along the scan
+- [PASS] First rung: which is just under a fifth inside 1.4 nm
+- [PASS] First rung: with a drift during the lot the two tables differ by about 0.26 nm
+- [PASS] First rung: and the changing errors are about 1.13 nm, 19 percent inside
+- [PASS] First rung: across the scan the changing errors are about 1.11 nm
+- [PASS] First rung: four calibration moves leave about one and a half parts in a million at three standard deviations
+- [PASS] First rung: in the worst case of the same-table rule a layer at the ceiling still makes about 132 wafers an hour
+- [PASS] First rung: about 1.13 nm of errors fixed to one table would fit before a fifth is lost under 2.0 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 726 checks · 726 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 735 checks · 735 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

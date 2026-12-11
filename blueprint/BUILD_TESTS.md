@@ -299,14 +299,14 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 - **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: print). Needs the ABSOLUTE distance between unlike printed patterns read to 0.3 nm on the device patterns themselves. The best figure read for an overlay instrument is a total measurement uncertainty of 0.3 nm on DEDICATED MARKS (G14): at the mark, but not on device patterns, for which no figure was read.
 - **If it fails:** If the measured difference is larger than the model's, the mirrors' figure is outside its specification or the model is wrong. If the correction cannot be made to 0.3 nm from device patterns, the pair of layers is expected at 1.687 to 1.835 nm on one machine, outside both the strict and the proposed target. Masks corrected this way belong to one pair of pole settings; whether they serve a second machine is not shown.
 
-## BT-31  The mass condition: what the tables leave between the two layers of a pair
+## BT-31  The tables between the two layers of a pair: same table, same scan direction, gain re-identified before each lot
 
-- **Settles:** ledger E42, G17, G18, E44; budget rows: stage - mass held to 0.01% between the layers of a pair
-- **Test article:** Both tables, with wafers and masks of weighed mass.
-- **Measure:** The tables' error over the strip in pairs of exposures, the second made with the mass the feedforward assumes changed by 0.01% of the moving mass (2 g on the wafer table, 1 g on the mask table), over at least forty pairs, along the scan and after the sideways step; and the mass the controller identifies, wafer by wafer, over a lot and after a wafer or mask of different weight is loaded.
-- **Pass:** Between the two exposures of a pair the two tables together differ by no more than 0.214 nm along the scan and 0.183 nm across it in nine pairs of ten (largest pair 0.283 and 0.258; budget/layer17.py). The assumed mass stays within 0.01% of the moving mass between the two layers of a pair, wafers and masks of different weight included.
-- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: outofloop). As BT-10: a position reading the loop does not use, good to 0.06 nm at 20 kHz. Weighing a wafer to 1 g is ordinary; identifying the moving mass to 0.01% from the loop's own force and acceleration is the drafter's suggestion, with no figure on file.
-- **If it fails:** If the mass error reverses between the layers the model gives 0.780 nm along the scan and 0.476 across it, and the changing errors rise to 1.350 and 1.193 nm; without the condition, at nine exposures in ten, they are 1.255 and 1.157 nm.
+- **Settles:** ledger E42, G17, G18, E44, E46, G22; budget rows: stage - gain re-identified before each lot, drift 100 ppm inside it
+- **Test article:** Both wafer tables and the mask table, on the finished machine or on the stage test stand with the frame's sensors.
+- **Measure:** (a) Before a lot, the gain each table identifies from 4 ordinary moves per axis, repeated twenty times: its scatter. (b) The same identification at the start and at the end of a lot of 25 wafers: the drift. (c) The tables' error over the strip in pairs of exposures of the same field, the pair made on the same wafer table with the same field layout, days apart with a fresh calibration each time, over at least 120 pairs, along the scan and after the sideways step. (d) The same with the second exposure on the other wafer table, as the control.
+- **Pass:** (a) scatter of the identified gain no more than 5 ppm at three standard deviations (the model expects 0.7 to 1.5 ppm; the mark leaves room for what the model does not contain); (b) drift inside a lot no more than 100 ppm; (c) between the two exposures of a pair the two tables together differ by no more than 0.28 nm along the scan and 0.22 nm across it at the mean plus three standard deviations (the model expects 0.258 and 0.201 with the drift allowed for along the scan; the marks are set a tenth above so that conforming tables pass); (d) reported, not a pass mark: it is scored against the 2.0 nm requirement together with the errors fixed to a table, which have no row yet.
+- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: outofloop). As BT-10: a position reading the loop does not use, good to 0.06 nm at 20 kHz, for (c) and (d). Parts (a) and (b) use the loop's own following error and need no outside instrument; that the gain can be identified to a few ppm this way is the model's result, with no figure on file.
+- **If it fails:** If the gain cannot be identified to 5 ppm or drifts more than 100 ppm in a lot, the tables fall back toward the uncalibrated figures: one exposure 0.262 and 0.221 nm instead of 0.096 and 0.048, and on the other table or scanned the other way the changing errors rise to about 1.18-1.22 nm (E44). If (c) fails with (a) and (b) met, something other than the gain repeats badly between layers and the stage model is wrong.
 
 ## BT-32  The contact layer's image under four poles
 
@@ -361,6 +361,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E43 | OPEN-UNVERIFIED | BT-10 |
 | E44 | OPEN-UNVERIFIED | BT-31 |
 | E45 | OPEN-UNVERIFIED | BT-21 |
+| E46 | OPEN-UNVERIFIED | BT-31 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16, BT-24 |
@@ -375,6 +376,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G18 | OPEN-UNVERIFIED | BT-31 |
 | G19 | OPEN-UNVERIFIED | BT-21 |
 | G20 | OPEN-UNVERIFIED | BT-05, BT-20 |
+| G22 | OPEN-UNVERIFIED | BT-31 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |
@@ -506,7 +508,7 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 | overlay - hand-over 0.10 | BT-29 |
 | overlay - absolute calibration on device patterns, 0.3 nm at 17 points | BT-30 |
 | stage - rows at nine exposures in ten | BT-10 |
-| stage - mass held to 0.01% between the layers of a pair | BT-31 |
+| stage - gain re-identified before each lot, drift 100 ppm inside it | BT-31 |
 | isolation - first resonance and corner restated | BT-24 |
 | throughput - per layer | BT-20 |
 | image - contacts under four poles, steepness 2.0 | BT-32 |
