@@ -1,0 +1,270 @@
+{
+ "basis": {
+  "changing_across": 1.112,
+  "changing_along": 1.132,
+  "fixed_across": [
+   1.357,
+   1.526
+  ],
+  "fixed_bow": [
+   0.9,
+   1.112
+  ],
+  "fixed_lin": [
+   1.158,
+   1.365
+  ],
+  "left_17_points": [
+   0.074,
+   0.098
+  ],
+  "sem_accuracy": [
+   0.3,
+   0.4
+  ],
+  "two_masks_at_wafer": 0.354
+ },
+ "cases": [
+  {
+   "across": 1.112,
+   "against": 1.4,
+   "along": [
+    1.132,
+    1.132
+   ],
+   "kind": "machine",
+   "label": "identical layers, the machine alone (like-on-like)",
+   "ledger": "E46",
+   "left_for_the_rest": null,
+   "spare": [
+    19.1,
+    19.1
+   ],
+   "spare_across": 20.6,
+   "verdict": "inside, less than a fifth"
+  },
+  {
+   "across": null,
+   "against": 1.4,
+   "along": [
+    1.619,
+    1.773
+   ],
+   "kind": "machine",
+   "label": "lines over contacts, nothing corrected, mask placement not counted (scored as a machine figure)",
+   "ledger": "E38, E46",
+   "left_for_the_rest": null,
+   "spare": [
+    -26.7,
+    -15.7
+   ],
+   "spare_across": null,
+   "verdict": "OUTSIDE"
+  },
+  {
+   "across": null,
+   "against": 1.4,
+   "along": [
+    1.434,
+    1.536
+   ],
+   "kind": "machine",
+   "label": "lines over contacts, the difference corrected in the mask, device measurement counted as an offset (scored as a machine figure)",
+   "ledger": "E46, E47",
+   "left_for_the_rest": null,
+   "spare": [
+    -9.7,
+    -2.5
+   ],
+   "spare_across": null,
+   "verdict": "OUTSIDE"
+  },
+  {
+   "across": [
+    1.789,
+    1.921
+   ],
+   "against": 2.5,
+   "along": [
+    1.658,
+    1.808
+   ],
+   "kind": "product",
+   "label": "lines over contacts, nothing corrected",
+   "ledger": "E38, E39, E47",
+   "left_for_the_rest": 2.93,
+   "spare": [
+    27.7,
+    33.7
+   ],
+   "spare_across": 23.1,
+   "verdict": "keeps a fifth"
+  },
+  {
+   "across": null,
+   "against": 2.5,
+   "along": [
+    1.489,
+    1.626
+   ],
+   "kind": "product",
+   "label": "lines over contacts, offset, rotation and a bow corrected per layer through the mirrors",
+   "ledger": "E38, E47",
+   "left_for_the_rest": 3.1,
+   "spare": [
+    35.0,
+    40.4
+   ],
+   "spare_across": null,
+   "verdict": "keeps a fifth"
+  },
+  {
+   "across": null,
+   "against": 2.5,
+   "along": [
+    1.488,
+    1.59
+   ],
+   "kind": "product",
+   "label": "lines over contacts, the difference measured on device patterns and written into the mask",
+   "ledger": "E40, E47",
+   "left_for_the_rest": 3.12,
+   "spare": [
+    36.4,
+    40.5
+   ],
+   "spare_across": null,
+   "verdict": "keeps a fifth"
+  }
+ ],
+ "counts": {
+  "machine": {
+   "fifth": 0,
+   "n": 3,
+   "outside": 2
+  },
+  "product": {
+   "fifth": 3,
+   "n": 3,
+   "outside": 0
+  }
+ },
+ "mirror_orders_3sigma": {
+  "1": [
+   1.11,
+   1.31
+  ],
+  "2": [
+   0.83,
+   1.03
+  ],
+  "3": [
+   0.66,
+   0.84
+  ],
+  "8": [
+   0.28,
+   0.39
+  ]
+ },
+ "options": {
+  "common": {
+   "contacts": [
+    [
+     2.85,
+     2.85
+    ],
+    [
+     2.13,
+     2.59
+    ]
+   ],
+   "inside_pupil": true,
+   "lines": [
+    2.85,
+    2.31
+   ]
+  },
+  "common_c_range": [
+   0.392,
+   0.608
+  ],
+  "common_low": {
+   "contacts": [
+    [
+     3.14,
+     1.47
+    ],
+    [
+     2.52,
+     1.37
+    ]
+   ],
+   "inside_pupil": true,
+   "lines": [
+    2.85,
+    2.31
+   ]
+  },
+  "common_radius_at_half": 0.062,
+  "contact17_four_poles": [
+   [
+    2.85,
+    2.85
+   ],
+   [
+    2.56,
+    2.56
+   ]
+  ],
+  "contact_pitch_across_for_two_poles": 88.9,
+  "contacts": {
+   "contacts": [
+    [
+     2.85,
+     2.85
+    ],
+    [
+     2.56,
+     2.56
+    ]
+   ],
+   "inside_pupil": true,
+   "lines": [
+    0.0,
+    0.0
+   ]
+  },
+  "fill_percent": {
+   "common": 1.44,
+   "contacts_four_poles": 12.9,
+   "lines_two_poles": 13.3
+  },
+  "light_fraction_common": 0.45,
+  "lines": {
+   "contacts": [
+    [
+     3.09,
+     1.15
+    ],
+    [
+     2.53,
+     0.95
+    ]
+   ],
+   "inside_pupil": true,
+   "lines": [
+    2.85,
+    2.22
+   ]
+  }
+ },
+ "requirement": {
+  "machine_one": 1.4,
+  "product": 3.5,
+  "scanner_share": 2.5
+ },
+ "script_sha256": "bc96b1184f7669cea6c267fb81ee438df4537db005d9724e0e2f3c7b8e211d9e",
+ "table_sha256": "d167e6f709ad0d40e0a26a1060188a33890eb68cb5f73c1a6cd6ac5f98a124e3",
+ "validation_ok": true
+}

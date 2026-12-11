@@ -4575,6 +4575,78 @@
     "hi": 1.14
    },
    {
+    "label": "First rung: the fine lines' poles sit at 0.79 of the pupil's radius",
+    "expr": "13.5 / (34 * 0.25) / 2",
+    "lo": 0.79,
+    "hi": 0.8
+   },
+   {
+    "label": "First rung: one setting for both layers needs its poles within 0.61 of the pupil's radius across the scan",
+    "expr": "sqrt(1 - 0.794 ** 2)",
+    "lo": 0.6,
+    "hi": 0.61
+   },
+   {
+    "label": "First rung: such poles can be no larger than 0.06 of the pupil's radius",
+    "expr": "1 - sqrt(0.794 ** 2 + 0.5 ** 2)",
+    "lo": 0.06,
+    "hi": 0.065
+   },
+   {
+    "label": "First rung: four such poles fill 1.4 percent of the pupil",
+    "expr": "100 * 4 * 0.06 ** 2",
+    "lo": 1.4,
+    "hi": 1.5
+   },
+   {
+    "label": "First rung: contacts laid out for the lines' poles need a spacing of about 89 nm",
+    "expr": "13.5 / (0.25 * sqrt(1 - 0.794 ** 2))",
+    "lo": 88,
+    "hi": 90
+   },
+   {
+    "label": "First rung: two masks each placed to 1 nm at the mask are 0.35 nm at the wafer",
+    "expr": "sqrt(2) * 1.0 / 4",
+    "lo": 0.35,
+    "hi": 0.36
+   },
+   {
+    "label": "First rung: the uncorrected pair on the finished wafer is at most about 1.81 nm along the scan",
+    "expr": "sqrt(1.132 ** 2 + 1.365 ** 2 + 0.354 ** 2)",
+    "lo": 1.8,
+    "hi": 1.82
+   },
+   {
+    "label": "First rung: which is about 28 percent inside the machine's 2.5 nm",
+    "expr": "100 * (2.5 - 1.808) / 2.5",
+    "lo": 27,
+    "hi": 28.5
+   },
+   {
+    "label": "First rung: across the scan the uncorrected pair is at most about 1.92 nm, 23 percent inside",
+    "expr": "sqrt(1.112 ** 2 + 1.526 ** 2 + 0.354 ** 2)",
+    "lo": 1.91,
+    "hi": 1.93
+   },
+   {
+    "label": "First rung: that leaves about 2.9 nm of the 3.5 nm for what is not modelled",
+    "expr": "sqrt(3.5 ** 2 - 1.921 ** 2)",
+    "lo": 2.9,
+    "hi": 2.95
+   },
+   {
+    "label": "First rung: corrected in the mask with the measurement as an offset the pair is at most about 1.59 nm",
+    "expr": "0.4 + sqrt(1.132 ** 2 + 0.0975 ** 2 + 0.354 ** 2)",
+    "lo": 1.58,
+    "hi": 1.6
+   },
+   {
+    "label": "First rung: scored as a machine figure the corrected pair is still about 10 percent outside 1.4 nm",
+    "expr": "100 * (1.4 - 1.536) / 1.4",
+    "lo": -10,
+    "hi": -9.5
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

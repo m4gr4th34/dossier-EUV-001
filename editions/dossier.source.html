@@ -8,8 +8,8 @@ active: dossier.html
 <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 72 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>126 resolved · 127 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 76 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>128 resolved · 127 open</b></span>
   </div>
 
 <section>
@@ -1188,8 +1188,8 @@ active: dossier.html
     <div class="body">Every other row of the overlay budget is a largest value or three standard deviations. The row for the two tables was entered at the value nine pairs of exposures in ten stay under, which is a smaller thing. The table rows printed beside it, 0.19 nm each, are the middle exposure. The drafter’s rerun: CONFIRMED (E44; 120 seeds). Scan group 0.208 nm at nine in ten, 0.276 at the 99.7th percentile, 0.260 at the mean plus 3 sigma: changing errors 1.136 nm, not 1.122; corrected pair 1.178-1.179 nm. One-exposure rows at the mean plus 3 sigma: 0.262 and 0.221 nm; without the condition 1.285-1.297 nm. (Over the field’s own length the figure on file is also 0.007 nm high.). 11 December 2026: the reworked tables are counted at the mean plus three standard deviations over 120 seeds (one exposure 0.096 and 0.048 nm with the tables’ own calibration). The rows booked in version 1.4, still 0.19 nm, are kept as that version’s record and have not been changed, so this finding stays open until the working document is rewritten.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Ninth referee pass (major): the corrected pair is not attainable on what the file has read, and the 0.3 nm enters wrongly</summary>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Ninth referee pass (major): the corrected pair is not attainable on what the file has read, and the 0.3 nm enters wrongly</summary>
     <div class="body">The claim rests on measuring the fixed difference between the two illumination settings on the device patterns themselves, to 0.3 nm, and writing it into the mask. The referee found three faults. Nothing read for this dossier measures device patterns that finely; 0.3 nm is a figure for dedicated marks. An error in such a calibration is the same everywhere, so it adds to the overlay whole and does not shrink into a root-sum. And the only figure on file for how well a mask’s own pattern is placed is larger than the correction. The drafter’s rerun: CONFIRMED (E44). In quadrature, as the document has it: 1.164-1.165 nm. As a bias: 1.424-1.426 nm, +4.9% to +5.0% under 1.5 nm and 36% over the strict target. With 0.5 nm of mask placement in place of 0.3: 1.232 nm (+17.9%); for two masks, 0.71 nm: 1.330 nm (+11.4%). Across the scan with the residual between points: 1.151-1.153 nm.</div>
   </details>
 
@@ -1296,6 +1296,16 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Drafting catch: how well a table can measure its own response in hardware is an allowance, not a result</summary>
     <div class="body">In the stage model the only things that limit the calibration are sensor noise and random force, and it comes out at about one part in a million. A real table also has force that varies with position and motors and amplifiers that warm during a lot, and none of that is modelled. The budget carries it as a drift of one part in ten thousand inside a lot, a figure chosen, not derived, and the build test’s pass mark of five parts in a million for the measurement itself is likewise set by judgement. No source was read for what such calibrations achieve.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Decision (11 December 2026): two unlike layers are scored against what a chip needs on the finished wafer</summary>
+    <div class="body">The 1.4 nm requirement is the maker’s figure for a machine printing two layers alike. Applying it to fine lines over contacts under different illumination settings was this chapter’s own construction. Under the author’s delegation the drafter has ruled that the pair is instead scored against the machine’s share of the overlay a chip of this generation needs on the finished wafer: 2.5 nm of 3.5 nm, with a fifth to spare, and with the difference between the settings, the placement of both masks and the device measurement all charged to that share. Scored so, the pair is expected at 1.66 to 1.81 nm along the scan with nothing corrected, and keeps a fifth; scored as a machine figure it stays outside 1.4 nm. This entry is open because the ruling changes which test the pair must pass after it failed the other one, which is the move this dossier’s rules exist to make hard. It rests on one trade report for the 3.5 and 2.5 nm, it has not been reviewed, and nothing here models the processing between two layers.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Option tested and rejected: one illumination setting for both layers</summary>
+    <div class="body">A single setting for the fine lines and the contacts would remove the fixed difference between them. The image model finds exactly one family: four poles at 0.79 of the pupil’s radius along the scan and between 0.39 and 0.61 across it. Under it the lines are expected at a steepness of 2.31 and the contacts at 2.13 to 2.59 with every allowance on. But the poles can be no larger than 0.06 of the pupil’s radius, they fill 1.44 percent of the pupil, and for the plasma size assumed here about 45 percent of the source’s light fits through them. Rejected for a machine that must make 130 wafers an hour. Its fixed term on the mirrors was not computed. Thin-mask images only.</div>
   </details>
 </section>
 
@@ -1650,6 +1660,31 @@ const cites = [
   "hummler2024",
   "Hummler et al. (ASML, 2024) — ‘High-power EUV light sources (over 500 W) for high throughput in next-generation EUV lithography tools’ (the title writes the power with a symbol), Proc. SPIE 12953, 129530V (2024), https://doi.org/10.1117/12.3010463",
   "RS"
+ ],
+ [
+  "zeissprove",
+  "Zeiss (product page, read Dec 2026) — Carl Zeiss SMT, ‘Mask metrology: ZEISS PROVE’, https://www.zeiss.com/semiconductor-manufacturing-technology/products/photomask-solutions/mask-metrology.html",
+  "RS"
+ ],
+ [
+  "steinert2022",
+  "Steinert and co-authors (2022) — ‘Direct correlation between mask registration and on-wafer measurements for individual logic device features’, Proc. SPIE 12293, 122930L (2022), https://doi.org/10.1117/12.2641618",
+  "RS"
+ ],
+ [
+  "jo2023",
+  "Jo et al. (2023) — Jo, Kim, Park, Lee, Park, Park, Yeo, Abramovitz, Kim, Shoham and Ben Nissim, ‘SEM ADI on device overlay: the advantages and outcome’, Proc. SPIE 12496, 124960K (2023), https://doi.org/10.1117/12.2657672",
+  "RS"
+ ],
+ [
+  "inoue2019",
+  "Inoue &amp; Hasumi (2019) — ‘Review of scanning electron microscope-based overlay measurement beyond 3-nm node device’, J. Micro/Nanolith. MEMS MOEMS 18(2), 021206 (2019), https://doi.org/10.1117/1.JMM.18.2.021206",
+  "RS"
+ ],
+ [
+  "seong1998",
+  "Seong, Kye, Kang &amp; Moon (1998) — ‘Differences in pattern displacement error under different illumination conditions’, Proc. SPIE 3334 (1998), https://doi.org/10.1117/12.310821",
+  "S"
  ],
  [
   "irds2022",

@@ -603,5 +603,34 @@ need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E46", "G22")) and "SUPERSEDED
 for name, probs_ in (("the carried figure changed in the tables section", chk_tables(TSEC.replace("**%.3f nm along the scan, %+.1f%% - NOT a fifth.**" % (TB8["changing"]["along_drift"], TB8["spare"]["along_drift"]), "**1.032 nm along the scan, +26.3% - a fifth.**", 1))),
                      ("a row of the tables' table changed", chk_tables(TSEC.replace("| wafer table, along the scan | %.2f |" % TB8["calibration"]["wafer"]["sigma_one_scan_ppm"], "| wafer table, along the scan | 0.09 |", 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 8 run 3: the pair of layers a chip uses - the options, the ruling for unlike layers, every case
+print("\nCHAIN 8 RUN 3: the section on the pair against product17.results.json and the ledger")
+import product17 as PR17
+PR8 = results('budget/product17.results.json'); PSEC_RAW = B[B.index("## Since the ninth review: the pair of layers a chip uses"):B.index("## What v1.4 claims")]; PSEC = " ".join(PSEC_RAW.split())
+def chk_product(raw, flat):
+    out = []; o, cs, bs = PR8["options"], PR8["cases"], PR8["basis"]
+    i, j = raw.find("<!-- PRODUCT CASES BEGIN"), raw.find("<!-- PRODUCT CASES END -->")
+    if i < 0 or j < 0: out.append("the table of the pair's cases is missing")
+    elif raw[raw.index("\n", i) + 1:j].strip() != PR17.table().strip(): out.append("the table of the pair's cases differs from what budget/product17.py generates")
+    un = [c for c in cs if "nothing corrected" in c["label"] and c["kind"] == "product"][0]; idl = [c for c in cs if "identical layers" in c["label"]][0]
+    want = [("the common setting's row", "| ONE setting for both: four poles at (+-%.3f, +-0.5), radius 0.06 | %.2f | %.2f / %.2f | %.2f%% |" % (PR17.CX, o["common"]["lines"][1], *o["common"]["contacts"][1], o["fill_percent"]["common"])),
+            ("its limits", "with c between %.3f and %.3f, and at c = 0.5 their radius can be at most %.3f" % (*o["common_c_range"], o["common_radius_at_half"])),
+            ("its light", "about %.0f%% of the source's light fits through them" % (100 * o["light_fraction_common"])), ("rejected", "**Rejected for a machine that must make 130 wafers/hour**"),
+            ("the bow", "it leaves %.2f-%.2f nm of the difference between the settings" % tuple(PR8["mirror_orders_3sigma"]["2"])),
+            ("the ruling", "The pair is scored against that 2.5 nm, a fifth to spare, with the difference between the settings, the placement of both masks and the device measurement all charged to it."),
+            ("the read line", "with nothing corrected at %.3f-%.3f nm along the scan and %.3f-%.3f nm across it, leaving %.2f nm of the 3.5 nm" % (*un["along"], *un["across"], un["left_for_the_rest"])),
+            ("the machine scoring", "the pair is OUTSIDE 1.4 nm in both cases, and the machine alone, like on like, keeps %.1f%%: **not a fifth**" % idl["spare"][0]),
+            ("not reviewed", "**Not reviewed.**"), ("what it rests on", "The 3.5 and 2.5 nm rest on one trade report relaying the maker.")]
+    return out + ["pair section: %s does not match product17.results.json ('%s')" % (n, t) for n, t in want if t not in flat]
+_pp = chk_product(PSEC_RAW, PSEC)
+for pr in _pp: need(False, pr)
+need(not _pp and PR8["validation_ok"] is True and PR8["requirement"] == dict(machine_one=1.4, product=3.5, scanner_share=2.5), "the section on the pair reads as product17.results.json has it (ten statements and the generated table); its three checks passed; it scores against 1.4 nm and against 2.5 of 3.5 nm")
+need(PR8["counts"]["machine"]["fifth"] == 0 and PR8["counts"]["machine"]["outside"] == 2 and PR8["counts"]["product"]["fifth"] == PR8["counts"]["product"]["n"] and PR8["options"]["light_fraction_common"] < 0.6 and min(PR8["options"]["common"]["contacts"][1]) >= 2.0 and PR8["options"]["common"]["lines"][1] >= 2.0,
+     "product17: as a machine figure no case keeps a fifth and the pair is outside; against the on-product share every case keeps one; the common setting images both layers but passes less than 60% of the light")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("U10", "E47", "G23")) and all(LED[i][4] == "REPORTED" for i in ("U11", "U12")) and "delegation" in LED["U10"][1] and "like-on-like" in LED["U10"][1] and all(("%s (%s" % (i, LED[i][4])) in PSEC for i in ("U10", "E47", "G23", "U11", "U12")),
+     "ledger: the ruling for unlike layers, the cases and the design position are OPEN-UNVERIFIED, the sources REPORTED, and the section gives the same labels")
+for name, probs_ in (("a figure of the pair's generated table changed", chk_product(PSEC_RAW.replace("| keeps a fifth |", "| OUTSIDE |", 1), PSEC)), ("the ruling's share changed to 3.5 nm", chk_product(PSEC_RAW, PSEC.replace("The pair is scored against that 2.5 nm", "The pair is scored against that 3.5 nm", 1))),
+                     ("'not a fifth' removed for the machine alone", chk_product(PSEC_RAW, PSEC.replace(": **not a fifth**", ": a fifth", 1)))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

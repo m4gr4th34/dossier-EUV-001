@@ -292,7 +292,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-30  The difference between the two pole settings, measured on device patterns and written into the mask
 
-- **Settles:** ledger E34, E35, E38, E40, E42, E39, E41; budget rows: overlay - absolute calibration on device patterns, 0.3 nm at 17 points
+- **Settles:** ledger E34, E35, E38, E40, E42, E39, E41, E47, G23; budget rows: overlay - absolute calibration on device patterns, 0.3 nm at 17 points
 - **Test article:** A pair of masks: 17 nm lines for the two-pole setting and contacts at 54 nm pitch for the four-pole setting, both carrying device patterns and plain overlay marks; test wafers; the same pair written again with the measured difference taken out.
 - **Measure:** The distance between the printed lines and the printed contacts themselves, not their marks, at 17 or more places along the arc, as an ABSOLUTE distance on the wafer, averaged over the fields of a test wafer; the same from the overlay marks, to show what marks miss; then again with the rewritten masks; then again a month later.
 - **Pass:** Before correction, after an offset and a rotation per layer: 1.365 nm or less (three standard deviations; the model's upper figure for lines under two poles against contacts under four). The marks disagree with the device patterns by no more than 1.50 nm (the model's upper figure; it is why marks cannot supply the correction). After correction from the device patterns at 17 points: the difference known to 0.3 nm, no more than 0.098 nm left between the points, and changed by no more than 0.05 nm a month later.
@@ -362,6 +362,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E44 | OPEN-UNVERIFIED | BT-31 |
 | E45 | OPEN-UNVERIFIED | BT-21 |
 | E46 | OPEN-UNVERIFIED | BT-31 |
+| E47 | OPEN-UNVERIFIED | BT-30 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16, BT-24 |
@@ -377,6 +378,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G19 | OPEN-UNVERIFIED | BT-21 |
 | G20 | OPEN-UNVERIFIED | BT-05, BT-20 |
 | G22 | OPEN-UNVERIFIED | BT-31 |
+| G23 | OPEN-UNVERIFIED | BT-30 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |
@@ -415,6 +417,9 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - M5: Chapter 1's estimate of the machine's share of on-product overlay, used here only to bracket a proposed requirement
 - R1: the maker's reported figures for another machine, used only to test the throughput model
 - U1: the maker's published specification for another machine: a requirement's source, settled by reading
+- U10: the requirement for unlike layers, set under the author's delegation: tests are scored against it
+- U11: published figures on mask placement and device overlay metrology: sources, settled by reading
+- U12: published accounts of illumination-dependent placement and of which layers used EUV: sources, settled by reading
 - U2: the maker's published specification for another machine: a requirement's source, settled by reading
 - U3: the roadmap's statement of need: a requirement's source, settled by reading
 - U4: the use case: a requirement's source, settled by reading

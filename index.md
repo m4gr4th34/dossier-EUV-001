@@ -764,9 +764,21 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: four calibration moves leave about one and a half parts in a million at three standard deviations
 - [PASS] First rung: in the worst case of the same-table rule a layer at the ceiling still makes about 132 wafers an hour
 - [PASS] First rung: about 1.13 nm of errors fixed to one table would fit before a fifth is lost under 2.0 nm
+- [PASS] First rung: the fine lines' poles sit at 0.79 of the pupil's radius
+- [PASS] First rung: one setting for both layers needs its poles within 0.61 of the pupil's radius across the scan
+- [PASS] First rung: such poles can be no larger than 0.06 of the pupil's radius
+- [PASS] First rung: four such poles fill 1.4 percent of the pupil
+- [PASS] First rung: contacts laid out for the lines' poles need a spacing of about 89 nm
+- [PASS] First rung: two masks each placed to 1 nm at the mask are 0.35 nm at the wafer
+- [PASS] First rung: the uncorrected pair on the finished wafer is at most about 1.81 nm along the scan
+- [PASS] First rung: which is about 28 percent inside the machine's 2.5 nm
+- [PASS] First rung: across the scan the uncorrected pair is at most about 1.92 nm, 23 percent inside
+- [PASS] First rung: that leaves about 2.9 nm of the 3.5 nm for what is not modelled
+- [PASS] First rung: corrected in the mask with the measurement as an offset the pair is at most about 1.59 nm
+- [PASS] First rung: scored as a machine figure the corrected pair is still about 10 percent outside 1.4 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 735 checks · 735 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 747 checks · 747 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

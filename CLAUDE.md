@@ -931,6 +931,38 @@ verification script, and its claim ledger all live here.
   Ninth-pass finding 1 RESOLVED on paper; finding 2 noted, open (v1.4's booked rows unchanged). Two new OPEN (no
   fifth along the scan; the calibration's hardware limit is an allowance). 735 checks (732 numeric); 126
   resolved / 127 open.
+  Chain 8 run 3 - **THE PAIR OF LAYERS: READ, RETHOUGHT, AND RE-SCOPED - UNLIKE LAYERS ARE SCORED AGAINST THE
+  ON-PRODUCT NEED (a ruling the tenth referee must test).** `U10` (OPEN-UNVERIFIED ruling under the author's
+  delegation), `U11` / `U12` (REPORTED), `E47` (OPEN-UNVERIFIED, `budget/product17.py` + results), `G23`
+  (OPEN-UNVERIFIED design position). READ (abstracts / product page only): high-voltage SEM overlay ON THE
+  DEVICE after etch is 'widely adopted' to correct the mark-to-device 'non-zero offset' (Jo et al., Proc. SPIE
+  12496 124960K, 2023; review Inoue & Hasumi, JM3 18(2) 021206, 2019; one abstract: accuracy < 0.4 nm); mask
+  pattern placement < 1 nm at the mask (Zeiss PROVE page) = 0.25 nm at the wafer; mask measurement vs print
+  agrees to < 0.14 nm (Steinert et al., Proc. SPIE 12293 122930L, 2022); illumination-dependent pattern
+  displacement and correction tables in print since 1998 (Seong et al., Proc. SPIE 3334); Samsung's 7 nm used
+  EUV for contact + metal (36 / 54 nm pitches). DESIGN OPTIONS (thin-mask image model): (i) ONE setting for
+  both layers EXISTS only as four poles at (+-0.794, +-c), c in 0.392-0.608, radius <= 0.062 at c = 0.5: lines
+  2.31, contacts 2.13 / 2.59 with allowances (bar 2.0), BUT 1.44% pupil fill (present 13.3% / 12.9%) and ~45%
+  of the light for a 0.2 mm plasma: REJECTED for 130 wph, an option for a slow machine, its fixed term not
+  computed; (ii) contacts laid out for the lines' poles need 88.9 nm pitch across the pole axis: a layout
+  restriction; (iii) the mirrors reach a bow only: 0.83-1.03 nm left (order 8: 0.28-0.39). **RULING U10: the
+  1.4 nm is the maker's LIKE-ON-LIKE machine figure; for two UNLIKE layers the pair is scored against the
+  machine's 2.5 nm of the 3.5 nm on-product need (U8), a fifth to spare, with the inter-setting difference, both
+  masks' placement (0.354 nm at the wafer) and the device measurement (0.3-0.4 nm AS AN OFFSET) all charged to
+  it; BOTH scorings are printed everywhere.** THE PAIR on the run-2 tables (1.132 along / 1.112 across):
+  on-product, nothing corrected 1.658-1.808 nm along, 1.789-1.921 across (+27.7 to +33.7%; across +23.1%; 2.93 nm
+  of the 3.5 left for process, which is NOT modelled); with a bow 1.489-1.626; written into the mask
+  1.488-1.590 (+36 to +40%) - 3 of 3 keep a fifth; **as a machine figure the pair is OUTSIDE 1.4 nm in both
+  cases (1.619-1.773 uncorrected, 1.434-1.536 corrected) and identical layers keep 19.1% - NOT a fifth.** G23:
+  two settings kept; the difference measured once per machine and pair of settings on device patterns by SEM;
+  the mask correction is optional (the on-product score does not depend on it). WEAKNESSES TO STATE: 3.5 / 2.5
+  rest on ONE trade report; process between layers not modelled; thin mask; the ruling changes the pair's test
+  after it failed the other one. BLUEPRINT.md: section '## Since the ninth review: the pair of layers a chip
+  uses (chain 8, run 3)' with a generated table (PRODUCT CASES BEGIN / END; chk_product: ten statements, three
+  tamper self-tests) and a paragraph in the requirement section. Five cite cards (zeissprove, steinert2022,
+  jo2023, inoue2019, seong1998). Ninth-pass finding 3 RESOLVED on paper; the ruling itself published as an OPEN
+  entry; the common-setting option recorded as tested and rejected. 747 checks (744 numeric); 128 resolved /
+  127 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -956,7 +988,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 126 RESOLVED and 127 OPEN (including
+  `editions/dossier.source.html` publishes 128 RESOLVED and 127 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
