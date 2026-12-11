@@ -742,9 +742,22 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: against 1.4 nm the changing errors keep just under a fifth
 - [PASS] First rung: frame temperature and mask seating at twice their size give about 1.32 nm
 - [PASS] First rung: heater zones must be steady to about 1.2 mW if the six mirrors add linearly
+- [PASS] First rung: booked without the mass condition, identical layers are about 12 percent inside the 1.4 nm requirement
+- [PASS] First rung: at three standard deviations identical layers are about 19 percent inside 1.4 nm
+- [PASS] First rung: the pair with its calibration as an offset is about 2 percent outside 1.4 nm
+- [PASS] First rung: on the other wafer table identical layers are about 41 percent inside 2.0 nm
+- [PASS] First rung: two machines with offset and rotation corrected are expected near 1.66 nm
+- [PASS] First rung: two machines with a bow corrected as well are expected near 1.43 nm
+- [PASS] First rung: 300 W of the source is used when the wafer receives 1.56 W
+- [PASS] First rung: a 360 W source then has a fifth in reserve
+- [PASS] First rung: with that reserve the illuminator may pass 55 percent instead of 66
+- [PASS] First rung: 360 W asks for about 31 kW of laser at the 2019 efficiency
+- [PASS] First rung: 1.56 W at the wafer is at most about 19 percent more than 130 wafers an hour needs
+- [PASS] First rung: a full fifth of margin at the slow end needs about 1.65 W at the wafer
+- [PASS] First rung: and a source of about 380 W
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 713 checks · 713 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 726 checks · 726 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

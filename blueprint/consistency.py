@@ -216,8 +216,8 @@ need(UL["linearity"]["holds"] and UL["linearity"]["worst_cross_nm"] <= 0.0003 an
 import build_tests as BTM
 need(len(BTM.BT) == 32 and "Build tests: 32" in B, "32 build tests, and BLUEPRINT.md says so"); need("v1.4-candidate" in B.split("\n")[0] and "a CANDIDATE that has FAILED its ninth referee pass. Not\na proposed blueprint." in B.split("## ")[0] and "v1.4 AS REFEREED" in B.split("## ")[0] and "18 findings, 7 major" in B.split("## ")[0] and "proposed blueprint for" not in B.split("\n")[0] and "a CANDIDATE that has FAILED its eighth referee pass. Not\na proposed blueprint." in B[B.index("## History"):] and "a CANDIDATE that has FAILED its seventh referee pass" in B and "**P1-P5 NOT MET, P6 MET**" in B.split("## ")[0] and B.count("| **NOT MET.**") >= 5, "the title says v1.4-candidate, the status says it FAILED its ninth pass and is kept as refereed (the statuses of v1.3 and v1.2 are in History), and the referees' scores are in the table")
 # chain 6 run 1: every case against both pairs of targets (useful17.py), row by row against the table in the text
-UF = results('budget/useful17.results.json'); UC = UF["cases"]; USEC = B[B.index("## What a useful 17 nm machine must do"):B.index("## What v1.4 claims")] + B[B.index("## Every case against both targets"):B.index("## Mirror heat rethought")]
-need(UF["targets"] == dict(strict_one=1.046, strict_two=1.177, useful_one=1.5, useful_two=2.5) and "**1.5 nm on one machine\nand 2.5 nm between two**" in USEC and "the strict pair is the recorded one" in USEC and "never widen the tolerance" in USEC, "the useful targets are 1.5 / 2.5 nm, stated as a proposal beside the strict pair, with the guard")
+UF = results('budget/useful17.results.json'); UC = UF["cases"]; USEC = B[B.index("## What a useful 17 nm machine must do, as proposed on 2026-12-09"):B.index("## Mirror heat rethought")]   # the record, in History since chain 8 run 1
+need(UF["targets"] == dict(strict_one=1.046, strict_two=1.177, useful_one=1.5, useful_two=2.5) and "**1.5 nm on one machine\nand 2.5 nm between two**" in USEC and "the strict pair is the recorded one" in USEC and "never widen the tolerance" in USEC, "the record of the proposal of 2026-12-09 (1.5 / 2.5 nm beside the strict pair, with the guard) is kept in History")
 def urow_(label, key, nm, st, us):
     c_ = UC[key]; pr_ = lambda t: [float(x) for x in t.split(" to ")]; near_ = lambda t, v: all(abs(a_ - b_) < (0.06 if "." in t else 0.56) for a_, b_ in zip(pr_(t), (v if len(pr_(t)) == 2 else v[:1])))
     line = "| %s | %s | %s | %s |" % (label, nm, st, us)
@@ -539,6 +539,42 @@ need(not _p9, "fourteen rerun figures of the findings table and three of the sta
 need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("H16", "E43", "E37", "E39", "E41", "E44", "G19")) and all("%s (OPEN-UNVERIFIED)" % i in S9 for i in ("H16", "E43", "E37", "E39", "E41")) and "E44 (OPEN-UNVERIFIED)" in S9, "the five labels the ninth referee showed untrue are lowered in the ledger, the section says so, and the reruns' own row is not labelled as verified")
 for name, probs_ in (("a rerun figure of the findings table changed", chk_ninth(S9.replace("changing errors %.3f / %.3f nm" % (_f1["other_table"]["p90"]["changing"], _f1["other_table"]["p997"]["changing"]), "changing errors 1.082 / 1.113 nm", 1), HEAD9)), ("the status's bias figure changed", chk_ninth(S9, HEAD9.replace("puts the pair at %.3f" % _f3["as_bias"][0], "puts the pair at 1.224", 1))),
                      ("P3 changed to MET in the ninth referee's column", chk_proposal(CUR.replace("| **NOT MET.** Over twenty contradictions", "| **MET.** No contradictions", 1)))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 8 run 1: the requirement set under the author's delegation, every case scored against it, the 360 W source
+print("\nCHAIN 8 RUN 1: the requirement section against require17.results.json and the ledger")
+sys.path.insert(0, HERE + "/budget"); import require17 as RQ17
+RQ = results('budget/require17.results.json'); REQS = B[B.index("## What a useful 17 nm machine must do (the REQUIREMENT since 2026-12-10)"):B.index("## What v1.4 claims")]; REQF = " ".join(REQS.split()); _S = RQ["source"]; _CN = RQ["counts"]
+def _case(sub, scope="one"): return [c for c in RQ["cases"] if sub in c["label"] and c["scope"] == scope][0]
+def chk_require(text, flat):
+    out = []
+    i, j = text.find("<!-- REQUIREMENT CASES BEGIN"), text.find("<!-- REQUIREMENT CASES END -->")
+    if i < 0 or j < 0: out.append("the table of cases against the requirement is missing")
+    elif text[text.index("\n", i) + 1:j].strip() != RQ17.table().strip(): out.append("the table of cases differs from what budget/require17.py generates from the results")
+    mc, m3, off = _case("mass condition (same table"), _case("at three standard deviations"), _case("counted as the offset it is"); f5 = _S["for_a_full_fifth"]
+    want = [("the requirement", "**1.4 nm of the layer beneath it when both are exposed on one machine and the same wafer table, and within 2.0 nm when the wafer table or the machine differs**"),
+            ("who decided", "The choice of the overlay requirement was delegated to the drafter, who made it the same evening from published figures; the author may overrule it."),
+            ("the comparison pair", "1.046 nm and 1.177 nm, is the 0.8 and 0.9 nm of the maker's NEWEST machine scaled by 17/13"), ("the guard", "never widen the tolerance"),
+            ("one machine", ("none of the %d cases keeps a fifth" % _CN["one"]["n"]) if _CN["one"]["fifth"] == 0 else ("%d of the %d cases keeps a fifth" % (_CN["one"]["fifth"], _CN["one"]["n"]))),
+            ("the nearest case", "expected at %.3f nm along the scan (%+.1f%%) and %.3f nm at three standard deviations (%+.1f%%)" % (mc["along"][0], mc["spare"][0], m3["along"][0], m3["spare"][0])),
+            ("the pair as an offset", "is expected at %.3f-%.3f nm: OUTSIDE the requirement" % tuple(off["along"])),
+            ("other table or machine", "For another table or another machine %d of %d cases keep a fifth" % (_CN["two"]["fifth"], _CN["two"]["n"])),
+            ("the verdict", "**The design as refereed does NOT meet the requirement, and the figure that binds is the one-machine 1.4 nm.**"),
+            ("source in reserve", "leaves %.1f%% in reserve there, so the illuminator may pass %.1f%% of its light where 66%% is allotted" % (_S["reserve_percent"], _S["illuminator_floor_percent"])),
+            ("source margin", "needs %.3f-%.3f W at the wafer, so the ceiling is %.1f-%.1f%% more than needed (%.1f-%.1f wafers/hour)" % (*_S["watts_for_130"], *_S["margin_watts_percent"], *_S["wph_at_ceiling"])),
+            ("a full fifth", "a ceiling of %.3f-%.3f W at the wafer and a source of %d-%d W" % (*f5["ceiling_W"], *f5["source_W"])), ("the laser", "360 W asks for about %.1f kW" % _S["laser_kW"]),
+            ("no margin claimed", "It does NOT give a full fifth of margin")]
+    return out + ["requirement section: %s does not match ('%s')" % (n, t) for n, t in want if t not in flat]
+_pq = chk_require(REQS, REQF)
+for pr in _pq: need(False, pr)
+need(not _pq and RQ["validation_ok"] is True and RQ["requirement"] == dict(one=1.4, two=2.0) and abs(RQ["comparison"]["one"] - 1.046) < 6e-4 and abs(RQ["comparison"]["two"] - 1.177) < 6e-4,
+     "the requirement (1.4 / 2.0 nm), its table of %d cases and the 360 W source read as require17.results.json has them; the comparison pair is the old strict pair" % len(RQ["cases"]))
+need(_CN["one"]["fifth"] == 0 and _CN["one"]["outside"] >= 1 and all(c["verdict"] != "keeps a fifth" for c in RQ["cases"] if c["scope"] == "one"), "no one-machine case keeps a fifth under 1.4 nm, at least one is outside it, and the text does not say otherwise")
+need(all(LED[i][4] == "REPORTED" for i in ("U6", "U7", "U8", "G21")) and all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("U9", "G20", "E45")) and "SUPERSEDED 2026-12-10" in LED["U5"][1] and "delegation" in LED["U9"][1] and "does NOT keep a fifth" in LED["U9"][1],
+     "ledger: the sources are REPORTED, the requirement, the source requirement and the re-scoring are OPEN-UNVERIFIED, U5 is superseded, and U9 says who decided and that the design does not meet it")
+need("the requirement was set, under the author's delegation: overlay 1.4 nm on one machine and the same wafer table, 2.0 nm when the table or the machine differs; source 360 W" in " ".join(B.split("## ")[0].split()) and "The design as refereed does not meet it." in B.split("## ")[0] and "(a PROPOSAL for the author)" not in CUR,
+     "the status states the requirement and that the refereed design does not meet it; the current part no longer calls the requirement a proposal")
+for name, probs_ in (("a figure of the generated case table changed", chk_require(REQS.replace("| 1.122 |", "| 1.022 |", 1), REQF)), ("'none keeps a fifth' changed to a claim", chk_require(REQS, REQF.replace("none of the %d cases keeps a fifth" % _CN["one"]["n"], "9 of the %d cases keep a fifth" % _CN["one"]["n"], 1))),
+                     ("the requirement loosened to 1.5 nm in the text", chk_require(REQS, REQF.replace("**1.4 nm of the layer beneath it", "**1.5 nm of the layer beneath it", 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

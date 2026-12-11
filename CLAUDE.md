@@ -863,8 +863,40 @@ verification script, and its claim ledger all live here.
   **THE SOURCE REQUIREMENT IS NOW 360 W** (a margin of a fifth AND a reserve of a fifth; the wafer stays limited
   to 1.56 W): reasonable on REPORTED precedent - 250 W class delivered since 2018 with 20-40 kW drive lasers,
   > 500 W with the NXE:3800E, 600 W in industrial use, 1,000 W demonstrated in 2026. A specification on a
-  bought-in subsystem, not a design. NOT YET IN THE REPO beyond this paragraph, the plan and the research
-  note: ledger rows, cite cards, `overlay17.py`'s targets, BLUEPRINT.md and the chapter are chain 8 run 1.**
+  bought-in subsystem, not a design. In the repo since chain 8 run 1 (below).**
+  Chain 8 run 1 - **THE RULINGS IN THE REPO; EVERY CASE SCORED AGAINST THE REQUIREMENT.** Ledger: `U6`-`U8`
+  (REPORTED: NXE:3400B / 3400C pages, the 2018 workshop slide, the 7 nm need of 3.5 / 2.5 nm), **`U9`
+  (OPEN-UNVERIFIED) = THE OVERLAY REQUIREMENT: 1.4 nm one machine + same wafer table, 2.0 nm other table or
+  machine; made by the drafter under the author's delegation; replaces U5 (now marked superseded)**, `G20`
+  (OPEN-UNVERIFIED) = the 360 W source requirement, `G21` (REPORTED precedent), `E45` (OPEN-UNVERIFIED,
+  `budget/require17.py` + results; holds REQUIREMENT_ONE / REQUIREMENT_TWO for now - overlay17.py is NOT yet
+  changed, its TARGET_* are the COMPARISON pair and 'useful' 1.5 / 2.5 is dead code to remove in run 2).
+  E45 scores 18 cases in ONE generated table (BLUEPRINT.md, markers REQUIREMENT CASES BEGIN / END):
+  **ONE MACHINE, SAME TABLE, vs 1.4 nm: 0 of 12 keep a fifth, 2 OUTSIDE** - identical layers with the mass
+  condition 1.122 nm (+19.9%; +18.9% at 3 sigma; across 1.109, +20.8% at nine in ten only), opposite scan
+  direction 1.191-1.218 (+13.0 to +14.9%), booked without the condition 1.226 (+12.4%), pair corrected in
+  quadrature 1.164-1.165 (+16.8%), **pair with the calibration as an offset 1.424-1.441: OUTSIDE**,
+  uncorrected 1.612-1.767: OUTSIDE. **OTHER TABLE OR MACHINE vs 2.0 nm: 4 of 6 keep a fifth, none outside** -
+  other table 1.182-1.213 (+39 to +41%), other-table pair as an offset 1.484-1.486 (+25.7%), two machines
+  identical layers 1.661-1.669 with offset + rotation (+16.6 to +16.9%: NOT a fifth) and 1.432-1.469 with a
+  bow as well (+26.6 to +28.4%; the bow's cross-scan cost between two machines has NO budget), two machines
+  pair uncorrected 1.699-1.737 (+13 to +15%). **THE BINDING FIGURE IS THE ONE-MACHINE 1.4 nm; the design as
+  refereed does NOT meet the requirement.** **DRAFTING CATCH (open): 360 W gives a fifth in RESERVE (300 W used
+  at the 1.56 W ceiling; illuminator floor 55.0%), NOT a fifth of margin** - 130 wph needs 1.308-1.374 W, the
+  ceiling is 13.6-19.3% more (6.2-9.0% in wafers); a full fifth of both = ceiling 1.570-1.649 W, source
+  362-380 W, laser 31.2-32.7 kW, and nothing is sized for that. Laser for 360 W at the 2019 efficiency: 31.0 kW
+  (maker shows 20-40 kW). BLUEPRINT.md: the section 'What a useful 17 nm machine must do' is now '(the
+  REQUIREMENT since 2026-12-10)' - how it was decided, overlay in plain words, the requirement, why, the guard,
+  what the same-table wording settles and does not, the generated table, the source; the old proposal text is
+  in History ('..., as proposed on 2026-12-09 (the record; superseded 2026-12-10)'; consistency.py's USEC now
+  points there); status block carries one paragraph on the requirement; the claim, budgets, sheets and tests
+  are STILL v1.4 AS REFEREED and still say 'strict' (= comparison) and 'proposed' (= the dead 1.5 nm) - run 5
+  rewrites them. Source sheet and Source test now say 360 W. consistency.py: chk_require (14 statements + the
+  generated table + three tamper self-tests). Four cite cards (asml2018ws, asml2019hvm, shilov2018,
+  hummler2024); chapter: abstract, a new paragraph 'What the machine is required to do, decided after that
+  review' (overlay explained in plain words), the old proposal paragraph marked superseded. Audit: two
+  decisions RESOLVED, the eighth pass's 'loosest target' finding RESOLVED, two OPEN (no fifth under the
+  requirement; 360 W is not a fifth of margin). 726 checks (723 numeric); 125 resolved / 126 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -890,7 +922,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 122 RESOLVED and 125 OPEN (including
+  `editions/dossier.source.html` publishes 125 RESOLVED and 126 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

@@ -4443,6 +4443,84 @@
     "hi": 1.25
    },
    {
+    "label": "First rung: booked without the mass condition, identical layers are about 12 percent inside the 1.4 nm requirement",
+    "expr": "100 * (1.4 - 1.226) / 1.4",
+    "lo": 12,
+    "hi": 13
+   },
+   {
+    "label": "First rung: at three standard deviations identical layers are about 19 percent inside 1.4 nm",
+    "expr": "100 * (1.4 - 1.136) / 1.4",
+    "lo": 18.5,
+    "hi": 19.2
+   },
+   {
+    "label": "First rung: the pair with its calibration as an offset is about 2 percent outside 1.4 nm",
+    "expr": "100 * (1.4 - 1.424) / 1.4",
+    "lo": -2,
+    "hi": -1.5
+   },
+   {
+    "label": "First rung: on the other wafer table identical layers are about 41 percent inside 2.0 nm",
+    "expr": "100 * (2.0 - 1.182) / 2.0",
+    "lo": 40.5,
+    "hi": 41.2
+   },
+   {
+    "label": "First rung: two machines with offset and rotation corrected are expected near 1.66 nm",
+    "expr": "sqrt(1.182 ** 2 + 1.167 ** 2)",
+    "lo": 1.655,
+    "hi": 1.67
+   },
+   {
+    "label": "First rung: two machines with a bow corrected as well are expected near 1.43 nm",
+    "expr": "sqrt(1.182 ** 2 + 0.809 ** 2)",
+    "lo": 1.43,
+    "hi": 1.44
+   },
+   {
+    "label": "First rung: 300 W of the source is used when the wafer receives 1.56 W",
+    "expr": "250 * 1.56 / 1.3",
+    "lo": 299.9,
+    "hi": 300.1
+   },
+   {
+    "label": "First rung: a 360 W source then has a fifth in reserve",
+    "expr": "100 * (360 / 300 - 1)",
+    "lo": 19.9,
+    "hi": 20.1
+   },
+   {
+    "label": "First rung: with that reserve the illuminator may pass 55 percent instead of 66",
+    "expr": "66 * 300 / 360",
+    "lo": 54.9,
+    "hi": 55.1
+   },
+   {
+    "label": "First rung: 360 W asks for about 31 kW of laser at the 2019 efficiency",
+    "expr": "21.5 * 360 / 250",
+    "lo": 30.5,
+    "hi": 31.5
+   },
+   {
+    "label": "First rung: 1.56 W at the wafer is at most about 19 percent more than 130 wafers an hour needs",
+    "expr": "100 * (1.56 / 1.308 - 1)",
+    "lo": 19,
+    "hi": 19.5
+   },
+   {
+    "label": "First rung: a full fifth of margin at the slow end needs about 1.65 W at the wafer",
+    "expr": "1.2 * 1.374",
+    "lo": 1.64,
+    "hi": 1.65
+   },
+   {
+    "label": "First rung: and a source of about 380 W",
+    "expr": "250 * 1.2 * 1.374 / 1.3 * 1.2",
+    "lo": 380,
+    "hi": 381
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

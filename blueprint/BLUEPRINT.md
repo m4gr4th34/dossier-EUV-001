@@ -24,6 +24,10 @@ the contact image - and it agrees. What fails, again, is the reading. In short:
 - **Light has no margin, seven things have no design, the current text and the build tests
   contradict the claim in about twenty places, and the checker misses 48 of 100 changes.**
 
+**After the review (2026-12-10 evening) the requirement was set, under the author's delegation: overlay 1.4 nm on
+one machine and the same wafer table, 2.0 nm when the table or the machine differs; source 360 W. See 'What a
+useful 17 nm machine must do'. The design as refereed does not meet it.**
+
 The sections below are v1.4 AS REFEREED. They are kept as the record the findings refer to and
 have NOT been reworked; read "What the ninth referee pass found" first. Everything before the
 section "History" is that refereed text; "History" holds v1.3's status and claim as the eighth
@@ -84,12 +88,16 @@ that the stage-loop sizes could be used as they stand; that `consistency.py` gua
 1.5 nm is the requirement. **Labels lowered on this review:** H16 (OPEN-UNVERIFIED), E43 (OPEN-UNVERIFIED),
 E37 (OPEN-UNVERIFIED), E39 (OPEN-UNVERIFIED), E41 (OPEN-UNVERIFIED).
 
-## What a useful 17 nm machine must do (a PROPOSAL for the author)
+## What a useful 17 nm machine must do (the REQUIREMENT since 2026-12-10)
 
-The author, 2026-12-09 16:21 PT, on the seventh referee's verdict: "what is a 'useful'
-lithography machine... if it isn't useful, it isn't a blueprint. keep trying,
-think creatively, consider what you [haven't] considered." This section is the
-requirement that answer led to. The author has not ruled on its proposed target.
+**How this was decided.** The author, 2026-12-09 16:21 PT, on the seventh referee's verdict: "what is a 'useful'
+lithography machine... if it isn't useful, it isn't a blueprint." And on 2026-12-10 18:43 PT, after the ninth:
+"do research and make an informed decision on what 'useful' is for overlay, i am not a fabrication expert. ...
+what source for 360W? if that laser seems reasonable, then make the claim and move forward". The choice of the
+overlay requirement was delegated to the drafter, who made it the same evening from published figures; the author
+may overrule it. Ledger: U9 (OPEN-UNVERIFIED: a requirement adopted on reported figures, not a finding), G20
+(OPEN-UNVERIFIED), E45 (OPEN-UNVERIFIED); sources U6 (REPORTED), U7 (REPORTED), U8 (REPORTED), G21 (REPORTED).
+The research note is `expedition/research_notes/useful_target_and_source_2026-12-10.md`.
 
 **The use case** (U4, REPORTED). The first logic generation made in volume
 with EUV light used it to print the finest metal wiring at a 36 nm pitch,
@@ -103,26 +111,98 @@ machine must:
 3. print the author's 130 wafers/hour WITH the time for its own measurements
    inside the cycle.
 
-**The overlay target, and a choice this file had made without arguing it.**
-The strict targets used so far, 1.046 nm on one machine and 1.18 nm between
-two, are the 0.8 and 0.9 nm of the maker's NEWEST 13 nm machine scaled by
-17/13. The machine the maker sold for 16 nm lines, and described as supporting
-7 nm logic, was specified at under 1.5 nm on one machine and under 2.5 nm
-between two, with a target of 125 wafers/hour or more (U1, REPORTED); the
-machine after it, for 13 nm lines, at 1.4 and 2 nm (U2, REPORTED). Stated
-without the maker: the industry roadmap asks for an overlay on finished wafers
-of a fifth of the finest metal half-pitch, which is 3.4 nm at 17 nm, and at
-the 41-64% machine share of ledger M5 the machine's part is 1.4-2.2 nm (U3).
+**Overlay, in plain words.** A chip is built one patterned layer on another. Overlay is the distance by which a
+printed layer misses the layer beneath it, counted over the whole wafer. Two figures are quoted because a layer
+exposed on the same machine and the same wafer table as the one beneath repeats that machine's own fixed errors,
+which cancel, while another table or another machine brings errors of its own.
 
-PROPOSED (U5, OPEN-UNVERIFIED): the useful targets are **1.5 nm on one machine
-and 2.5 nm between two**, the maker's figures for its 16 nm machine, unscaled.
+**The requirement.** A layer is placed within **1.4 nm of the layer beneath it when both are exposed on one
+machine and the same wafer table, and within 2.0 nm when the wafer table or the machine differs**, with a fifth
+to spare in the budget, as this file asks of every budget. Throughput: the author's 130 wafers/hour at
+20 mJ/cm2, measurements included. Source: 360 W.
 
-**The guard.** This dossier's rule is: when a check fails, fix the paper,
-never widen the tolerance. Moving a target after a budget has failed is what
-that rule exists to stop. The useful pair is put forward only because it is
-sourced, argued from use, and carried BESIDE the strict pair. Until the author
-rules, the strict pair is the recorded one, and nothing in this file is called
-closed on the useful pair alone.
+**Why these figures** (every one REPORTED: a maker's page or slide, or press relaying it).
+
+1. They are what the maker publishes for the NXE:3400B: 'a dedicated chuck overlay of 1.4 nm and a matched-machine
+   overlay of 2 nm' (U2, U6). 'Dedicated chuck' means the same wafer table. That machine is the one with which, by
+   the maker's account, chips of this generation (36 nm pitch wiring) entered volume production. Its lens resolves
+   13 nm lines, finer than this design's 17 nm; the figures are taken as what the job required of the machine that
+   did it, not as what a 17 nm lens would be entitled to.
+2. They lie inside the need: about 3.5 nm on the finished wafer at this generation, of which the exposure machine
+   may use 2.5 nm (U8); and the roadmap's fifth of the half-pitch, 3.4 nm at 17 nm, of which the machine's share
+   is 1.4-2.2 nm (U3).
+3. They are not the loosest on file. The 1.5 / 2.5 nm proposed here earlier (U5, now superseded) belonged to the
+   development machine before it (U1); the ninth referee called that pair the loosest available.
+4. The pair this file called 'strict', 1.046 nm and 1.177 nm, is the 0.8 and 0.9 nm of the maker's NEWEST machine
+   scaled by 17/13. That machine is built for chips several generations finer. The pair stays in every table
+   below as a COMPARISON, 'the newest machine's standard', and is no longer the requirement.
+
+**The guard.** This dossier's rule is: when a check fails, fix the paper, never widen the tolerance. A
+requirement set after budgets have failed is what that rule exists to stop, so a referee should test this one.
+It rests on three things: the author delegated the ruling in writing; of the sourced pairs the tighter was
+chosen, the one the production machine of this generation was held to; and the design does NOT pass against it,
+as the table shows. Nothing in this file is called closed against the comparison pair, against 1.5 nm, or on
+the strength of this ruling.
+
+**What the wording settles, and what it does not.** The maker's one-machine figure is a same-table figure. A
+rule that both layers of a critical pair are exposed on the same wafer table is therefore the accepted scope of
+a one-machine overlay figure - IF this design states the rule, counts its cost in wafers per hour and tests it.
+It does none of the three yet. The 'other table' case of the ninth referee's first finding falls under the
+2.0 nm figure. The direction in which a field is scanned is covered by neither.
+
+**Every overlay case on file against the requirement** (E45; generated by `budget/require17.py` from the models'
+results; expected figures, none verified; no new physics).
+
+<!-- REQUIREMENT CASES BEGIN (generated by budget/require17.py; do not edit) -->
+**One machine, same wafer table: requirement 1.4 nm** (comparison 1.046 nm)
+
+| Case (expected figures; ledger rows) | Along the scan, nm | Across, nm | To spare under the requirement | Against the comparison | Reading |
+|---|---|---|---|---|---|
+| identical layers, five groups by cause, as booked (no condition on the tables) (E40) | 1.226 | 1.141 | +12.4%; across +18.5% | -17.2% | inside, less than a fifth |
+| the same, table rows at nine exposures in ten (E43) | 1.255 | 1.157 | +10.4%; across +17.4% | -20.0% | inside, less than a fifth |
+| the same with the mass condition (same table, same scan direction, force calibration held to 0.01%), nine pairs in ten (E42, E44) | 1.122 | 1.109 | +19.9%; across +20.8% | -7.3% | inside, less than a fifth |
+| the same at three standard deviations (E44) | 1.136 | - | +18.9% | -8.6% | inside, less than a fifth |
+| same table, the field scanned the opposite way in the second layer (nine in ten / 3 sigma) (E44) | 1.191-1.218 | - | +13.0% to +14.9% | -16.4% to -13.8% | inside, less than a fifth |
+| same table, force calibration drifted the wrong way between layers (nine in ten / 3 sigma) (E44) | 1.349-1.397 | 1.193 | +0.2% to +3.6%; across +14.8% | -33.5% to -28.9% | inside, less than a fifth |
+| no condition on the tables, rows at three standard deviations (E44) | 1.285-1.297 | - | +7.4% to +8.2% | -24.0% to -22.8% | inside, less than a fifth |
+| mass condition, with the frame-temperature and mask-seating groups at twice their size (E44) | 1.322 | - | +5.6% | -26.4% | inside, less than a fifth |
+| lines over contacts, the difference between settings taken out to 0.3 nm, counted as random (E38, E42) | 1.164-1.165 | 1.153 | +16.8% to +16.9%; across +17.6% | -11.4% to -11.3% | inside, less than a fifth |
+| lines over contacts, the 0.3 nm counted as the offset it is (nine in ten / 3 sigma) (E44) | 1.424-1.441 | - | -2.9% to -1.7% | -37.7% to -36.1% | OUTSIDE |
+| lines over contacts, 0.5 nm of mask placement in place of the 0.3 nm (one mask / two masks) (E44) | 1.232-1.330 | - | +5.0% to +12.0% | -27.1% to -17.8% | inside, less than a fifth |
+| lines over contacts, the difference between settings left in (E38, E44) | 1.612-1.767 | - | -26.2% to -15.1% | -68.9% to -54.1% | OUTSIDE |
+
+**Another wafer table or another machine: requirement 2.0 nm** (comparison 1.177 nm)
+
+| Case (expected figures; ledger rows) | Along the scan, nm | Across, nm | To spare under the requirement | Against the comparison | Reading |
+|---|---|---|---|---|---|
+| the other wafer table, identical layers (nine in ten / 3 sigma) (E44) | 1.182-1.213 | - | +39.3% to +40.9% | -3.1% to -0.4% | keeps a fifth |
+| the other wafer table, lines over contacts, 0.3 nm counted as random (E44) | 1.222-1.224 | - | +38.8% to +38.9% | -4.0% to -3.8% | keeps a fifth |
+| the other wafer table, lines over contacts, 0.3 nm counted as an offset (E44, E45) | 1.484-1.486 | - | +25.7% to +25.8% | -26.3% to -26.1% | keeps a fifth |
+| two machines, identical layers, offset and rotation corrected per layer (E27, E35, E45) | 1.661-1.669 | - | +16.6% to +16.9% | -41.8% to -41.1% | inside, less than a fifth |
+| two machines, identical layers, a bow corrected as well (its cost across the scan is not budgeted) (E35, E45) | 1.432-1.469 | - | +26.6% to +28.4% | -24.8% to -21.7% | keeps a fifth |
+| two machines, lines over contacts, the difference between settings left in (E39, E45) | 1.699-1.737 | - | +13.1% to +15.0% | -47.6% to -44.4% | inside, less than a fifth |
+<!-- REQUIREMENT CASES END -->
+
+Read: on one machine and one wafer table, none of the 12 cases keeps a fifth. The nearest is two identical layers
+under the mass condition, expected at 1.122 nm along the scan (+19.9%) and 1.136 nm at three standard deviations
+(+18.9%). The pair of layers a device uses, with its calibration counted as the offset it is, is expected at
+1.424-1.441 nm: OUTSIDE the requirement. For another table or another machine 4 of 6 cases keep a fifth; two
+machines do so only with a bow corrected, whose cost across the scan between two machines has no budget.
+**The design as refereed does NOT meet the requirement, and the figure that binds is the one-machine 1.4 nm.**
+
+**The source: 360 W** (G20; precedent G21). The design uses 250 W at its design level (1.30 W at the wafer)
+and 300 W at the ceiling of 1.56 W at the wafer for which its tables, mirror heaters and wafer cooling are sized.
+A 360 W source leaves 20.0% in reserve there, so the illuminator may pass 55.0% of its light where 66% is
+allotted. It does NOT give a full fifth of margin: 130 wafers/hour with the per-wafer measurements needs
+1.308-1.374 W at the wafer, so the ceiling is 13.6-19.3% more than needed (138.0-141.7 wafers/hour). A fifth of
+margin and a fifth in reserve together would take a ceiling of 1.570-1.649 W at the wafer and a source of
+362-380 W, and nothing in the machine is sized for that. At the efficiency published for the 250 W source
+(21.5 kW on the droplets) 360 W asks for about 31.0 kW, inside the 20-40 kW the maker shows (U7). Precedent:
+250 W sources in chip factories since 2018, more than 500 W reported for the maker's current machine, 600 W
+reported in industrial use. It is a specification on a bought-in subsystem; this file has no source design.
+
+**The claim and the tables below were written against the old targets.** Where they say 'strict' they mean the
+comparison pair; where they say 'proposed' they mean the superseded 1.5 nm. They are kept AS REFEREED.
 
 ## What v1.4 claims, and where the claim stops
 
@@ -208,11 +288,11 @@ seventh and eighth passes score P2 as amended here.
 | P6 | Limits: not ASML's design; specification and test only; whether it competes is the author's FORECAST | **MET.** Limits are stated. To add: both layers on the same wafer table, scanned the same way; contacts on one regular pitch only; masks tied to one machine and one mask pair; the 'fifth' exists only against the loosest sourced target | **Stated.** The limits are in the claim section. | **MET.** Limits are stated. To add: the lower layer of the claimed pair needs the second pole setting | Stated in 'What v1.3 claims, and where the claim stops': one machine; one dipole setting; masks up to half clear; lower layers without coarse features unless masks are written for the machine; two machines a limit. | **MET.** Limits are stated plainly. To add: heaters need independently driven spots; masks must be uniform along the strip; the reserve and the heat budget exclude each other | Stated, in 'Where the claim stops' above. Section 10 of the chapter (an older, slower two-mirror machine) is not part of this blueprint and has not been reviewed | **MET** as written. To add to the limits: like-on-like patterns in one direction; the scan direction only; mirror heat tied to the mask (added above) |
 
 What stands between v1.4 and a proposed blueprint, in the drafter's reading:
-(1) the ninth referee pass, now run and FAILED: its findings, above; (2) the author's ruling on which overlay target
-defines a useful machine, the strict one being the recorded one until then;
+(1) the ninth referee pass, now run and FAILED: its findings, above; (2) the overlay requirement, now set under the author's
+delegation at 1.4 and 2.0 nm (above), which the design does not meet with a fifth to spare;
 (3) designs, not requirements, for the isolation, the illuminator, the heaters
-and the cooling under the mirror surfaces; (4) a light margin, which on the
-present source means asking it for 360 W or accepting none; (5) the mass
+and the cooling under the mirror surfaces; (4) a light margin: the source is now asked for 360 W, which gives a
+fifth in reserve but 13.6-19.3% of margin, not a fifth; (5) the mass
 condition and the calibration on device patterns shown on hardware;
 (6) the metrology walls, which reading did not lower.
 
@@ -548,8 +628,8 @@ tests (`BUILD_TESTS.md`) that would confirm or kill them.
 ### Source
 
 - **Design choice:** Tin laser-produced plasma, light collected over 5 sr to a doorway.
-- **Numbers:** 300 W in band at the doorway available, 250 W used (G1, G7); 50 kHz; pulse noise 1.5%, 1 sigma (E15); plasma no larger than 0.2 mm (G5); a tenth held back for dose control (G5); light outside the band at the wafer: ultraviolet 0.5% of the dose, infrared 5% of the in-band power (G10).
-- **Acceptance test:** Maker's acceptance run of 8 hours at 300 W with every pulse's energy recorded; out-of-band power measured at the wafer plane.
+- **Numbers:** 360 W in band at the doorway available (the requirement since 2026-12-10, G20): 250 W used at the design level, 300 W at the ceiling of 1.56 W at the wafer, a fifth in reserve (G1, G7); 50 kHz; pulse noise 1.5%, 1 sigma (E15); plasma no larger than 0.2 mm (G5); a tenth held back for dose control (G5); light outside the band at the wafer: ultraviolet 0.5% of the dose, infrared 5% of the in-band power (G10).
+- **Acceptance test:** Maker's acceptance run of 8 hours at 360 W with every pulse's energy recorded; out-of-band power measured at the wafer plane.
 - **Build tests:** BT-05, BT-25
 
 ### Illuminator
@@ -1387,6 +1467,46 @@ missing', 'The design, subsystem by subsystem', 'Budgets', 'What this candidate 
 referee's scores in the proposal table; the table above against `present17.py`; the regenerated figures of the
 sheets; the regenerated tests' marks. Each has a self-test that changes one figure and must fail. It was not
 re-run against the referee's 45 changes, and it still checks transcription, not the models.
+
+### What a useful 17 nm machine must do, as proposed on 2026-12-09 (the record; superseded 2026-12-10)
+
+The author, 2026-12-09 16:21 PT, on the seventh referee's verdict: "what is a 'useful'
+lithography machine... if it isn't useful, it isn't a blueprint. keep trying,
+think creatively, consider what you [haven't] considered." This section is the
+requirement that answer led to. The author has not ruled on its proposed target.
+
+**The use case** (U4, REPORTED). The first logic generation made in volume
+with EUV light used it to print the finest metal wiring at a 36 nm pitch,
+lines 18 nm wide, in one exposure, and the contact and via layers those wires
+land on. A machine for 17 nm lines would be bought for that. So a useful
+machine must:
+
+1. overlay fine lines on an UNLIKE pattern, on processed wafers, with errors
+   that share a cause added together, and keep a fifth to spare;
+2. take more than one mask type and more than one setting of the illumination;
+3. print the author's 130 wafers/hour WITH the time for its own measurements
+   inside the cycle.
+
+**The overlay target, and a choice this file had made without arguing it.**
+The strict targets used so far, 1.046 nm on one machine and 1.18 nm between
+two, are the 0.8 and 0.9 nm of the maker's NEWEST 13 nm machine scaled by
+17/13. The machine the maker sold for 16 nm lines, and described as supporting
+7 nm logic, was specified at under 1.5 nm on one machine and under 2.5 nm
+between two, with a target of 125 wafers/hour or more (U1, REPORTED); the
+machine after it, for 13 nm lines, at 1.4 and 2 nm (U2, REPORTED). Stated
+without the maker: the industry roadmap asks for an overlay on finished wafers
+of a fifth of the finest metal half-pitch, which is 3.4 nm at 17 nm, and at
+the 41-64% machine share of ledger M5 the machine's part is 1.4-2.2 nm (U3).
+
+PROPOSED (U5, OPEN-UNVERIFIED): the useful targets are **1.5 nm on one machine
+and 2.5 nm between two**, the maker's figures for its 16 nm machine, unscaled.
+
+**The guard.** This dossier's rule is: when a check fails, fix the paper,
+never widen the tolerance. Moving a target after a budget has failed is what
+that rule exists to stop. The useful pair is put forward only because it is
+sourced, argued from use, and carried BESIDE the strict pair. Until the author
+rules, the strict pair is the recorded one, and nothing in this file is called
+closed on the useful pair alone.
 
 ### Every case against both targets, as computed in chain 6, run 1 (the record)
 

@@ -8,8 +8,8 @@ active: dossier.html
 <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 68 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>122 resolved · 125 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>25 verified · 3 flagged · 72 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>125 resolved · 126 open</b></span>
   </div>
 
 <section>
@@ -1088,9 +1088,9 @@ active: dossier.html
     <div class="body">Floor vibration 0.08, mask clamping 0.10 and hand-over 0.10 nm are chosen numbers, and the test that would prove the last two needs a sensor good to 0.05 nm that nothing read shows to exist. The residual of 0.05 to 0.10 nm for masks written for the machine is the metrology wall itself; the best figure read is 0.3 nm. Second run after the review: the hand-over is now derived on the frame row’s own premise (0.05 to 0.10 nm for a sensor a quarter to half a metre from the image). Floor vibration and mask clamping stay picked. Still open.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Eighth referee pass (moderate): the proposed useful target is not a smuggled tolerance, but it is the loosest available</summary>
-    <div class="body">As carried, beside the strict pair and labelled a proposal, the useful pair does not breach the rule against widening a tolerance. But it takes the loosest of three sourced machines (the next is 1.4 nm on one machine and 2.0 or 1.5 between two, under which two machines keep 6 to 10 percent), applies a like-on-like vendor figure to unlike layers, and rests on excerpts and on an open share of 41 to 64 percent. For the author’s ruling.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Eighth referee pass (moderate): the proposed useful target is not a smuggled tolerance, but it is the loosest available</summary>
+    <div class="body">As carried, beside the strict pair and labelled a proposal, the useful pair does not breach the rule against widening a tolerance. But it takes the loosest of three sourced machines (the next is 1.4 nm on one machine and 2.0 or 1.5 between two, under which two machines keep 6 to 10 percent), applies a like-on-like vendor figure to unlike layers, and rests on excerpts and on an open share of 41 to 64 percent. For the author’s ruling. Resolved 10 December 2026: the author delegated the choice and the drafter adopted the tighter sourced pair, 1.4 nm on one machine and the same wafer table and 2.0 nm otherwise; 1.5 and 2.5 nm are no longer proposed.</div>
   </details>
 
   <details class="finding">
@@ -1210,7 +1210,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the fifth exists only against the loosest sourced target</summary>
-    <div class="body">Three vendor figures for overlay are on file. The proposed target is the loosest. Against the next one, 1.4 nm, nothing keeps a fifth to spare. Two sentences in the generated text read as if the proposed target had been met and settled, which the author has not ruled. The drafter’s rerun: CONFIRMED (E44). Against the 1.4 nm also on file (U2): changing errors +19.9%, corrected pair +16.8% along and +17.9% across.</div>
+    <div class="body">Three vendor figures for overlay are on file. The proposed target is the loosest. Against the next one, 1.4 nm, nothing keeps a fifth to spare. Two sentences in the generated text read as if the proposed target had been met and settled, which the author has not ruled. The drafter’s rerun: CONFIRMED (E44). Against the 1.4 nm also on file (U2): changing errors +19.9%, corrected pair +16.8% along and +17.9% across. After the review (10 December 2026) the requirement was set at 1.4 nm and 2.0 nm under the author’s delegation; no fifth is claimed against it. The wording of the build test and the generated table that this finding quotes is not yet changed.</div>
   </details>
 
   <details class="finding">
@@ -1266,6 +1266,26 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the checking script misses 48 of 100 single changes</summary>
     <div class="body">The dossier’s own checking script caught 52 of 100 single alterations the referee made to copies. It missed changes to the conditions in the claim, to the carried-over tables, to most pass marks, and to statements about what the author has decided. The drafter’s rerun: accepted; the referee’s count.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Decision (10 December 2026): which overlay figure defines a useful machine</summary>
+    <div class="body">For three rounds the chapter carried two overlay targets, a strict one scaled from the maker’s newest machine (1.05 nm on one machine, 1.18 nm between two) and a looser one proposed by the drafter (1.5 and 2.5 nm), and asked the author to rule. On 10 December 2026 the author, who is not a specialist in chip making, delegated the choice to the drafter, to be made from published figures. The drafter chose 1.4 nm when both layers are exposed on one machine and the same wafer table and 2.0 nm when the table or the machine differs: ASML’s published figures for the NXE:3400B, the machine with which chips of this generation entered volume production, and inside the 3.5 nm such chips are reported to need on the finished wafer. It is the tighter of the sourced pairs, not the looser one proposed before. The old strict pair stays in the tables as a comparison. Every figure behind the choice is a vendor’s or the trade press’s, read as search excerpts. The author may overrule it. The ruling does not make the design pass; see the next entry.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Under the requirement now adopted, the design as reviewed does not keep a fifth</summary>
+    <div class="body">Scored against 1.4 nm, none of the 12 cases on file for one machine and one wafer table keeps the fifth to spare the chapter asks of every budget. The nearest, two identical layers under the condition on the tables that the ninth review found to be an assumption, is expected at 1.122 nm (19.9 percent inside; 18.9 percent at three standard deviations). The pair of layers a real chip uses, with its calibration counted as the fixed offset it is, is expected at 1.424 to 1.441 nm, outside the requirement. Against 2.0 nm, for another wafer table or another machine, 4 of 6 cases are expected to keep a fifth, but two machines do so only if a bow is corrected whose cost across the scan between two machines has no budget; with offset and rotation alone they are expected at 1.66 to 1.67 nm, 16.6 to 16.9 percent inside. These are sums over figures that are themselves unverified. The same-table rule the one-machine figure assumes is not yet written into the design, costed or tested.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Decision (10 December 2026): the source is asked for 360 W</summary>
+    <div class="body">Whether to ask the source for 360 W, or to accept a first blueprint with no light margin, had been put to the author twice. He answered: if a laser of that power seems reasonable, adopt it. It does seem reasonable on what is reported: by the maker’s account sources of 250 W have been with chip makers since 2018, its current machine has more than 500 W, and the trade press reports 600 W in industrial use. At the efficiency published for the 250 W source, 360 W asks for about 31 kW of laser light on the tin, inside the 20 to 40 kW the maker shows. So the blueprint now specifies 360 W. This is a specification for a bought-in unit on reported precedent, not a design and not a measurement.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Drafting catch: 360 W gives a fifth in reserve, not a fifth of margin</summary>
+    <div class="body">The figure of 360 W dates from before the machine’s own per-wafer measurements were counted in its speed. With them, 130 wafers an hour needs 1.308 to 1.374 W at the wafer. The tables, mirror heaters and wafer cooling are sized for at most 1.56 W there, which is 13.6 to 19.3 percent more than needed, not a fifth. What 360 W does give is a fifth of the source held in reserve at that ceiling, so that the illuminator may pass 55 percent of its light where 66 was allotted. A full fifth of margin as well would take 1.57 to 1.65 W at the wafer and a source of 362 to 380 W, and a machine re-sized for that. Not done.</div>
   </details>
 </section>
 
@@ -1599,6 +1619,26 @@ const cites = [
  [
   "asml3400b",
   "ASML (product page, read Dec 2026) — ASML, ‘TWINSCAN NXE:3400B’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400b",
+  "RS"
+ ],
+ [
+  "asml2018ws",
+  "ASML (EUVL Workshop, 2018) — ASML presentation, paper P3, 2018 International Workshop on EUV Lithography, Berkeley, June 2018, https://www.euvlitho.com/2018/P3.pdf",
+  "RS"
+ ],
+ [
+  "asml2019hvm",
+  "ASML authors (SPIE conference abstract, 2019) — ‘Progress on 0.33 NA EUV Systems for High-Volume Manufacturing’, SPIE conference abstract, 2019, https://doi.org/10.1117/12.2532110",
+  "RS"
+ ],
+ [
+  "shilov2018",
+  "Shilov (AnandTech, 2018) — ‘ASML Ships Twinscan NXT:2000i Scanner for 7nm and 5nm DUV’, AnandTech, 2 August 2018, https://www.anandtech.com/show/13143",
+  "R"
+ ],
+ [
+  "hummler2024",
+  "Hummler et al. (ASML, 2024) — ‘High-power EUV light sources (over 500 W) for high throughput in next-generation EUV lithography tools’ (the title writes the power with a symbol), Proc. SPIE 12953, 129530V (2024), https://doi.org/10.1117/12.3010463",
   "RS"
  ],
  [

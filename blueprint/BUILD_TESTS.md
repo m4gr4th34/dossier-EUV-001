@@ -16,6 +16,8 @@ shows the instrument, and until then the allowance it guards is unproven. Some o
 tools and picometre interferometers are sold, by the drafter's recollection, and their figures have NOT been read into this dossier.
 The other 8 rest on instruments of an ordinary class, by the drafter's judgement, with no figure on file either.
 
+**The requirement changed after the ninth review (2026-12-10 evening): overlay 1.4 nm on one machine and the same wafer table, 2.0 nm when the table or machine differs; source 360 W. Only the Source test and sheet below have been changed for it; every overlay mark still quotes the comparison figure of 1.05 nm and the superseded 1.5 nm, and is to be regenerated.**
+
 **Ninth referee pass, 2026-12-10: this list is v1.4's AS REFEREED and it FAILED.** The referee found text of earlier versions in BT-01, BT-04, BT-05, BT-08, BT-12, BT-21, BT-22, BT-26 and BT-29 (a reserve still called the only margin, 116 wafers/hour, 1.079 to 1.091 nm, 250 W and 200 pulses, one pole setting in BT-01), that BT-31 changes a number in software and cannot show the mass condition holds over the days between two layers, that no test exists for same-table and same-direction exposure, heater stray light, the trim of mirror temperature or coolant flow, and that marks set at the model's own expectation fail conforming hardware in 22% (BT-10), 34% (BT-11) and 7% (BT-31) of forty-exposure tests by its resampling. Confirmed where it could be searched (E44); NOT reworked.
 
 **Regenerated for the present design point (chain 7, run 6, 2026-12-10; the drafter's work; since reviewed, see above).** The eighth referee pass found that this list still tested v1.2's machine. Since then BT-03 tests seven driven heater zones with the heat taken away 15 mm under the surface; BT-05, BT-10, BT-11, BT-12 and BT-20 are at 0.30 m/s, with the table marks at nine exposures in ten; BT-20 states throughput layer by layer with the per-wafer measurements; BT-21 says plainly that the strict overlay mark is not expected to be met; BT-24 tests the isolation as restated and measures how far the image moves; BT-27 and BT-28 are for seven zones and for a reading that waits 30 ms and lasts 40 ms; BT-30 is the absolute calibration on device patterns; BT-31 (the mass condition) and BT-32 (the contact layer's image under four poles) are new. The marks of these tests are written from the models' results files, and `consistency.py` checks them against those files. NOT regenerated: BT-06's power against a bad machine, BT-17's dark square, BT-22's particle bound, BT-03's response marks mirror by mirror (one mark now: within a fifth of the model), the 69 mK trim and heater stray light (no test).
@@ -65,10 +67,10 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-05  Source
 
-- **Settles:** ledger G1, G7, E15, G5; budget rows: light - source 300 W; light - dose margin 0.90; dose - pulse noise 1.5%
+- **Settles:** ledger G1, G7, E15, G5, G20; budget rows: light - source 300 W; light - dose margin 0.90; dose - pulse noise 1.5%
 - **Test article:** The source itself, at its maker's acceptance test.
 - **Measure:** In-band power at the doorway over an 8-hour run; repetition rate; the energy of every pulse, so that sums over any run of pulses can be formed afterwards; plasma size.
-- **Pass:** 300 W in band for 8 hours (the budget uses 250 W of it); 50 kHz; the energy summed over any 167 consecutive pulses (those that land on a point at 0.30 m/s; 200 at 0.25 m/s), weighted as the strip weights them, repeats to 0.36% at 3 sigma - a mark on the SUM, because a single-pulse figure (1.5%, 1 sigma, if pulses are independent) does not bound the dose when the noise is correlated; plasma no larger than 0.2 mm.
+- **Pass:** 360 W in band for 8 hours (the requirement since 2026-12-10; the design uses 250 W of it at its design level and 300 W at its ceiling of 1.56 W at the wafer); 50 kHz; the energy summed over any 167 consecutive pulses (those that land on a point at 0.30 m/s; 200 at 0.25 m/s), weighted as the strip weights them, repeats to 0.36% at 3 sigma - a mark on the SUM, because a single-pulse figure (1.5%, 1 sigma, if pulses are independent) does not bound the dose when the noise is correlated; plasma no larger than 0.2 mm.
 - **Instrument and reference:** Ordinary class, no figure on file. The source maker's own acceptance instruments: an in-band power meter absolute to 5% (the reserve is 20%), a pulse-energy monitor whose own error on a sum of 200 pulses is below 0.1%, and a pinhole camera for the plasma. No accuracy figure for any of them is on file.
 - **If it fails:** Below 250 W usable, throughput falls in proportion. Pulse noise of 2% takes dose repeatability from 0.39% to 0.48% of an allowed 0.5%. Plasma size: 0.2 mm fits the poles 4.3 times over, but 0.4 mm only 1.06 times, so 0.2 mm is the specification and 0.4 mm is not a fallback. At the reserve's speed the dose repeats to 0.41% of the 0.5% allowed (17.4% to spare); a fifth to spare would ask for pulse noise of 1.44%.
 
@@ -200,7 +202,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-20  Throughput
 
-- **Settles:** ledger G5, G7, G9, G11, G13, G17; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms; throughput - per layer
+- **Settles:** ledger G5, G7, G9, G11, G13, G17, G20; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms; throughput - per layer
 - **Test article:** The two tables and the wafer handler.
 - **Measure:** Time per field and time to exchange wafers over a full lot, for each layer at its own dose, with the per-wafer measurements of BT-28 included.
 - **Pass:** 221.3 ms per field at 20 mJ/cm2 and 1.56 W at the wafer (a scan of 36.96 mm at 0.30 m/s, a 72 ms sideways step, 26 ms of ramp and settling), 4 s per exchange and 0.16 to 0.84 s of measurement: at least 138.0 wafers/hour. At 1.30 W (0.25 m/s, 246 ms per field): at least 126.5, short of the author's requirement of 130, which was set at 20 mJ/cm2. A contact layer at its own dose, at 1.56 W: at least 112.5 wafers/hour at 30 mJ/cm2 and 82.1 at 50.
@@ -209,7 +211,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E26, E29, E40, E42, G19; budget rows: overlay - independence; cross - allowances shared with the scan direction
+- **Settles:** ledger E26, E29, E40, E42, G19, E45; budget rows: overlay - independence; cross - allowances shared with the scan direction
 - **Test article:** One machine against itself over days, with reference wafers carrying 17 nm lines and coarse marks. A second machine only to report the two-machine figure, which is a stated limit of this design and not a pass mark.
 - **Measure:** Overlay of a second layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 nm lines, and 17 nm lines over a coarse feature. Then the same with the second layer given half the dose, so that the heat in wafer and mask differs between the layers while the heaters hold the mirrors' heat as it was, and the overlay averaged over the wafers to leave the part that repeats. Then, at full dose, with every heater zone of every mirror stepped by its steadiness figure between the layers.
 - **Pass:** Mean plus three standard deviations on one machine. Identical layers of 17 nm lines: 1.05 nm or less along the scan and across it, the strict target and the recorded one, which the present budget is NOT expected to meet (1.123 nm along the scan and 1.109 across it with the mass condition of BT-31; 1.226 and 1.141 as booked); under the proposed target of 1.5 nm, not yet ruled on by the author, the same figures pass. Lines over contacts, each under its own pole setting and corrected as in BT-30: 1.166 nm or less along the scan (the budget's figure with the mass condition). Independence of the wafer and mask heat rows: with half the dose in the second layer the repeating part of the overlay is no larger than 0.14 nm anywhere in the field along the scan (half of the two rows of 0.20 nm in quadrature); 0.20 nm, half their plain sum, means they act together. The mirrors' part is tested apart, because heaters hold their heat whatever the dose: with every zone stepped by its steadiness figure the repeating part is no larger than 0.11 nm (the mirror-heat row).
@@ -358,6 +360,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E42 | OPEN-UNVERIFIED | BT-21, BT-30, BT-31 |
 | E43 | OPEN-UNVERIFIED | BT-10 |
 | E44 | OPEN-UNVERIFIED | BT-31 |
+| E45 | OPEN-UNVERIFIED | BT-21 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16, BT-24 |
@@ -371,6 +374,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G17 | OPEN-UNVERIFIED | BT-10, BT-11, BT-20, BT-24, BT-28, BT-31 |
 | G18 | OPEN-UNVERIFIED | BT-31 |
 | G19 | OPEN-UNVERIFIED | BT-21 |
+| G20 | OPEN-UNVERIFIED | BT-05, BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
 | H5 | OPEN-UNVERIFIED | BT-03, BT-13 |
 | H6 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13 |
@@ -398,6 +402,7 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - G12: a classing of the tests themselves against the measurements on file: settled by reading metrology sources, not by a build test
 - G14: what is public on the measurements the tests need: background to the walls, not a number this machine is tested against
 - G15: the classing of the build tests themselves: settled by running the tests, not by one of them
+- G21: reported precedent for the source's power: settled by reading, the source's own test is the Source test
 - H14: patents on mirror heating: background, nothing this machine is tested against
 - H3: a risk ranking, the drafter's judgment: nothing to measure
 - J1: a maker's report on another optics set
@@ -411,7 +416,11 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - U2: the maker's published specification for another machine: a requirement's source, settled by reading
 - U3: the roadmap's statement of need: a requirement's source, settled by reading
 - U4: the use case: a requirement's source, settled by reading
-- U5: a proposed requirement: settled by the author's ruling, not by a build test
+- U5: a proposed requirement, superseded by U9
+- U6: the maker's published specification for another machine: the requirement's source, settled by reading
+- U7: the maker's slide on other machines and its source: a source, settled by reading
+- U8: trade press on what chips of this generation need: a source, settled by reading
+- U9: the requirement itself, set under the author's delegation: build tests are scored against it, it is not itself tested
 
 | Budget allowance | Build tests |
 |---|---|
