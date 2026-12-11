@@ -217,6 +217,16 @@
   "on": "2026-12-09",
   "results": "fca3606a89520417308102c1a530b962bc6192d27401b38d80fbeede0a22d382"
  },
+ "budget/sourced17.results.json": {
+  "deps": {
+   "budget/budget15.results.json": "31d509186d052bbec1ff36454e98574df1e8d44e5213a9e812cae9854107e785",
+   "budget/placed17.results.json": "440bbbaaa60bcb8bc5640250e66ba55c703355bd0953b68f74adef44e10d63d8",
+   "budget/tenth17.results.json": "c51cd59028444b7d3242a8ff00c0ce00207b062ca61e9bdbd86edb6300b872e2"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444"
+ },
  "budget/tables17.results.json": {
   "deps": {
    "budget/grouping17.py": "ce7a887bd384d25c09d569a7b6900c9fbf0debfa2a55ba0331813aff12179fe5",

@@ -1162,6 +1162,42 @@ verification script, and its claim ledger all live here.
   open; U10's decision entry resolved by withdrawal; 'tested and rejected: a mark that follows the device' RESOLVED;
   three new OPEN (the pair outside as the design stood; the remedy's four unshown conditions; the catch).
   792 checks (789 numeric); 140 resolved / 143 open. NEXT: run 2, READ the allowances (QUEUE 11 rows 2-3).
+  Chain 9 run 2 - **THE ALLOWANCES, READ: 16 OF 31 ROWS ARE STILL PICKED VALUES; WITH THE ROWS AS READ THE REAL PAIR KEEPS
+  A FIFTH IN NO CASE.** `U14`-`U18` (REPORTED; notes in `expedition/research_notes/allowances_read_2026-12-11.md`), `E52`
+  (OPEN-UNVERIFIED, `budget/sourced17.py` + results, seven checks, ~1 min; budget15.py NOT changed), `G27` (OPEN-UNVERIFIED
+  design position). READ: U17 the maker's test (Bits&Chips 1/2021 on the NXT:2050i: special reticle, 49 marks a field, two
+  layers, read by the machine's ALIGNMENT SENSOR, 12 wafers in 3 lots, champion 0.7-0.8 nm against a 1 nm spec; NXE:3400B
+  page 'whole field and whole wafer') - so the maker's 1.4 nm is MARK TO MARK in resist and holds no mark-to-device term;
+  it supports U9's like-on-like scope without proving it (mask and dose of the EUV test not stated); **NOTHING IS LOOSENED
+  on that account (the pair stays scored on circuit patterns, U13) - recorded for the next referee and the author**;
+  U14 mask flatness SEMI P37 best class 30 nm peak-to-valley, chucks 32-50 nm; U15 alignment ~1 nm (3 sigma) per mark
+  on weak marks (one abstract, identity incomplete), ~60 marks a wafer, no spec found; U16 mask clamping ONLY from
+  2009-2011 tools: 0.62-0.66 nm (Hynix), 0.8 nm, < 1.9 nm; U18 per-wafer in-situ measurement is reported practice (no
+  accuracy figure), frame 'order of 0.5 nm' (old patent). NOT FOUND: any row-by-row budget of a production EUV machine,
+  wafer-clamp or image-sensor repeatability. RULE FOLLOWED: a looser source replaces the allowance; the four values
+  tightened in chain 4 run 4 go back; old-tool figures are run as a separate case, not put in the design's rows.
+  RESULT: of 18 allowances 1 SOURCED (mask height 15 nm), 1 MODEL (wafer alignment 0.224 nm = 1 nm x sqrt(3/60); 0.289 at
+  the wafer edge), 16 STILL ALLOWANCES (4 put back: mirror drift 0.28 in three rows, frame drift 0.15 -> sensors 6 pm,
+  mounts 8 pm, 0.8 mK), carrying 47.4% / 59.7% of the variance. **Like layers as read: 1.019 nm along (+27.2%), 0.824
+  across (+41.2%) with the image re-zeroed at every wafer (G24); 1.375 nm (+1.8%) once a lot - the fifth depends
+  entirely on G24; lost when the remaining allowances are 21% larger.** As the maker's test is run (lot mean + 3
+  sigma): median lot 0.830, nine in ten 1.057, three lots in a row 1.151 (inside 1.4, NOT a fifth), slow states at opposite
+  limits 1.674 (outside). Old-tool case (clamping 0.66, frame 0.5): 1.656 nm, OUTSIDE; mask clamping may be at most 0.207
+  nm for a fifth. **THE PAIR as read (changing 1.144 / 0.923 nm; was 1.008 / 0.850): A 2.073-2.499, B 1.966-2.216, C 1.798-2.034
+  (all outside at the top), D 1.531-1.658 (+17.1% to +23.5%), E 1.500-1.602 (+19.9% to +25.0%): NO CASE KEEPS A FIFTH;
+  E51's 'D is expected to keep a fifth' is WITHDRAWN** (changing errors may be at most 1.080 (D) / 1.142 (E) nm). G27:
+  >= 60 alignment marks a wafer read on the idle table; masks of the best flatness class; the 16 picked rows are
+  REQUIREMENTS ON SUBSYSTEMS with build tests - the budget is an ALLOCATION, not called closed; as a set the rows ask
+  for changing errors about a quarter below the maker's 1.4 nm. NOT TRIED YET for the pair: mapping each mask's height
+  once and correcting it (the largest single change, 0.872 -> 0.970 alone); testing mask clamping. BLUEPRINT.md: a
+  second status paragraph ADDED and section '## Since the tenth review: the allowances, read (chain 9, run 2)' before
+  the requirement, generated block SOURCED17 BEGIN / END (four tables); everything else still v1.5 AS REFEREED.
+  consistency.py: chk_sourced (tables, 15 + 4 statements, seven tamper self-tests); S91_RAW now ends at the new
+  section. Build tests: 32, rows covered 78 (E52, G27, U14-U16, U18 on existing tests; U17 exempt); sheets and marks
+  NOT regenerated (run 6). Four cite cards (bitschips2021, lee2011, zeuske2010, alignabs). Audit: the tenth pass's
+  'scope and four tightened allowances' RESOLVED as far as reading goes; 'recorded, not used: the maker's figure is
+  mark to mark' RESOLVED; three new OPEN (16 rows still picked; the pair keeps a fifth in no case; like layers only
+  with the per-wafer reading). 802 checks (799 numeric); 142 resolved / 145 open. NEXT: run 3, light in one convention.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1187,7 +1223,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 140 RESOLVED and 143 OPEN (including
+  `editions/dossier.source.html` publishes 142 RESOLVED and 145 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

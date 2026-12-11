@@ -1,0 +1,721 @@
+{
+ "alignment": {
+  "at_edge": 0.2887,
+  "marks": 60,
+  "marks_for_carried": 75,
+  "marks_for_restored": 39,
+  "mean_over_wafer": 0.2236,
+  "parameters_per_axis": 3,
+  "per_mark_3sigma": 1.0,
+  "per_mark_for_carried_at_60": 0.894,
+  "random_fit": [
+   0.2269,
+   0.2939
+  ]
+ },
+ "as_tested": {
+  "carried": {
+   "once_a_lot": {
+    "median_lot": 0.821,
+    "nine_lots_in_ten": 1.121,
+    "noise_3sigma": 0.602,
+    "slow_states_at_opposite_limits": 1.934,
+    "three_lots_at_nine_in_ten": 1.249
+   },
+   "per_wafer": {
+    "median_lot": 0.736,
+    "nine_lots_in_ten": 0.912,
+    "noise_3sigma": 0.606,
+    "slow_states_at_opposite_limits": 1.441,
+    "three_lots_at_nine_in_ten": 0.988
+   },
+   "per_wafer_across": {
+    "median_lot": 0.69,
+    "nine_lots_in_ten": 0.808,
+    "noise_3sigma": 0.604,
+    "slow_states_at_opposite_limits": 1.266,
+    "three_lots_at_nine_in_ten": 0.863
+   }
+  },
+  "read": {
+   "once_a_lot": {
+    "median_lot": 0.944,
+    "nine_lots_in_ten": 1.332,
+    "noise_3sigma": 0.658,
+    "slow_states_at_opposite_limits": 2.321,
+    "three_lots_at_nine_in_ten": 1.498
+   },
+   "per_wafer": {
+    "median_lot": 0.83,
+    "nine_lots_in_ten": 1.057,
+    "noise_3sigma": 0.662,
+    "slow_states_at_opposite_limits": 1.674,
+    "three_lots_at_nine_in_ten": 1.151
+   },
+   "per_wafer_across": {
+    "median_lot": 0.752,
+    "nine_lots_in_ten": 0.891,
+    "noise_3sigma": 0.653,
+    "slow_states_at_opposite_limits": 1.409,
+    "three_lots_at_nine_in_ten": 0.954
+   }
+  }
+ },
+ "changing_allowed_for_a_fifth": {
+  "A": null,
+  "B": null,
+  "C": 0.28,
+  "D": 1.08,
+  "E": 1.142
+ },
+ "counts": {
+  "model": 1,
+  "restored": 4,
+  "sourced": 1,
+  "still": 16,
+  "total_rows": 31,
+  "were_allowances": 18
+ },
+ "each_alone_along": {
+  "frame drift 0.10 -> 0.15 nm": [
+   0.877,
+   37.3
+  ],
+  "mask clamping 0.10 -> 0.66 nm (old tool)": [
+   1.469,
+   -5.0
+  ],
+  "mask height 11 -> 15 nm": [
+   0.97,
+   30.7
+  ],
+  "mirror drift 0.20 -> 0.28 nm": [
+   0.906,
+   35.3
+  ],
+  "wafer alignment 0.20 -> 0.224 nm": [
+   0.883,
+   36.9
+  ]
+ },
+ "factor_fifth_lost": 1.212,
+ "factor_fifth_lost_once_a_lot": 0.703,
+ "like": {
+  "carried": {
+   "once_a_lot": {
+    "across": 0.997,
+    "along": 1.124,
+    "keeps": false,
+    "outside": false,
+    "spare_across": 28.8,
+    "spare_along": 19.7
+   },
+   "per_wafer": {
+    "across": 0.741,
+    "along": 0.872,
+    "keeps": true,
+    "outside": false,
+    "spare_across": 47.1,
+    "spare_along": 37.7
+   }
+  },
+  "old tool": {
+   "once_a_lot": {
+    "across": 2.131,
+    "along": 2.371,
+    "keeps": false,
+    "outside": true,
+    "spare_across": -52.2,
+    "spare_along": -69.4
+   },
+   "per_wafer": {
+    "across": 1.398,
+    "along": 1.656,
+    "keeps": false,
+    "outside": true,
+    "spare_across": 0.2,
+    "spare_along": -18.3
+   }
+  },
+  "read": {
+   "once_a_lot": {
+    "across": 1.186,
+    "along": 1.375,
+    "keeps": false,
+    "outside": false,
+    "spare_across": 15.3,
+    "spare_along": 1.8
+   },
+   "per_wafer": {
+    "across": 0.824,
+    "along": 1.019,
+    "keeps": true,
+    "outside": false,
+    "spare_across": 41.2,
+    "spare_along": 27.2
+   }
+  }
+ },
+ "mask_clamping_room_nm": 0.207,
+ "mask_height": {
+  "before_chain4_nm": 16.0,
+  "carried_nm": 11.0,
+  "flatness_pv_nm": 30.0,
+  "per_nm": 0.01687,
+  "used_nm": 15.0
+ },
+ "other_table": {
+  "along": 1.067,
+  "fixed_to_table": 0.316,
+  "spare": 46.7
+ },
+ "pair": {
+  "across": {
+   "calibrated": [
+    1.979,
+    2.218
+   ],
+   "outside": true,
+   "was": [
+    1.94,
+    2.182
+   ]
+  },
+  "cases": [
+   {
+    "fixed": [
+     1.692,
+     2.193
+    ],
+    "keeps": false,
+    "key": "A",
+    "name": "placed from plain marks, nothing calibrated (the design as it stood)",
+    "offset": [
+     0.0,
+     0.0
+    ],
+    "outside": true,
+    "pair": [
+     2.073,
+     2.499
+    ],
+    "spare": [
+     -24.9,
+     -3.6
+    ],
+    "spare_next": [
+     -31.5,
+     -9.1
+    ],
+    "was": [
+     2.001,
+     2.44
+    ]
+   },
+   {
+    "fixed": [
+     1.158,
+     1.365
+    ],
+    "keeps": false,
+    "key": "B",
+    "name": "+ what marks get wrong (offset, rotation) measured once on device patterns",
+    "offset": [
+     0.3,
+     0.4
+    ],
+    "outside": true,
+    "pair": [
+     1.966,
+     2.216
+    ],
+    "spare": [
+     -10.8,
+     1.7
+    ],
+    "spare_next": [
+     -16.6,
+     -3.5
+    ],
+    "was": [
+     1.876,
+     2.133
+    ]
+   },
+   {
+    "fixed": [
+     0.9,
+     1.112
+    ],
+    "keeps": false,
+    "key": "C",
+    "name": "+ a bow by the mirror movements",
+    "offset": [
+     0.3,
+     0.4
+    ],
+    "outside": true,
+    "pair": [
+     1.798,
+     2.034
+    ],
+    "spare": [
+     -1.7,
+     10.1
+    ],
+    "spare_next": [
+     -7.1,
+     5.4
+    ],
+    "was": [
+     1.697,
+     1.942
+    ]
+   },
+   {
+    "fixed": [
+     0.283,
+     0.386
+    ],
+    "keeps": false,
+    "key": "D",
+    "name": "+ the profile along the arc written into one mask, to a curve of order 8",
+    "offset": [
+     0.3,
+     0.4
+    ],
+    "outside": false,
+    "pair": [
+     1.531,
+     1.658
+    ],
+    "spare": [
+     17.1,
+     23.5
+    ],
+    "spare_next": [
+     12.7,
+     19.4
+    ],
+    "was": [
+     1.405,
+     1.536
+    ]
+   },
+   {
+    "fixed": [
+     0.074,
+     0.098
+    ],
+    "keeps": false,
+    "key": "E",
+    "name": "as the last, the profile taken as measured at 17 places",
+    "offset": [
+     0.3,
+     0.4
+    ],
+    "outside": false,
+    "pair": [
+     1.5,
+     1.602
+    ],
+    "spare": [
+     19.9,
+     25.0
+    ],
+    "spare_next": [
+     15.7,
+     21.1
+    ],
+    "was": [
+     1.371,
+     1.473
+    ]
+   }
+  ],
+  "changing": [
+   1.144,
+   0.923
+  ],
+  "changing_was": [
+   1.008,
+   0.85
+  ],
+  "fixed_term_room_for_a_fifth": 0.077,
+  "kept": [],
+  "masks": 0.354,
+  "outside": [
+   "A",
+   "B",
+   "C"
+  ],
+  "sem_as_offset": [
+   0.3,
+   0.4
+  ]
+ },
+ "pair_once_a_lot": {
+  "cases": [
+   {
+    "key": "A",
+    "outside": true,
+    "pair": [
+     2.271,
+     2.665
+    ]
+   },
+   {
+    "key": "B",
+    "outside": true,
+    "pair": [
+     2.207,
+     2.439
+    ]
+   },
+   {
+    "key": "C",
+    "outside": true,
+    "pair": [
+     2.062,
+     2.279
+    ]
+   },
+   {
+    "key": "D",
+    "outside": false,
+    "pair": [
+     1.841,
+     1.963
+    ]
+   },
+   {
+    "key": "E",
+    "outside": false,
+    "pair": [
+     1.817,
+     1.918
+    ]
+   }
+  ]
+ },
+ "requirement": {
+  "next": 1.9,
+  "one": 1.4,
+  "rule": 0.2,
+  "two": 2.0
+ },
+ "rows": [
+  {
+   "cause": "heater position",
+   "kind": "bound",
+   "ledger": "H18",
+   "now": [
+    0.03,
+    0.03
+   ],
+   "restored": false,
+   "row": "the heater pattern displaced on the mirrors",
+   "status": "ALLOWANCE",
+   "was": [
+    0.03,
+    0.03
+   ]
+  },
+  {
+   "cause": "per-wafer reading",
+   "kind": "noise",
+   "ledger": "H17, E43",
+   "now": [
+    0.0447,
+    0.05
+   ],
+   "restored": false,
+   "row": "the per-wafer reading of the image through the optics, applied as a correction",
+   "status": "ALLOWANCE",
+   "was": [
+    0.0447,
+    0.05
+   ]
+  },
+  {
+   "cause": "frame temperature",
+   "kind": "bound",
+   "ledger": "D8, G8, G24",
+   "now": [
+    0.0323,
+    0.0291
+   ],
+   "restored": true,
+   "row": "mirror mounts moving on the frame (a third of the mirror-drift row), inside one wafer: a fifth of the bound it has over a lot",
+   "status": "ALLOWANCE",
+   "was": [
+    0.0231,
+    0.0208
+   ]
+  },
+  {
+   "cause": "frame temperature",
+   "kind": "bound",
+   "ledger": "B3, G6, G24",
+   "now": [
+    0.03,
+    0.03
+   ],
+   "restored": true,
+   "row": "frame drift, inside one wafer: a fifth of the bound it has over a lot",
+   "status": "ALLOWANCE",
+   "was": [
+    0.02,
+    0.02
+   ]
+  },
+  {
+   "cause": "frame temperature",
+   "kind": "bound",
+   "ledger": "E35, E40, G24",
+   "now": [
+    0.02,
+    0.02
+   ],
+   "restored": false,
+   "row": "alignment sensor to image (hand-over), inside one wafer: a fifth of the bound it has over a lot",
+   "status": "ALLOWANCE",
+   "was": [
+    0.02,
+    0.02
+   ]
+  },
+  {
+   "cause": "mirror sensors",
+   "kind": "noise",
+   "ledger": "D8, G8",
+   "now": [
+    0.1617,
+    0.1455
+   ],
+   "restored": true,
+   "row": "the mirrors' position sensors (a third of the mirror-drift row)",
+   "status": "ALLOWANCE",
+   "was": [
+    0.1155,
+    0.1039
+   ]
+  },
+  {
+   "cause": "mirror servo",
+   "kind": "noise",
+   "ledger": "D8, G8",
+   "now": [
+    0.1617,
+    0.1455
+   ],
+   "restored": true,
+   "row": "what the mirrors' servo leaves (a third of the mirror-drift row)",
+   "status": "ALLOWANCE",
+   "was": [
+    0.1155,
+    0.1039
+   ]
+  },
+  {
+   "cause": "mask seating",
+   "kind": "bound",
+   "ledger": "U14",
+   "now": [
+    0.2591,
+    0.1091
+   ],
+   "restored": false,
+   "row": "mask height, 11 nm at the mask",
+   "status": "SOURCED",
+   "was": [
+    0.19,
+    0.08
+   ]
+  },
+  {
+   "cause": "mask seating",
+   "kind": "noise",
+   "ledger": "E35",
+   "now": [
+    0.1,
+    0.1
+   ],
+   "restored": false,
+   "row": "mask clamping, load to load",
+   "status": "ALLOWANCE",
+   "was": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "cause": "wafer alignment",
+   "kind": "noise",
+   "ledger": "U15, E52",
+   "now": [
+    0.2236,
+    0.2236
+   ],
+   "restored": false,
+   "row": "alignment sensor and mark quality",
+   "status": "MODEL",
+   "was": [
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "cause": "wafer clamp",
+   "kind": "noise",
+   "ledger": "E9",
+   "now": [
+    0.2,
+    0.2
+   ],
+   "restored": false,
+   "row": "what does not repeat of the wafer's seating on its burls",
+   "status": "ALLOWANCE",
+   "was": [
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "cause": "mask alignment",
+   "kind": "noise",
+   "ledger": "E9",
+   "now": [
+    0.1,
+    0.1
+   ],
+   "restored": false,
+   "row": "the mask alignment sensor",
+   "status": "ALLOWANCE",
+   "was": [
+    0.1,
+    0.1
+   ]
+  },
+  {
+   "cause": "floor",
+   "kind": "noise",
+   "ledger": "G10, G17",
+   "now": [
+    0.08,
+    0.08
+   ],
+   "restored": false,
+   "row": "floor vibration reaching the mirrors and frame",
+   "status": "ALLOWANCE",
+   "was": [
+    0.08,
+    0.08
+   ]
+  },
+  {
+   "cause": "table forces",
+   "kind": "noise",
+   "ledger": "E48",
+   "now": [
+    0.03,
+    0.03
+   ],
+   "restored": false,
+   "row": "the tables' reaction forces reaching the mirror carriers",
+   "status": "ALLOWANCE",
+   "was": [
+    0.03,
+    0.03
+   ]
+  },
+  {
+   "cause": "coolant flow",
+   "kind": "noise",
+   "ledger": "E48",
+   "now": [
+    0.03,
+    0.03
+   ],
+   "restored": false,
+   "row": "water flow shaking the mirrors",
+   "status": "ALLOWANCE",
+   "was": [
+    0.03,
+    0.03
+   ]
+  },
+  {
+   "cause": "plate reading",
+   "kind": "noise",
+   "ledger": "G24",
+   "now": [
+    0.05,
+    0.05
+   ],
+   "restored": false,
+   "row": "the alignment sensor reading the plate's own mark at every wafer",
+   "status": "ALLOWANCE",
+   "was": [
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "cause": "wafer pattern",
+   "kind": "noise",
+   "ledger": "E48",
+   "now": [
+    0.03,
+    0.03
+   ],
+   "restored": false,
+   "row": "what does not repeat of that pattern (the wafer's hold on the burls)",
+   "status": "ALLOWANCE",
+   "was": [
+    0.03,
+    0.03
+   ]
+  },
+  {
+   "cause": "mask model",
+   "kind": "one-sided",
+   "ledger": "H6, H15",
+   "now": [
+    0.2,
+    0.2
+   ],
+   "restored": false,
+   "row": "what the mask's temperature model leaves (71% of its heating taken out)",
+   "status": "ALLOWANCE",
+   "was": [
+    0.2,
+    0.2
+   ]
+  }
+ ],
+ "rows_alone_zero_allowances": {
+  "across": 0.52,
+  "along": 0.713
+ },
+ "script_sha256": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
+ "share_of_variance_still_allowance": [
+  47.4,
+  59.7
+ ],
+ "unlike": {
+  "carried": {
+   "across": 0.849,
+   "along": 1.011
+  },
+  "read": {
+   "across": 0.923,
+   "along": 1.144
+  },
+  "read_once_a_lot": {
+   "across": 1.268,
+   "along": 1.473
+  }
+ },
+ "validation_ok": true
+}

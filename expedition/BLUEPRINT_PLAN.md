@@ -534,8 +534,8 @@ Stop only when a fresh referee scores P1-P6 all MET, or at a genuine wall as CLA
 | Run | Rows of the table below | Status |
 |---|---|---|
 | 1 | The rulings in the repo (ledger U13, requirement section, audit); row 1: the pair as a machine places it | DONE 2026-12-11: U13; E50 (no mark of five designs follows the device: tested and rejected); E51 (placed from marks 2.00-2.44 nm, OUTSIDE 2.0; with a one-time calibration on device patterns AND the arc profile written into a mask 1.41-1.54, a fifth under 2.0, along the scan only); G26. LEFT for later runs: the corrected case ACROSS the scan (line ends at 33 places); the four unshown conditions of G26; the minor two-beam catch; mask bending as a cross-scan corrector (untested idea). |
-| 2 | Rows 2 and 3: READ the allowances, the image sensor, the maker's test | next |
-| 3 | Row 4: light in one convention, the ceiling re-sized, tables / heaters / cooling re-run there | - |
+| 2 | Rows 2 and 3: READ the allowances, the image sensor, the maker's test | DONE 2026-12-11: U14-U18, E52, G27. Of 18 allowances 1 sourced (mask height 15 nm, flatness standard), 1 model (alignment, 60 marks), 16 still picked (4 put back). Like layers as read 1.019 / 0.824 nm (a fifth ONLY with the per-wafer reading; 1.375 without). THE PAIR KEEPS A FIFTH IN NO CASE (best 1.50-1.60 nm; changing errors 1.144, may be 1.08-1.14). The maker's test is mark to mark (recorded, nothing loosened). No production budget is published. LEFT: map each mask's height once and correct it (the largest single row); a test, or a sourced figure, for mask clamping and the wafer clamp; the per-wafer sensor. |
+| 3 | Row 4: light in one convention, the ceiling re-sized, tables / heaters / cooling re-run there | next |
 | 4 | Row 5: the tables and the missing rows | - |
 | 5 | Designs, or sourced figures, for the things the claim rests on (row 6's work-package list first) | - |
 | 6 | Row 6: sheets and build tests generated from results; the checker re-measured | - |

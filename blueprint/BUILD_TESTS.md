@@ -121,7 +121,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-11  Mask table and mask height
 
-- **Settles:** ledger E26, G17, E19, E4; budget rows: overlay - mask table 0.19; overlay - mask height 0.19; focus - mask 1
+- **Settles:** ledger E26, G17, E19, E4, U14; budget rows: overlay - mask table 0.19; overlay - mask height 0.19; focus - mask 1
 - **Test article:** The mask stage at four times the wafer's speed, with a clamped mask.
 - **Measure:** Position error at wafer scale over at least forty exposures; height of the patterned surface over the lit strip.
 - **Pass:** In nine exposures of ten no more than 0.202 nm at wafer scale along the scan (0.81 nm at the mask; median 0.185) and 0.038 nm standing across it, on sensors the loop does not use (the booked row of 0.19 nm is the median exposure); height of the patterned surface within 11 nm over the lit strip.
@@ -157,7 +157,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-15  Alignment on real marks
 
-- **Settles:** ledger E26, G6; budget rows: overlay - wafer alignment 0.20; overlay - mask alignment 0.10
+- **Settles:** ledger E26, G6, G27, U15; budget rows: overlay - wafer alignment 0.20; overlay - mask alignment 0.10
 - **Test article:** The alignment sensor on wafers that have been through film deposition and polishing; the mask alignment sensor.
 - **Measure:** Mark position on one wafer loaded 20 times; the difference between two mark designs side by side on the same wafer, before and after film deposition and polishing; and, if one can be found, an independent measurement of where the marks truly are.
 - **Pass:** Repeats to 0.20 nm (3 sigma) per wafer; the two mark designs agree to 0.20 nm after processing; 0.4 nm at the mask, as repeatability through the optics. These bound the row from below. ACCURACY on processed marks needs an independent position reference good to 0.07 nm, and none is on file.
@@ -211,7 +211,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
+- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25, E52; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
 - **Test article:** One machine against itself over days, with reference wafers carrying 17 nm lines and coarse marks. A second machine only to report the two-machine figure, which is a stated limit of this design and not a pass mark.
 - **Measure:** Overlay of a second layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 nm lines, and 17 nm lines over a coarse feature. Then the same with the second layer given half the dose, so that the heat in wafer and mask differs between the layers while the heaters hold the mirrors' heat as it was, and the overlay averaged over the wafers to leave the part that repeats. Then, at full dose, with every heater zone of every mirror stepped by its steadiness figure between the layers.
 - **Pass:** Mean plus three standard deviations on one machine. Identical layers of 17 nm lines: 1.05 nm or less along the scan and across it, the strict target and the recorded one, which the present budget is NOT expected to meet (1.123 nm along the scan and 1.109 across it with the mass condition of BT-31; 1.226 and 1.141 as booked); under the proposed target of 1.5 nm, not yet ruled on by the author, the same figures pass. Lines over contacts, each under its own pole setting and corrected as in BT-30: 1.166 nm or less along the scan (the budget's figure with the mass condition). Independence of the wafer and mask heat rows: with half the dose in the second layer the repeating part of the overlay is no larger than 0.14 nm anywhere in the field along the scan (half of the two rows of 0.20 nm in quadrature); 0.20 nm, half their plain sum, means they act together. The mirrors' part is tested apart, because heaters hold their heat whatever the dose: with every zone stepped by its steadiness figure the repeating part is no larger than 0.11 nm (the mirror-heat row). With the budget typed row by row and the image re-zeroed at every wafer (budget/budget15.py, not reviewed), identical layers printed as the rule says are expected inside 0.870 nm along the scan and 0.740 nm across it in 99.7 pairs of a hundred, against the requirement of 1.4 nm; without the per-wafer re-zeroing 1.123 nm.
@@ -274,7 +274,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-28  Offset of fine lines through the optics, at every wafer
 
-- **Settles:** ledger H13, G13, G17, G24; budget rows: overlay - fine-line offset through the optics 0.04; throughput - per-wafer measurement 0.16-0.84 s; overlay - image re-zeroed at every wafer; overlay - plate reading 0.05
+- **Settles:** ledger H13, G13, G17, G24, U18; budget rows: overlay - fine-line offset through the optics 0.04; throughput - per-wafer measurement 0.16-0.84 s; overlay - image re-zeroed at every wafer; overlay - plate reading 0.05
 - **Test article:** A plate of three detector pairs on the wafer table, 20 mm off the path to the first field; marks at the product's pitch and coarse marks on the mask.
 - **Measure:** The position of the image of a mark of 34 nm pitch and of a coarse mark at three places across the arc, read inside each wafer exchange; the wafer table's own error during each reading, from sensors its loop does not use; the time the reading adds to each wafer.
 - **Pass:** Fine-line offset repeatable to 0.04 nm and the scale across the scan to 0.05 nm, of which the wafer table's own motion during the reading takes no more than 0.02 nm: the reading starts 30 ms after the table's move ends and lasts 40 ms (a 10 ms reading 16 ms after the move would carry 0.12 nm of the table's leftover motion, and a table at rest still averages to 0.036 nm over 10 ms; budget/layer17.py). No more than 0.16 s added to each wafer with three detector pairs on one plate, 0.84 s with one pair at three positions. Used as the machine's position reference (G24): the alignment sensor reads the plate's own mark at every wafer to 0.05 nm, and the offset, rotation and bow along the scan and the scale across it set from the three readings repeat to 0.05 nm when the reading is made twice in succession.
@@ -283,7 +283,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-29  Three rows the budget lacked: floor vibration, mask clamping, hand-over
 
-- **Settles:** ledger E35, G10; budget rows: overlay - floor vibration 0.08; overlay - mask clamping 0.10; overlay - hand-over 0.10
+- **Settles:** ledger E35, G10, U16; budget rows: overlay - floor vibration 0.08; overlay - mask clamping 0.10; overlay - hand-over 0.10
 - **Test article:** The machine on its floor; one mask loaded and clamped 20 times; the alignment sensor and the image sensor.
 - **Measure:** (a) Image position against the wafer table with the tables at rest and the floor as it is, from 1 Hz to 1 kHz. (b) The pattern's position at wafer scale after each of 20 loads of the same mask, with offset, rotation and scale removed. (c) The distance between where the alignment sensor reads a mark and where the image lands, read at every wafer of a lot.
 - **Pass:** (a) 0.08 nm or less (three standard deviations); (b) 0.10 nm or less; (c) 0.10 nm or less of change within a lot.
@@ -374,6 +374,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E48 | OPEN-UNVERIFIED | BT-12, BT-21, BT-24 |
 | E50 | OPEN-UNVERIFIED | BT-30 |
 | E51 | OPEN-UNVERIFIED | BT-30 |
+| E52 | OPEN-UNVERIFIED | BT-21 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
@@ -394,6 +395,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G24 | OPEN-UNVERIFIED | BT-09, BT-28 |
 | G25 | OPEN-UNVERIFIED | BT-21 |
 | G26 | OPEN-UNVERIFIED | BT-30 |
+| G27 | OPEN-UNVERIFIED | BT-15 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
@@ -413,6 +415,10 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | J4 | REPORTED | BT-02 |
 | J6 | OPEN-UNVERIFIED | BT-02 |
 | J8 | OPEN-UNVERIFIED | BT-23 |
+| U14 | REPORTED | BT-11 |
+| U15 | REPORTED | BT-15 |
+| U16 | REPORTED | BT-29 |
+| U18 | REPORTED | BT-28 |
 
 Unverified or reported rows that BLUEPRINT.md cites and no test settles, with the reason:
 
@@ -449,6 +455,7 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - U11: published figures on mask placement and device overlay metrology: sources, settled by reading
 - U12: published accounts of illumination-dependent placement and of which layers used EUV: sources, settled by reading
 - U13: the requirement for a real pair of layers, set under the author's delegation: both scorings are printed; settled by his ruling, not by a test
+- U17: how the maker's own overlay test is reported to be run: a fact about another party's test, recorded so the requirement's scope can be judged; nothing to build
 - U2: the maker's published specification for another machine: a requirement's source, settled by reading
 - U3: the roadmap's statement of need: a requirement's source, settled by reading
 - U4: the use case: a requirement's source, settled by reading

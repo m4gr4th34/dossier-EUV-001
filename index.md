@@ -821,9 +821,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: across the scan the pair is expected at 1.9 nm at the least before the profile is corrected
 - [PASS] First rung: and 2.2 nm at the most
 - [PASS] First rung: the best of five marks is 8.4 nm per nanometre of coma from the lines
+- [PASS] First rung: sixty marks each read to 1 nm place the wafer grid to 0.22 nm on average
+- [PASS] First rung: and to 0.29 nm at the wafer's edge
+- [PASS] First rung: the 0.20 nm carried before would take 75 such marks
+- [PASS] First rung: 15 nm of mask height moves the image 0.25 nm at the wafer
+- [PASS] First rung: with the rows as read, layers printed alike keep 27 percent under 1.4 nm when the image is re-zeroed at every wafer
+- [PASS] First rung: and 2 percent when it is re-zeroed once a lot
+- [PASS] First rung: with the rows as read the corrected pair is expected at 1.7 nm at the most
+- [PASS] First rung: which leaves 17 percent under 2.0 nm, short of a fifth
+- [PASS] First rung: for a fifth the changing errors of unlike layers may be at most 1.08 nm in that case
+- [PASS] First rung: the mask-clamping figure of a 2011 tool is 6.6 times the 0.10 nm the budget carries
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 792 checks · 792 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 802 checks · 802 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

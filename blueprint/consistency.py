@@ -822,7 +822,7 @@ for name, probs_ in (("a rerun figure of the tenth findings table changed", chk_
 # chain 9 run 1: the requirement for a real pair of layers, and the pair as a machine places it
 print("\nCHAIN 9 RUN 1: the pair of layers as a machine places it, against placed17.results.json and follow17.results.json")
 import placed17 as PL17
-P91 = results('budget/placed17.results.json'); F91 = results('imaging/follow17.results.json'); S91_RAW = B[B.index("## Since the tenth review: the requirement for a real pair of layers"):B.index("## The requirement: what a useful 17 nm machine must do")]; S91 = " ".join(S91_RAW.split()); _c91 = {c["key"]: c for c in P91["cases"]}; _d91 = F91["designs"]
+P91 = results('budget/placed17.results.json'); F91 = results('imaging/follow17.results.json'); S91_RAW = B[B.index("## Since the tenth review: the requirement for a real pair of layers"):B.index("## Since the tenth review: the allowances, read")]; S91 = " ".join(S91_RAW.split()); _c91 = {c["key"]: c for c in P91["cases"]}; _d91 = F91["designs"]
 need(P91["validation_ok"] is True and F91["validation_ok"] is True and P91["target"] == 2.0 and P91["next"] == 1.9 and P91["struck"] == 2.5 and P91["target"] == RQ17.REQUIREMENT_TWO, "placed17.py and follow17.py pass their own checks; the pair is scored against 2.0 nm with 1.9 nm beside it and the struck 2.5 nm shown")
 def chk_placed(text, head):
     out = []
@@ -852,6 +852,49 @@ for name, probs_ in (("a figure of the table of cases changed by hand", chk_plac
                      ("the conclusion softened", chk_placed(S91_RAW.replace("the real pair is not yet shown to keep", "the real pair is shown to keep", 1), HEAD10)),
                      ("the status made to say the pair meets the requirement", chk_placed(S91_RAW, HEAD10.replace("outside that requirement", "inside that requirement", 1))),
                      ("a mark made to follow the lines", chk_placed(S91_RAW.replace("still %.2f nm per nm of coma from the lines" % F91["least_coarse_minus_lines"][0], "within 0.10 nm per nm of coma of the lines", 1), HEAD10))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 9 run 2: the allowances, read
+print("\nCHAIN 9 RUN 2: the allowances as read, against sourced17.results.json")
+import sourced17 as SO17
+S92 = results('budget/sourced17.results.json'); S92_RAW = B[B.index("## Since the tenth review: the allowances, read"):B.index("## The requirement: what a useful 17 nm machine must do")]; _l92 = S92["like"]; _c92 = {c["key"]: c for c in S92["pair"]["cases"]}; _t92 = S92["as_tested"]["read"]["per_wafer"]; _k92 = S92["counts"]
+need(S92["validation_ok"] is True and S92["requirement"] == dict(one=RQ17.REQUIREMENT_ONE, two=RQ17.REQUIREMENT_TWO, next=1.9, rule=0.2), "sourced17.py passes its own seven checks and scores against the requirement's own figures (1.4 nm, 2.0 nm, 1.9 nm beside it, a fifth)")
+def chk_sourced(text, head):
+    out = []
+    blk = text[text.index("<!-- SOURCED17 BEGIN"):text.index("<!-- SOURCED17 END -->")].split("\n", 1)[1].strip() if "<!-- SOURCED17 BEGIN" in text else ""
+    if blk != SO17.table(S92).strip(): out.append("sourced: the tables are not what sourced17.py builds from its results")
+    flat = " ".join(text.split()); lr, lo = _l92["read"]["per_wafer"], _l92["read"]["once_a_lot"]
+    want = [("how many rows are still picked", "**Sixteen of 31 rows are still picked values**, and they carry %.1f%% of the variance along the scan and %.1f%% across" % tuple(S92["share_of_variance_still_allowance"])),
+        ("when the fifth is lost", "The fifth is lost when they are %.0f%% larger." % (100 * (S92["factor_fifth_lost"] - 1))),
+        ("layers printed alike", "are expected at %.3f nm along the scan and %.3f across with the rows as read (v1.5 said 0.870 and 0.740)" % (lr["along"], lr["across"])),
+        ("without the per-wafer reading", "Without it: %.3f nm, %+.1f%%." % (lo["along"], lo["spare_along"])),
+        ("as the test is run", "three lots in a row are expected inside %.3f nm nine times in ten: inside 1.4 nm, not a fifth inside it. With every slow state at opposite limits: %.3f nm, outside." % (_t92["three_lots_at_nine_in_ten"], _t92["slow_states_at_opposite_limits"])),
+        ("the old-tool case", "with the two measured figures of that day in the rows, %.3f nm, outside 1.4 nm. For a fifth, mask clamping may be at most %.3f nm" % (_l92["old tool"]["per_wafer"]["along"], S92["mask_clamping_room_nm"])),
+        ("the pair", "With the changing errors as read (%.3f nm along the scan; v1.5 had 1.008) the best cases are %.3f-%.3f nm (profile written into a mask to order 8) and %.3f-%.3f nm (at 17 places). For a fifth the changing errors may be at most %.3f and %.3f nm." % (S92["pair"]["changing"][0], *_c92["D"]["pair"], *_c92["E"]["pair"], S92["changing_allowed_for_a_fifth"]["D"], S92["changing_allowed_for_a_fifth"]["E"])),
+        ("the pair's conclusion", "**The pair of layers a chip uses does not keep a fifth under 2.0 nm in any case computed.**"), ("the withdrawal", "Run 1's sentence that case D is expected to keep a fifth is WITHDRAWN."),
+        ("nothing loosened", "Nothing is loosened on that account: the pair is still scored with the circuit patterns (U13)."), ("the marks", "At least %d alignment marks a wafer" % S92["alignment"]["marks"]),
+        ("not closed", "the budget is an allocation a builder must show can be met and is not called closed"), ("the per-wafer reading's standing", "ONLY with the image re-zeroed at every wafer (G24, a design position no one has reviewed, with a sensor nothing read shows to exist at this accuracy)"),
+        ("not reviewed", "No referee has read this section."), ("the record untouched", "`budget15.py`, the budget of record of v1.5, is not changed.")]
+    out += ["sourced: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in flat]
+    hw = [("the count", "and %d are still picked values; four of those go back to the looser values" % _k92["still"]), ("layers printed alike", "are expected at %.3f nm along the scan (%+.1f%% under 1.4 nm) only if the image is re-zeroed at every wafer, and at %.3f nm (%+.1f%%) if it is not" % (lr["along"], lr["spare_along"], lo["along"], lo["spare_along"])),
+          ("the pair", "**The pair of layers a chip uses keeps a fifth under 2.0 nm in no case computed** (best case %.3f-%.3f nm)" % tuple(_c92["E"]["pair"])), ("the withdrawal", "is WITHDRAWN (E52, G27)")]
+    return out + ["status: %s does not match sourced17.results.json ('%s')" % (n, t) for n, t in hw if t not in head]
+_p92 = chk_sourced(S92_RAW, HEAD10)
+for pr in _p92: need(False, pr)
+need(not _p92, "the three tables and the test-statistic table are sourced17.py's own; fifteen statements of the section and four of the status are the results' own")
+need(_k92 == dict(total_rows=31, were_allowances=18, sourced=1, model=1, still=16, restored=4) and _l92["read"]["per_wafer"]["keeps"] and not _l92["read"]["once_a_lot"]["keeps"] and not _l92["read"]["once_a_lot"]["outside"] and _l92["old tool"]["per_wafer"]["outside"] and S92["pair"]["kept"] == [] and all(_c92[k]["outside"] for k in "ABC") and not _c92["D"]["outside"] and not _c92["E"]["outside"]
+     and _l92["read"]["per_wafer"]["along"] > _l92["carried"]["per_wafer"]["along"] and S92["pair"]["changing"][0] > S92["pair"]["changing_was"][0] and _t92["three_lots_at_nine_in_ten"] > 0.8 * RQ17.REQUIREMENT_ONE and _t92["three_lots_at_nine_in_ten"] < RQ17.REQUIREMENT_ONE and _t92["slow_states_at_opposite_limits"] > RQ17.REQUIREMENT_ONE,
+     "sourced17: 18 allowances became 1 sourced, 1 model, 16 still picked (4 put back); every change loosens; alike layers keep a fifth only with the per-wafer reading; the old-tool case is outside; NO case of the pair keeps a fifth; as tested, three lots are inside 1.4 nm without a fifth")
+need(all(LED[i][4] == "REPORTED" for i in ("U14", "U15", "U16", "U17", "U18")) and all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E52", "G27")) and "NOT confirmed" in LED["U15"][1] and "STAYS AN ALLOWANCE" in LED["U16"][1] and "NOTHING IS LOOSENED" in LED["U17"][1] and "metrology wall" in LED["U18"][1] and "NO CASE KEEPS A FIFTH" in LED["E52"][1] and "is WITHDRAWN" in LED["E52"][1]
+     and "not called closed" in LED["G27"][1] and "WITHDRAWN" in LED["E51"][1].split("chain 9 run 2")[-1] and "no longer enough" in LED["G26"][1],
+     "ledger: U14-U18 are REPORTED and say what was not confirmed and what stays an allowance; E52 and G27 are unverified; E52 withdraws run 1's 'case D keeps a fifth' and E51 and G26 carry the note; G27 says the budget is not called closed")
+need(B.index("## Since the tenth review: the requirement for a real pair of layers") < B.index("## Since the tenth review: the allowances, read") < B.index("## The requirement: what a useful 17 nm machine must do") and "the claim, the budgets, the sheets and the tests are still v1.5 AS REFEREED" in HEAD10, "the new section stands after run 1's and before the requirement; the status still says the rest is v1.5 as refereed")
+for name, probs_ in (("a figure of the tables changed by hand", chk_sourced(S92_RAW.replace("| %.3f | %+.1f%% |" % (_l92["read"]["per_wafer"]["along"], _l92["read"]["per_wafer"]["spare_along"]), "| 0.919 | +34.4% |", 1), HEAD10)),
+                     ("a picked row passed off as sourced", chk_sourced(S92_RAW.replace("| 0.1 / 0.1 | 0.1 / 0.1 | still an ALLOWANCE | E35 |", "| 0.1 / 0.1 | 0.1 / 0.1 | SOURCED: a published figure | E35 |", 1), HEAD10)),
+                     ("the pair made to keep a fifth", chk_sourced(S92_RAW.replace("does not keep a fifth under 2.0 nm in any case computed", "keeps a fifth under 2.0 nm with the profile written into a mask", 1), HEAD10)),
+                     ("the withdrawal removed", chk_sourced(S92_RAW.replace("Run 1's sentence that case D is expected to keep a fifth is WITHDRAWN.", "", 1), HEAD10)),
+                     ("the budget called closed", chk_sourced(S92_RAW.replace("and is not called closed", "and is closed", 1), HEAD10)),
+                     ("the status made to say the pair keeps its fifth", chk_sourced(S92_RAW, HEAD10.replace("keeps a fifth under 2.0 nm in no case computed", "keeps a fifth under 2.0 nm in the corrected cases", 1))),
+                     ("the per-wafer reading's condition dropped from the status", chk_sourced(S92_RAW, HEAD10.replace("only if the image is re-zeroed at every wafer", "", 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

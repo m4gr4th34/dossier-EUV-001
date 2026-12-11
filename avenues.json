@@ -4917,6 +4917,66 @@
     "hi": 8.4
    },
    {
+    "label": "First rung: sixty marks each read to 1 nm place the wafer grid to 0.22 nm on average",
+    "expr": "1.0 * sqrt(3 / 60)",
+    "lo": 0.22,
+    "hi": 0.23
+   },
+   {
+    "label": "First rung: and to 0.29 nm at the wafer's edge",
+    "expr": "1.0 * sqrt(5 / 60)",
+    "lo": 0.28,
+    "hi": 0.29
+   },
+   {
+    "label": "First rung: the 0.20 nm carried before would take 75 such marks",
+    "expr": "3 * (1.0 / 0.20) ** 2",
+    "lo": 74.9,
+    "hi": 75.1
+   },
+   {
+    "label": "First rung: 15 nm of mask height moves the image 0.25 nm at the wafer",
+    "expr": "15 * sin_deg(3.86) / sqrt(1 - sin_deg(3.86) ** 2) / 4",
+    "lo": 0.25,
+    "hi": 0.26
+   },
+   {
+    "label": "First rung: with the rows as read, layers printed alike keep 27 percent under 1.4 nm when the image is re-zeroed at every wafer",
+    "expr": "100 * (1.4 - 1.019) / 1.4",
+    "lo": 27.0,
+    "hi": 27.5
+   },
+   {
+    "label": "First rung: and 2 percent when it is re-zeroed once a lot",
+    "expr": "100 * (1.4 - 1.375) / 1.4",
+    "lo": 1.5,
+    "hi": 2.1
+   },
+   {
+    "label": "First rung: with the rows as read the corrected pair is expected at 1.7 nm at the most",
+    "expr": "sqrt(1.144 ** 2 + (3 * 0.1286) ** 2 + 0.354 ** 2) + 0.4",
+    "lo": 1.65,
+    "hi": 1.66
+   },
+   {
+    "label": "First rung: which leaves 17 percent under 2.0 nm, short of a fifth",
+    "expr": "100 * (2.0 - 1.658) / 2.0",
+    "lo": 17.0,
+    "hi": 17.2
+   },
+   {
+    "label": "First rung: for a fifth the changing errors of unlike layers may be at most 1.08 nm in that case",
+    "expr": "sqrt((0.8 * 2.0 - 0.4) ** 2 - (3 * 0.1286) ** 2 - 0.354 ** 2)",
+    "lo": 1.07,
+    "hi": 1.09
+   },
+   {
+    "label": "First rung: the mask-clamping figure of a 2011 tool is 6.6 times the 0.10 nm the budget carries",
+    "expr": "0.66 / 0.10",
+    "lo": 6.5,
+    "hi": 6.7
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
