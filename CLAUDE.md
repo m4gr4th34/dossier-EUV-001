@@ -837,6 +837,34 @@ verification script, and its claim ledger all live here.
   also on file); 360 W from the source or a first-attempt blueprint that states 'no light margin'; whether a
   contact layer at 30-50 mJ/cm2 counts against his 130; plus the older ones ('release chapter 1' + F1-F5;
   the REPORTED doctrine question). 713 checks (710 numeric); 122 resolved / 125 open.
+  **AUTHOR, 2026-12-10 18:43 PT, on the ninth verdict: "again, what overlay target? do research and make an
+  informed decision on what 'useful' is for overlay, i am not a fabrication expert. ask what source for 360W? if
+  that laser seems reasonable, then make the claim and move forward". RULINGS READ FROM IT: (1) the choice of
+  the overlay target is DELEGATED to the drafter, to be made from research (he may overrule it); (2) the 360 W
+  source is adopted if a source of that power is reasonable; (3) 'move forward' = another chain: CHAIN 8
+  (QUEUE 10 in the plan, six runs, the last a TENTH referee pass) is running. He did NOT rule on: a contact
+  layer at 30-50 mJ/cm2 against his 130; 'release chapter 1' + F1-F5; the REPORTED doctrine question.
+  DECIDED THE SAME EVENING under that delegation (sources and reasons in
+  `expedition/research_notes/useful_target_and_source_2026-12-10.md`; every figure REPORTED):
+  **THE OVERLAY REQUIREMENT IS NOW 1.4 nm on one machine with both layers on the SAME wafer table (the maker's
+  'dedicated chuck overlay') and 2.0 nm when the table or the machine differs ('matched-machine overlay')** -
+  the maker's figures for the NXE:3400B, the machine on which 7 nm-generation logic went into volume production
+  in 2019; inside the need (about 3.5 nm on product, 2.5 nm for the scanner). It REPLACES U5's proposed
+  1.5 / 2.5 nm (the NXE:3350B; the loosest pair on file) - the tighter sourced pair was chosen on purpose. The
+  former 'strict' pair (1.046 / 1.18 nm, scaled from the maker's newest machine, built for far finer chips)
+  stays on the page as a COMPARISON ('the newest machine's standard') and is no longer the recorded
+  requirement. This is a ruling on the requirement made under the author's delegation and recorded as such; it
+  is NOT a tolerance widened to pass a check: as refereed the design does NOT meet it (changing errors keep
+  19.9% under 1.4 nm; the pair with its calibration as an offset, 1.424-1.426 nm, is OUTSIDE 1.4 nm). The rule
+  of a fifth to spare stays. Never call anything closed against the comparison pair or against 1.5 nm.
+  WHAT THE RESEARCH CHANGES IN THE ARGUMENT: the maker's one-machine figure is itself a same-table figure, so
+  'same wafer table' is the accepted scope of one-machine overlay IF the design states it as a rule; the ninth
+  referee's 'other table' case is the matched case (target 2.0 nm). Scan direction still needs a rule or a row.
+  **THE SOURCE REQUIREMENT IS NOW 360 W** (a margin of a fifth AND a reserve of a fifth; the wafer stays limited
+  to 1.56 W): reasonable on REPORTED precedent - 250 W class delivered since 2018 with 20-40 kW drive lasers,
+  > 500 W with the NXE:3800E, 600 W in industrial use, 1,000 W demonstrated in 2026. A specification on a
+  bought-in subsystem, not a design. NOT YET IN THE REPO beyond this paragraph, the plan and the research
+  note: ledger rows, cite cards, `overlay17.py`'s targets, BLUEPRINT.md and the chapter are chain 8 run 1.**
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design

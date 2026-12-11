@@ -447,7 +447,28 @@ Run 8. DONE (E44; budget/ninth17.py): NINTH hostile-referee pass - v1.4 FAILED, 
        CHAIN 7 ENDED; reported to the author; nothing scheduled.
        Original text: NINTH hostile-referee pass and verdict; STOP and report.
 
-## QUEUE 10 (NOT STARTED - written 2026-12-10 after the ninth referee pass; needs the author's word to run)
+## QUEUE 10 = CHAIN 8 (RUNNING since 2026-12-10 18:43 PT: the author's 'do research and make an informed decision ... then make the claim and move forward')
+
+RULINGS IT WORKS UNDER (CLAUDE.md has the full text; research note in expedition/research_notes/):
+the overlay requirement is 1.4 nm (one machine, same wafer table) and 2.0 nm (other table or other machine),
+the NXE:3400B's figures, decided by the drafter under the author's delegation; 1.046 / 1.18 nm stay as a
+comparison only; the source requirement is 360 W; 130 wafers/hour at 20 mJ/cm2 (the author's, 2026-12-09).
+
+| Run | Work | State |
+|---|---|---|
+| 1 | THE RULINGS IN THE REPO. Ledger: REPORTED rows for the new sources (3400B / 3400C pages, 2018 workshop slide, 7 nm need 3.5 / 2.5 nm, source 250 -> >500 -> 600 W), a row for the overlay requirement (the ruling, who made it, what it replaces), a row for the 360 W source. Cite cards in chapter 2. overlay17.py: requirement constants 1.4 / 2.0 beside the comparison pair; every script and check that prints a margin shows both. Light: budget.py / layer17.py with 360 W (margin and reserve a fifth each; wph per layer unchanged at 1.56 W). BLUEPRINT.md's requirement section rewritten; every case of the ninth pass re-scored against 1.4 / 2.0 in ONE table (most will NOT keep a fifth - say so). Chapter + README + audit entry. | next |
+| 2 | TWO TABLES, TWO DIRECTIONS, ONE STATISTIC (ninth findings 1, 2). The rule: both layers of a critical pair on the same table (cost in wafers/hour of routing lots that way: compute it), and the scan direction of every field repeated between layers. Simulate same-table and other-table pairs at the mean plus 3 sigma over >= 120 seeds, field length only; force-calibration drift as a row with a number and a test that runs over days. Rebook overlay17.py's table rows at 3 sigma and repair the scripts that assert on them. Same table vs 1.4; other table vs 2.0. | |
+| 3 | THE PAIR OF LAYERS (finding 3). Count the calibration as an offset. READ for what is published on measuring device patterns (SEM overlay, in-die targets) and on mask registration and write accuracy; size the correction on sourced figures. Then THINK about the design, not the bookkeeping: can both layers use ONE illumination setting (contacts under the lines' two poles failed at 1.41 - what about a setting that serves both, or contacts on a pitch that images under two poles, or the lower layer chosen so the pair is lines over lines)? Which layer pairs of a real 7 nm-generation chip did EUV print, and under what settings? Test any new model against an independent answer before it replaces a figure. | |
+| 4 | THE REST OF THE BUDGET (findings 7, 8, 10-14): tolerance-type groups at twice their size or a stated reason; cross-scan heat rows for seven zones at 15 mm; heater channels with common causes; marks with a stated false-fail rate; the five missing rows; isolation over Q and six carriers. Labels (finding 6): re-read every OPEN-CAVEATED row of chapter 2. | |
+| 5 | ONE DOCUMENT: BLUEPRINT.md v1.5-candidate rewritten from results against the new requirement (findings 9, 15, 16, 17); the nine stale build tests and the sheets regenerated; the seven missing designs stated as open work packages; consistency.py against the referee's 48 misses. | |
+| 6 | TENTH hostile-referee pass and verdict; STOP and report. | |
+
+Each run: gates, commit, push, preview, then schedule the next. Standing rules: a figure that is right under a
+condition is quoted WITH the condition written into the design (a rule, a row, a test); a new model is tested
+against an independent answer before it supersedes anything; say 'I have a proposed blueprint for the 17 nm
+machine' only if P1-P6 are all MET on the tenth pass.
+
+### The list this queue was written from (2026-12-10, after the ninth referee pass)
 
 CHAIN 7 ENDED with v1.4 failing its ninth pass. No chain is running. What a next chain would do, in the order
 the findings set (numbers are the ninth pass's findings):
