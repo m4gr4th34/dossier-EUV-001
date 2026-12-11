@@ -1094,6 +1094,37 @@ verification script, and its claim ledger all live here.
   state 'no light margin' and a design level below 130 wph (or the ceiling is re-sized); whether a contact layer at
   30-50 mJ/cm2 counts against his 130; whether to run another chain; plus the older ones ('release chapter 1' +
   F1-F5; the REPORTED doctrine question). 782 checks (779 numeric); 136 resolved / 142 open.
+  **AUTHOR, 2026-12-11 09:26 and 09:28 PT, on the tenth verdict.** He first asked plainly whether a blueprint for
+  17 nm lithography exists yet and whether one is freely available online (answered: NO to both - a design study
+  whose arithmetic survives review and whose claim to be buildable has failed six reviews; online there are
+  fragments, overviews and concepts, no build package). Then: **"yes, go, keep spinning the cycle, and use your best
+  judgement on deeper research and best guesses at every stopping point, until you're ready to say to me 'hey, i
+  think i have a blueprint!'"** RULINGS READ FROM IT: (1) another chain IS wanted - **CHAIN 9 (QUEUE 11 in the plan)
+  is running**; (2) **THE CYCLE NO LONGER STOPS AT A REFEREE PASS**: after a failed pass the drafter publishes every
+  finding, writes the next queue from them, DECIDES what the pass leaves open by research and best judgement, records
+  each decision as the drafter's under this delegation (the author may overrule any of them), tells the author in
+  three plain sentences, and starts the next chain without waiting; (3) the decisions that had been left 'with the
+  author' on the blueprint are delegated. The bar does NOT move: say "I think I have a blueprint" ONLY when a FRESH
+  hostile referee scores P1-P6 all MET; stop otherwise only at a GENUINE WALL (below). NOT delegated, still his:
+  'release chapter 1' + F1-F5, any tag / release / DOI, the REPORTED doctrine question, whether a built machine
+  would compete (a FORECAST).
+  DECIDED THE SAME MORNING under that delegation (to be written into the ledger and BLUEPRINT.md in chain 9 run 1):
+  **(a) U10 IS STRUCK.** The pair of layers a chip uses is scored as a MACHINE figure against 2.0 nm (U9's own
+  figure when anything but like layers on one table is in play), a fifth to spare, with 1.9 nm (the cited article's
+  next-generation scanner budget) printed beside it; this is the TIGHTER reading, chosen because the tenth referee
+  showed the looser one was a tolerance widened after a failure. **(b) A like-on-like figure is NECESSARY and NOT
+  SUFFICIENT for P2**: the real pair, placed as a machine places it (from marks, or from an instrument that is then
+  a stated requirement with a design), must keep its fifth too (the author's 2026-12-09 16:21 'useful' ruling).
+  **(c) Light must keep a fifth like every other budget**, in ONE convention ((allowed - needed) / allowed), with
+  every per-wafer cost counted; the ceiling is to be re-sized and tables, heaters and cooling re-run there - 'no
+  light margin' is not accepted for a blueprint. **(d) The author's 130 wafers/hour is a RATING at 20 mJ/cm2** (the
+  maker rates its machines at that dose); layers needing more dose are reported with their own figures and are not
+  held to 130. **(e) An allowance is not a result**: each must become a sourced figure, a model, or a named open
+  package with a test before the budget it sits in is called closed.
+  **A GENUINE WALL, at which the cycle stops and reports instead of spinning:** two consecutive referee passes whose
+  major findings can be answered only by data nobody publishes (how the mirrors are made and tested, a real
+  machine's error budgets, the makers' instruments) and for which no design change, sourced figure or honest
+  re-scoping of the claim is left to try. Say so plainly then; do not manufacture a pass.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design

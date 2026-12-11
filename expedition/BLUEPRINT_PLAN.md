@@ -519,9 +519,28 @@ scheduled. The author's rulings are needed BEFORE a next chain builds anything:
    (tables, heaters, cooling, source) so that 130 wph keeps a fifth with every per-wafer cost counted?
 4. Does a contact layer at 30-50 mJ/cm2 count against his 130? Another chain at all?
 
-## QUEUE 11 (written after the tenth referee pass; NOT started - waits for the author)
+## QUEUE 11 = CHAIN 9 (RUNNING since 2026-12-11 09:28 PT: the author's 'yes, go, keep spinning the cycle, and use your best judgement ... until you're ready to say to me hey, i think i have a blueprint')
 
-What a next chain would do, drawn from the findings. Not more arithmetic on the same allowances.
+What this chain does, drawn from the findings. Not more arithmetic on the same allowances.
+
+RULINGS IT WORKS UNDER (full text in CLAUDE.md, 'AUTHOR, 2026-12-11'): the four questions listed above under 'CHAIN 8
+ENDED' were DELEGATED and are DECIDED by the drafter, the author free to overrule: (a) U10 is struck - the real pair
+is a machine figure against 2.0 nm, 1.9 nm printed beside it; (b) like-on-like is necessary, not sufficient;
+(c) light keeps a fifth in one convention, the ceiling re-sized; (d) 130 wafers/hour is a rating at 20 mJ/cm2;
+(e) an allowance is not a result. THE CYCLE DOES NOT STOP AT THE REFEREE PASS: on a failure, publish, write the next
+queue, decide what is open by research and judgement, tell the author in three sentences, start the next chain.
+Stop only when a fresh referee scores P1-P6 all MET, or at a genuine wall as CLAUDE.md defines it.
+
+| Run | Rows of the table below | Status |
+|---|---|---|
+| 1 | The rulings in the repo (ledger U13, requirement section, audit); row 1: the pair as a machine places it | next |
+| 2 | Rows 2 and 3: READ the allowances, the image sensor, the maker's test | - |
+| 3 | Row 4: light in one convention, the ceiling re-sized, tables / heaters / cooling re-run there | - |
+| 4 | Row 5: the tables and the missing rows | - |
+| 5 | Designs, or sourced figures, for the things the claim rests on (row 6's work-package list first) | - |
+| 6 | Row 6: sheets and build tests generated from results; the checker re-measured | - |
+| 7 | Row 7 and v1.6-candidate as one current document | - |
+| 8 | ELEVENTH hostile-referee pass; publish; then decide and CONTINUE (chain 10) unless MET or a wall | - |
 
 | # | Work | From finding |
 |---|---|---|
