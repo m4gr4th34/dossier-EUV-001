@@ -1437,6 +1437,44 @@ verification script, and its claim ledger all live here.
   cycle'.** For the AUTHOR, pending: whether U13 (2.0 nm for unlike layers) stands, or the referee's two tests; whether P1 and P4
   are re-scoped (or the deliverable is named an allocation specification with open packages, not a blueprint); plus the older ones
   ('release chapter 1' + F1-F5; the REPORTED doctrine question). 867 checks (864 numeric); 158 resolved / 166 open.
+  Chain 10 run 1 - **THE ILLUMINATOR'S LOSS COUNTED ONCE, BY A CHANGE OF DESIGN: THE POLES FILL A FIFTH OF THE PUPIL; LIGHT HAS ITS
+  FIFTH AT AN ALLOCATION ONLY.** `U32` (REPORTED; notes in `expedition/research_notes/illuminator_read_2026-12-11.md`), `E59`
+  (OPEN-UNVERIFIED, `imaging/poles20.py` + results, four checks, under a minute), `E60` and `H20` (OPEN-UNVERIFIED,
+  `budget/light20.py` + results, four checks; imports light17 and calls two17.state), `G32` (OPEN-UNVERIFIED design position +
+  decision under the author's delegation). READ: the makers' own paper (Bilski et al., Proc. SPIE 11177, 2019,
+  doi:10.1117/12.2536329) says the lowest fill at full illuminator efficiency is >= 20% and calls a fixed dipole at 14% 'lossy', no
+  figure; Zeiss slides 2023 show a later concept at ~10% for the 0.55 aperture, no figure; ASML slides 2017: 'without light loss at
+  20% pupil fill ratio'. NOT FOUND: facet counts, any illuminator transmission, the loss below 20%, any such illuminator for NA 0.25.
+  IMAGE (margin17's routine, every allowance on, 100 trials): the rectangle of v1.6 (13.2% fill) 2.16 in focus, focus range above 2.0
+  150 / 140 / 140 nm (mean / 5th percentile / worst); the rectangle enlarged to a fifth FAILS (60 nm, 2.04: a tenth of its
+  source points lose a beam); **a LEAF (every source point with both beams in the pupil, out to 0.98) fills 20.1% and gives 2.17 and
+  162 / 150 / 140 nm**; the leaf at the old fill would give 270 nm (recorded, not used). Per nm of coma / trefoil / mixed lens
+  error the lines move 2.131 / 5.016 / 1.18 nm (were 0.793 / 6.474 / 1.68). Contacts, four round poles of radius 0.2236 (20.0%):
+  2.85 in focus, 2.53 with allowances at 70 nm (were 2.56); coma 3.984 (was 4.556). Independent check: a scalar two-beam sum
+  agrees on contrast against focus within 0.99%. NOT IN THE MODEL: the mask's response off the repeat direction (the leaf reaches
+  0.58); thin mask for contacts. **LIGHT, counted once, 415 W NOT raised, spare = (ceiling - needed) / ceiling, need
+  1.336-1.405 W (worst listed case 1.452-1.534 W): A poles at a fifth, illuminator at its 66% allocation (share 0.52%):
+  1.924 W at end of mirror life, +20.3% to +24.5% worst; at the low end of H4's inferred share (0.49%): 1.821 W,
+  +15.7% to +20.2% (NOT a fifth throughout); if 1% of reflectivity is one point: +16.1% to +20.6%; both:
+  +11.0% to +15.7%. B poles as in v1.6: 1.248-1.289 W on the allocation, 1.352-1.396 W on G16's four
+  factors (the referee's reading): the need is NOT covered.** The illuminator must pass 65.5% for a fifth (52.4% bare need);
+  H4's range corresponds to 62.2-81.2%; G16's four non-steering factors (71.5%) have NO source: the 66% is STILL AN ALLOCATION,
+  now spent once. 'One percent of reflectivity' is read as one part in a hundred (U28's sources put ten mirrors at ten percent).
+  DECISION G32: poles fill a fifth; requirement = an illuminator that steers into either setting without loss at 20% fill and passes
+  66% (reported for NA 0.33 machines; a requirement, not a design). **NEVER say light is closed or keeps a fifth without 'at the
+  design's allotted share; less at the low end of the inferred range'.** NOT RE-DERIVED FOR THE NEW POLES (now open, queued): the
+  lines' heater zones (the heat model draws round spots; enlarging the contacts' corner zones changes nothing: 38.1 W, 2.4 mW,
+  0.45%), the FIXED TERM between the two settings (every pair figure of v1.6 is for the old poles), marks, pole balance. The claim,
+  design point, sheets and build tests are STILL v1.6 AS REFEREED and describe the old poles. BLUEPRINT.md: a second hand-written
+  status paragraph ('Since that review (chain 10, run 1...')) and the section '## Since the eleventh review: the illuminator and
+  the light budget (chain 10, run 1)' between the eleventh findings and the requirement, with generated blocks POLES20 and LIGHT20.
+  consistency.py: chk_light20 (two tables, 17 + 5 statements, eight tamper self-tests); S11_RAW now ends at the new section;
+  deps.lock 40 files. TRAPS: light20.py imports light17 (slow import, fine); a text with literal braces cannot go through
+  str.format - use tokens. Build tests 36, rows covered 110 (new rows on BT-01, 03, 18, 20, 32; tests NOT regenerated). Cite cards
+  bilski2019, lopes2023; zimmermann2016's card corrected. Audit: the eleventh pass's light finding noted (open); three new OPEN (the
+  design change; light at an allocation; not re-derived for the new poles), two RESOLVED (the enlarged rectangle rejected; the leaf
+  at the old fill recorded). 877 checks (874 numeric); 160 resolved / 169 open. NEXT: run 2, an overlay budget without a fine
+  per-wafer reading (QUEUE 12 row 2).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1462,7 +1500,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 158 RESOLVED and 166 OPEN (including
+  `editions/dossier.source.html` publishes 160 RESOLVED and 169 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

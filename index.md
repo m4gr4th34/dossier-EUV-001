@@ -896,9 +896,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the machine's part of the pair at 1.124 nm leaves 19.7 percent under 1.4 nm, not a fifth
 - [PASS] First rung: the eleventh review made 20 findings: 7 major, 10 moderate and 3 minor
 - [PASS] First rung: 24 claims of the chapter keep the caveated label after seven more were lowered
+- [PASS] First rung: two beams of 17 nm lines sit 1.588 pupil radii apart
+- [PASS] First rung: the overlap of the pupil with itself shifted by one order, taken twice, fills about 22 percent of the whole pupil
+- [PASS] First rung: four round poles of radius 0.2236 fill a fifth of the pupil
+- [PASS] First rung: eleven reflections each losing one part in a hundred lose 10.5 percent of the light
+- [PASS] First rung: a fresh machine reaches its 1.924 W ceiling with 370 W of the 415 W source
+- [PASS] First rung: at the ceiling of 1.924 W the worst listed need of 1.534 W leaves 20.3 percent to spare
+- [PASS] First rung: at the low end of the inferred share the wafer gets 1.82 W at the end of the mirrors' life
+- [PASS] First rung: that leaves 15.7 percent over the worst listed need, not a fifth
+- [PASS] First rung: for a fifth to spare the illuminator must pass 65.5 percent of what the reflections leave
+- [PASS] First rung: with the old contact poles the wafer would get about 1.25 W at the end of the mirrors' life
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 867 checks · 867 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 877 checks · 877 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

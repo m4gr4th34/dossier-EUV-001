@@ -1,0 +1,152 @@
+{
+ "checks": {
+  "1": true,
+  "2": true,
+  "3": true,
+  "4": true
+ },
+ "contacts": {
+  "r018": {
+   "allowances_46nm": [
+    2.58,
+    2.58
+   ],
+   "allowances_70nm": [
+    2.56,
+    2.56
+   ],
+   "coma": 4.556,
+   "fill_percent": 13.0,
+   "in_focus": [
+    2.85,
+    2.85
+   ],
+   "radius": 0.18,
+   "trefoil": 5.657
+  },
+  "r0224": {
+   "allowances_46nm": [
+    2.57,
+    2.57
+   ],
+   "allowances_70nm": [
+    2.53,
+    2.53
+   ],
+   "coma": 3.984,
+   "fill_percent": 20.0,
+   "in_focus": [
+    2.85,
+    2.85
+   ],
+   "radius": 0.2236,
+   "trefoil": 5.657
+  }
+ },
+ "focus_check_worst_percent": 0.99,
+ "lines": {
+  "leaf13": {
+   "both_beams_share": 1.0,
+   "coma": 2.166,
+   "fill_percent": 13.2,
+   "focus_check": {
+    "100": {
+     "full": 0.9762,
+     "two_beam": 0.9662
+    },
+    "50": {
+     "full": 0.9968,
+     "two_beam": 0.9915
+    }
+   },
+   "in_focus": 2.17,
+   "mixed": 1.65,
+   "points": 662,
+   "range_mean": 286,
+   "range_p5": 270,
+   "range_p5_at_limit": 250,
+   "range_worst": 260,
+   "reach_across": 0.58,
+   "reach_from_centre": 0.106,
+   "trefoil": 4.167
+  },
+  "leaf20": {
+   "both_beams_share": 1.0,
+   "coma": 2.131,
+   "fill_percent": 20.1,
+   "focus_check": {
+    "100": {
+     "full": 0.9123,
+     "two_beam": 0.9034
+    },
+    "50": {
+     "full": 0.9806,
+     "two_beam": 0.9752
+    }
+   },
+   "in_focus": 2.17,
+   "mixed": 1.18,
+   "points": 1012,
+   "range_mean": 162,
+   "range_p5": 150,
+   "range_p5_at_limit": 130,
+   "range_worst": 140,
+   "reach_across": 0.58,
+   "reach_from_centre": 0.194,
+   "trefoil": 5.016
+  },
+  "rect13": {
+   "both_beams_share": 0.9909,
+   "coma": 0.793,
+   "fill_percent": 13.2,
+   "focus_check": {
+    "100": {
+     "full": 0.8973,
+     "two_beam": 0.8932
+    },
+    "50": {
+     "full": 0.9748,
+     "two_beam": 0.9726
+    }
+   },
+   "in_focus": 2.16,
+   "mixed": 1.68,
+   "points": 662,
+   "range_mean": 150,
+   "range_p5": 140,
+   "range_p5_at_limit": 130,
+   "range_worst": 140,
+   "reach_across": 0.3,
+   "reach_from_centre": 0.169,
+   "trefoil": 6.474
+  },
+  "rect20": {
+   "both_beams_share": 0.9112,
+   "coma": 2.38,
+   "fill_percent": 20.6,
+   "focus_check": {
+    "100": {
+     "full": 0.9188,
+     "two_beam": 0.9027
+    },
+    "50": {
+     "full": 0.9815,
+     "two_beam": 0.9751
+    }
+   },
+   "in_focus": 2.04,
+   "mixed": 1.28,
+   "points": 1036,
+   "range_mean": 77,
+   "range_p5": 60,
+   "range_p5_at_limit": 0,
+   "range_worst": 30,
+   "reach_across": 0.5,
+   "reach_from_centre": 0.169,
+   "trefoil": 4.813
+  }
+ },
+ "order_separation": 1.5882,
+ "script_sha256": "2bb2bf7a79c94ab5e079499eca7cfedc07b32aa3e6b9804c4c233006e6a09439",
+ "validation_ok": true
+}

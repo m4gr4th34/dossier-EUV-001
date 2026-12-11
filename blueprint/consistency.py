@@ -1172,12 +1172,12 @@ for name, probs_ in (("a figure of the claim changed by hand", chk_v16(CUR.repla
 # chain 9 run 8: the eleventh referee pass
 print("\nCHAIN 9 RUN 8: the eleventh referee pass against eleventh17.results.json, the referee's own figures and the ledger")
 E11 = results('budget/eleventh17.results.json'); R11 = json.load(open(HERE + '/referee/eleventh_figures.json')); HEAD11 = " ".join(B.split("The status, the requirement, the claim and every table of this document")[0].split())
-S11_RAW = B[B.index("## What the eleventh referee pass found"):B.index("## The requirement\n")]; S11 = " ".join(S11_RAW.split()); _t11 = [l for l in S11_RAW.split("\n") if re.match(r"\| \d+ \| (major|moderate|minor) \|", l)]
+S11_RAW = B[B.index("## What the eleventh referee pass found"):B.index("## Since the eleventh review: the illuminator and the light budget")]; S11 = " ".join(S11_RAW.split()); _t11 = [l for l in S11_RAW.split("\n") if re.match(r"\| \d+ \| (major|moderate|minor) \|", l)]
 _rd, _lt, _pr, _tb, _ds, _st, _ck = (E11[k_] for k_ in ("reading", "light", "pair", "tables", "designs", "stale", "checker"))
 need(E11["validation_ok"] is True and all(v["agrees"] for v in E11["against_referee"].values() if v.get("required", True)) and sum(1 for v in E11["against_referee"].values() if not v["agrees"]) == 1 and len(E11["against_referee"]) == 12,
      "eleventh17.py: its rebuilt rows total to rows17.py's, eleven of its twelve comparisons agree with the referee's own figures within tolerance, and the one that differs (the growth of the picked rows that loses the pair's fifth) is recorded as differing")
 need(len(_t11) == 20 and sum("| major |" in l for l in _t11) == 7 and sum("| moderate |" in l for l in _t11) == 10 and sum("| minor |" in l for l in _t11) == 3 and [int(l.split("|")[1]) for l in _t11] == list(range(1, 21)) and "MET, P6 MET. v1.6 FAILS.**" in S11
-     and B.index("## What the eleventh referee pass found") < B.index("## The requirement\n") < B.index("## What v1.6 claims") < B.index("## History") and S11_RAW.count("\n| ") >= 20 + 19 + 2,
+     and B.index("## What the eleventh referee pass found") < B.index("## Since the eleventh review: the illuminator and the light budget") < B.index("## The requirement\n") < B.index("## What v1.6 claims") < B.index("## History") and S11_RAW.count("\n| ") >= 20 + 19 + 2,
      "eleventh pass: the findings table stands above the requirement and the claim with 20 rows numbered 1 to 20 (7 major, 10 moderate, 3 minor), under the referee's verdict, with the table of 19 contradictions")
 def chk_eleventh(text, head):
     want = [("finding 1, the gap", "One reading %s nm against %s nm needed: %s times." % (_rd["one_reading_nm"], _rd["needed_nm"], _rd["gap"])),
@@ -1238,6 +1238,50 @@ for name, probs_ in (("a rerun figure of the eleventh findings table changed", c
                      ("the status made to say v1.6 passed", chk_eleventh(S11, HEAD11.replace("version 1.6 FAILED. It is a candidate, not a proposed blueprint.", "version 1.6 PASSED. It is a proposed blueprint.", 1))),
                      ("P2 changed to MET in the eleventh referee's column", chk_eleventh_col(CUR.replace("| **NOT MET.** Dose has no budget.", "| **MET.** Dose has a budget.", 1))),
                      ("P6 changed to NOT MET in the eleventh referee's column", chk_eleventh_col(CUR.replace("| **MET.** Limits are stated at length and plainly.", "| **NOT MET.** Limits are stated at length and plainly.", 1)))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 10 run 1: the illuminator and the light budget
+print("\nCHAIN 10 RUN 1: poles filling a fifth of the pupil and the light budget counted once, against poles20 / light20 results and the ledger")
+sys.path.insert(0, HERE + '/imaging')
+import poles20 as PM20, light20 as LM20
+P20 = results('imaging/poles20.results.json'); L20 = results('budget/light20.results.json'); S101_RAW = B[B.index("## Since the eleventh review: the illuminator and the light budget"):B.index("## The requirement\n")]; S101 = " ".join(S101_RAW.split())
+def chk_light20(text, head, raw):
+    Ln, Cn, K = P20["lines"], P20["contacts"], L20["cases"]; A1, A2, B1, B2, FLr, Hh = K["A1"], K["A2"], K["B1"], K["B2"], L20["floor"], L20["heat"]["corners_enlarged"]
+    out = []
+    if _block(raw, "POLES20") != PM20.table(P20).strip(): out.append("chain 10 run 1: the table of the image under the enlarged poles is not what poles20.py builds from its results")
+    if _block(raw, "LIGHT20") != LM20.table(L20).strip(): out.append("chain 10 run 1: the table of the light budget is not what light20.py builds from its results")
+    want = [("the old fills", "where this design's filled %s%% and %s%%" % tuple(L20["fill"]["B"])), ("the enlarged rectangle", "the focus range falls to %d nm" % Ln["rect20"]["range_p5"]), ("the leaf's fill", "it happens to fill %s%% of the pupil out to 0.98 of its radius" % Ln["leaf20"]["fill_percent"]),
+            ("the independent check", "within %s%% of the full routine for both sources" % P20["focus_check_worst_percent"]), ("the leaf's reach", "the leaf reaches %s of the pupil's radius across it" % Ln["leaf20"]["reach_across"]),
+            ("the need", "The need is %.3f-%.3f W at the wafer with every per-wafer cost counted, and %.3f-%.3f W in the worst listed case" % (*L20["needed"]["well"], *L20["needed"]["worst"])), ("the ceiling", "more than the %s W the tables, heaters and cooling were sized for, so a fresh machine uses %d W of the source" % (L20["ceiling_sized_W"], L20["source_used_fresh_W"])),
+            ("what the illuminator must pass", "the illuminator must pass %s%% of what the reflections leave; the allocation is 66%%; the range inferred for the maker's machine corresponds to %s%% to %s%%; the four factors of G16 that are not steering multiply to %s%%" % (FLr["for_a_fifth_percent"], *FLr["inferred_for_the_maker_percent"], FLr["four_factors_percent"])),
+            ("the contacts' radius", "four round poles of radius %s for the contacts" % Cn["r0224"]["radius"]), ("the fifth's depth", "Its fifth holds at an allocation, by %+.1f%% against 20%%" % A1["spare_worst"][0]),
+            ("the heat state", "(%s W carried, zones steady to %s mW, zone light known to %s%%; H20)" % (Hh["carried_W"], Hh["zone_mW"], Hh["know_linear_percent"])),
+            ("the sensitivities", "the lines are expected to move %s nm per nm of coma where they moved %s, and %s nm per nm of trefoil where they moved %s; the contacts %s nm per nm of coma where they moved %s" % (Ln["leaf20"]["coma"], Ln["rect13"]["coma"], Ln["leaf20"]["trefoil"], Ln["rect13"]["trefoil"], Cn["r0224"]["coma"], Cn["r018"]["coma"])),
+            ("not closed", "Light is not closed."), ("still an allocation", "So the 66% is still an allocation."), ("not a design", "It is a requirement on a subsystem, reported to exist for machines of 0.33 aperture, and not a design."),
+            ("not recomputed", "on which every figure for the pair of layers rests, was NOT recomputed"), ("the labels", "Ledger U32 (REPORTED), E59, E60, H20 and G32 (all OPEN-UNVERIFIED)")]
+    out += ["chain 10 run 1: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in text]
+    hw = [("the image", "a focus range of %d nm at the fifth percentile against %d nm; E59" % (Ln["leaf20"]["range_p5"], Ln["rect13"]["range_p5"])), ("the spare at the allocation", "in the worst listed case with %+.1f%% to %+.1f%% to spare" % tuple(A1["spare_worst"])),
+          ("the spare at the low end", "it is %+.1f%% to %+.1f%%, so light has its fifth at an allocation and not over the range its one benchmark allows; it is not called closed (E60, G32)" % tuple(A2["spare_worst"])),
+          ("the poles as they were", "With the poles as they were the need is not covered (%.3f-%.3f W against %.3f-%.3f W)" % (B1["end_W"][0], B2["end_W"][1], *L20["needed"]["worst"])), ("unreviewed", "No reviewer has read this.")]
+    return out + ["chain 10 run 1, status: %s does not match the results ('%s')" % (n, t) for n, t in hw if t not in head]
+_p101 = chk_light20(S101, HEAD11, S101_RAW)
+for pr in _p101: need(False, pr)
+need(not _p101, "chain 10 run 1: the two generated tables are the scripts' own; seventeen statements of the section and five of the status are poles20 / light20 results' own")
+_K = L20["cases"]; _Ln = P20["lines"]
+need(P20["validation_ok"] and L20["validation_ok"] and all(P20["checks"].values()) and _Ln["leaf20"]["both_beams_share"] == 1.0 and _Ln["leaf20"]["fill_percent"] >= 20.0 and P20["contacts"]["r0224"]["fill_percent"] >= 20.0 and _Ln["leaf20"]["range_p5"] >= _Ln["rect13"]["range_p5"] and _Ln["leaf20"]["in_focus"] >= 2.0 and min(P20["contacts"]["r0224"]["allowances_70nm"]) >= 2.0
+     and _Ln["rect20"]["range_p5"] < 92, "poles20: all four checks pass; the leaf fills a fifth with both beams in the pupil at every source point; its focus range is no smaller than the rectangle's and its steepness and the contacts' stay above 2.0; the rectangle enlarged to a fifth does not hold the focus budget")
+need(_K["A1"]["keeps"] and _K["A1"]["rating_shown"] and not _K["A2"]["keeps"] and _K["A2"]["rating_shown"] and not _K["A3"]["keeps"] and not _K["A4"]["keeps"] and not _K["B1"]["rating_shown"] and not _K["B2"]["rating_shown"] and not _K["B1"]["rating_shown_lots_well"]
+     and L20["source_W"] == 415.0 and all(c_["fresh_W"][1] <= L20["ceiling_sized_W"] and c_["end_W"][1] <= L20["ceiling_sized_W"] for c_ in _K.values()) and L20["floor"]["for_a_fifth_percent"] < L20["floor"]["allocation_percent"] and L20["floor"]["inferred_for_the_maker_percent"][0] < L20["floor"]["for_a_fifth_percent"]
+     and L20["heat"]["lines_zones_reshaped"] is False, "light20: with poles filling a fifth the ceiling covers the worst listed need, with a fifth at the allocation only (not at the low end of the inferred share, not with one point of reflectivity); with the old poles it does not cover it; the source is 415 W and no case gives the wafer more than the ceiling sized for; the lines' heater zones are recorded as not re-shaped")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E59", "E60", "H20", "G32")) and LED["U32"][4] == "REPORTED" and "the author may overrule it" in LED["G32"][1] and "NOT called closed" in LED["G32"][1] and "CHAIN 10 RUN 1" in LED["G16"][1] and "withdrawn as a justification" in LED["U24"][1] and "CHAIN 10 RUN 1" in LED["E58"][1]
+     and all(i in [r_ for t_ in BTm.BT for r_ in t_[1]] for i in ("E59", "E60", "H20", "G32", "U32")), "ledger: the image, the light budget, the heat state and the position are OPEN-UNVERIFIED and the reading is REPORTED; the position says it is the drafter's for the author to overrule and that light is not called closed; G16, U24 and E58 carry the run's notes; every new row is named by a build test")
+for name, probs_ in (("the spare at the allocation changed in the status", chk_light20(S101, HEAD11.replace("in the worst listed case with %+.1f%% to %+.1f%% to spare" % tuple(_K["A1"]["spare_worst"]), "in the worst listed case with +25.3% to +29.5% to spare", 1), S101_RAW)),
+                     ("light called closed in the section", chk_light20(S101.replace("Light is not closed.", "Light is closed.", 1), HEAD11, S101_RAW)),
+                     ("the 66% called sourced", chk_light20(S101.replace("So the 66% is still an allocation.", "So the 66% is sourced.", 1), HEAD11, S101_RAW)),
+                     ("the illuminator called a design", chk_light20(S101.replace("and not a design.", "and a design.", 1), HEAD11, S101_RAW)),
+                     ("a figure of the light table changed", chk_light20(S101, HEAD11, S101_RAW.replace("| %.3f | %.3f |" % (_K["A2"]["fresh_W"][0], _K["A2"]["end_W"][0]), "| %.3f | 1.921 |" % _K["A2"]["fresh_W"][0], 1))),
+                     ("a figure of the image table changed", chk_light20(S101, HEAD11, S101_RAW.replace("| %d / %d / %d |" % (_Ln["leaf20"]["range_mean"], _Ln["leaf20"]["range_p5"], _Ln["leaf20"]["range_worst"]), "| %d / 190 / %d |" % (_Ln["leaf20"]["range_mean"], _Ln["leaf20"]["range_worst"]), 1))),
+                     ("'not recomputed' removed", chk_light20(S101.replace("was NOT recomputed", "was recomputed", 1), HEAD11, S101_RAW)),
+                     ("the status made to say a reviewer has read it", chk_light20(S101, HEAD11.replace("No reviewer has read this.", "A reviewer has read this.", 1), S101_RAW))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

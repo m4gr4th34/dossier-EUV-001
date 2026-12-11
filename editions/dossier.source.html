@@ -8,8 +8,8 @@ active: dossier.html
 <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 88 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>158 resolved · 166 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 90 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>160 resolved · 169 open</b></span>
   </div>
 
 <section>
@@ -1555,7 +1555,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (major): the light budget counts the illuminator’s 66 percent twice</summary>
-    <div class="body">An earlier row of the ledger reached 66 percent from five factors, taking the steering of all light into the poles as free of loss. Version 1.6 called the 66 percent ‘sourced by inference’ from the maker’s slides, which give no loss only down to poles filling 20 percent of the pupil, where this design fills 13 percent. That reading uses up the 66 percent on the first factor alone and leaves the other four unpaid. On the dossier’s own factors, none of which has a source, the illuminator passes 47.7 and 46.2 percent, below the floor of 52.6 percent, and the wafer gets 1.352 to 1.396 W at the end of the mirrors’ life from a 415 W source, against 1.452 to 1.534 W needed in the worst case listed. Confirmed as arithmetic by the drafter’s rerun. Light keeps no fifth and the rating of 130 wafers an hour is not shown. The source requirement is not raised again; the illuminator is to be traced, or the poles enlarged and the image recomputed.</div>
+    <div class="body">SINCE (chain 10, run 1): answered by a change of design. The poles of light are enlarged to a fifth of the pupil, where steering is reported free of loss, and the budget is counted once; the ceiling is then expected to cover the need with a fifth to spare at the design’s allotted share and with less at the low end of the inferred range. Left open because nobody has reviewed it and because the 66 percent is still an allocation. As first written: An earlier row of the ledger reached 66 percent from five factors, taking the steering of all light into the poles as free of loss. Version 1.6 called the 66 percent ‘sourced by inference’ from the maker’s slides, which give no loss only down to poles filling 20 percent of the pupil, where this design fills 13 percent. That reading uses up the 66 percent on the first factor alone and leaves the other four unpaid. On the dossier’s own factors, none of which has a source, the illuminator passes 47.7 and 46.2 percent, below the floor of 52.6 percent, and the wafer gets 1.352 to 1.396 W at the end of the mirrors’ life from a 415 W source, against 1.452 to 1.534 W needed in the worst case listed. Confirmed as arithmetic by the drafter’s rerun. Light keeps no fifth and the rating of 130 wafers an hour is not shown. The source requirement is not raised again; the illuminator is to be traced, or the poles enlarged and the image recomputed.</div>
   </details>
 
   <details class="finding">
@@ -1651,6 +1651,31 @@ active: dossier.html
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Decision (11 December 2026, under the author’s delegation): what the eleventh review changes, and what it does not</summary>
     <div class="body">Decided by the drafter, for the author to overrule. The reading at every wafer is carried at what is published. Light is stated as keeping no fifth, and the source requirement stays at 415 W. The pair of layers is scored two ways and counts toward nothing until the author rules on its requirement. Table figures are to be re-run on 200 runs or more and marks set by resampling. The counts are twelve of twelve things without a design and at least 26 of 36 tests that cannot be run. Not decided by the drafter: the first and fourth conditions for a proposed blueprint are not amended. Two reviews in a row have found they cannot be met from public sources as written; re-scoping them is the author’s. If the next review finds that every condition still unmet rests only on data nobody publishes, the cycle stops there and reports.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Design change (11 December 2026, under the author’s delegation): the poles of light fill a fifth of the pupil</summary>
+    <div class="body">Decided by the drafter, for the author to overrule. The makers report an illuminator that changes its pattern of light without loss only while the pattern fills at least 20 percent of the pupil; this design’s poles filled 13.3 and 12.9 percent. Fine lines are now lit from two leaf-shaped poles that hold every direction from which both image-forming beams pass the pupil (20.1 percent), contacts from four round poles of radius 0.2236 (20.0 percent). The model expects a focus range of 150 nm for the lines at the fifth percentile, against 140 nm before, and a steepness of 2.53 for the contacts with every allowance on, against 2.56. A scalar two-beam calculation made without the image model agrees with it on how contrast fades with focus within 0.99 percent. Not in the model: what light arriving far off the pattern’s repeat direction does at the mask. The illuminator this asks for is a requirement on a subsystem, reported for machines of 0.33 aperture, not this design’s 0.25. Ledger G32, E59, U32.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Light has its fifth at an allocation, and not over the range its one benchmark allows</summary>
+    <div class="body">With poles filling a fifth the light budget is counted once. At the share of the doorway’s light this design allots to the wafer, 0.52 percent, the ceiling is expected to cover the need in the worst listed case with +20.3 to +24.5 percent to spare at the end of the mirrors’ life with the 415 W source. At the low end of the share inferred from one real machine’s published throughputs, 0.49 percent, it is +15.7 to +20.2 percent; if one percent of reflectivity a mirror means one point and not one part in a hundred, +16.1 to +20.6 percent; both together, +11.0 to +15.7 percent. The illuminator must pass 65.5 percent of what the reflections leave for a fifth to spare; the allocation is 66 percent, and the four factors behind it have no source. The budget is an allocation and is not called closed. The source requirement was not raised. Ledger E60.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Not worked out again for the new poles: the heater zones, and the fixed difference between the two pole settings</summary>
+    <div class="body">The heaters that hold each mirror’s heat steady were sized for round pole zones of the old size. With the contact layer’s four zones enlarged, nothing changes. The zones of the lines’ poles, which set the tightest requirement, were not re-derived, because the heat model draws round spots and the new poles are leaf-shaped. The fixed difference between where the two pole settings place a pattern, on which every figure for the pair of layers rests, was not recomputed either, and it will change: under the leaf, lines are expected to move 2.131 nm per nm of coma where they moved 0.793, and 5.016 nm per nm of trefoil where they moved 6.474. Until both are redone, the overlay and heater figures of version 1.6 describe poles the design no longer has. Ledger H20, E59.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Tested and rejected: enlarging the rectangular poles to a fifth of the pupil</summary>
+    <div class="body">The obvious way to reach a fill of 20 percent, widening the rectangular poles of version 1.6, was tried first. At 20.6 percent only 91 percent of the source points send both beams through the pupil; the rest add light that forms no image. Steepness in focus falls from 2.16 to 2.04 and the focus range above the bar from 140 to 60 nm at the fifth percentile, below what the focus budget needs. Rejected in favour of the leaf. Ledger E59.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Recorded, and not used: at the old fill a leaf-shaped pole would nearly double the focus range</summary>
+    <div class="body">The leaf cut down to the fill of version 1.6 is expected to give a focus range of 270 nm at the fifth percentile against the rectangle’s 140 nm, because it keeps the source points nearest the symmetric position. It is recorded because it shows the rectangle was a poor choice of shape. It is not used, because at that fill the illuminator is reported to lose light. Ledger E59.</div>
   </details>
 </section>
 
@@ -2055,6 +2080,16 @@ const cites = [
   "brandt2013",
   "Brandt, Fomenkov, Farrar and colleagues (Cymer, 2013) — Brandt, D. C., Fomenkov, I. V., Farrar, N. R. et al., ‘CO2 / Sn LPP EUV Sources for device development and HVM’, SPIE Advanced Lithography (2013), copy at cymer.com",
   "R"
+ ],
+ [
+  "bilski2019",
+  "Bilski, Zimmermann, Roesch, Liddle, van Setten, Bottiglieri and van Schoot (Zeiss and ASML, 2019) — Bilski, B. et al., ‘High-NA EUV imaging: challenges and outlook’, Proc. SPIE 11177, 35th European Mask and Lithography Conference (2019), doi:10.1117/12.2536329",
+  "RS"
+ ],
+ [
+  "lopes2023",
+  "Lopes, Gräupner and Kürz (Zeiss, 2023) — Lopes, A., Gräupner, P. and Kürz, P., ‘High NA EUV optics: preparing the next major lithography step’, slides dated 6 June 2023, https://euvlitho.com/2023/P21.pdf",
+  "RS"
  ],
  [
   "zimmermann2016",

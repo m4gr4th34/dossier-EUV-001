@@ -5367,6 +5367,66 @@
     "hi": 24
    },
    {
+    "label": "First rung: two beams of 17 nm lines sit 1.588 pupil radii apart",
+    "expr": "13.5 / (34 * 0.25)",
+    "lo": 1.58,
+    "hi": 1.6
+   },
+   {
+    "label": "First rung: the overlap of the pupil with itself shifted by one order, taken twice, fills about 22 percent of the whole pupil",
+    "expr": "200 * (2 * (90 - asin_deg(0.794)) * pi / 180 - 0.794 * sqrt(4 - 1.588 ** 2)) / pi",
+    "lo": 21.4,
+    "hi": 22.2
+   },
+   {
+    "label": "First rung: four round poles of radius 0.2236 fill a fifth of the pupil",
+    "expr": "100 * 4 * 0.2236 ** 2",
+    "lo": 19.9,
+    "hi": 20.1
+   },
+   {
+    "label": "First rung: eleven reflections each losing one part in a hundred lose 10.5 percent of the light",
+    "expr": "100 * (1 - 0.99 ** 11)",
+    "lo": 10.4,
+    "hi": 10.6
+   },
+   {
+    "label": "First rung: a fresh machine reaches its 1.924 W ceiling with 370 W of the 415 W source",
+    "expr": "1.924 / 0.0052",
+    "lo": 369.5,
+    "hi": 370.5
+   },
+   {
+    "label": "First rung: at the ceiling of 1.924 W the worst listed need of 1.534 W leaves 20.3 percent to spare",
+    "expr": "100 * (1.924 - 1.534) / 1.924",
+    "lo": 20.2,
+    "hi": 20.4
+   },
+   {
+    "label": "First rung: at the low end of the inferred share the wafer gets 1.82 W at the end of the mirrors' life",
+    "expr": "415 * 0.0049 * 0.99 ** 11",
+    "lo": 1.815,
+    "hi": 1.825
+   },
+   {
+    "label": "First rung: that leaves 15.7 percent over the worst listed need, not a fifth",
+    "expr": "100 * (415 * 0.0049 * 0.99 ** 11 - 1.534) / (415 * 0.0049 * 0.99 ** 11)",
+    "lo": 15.6,
+    "hi": 15.9
+   },
+   {
+    "label": "First rung: for a fifth to spare the illuminator must pass 65.5 percent of what the reflections leave",
+    "expr": "100 * 0.66 * 1.534 / 0.8 / (415 * 0.0052 * 0.99 ** 11)",
+    "lo": 65.3,
+    "hi": 65.7
+   },
+   {
+    "label": "First rung: with the old contact poles the wafer would get about 1.25 W at the end of the mirrors' life",
+    "expr": "415 * 0.0052 * 0.646 * 0.99 ** 11",
+    "lo": 1.24,
+    "hi": 1.255
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

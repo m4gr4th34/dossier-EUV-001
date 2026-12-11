@@ -1,0 +1,325 @@
+{
+ "cases": {
+  "A1": {
+   "end_W": [
+    1.924,
+    1.924
+   ],
+   "fresh_W": [
+    1.924,
+    1.924
+   ],
+   "illuminator_percent": [
+    66.0,
+    66.0
+   ],
+   "keeps": true,
+   "name": "A. Poles filling a fifth of the pupil; the illuminator at the design's allocation",
+   "rating_shown": true,
+   "rating_shown_lots_well": true,
+   "share_percent": 0.52,
+   "spare_well": [
+    27.0,
+    30.6
+   ],
+   "spare_worst": [
+    20.3,
+    24.5
+   ],
+   "wph_well": [
+    149.1,
+    153.4
+   ],
+   "wph_worst": [
+    142.5,
+    146.5
+   ]
+  },
+  "A2": {
+   "end_W": [
+    1.821,
+    1.821
+   ],
+   "fresh_W": [
+    1.924,
+    1.924
+   ],
+   "illuminator_percent": [
+    62.2,
+    62.2
+   ],
+   "keeps": false,
+   "name": "A, at the low end of the share inferred for the maker's machine",
+   "rating_shown": true,
+   "rating_shown_lots_well": true,
+   "share_percent": 0.49,
+   "spare_well": [
+    22.8,
+    26.6
+   ],
+   "spare_worst": [
+    15.7,
+    20.2
+   ],
+   "wph_well": [
+    145.8,
+    149.9
+   ],
+   "wph_worst": [
+    139.5,
+    143.3
+   ]
+  },
+  "A3": {
+   "end_W": [
+    1.829,
+    1.829
+   ],
+   "fresh_W": [
+    1.924,
+    1.924
+   ],
+   "illuminator_percent": [
+    66.0,
+    66.0
+   ],
+   "keeps": false,
+   "name": "A, if one percent of reflectivity is one point of 67",
+   "rating_shown": true,
+   "rating_shown_lots_well": true,
+   "share_percent": 0.52,
+   "spare_well": [
+    23.2,
+    27.0
+   ],
+   "spare_worst": [
+    16.1,
+    20.6
+   ],
+   "wph_well": [
+    146.1,
+    150.2
+   ],
+   "wph_worst": [
+    139.8,
+    143.6
+   ]
+  },
+  "A4": {
+   "end_W": [
+    1.723,
+    1.723
+   ],
+   "fresh_W": [
+    1.924,
+    1.924
+   ],
+   "illuminator_percent": [
+    62.2,
+    62.2
+   ],
+   "keeps": false,
+   "name": "A, at the low end and with one point",
+   "rating_shown": true,
+   "rating_shown_lots_well": true,
+   "share_percent": 0.49,
+   "spare_well": [
+    18.5,
+    22.5
+   ],
+   "spare_worst": [
+    11.0,
+    15.7
+   ],
+   "wph_well": [
+    142.5,
+    146.4
+   ],
+   "wph_worst": [
+    136.5,
+    140.1
+   ]
+  },
+  "A5": {
+   "end_W": [
+    1.924,
+    1.924
+   ],
+   "fresh_W": [
+    1.924,
+    1.924
+   ],
+   "illuminator_percent": [
+    81.2,
+    81.2
+   ],
+   "keeps": true,
+   "name": "A, at the high end of the share inferred for the maker's machine",
+   "rating_shown": true,
+   "rating_shown_lots_well": true,
+   "share_percent": 0.64,
+   "spare_well": [
+    27.0,
+    30.6
+   ],
+   "spare_worst": [
+    20.3,
+    24.5
+   ],
+   "wph_well": [
+    149.1,
+    153.4
+   ],
+   "wph_worst": [
+    142.5,
+    146.5
+   ]
+  },
+  "B1": {
+   "end_W": [
+    1.248,
+    1.289
+   ],
+   "fresh_W": [
+    1.394,
+    1.439
+   ],
+   "illuminator_percent": [
+    42.6,
+    44.0
+   ],
+   "keeps": false,
+   "name": "B. Poles as in version 1.6; channels switched off in proportion, on top of the allocation",
+   "rating_shown": false,
+   "rating_shown_lots_well": false,
+   "share_percent": 0.52,
+   "spare_well": [
+    -12.6,
+    -3.6
+   ],
+   "spare_worst": [
+    -22.9,
+    -12.7
+   ],
+   "wph_well": [
+    122.7,
+    127.7
+   ],
+   "wph_worst": [
+    118.2,
+    122.8
+   ]
+  },
+  "B2": {
+   "end_W": [
+    1.352,
+    1.396
+   ],
+   "fresh_W": [
+    1.51,
+    1.559
+   ],
+   "illuminator_percent": [
+    46.2,
+    47.7
+   ],
+   "keeps": false,
+   "name": "B, on the four unsourced factors of G16 (the eleventh referee's reading)",
+   "rating_shown": false,
+   "rating_shown_lots_well": false,
+   "share_percent": 0.563,
+   "spare_well": [
+    -3.9,
+    4.3
+   ],
+   "spare_worst": [
+    -13.5,
+    -4.1
+   ],
+   "wph_well": [
+    127.6,
+    132.8
+   ],
+   "wph_worst": [
+    122.8,
+    127.6
+   ]
+  }
+ },
+ "ceiling_sized_W": 1.924,
+ "end_of_life": {
+  "one_part_in_a_hundred": 0.8953,
+  "one_point": 0.8475,
+  "reflections": 11
+ },
+ "fill": {
+  "A": [
+   20.1,
+   20.0
+  ],
+  "B": [
+   13.3,
+   12.9
+  ],
+  "free_of_loss_from": 20.0,
+  "steering_A": [
+   1.0,
+   1.0
+  ],
+  "steering_B": [
+   0.667,
+   0.646
+  ]
+ },
+ "floor": {
+  "allocation_percent": 66.0,
+  "bare_need_percent": 52.4,
+  "for_a_fifth_percent": 65.5,
+  "four_factors_percent": 71.5,
+  "inferred_for_the_maker_percent": [
+   62.2,
+   81.2
+  ],
+  "share_for_a_fifth_percent": 0.516
+ },
+ "fresh_available_W": 2.158,
+ "heat": {
+  "corners_as_before": {
+   "binds": "lines",
+   "carried_W": 38.1,
+   "contacts_moved_by_2_percent": 0.042,
+   "hottest_K": 31.9,
+   "know_linear_percent": 0.45,
+   "tightest_mirror": "M2",
+   "tightest_zone": "y+",
+   "trim_mK": 54.0,
+   "zone_mW": 2.4
+  },
+  "corners_enlarged": {
+   "binds": "lines",
+   "carried_W": 38.1,
+   "contacts_moved_by_2_percent": 0.036,
+   "hottest_K": 31.8,
+   "know_linear_percent": 0.45,
+   "tightest_mirror": "M2",
+   "tightest_zone": "y+",
+   "trim_mK": 54.0,
+   "zone_mW": 2.4
+  },
+  "lines_zones_reshaped": false
+ },
+ "needed": {
+  "well": [
+   1.336,
+   1.405
+  ],
+  "worst": [
+   1.452,
+   1.534
+  ]
+ },
+ "script_sha256": "be8d6632eac24f8bff16e9091fac2ce7e479bd67660a9628788c1b1f18f7d533",
+ "source_W": 415.0,
+ "source_used_fresh_W": 370,
+ "validation_ok": true
+}

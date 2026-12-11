@@ -412,6 +412,8 @@ assert any("its fifth kept by" in _s[2] for _s in SHEETS)
 _set(21, rows_add=["G31", "E57"]); _set(20, rows_add=["E57"])
 # CHAIN 9 RUN 8 (2026-12-11): rows whose labels the eleventh referee pass lowered to OPEN-UNVERIFIED are settled by the tests of what they describe
 _set(8, rows_add=["D8"]); _set(12, rows_add=["B6", "E3"]); _set(15, rows_add=["G2"]); _set(7, rows_add=["J2"]); _set(10, rows_add=["B2"])
+# CHAIN 10 RUN 1 (2026-12-11): the poles enlarged to a fifth of the pupil and the light budget recounted (G32, E59, E60, H20, U32)
+_set(1, rows_add=["G32", "E60", "U32"]); _set(18, rows_add=["E59"]); _set(32, rows_add=["E59"]); _set(20, rows_add=["E60"]); _set(3, rows_add=["H20"])
 def requirement_table():
     """The requirement as it stands (chain 9 run 6), from the constants the models use; BLUEPRINT.md carries it between REQ17 BEGIN / END."""
     import sys as _s

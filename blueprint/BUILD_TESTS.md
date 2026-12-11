@@ -33,7 +33,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-01  Illuminator geometric efficiency
 
-- **Settles:** ledger G5, G4, H4, G9, G11, G16, U24; budget rows: light - illuminator geometry 66%; light - a fifth in one convention, in the worst listed case
+- **Settles:** ledger G5, G4, H4, G9, G11, G16, U24, G32, E60, U32; budget rows: light - illuminator geometry 66%; light - a fifth in one convention, in the worst listed case
 - **Test article:** First a ray-traced model of a facet illuminator filling a 26 x 1 mm arc with two poles (13% of the pupil) from a 0.2 mm, 5 sr source; then a bench mock-up at a convenient wavelength.
 - **Measure:** Fraction of the light entering the illuminator that lands inside the arc and inside the poles, mirror reflectivity excluded.
 - **Pass:** At least 66% of the light entering it inside the strip and the poles, for two poles and for four (an allocation; the floor at which 130 wafers an hour is lost in the worst listed case is 52.6%). The pupil fills measured: 13.3% and 12.9%. The maker reports no loss down to a fill of 20% on its newer illuminator (U24); 66% is what switching channels off in proportion would give, by the drafter's inference.
@@ -51,7 +51,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-03  Mirror heat: seven driven zones, a steady load and a hot figure
 
-- **Settles:** ledger H8, H11, H6, H5, H15, H13, H17, H16, H7, H18, H10, H19, U31, E55; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - seven driven zones, two settings; heat - cooling 15 mm under the surface; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb; heat - heater pattern held in place on each mirror; heat - shared heater reference 0.5%
+- **Settles:** ledger H8, H11, H6, H5, H15, H13, H17, H16, H7, H18, H10, H19, U31, E55, H20; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - seven driven zones, two settings; heat - cooling 15 mm under the surface; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb; heat - heater pattern held in place on each mirror; heat - shared heater reference 0.5%
 - **Test article:** Stage A, on a bench: a substrate of the mirror glass with its heat taken away 15 mm under the surface, in vacuum, carrying seven independently driven heater zones: the two pole spots and the centre for the setting that prints lines, and the four corners of the pupil for the setting that prints contacts. A second set of heaters stands in for the exposure light. Stage B, in the machine: the assembled optics with real light, both pole settings, and the image sensor on the wafer table.
 - **Measure:** Stage A: the surface by interferometry while one zone at a time is stepped and followed until it settles (the slowest shape takes about 118 s at this depth); each zone's absorbed power, from the heaters' meters and the coolant's heat balance; the glass's zero-expansion temperature, on witness pieces from the same blank and as the temperature at which the heated surface stops moving. Stage B: the position of 17 nm lines along the scan, the wavefront and best focus when the machine changes between the two pole settings with all seven zones held, and when the exposure light is replaced by the heaters at the same nominal absorbed power.
 - **Pass:** Stage A: at the ceiling of 1.924 W at the wafer the zones together carry 38.1 W over the six mirrors and the hottest surface sits 31.9 K above the cooled plane; each zone's absorbed power steady to 2.4 mW (0.08% of a zone at the tightest), the temperature at which the glass stops expanding trimmed to 54 mK, the heater pattern placed on the first mirror to 23 micrometres across and 74 along (budget/light17.py, by the models of heat/two17.py and budget/budget15.py). Stage B: with the heaters holding, a step of a fifth in one zone's light leaves the surface within the wavefront row of 0.035 nm for all six mirrors together. These are REQUIREMENTS, not expectations: no heater design exists, and nothing read gives a figure for such steadiness (G30).
@@ -186,7 +186,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-18  The image itself
 
-- **Settles:** ledger E15, E14, E22, E21; budget rows: image - steepness 2.16 in focus, 2.0 over 140 nm; linewidth - blur 3 nm
+- **Settles:** ledger E15, E14, E22, E21, E59; budget rows: image - steepness 2.16 in focus, 2.0 over 140 nm; linewidth - blur 3 nm
 - **Test article:** The assembled optics, a test mask with 17 nm lines and spaces, and a resist.
 - **Measure:** Line width of printed 17 nm lines over a grid of doses and focus settings, at five heights along the strip; the resist's blur from the same data.
 - **Pass:** At every focus setting within 70 nm either side of best focus, the line width changes by no more than 0.17 nm for each percent of dose (that is a steepness of 2.0); at best focus by no more than 0.16 nm (steepness 2.16); resist blur 3 nm or less.
@@ -204,7 +204,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-20  Throughput
 
-- **Settles:** ledger G5, G7, G9, G11, G13, G17, G20, E33, H2, E53, G28, G30, E57; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms; throughput - per layer
+- **Settles:** ledger G5, G7, G9, G11, G13, G17, G20, E33, H2, E53, G28, G30, E57, E60; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms; throughput - per layer
 - **Test article:** The two tables and the wafer handler.
 - **Measure:** Time per field and time to exchange wafers over a full lot, for each layer at its own dose, with the per-wafer measurements of BT-28 included.
 - **Pass:** At 20 mJ/cm2, with 4 s per exchange, 0.16 to 0.84 s of readings through the optics, the plate reading and the tables' calibration counted: 130 wafers an hour with no more than 1.405 W at the wafer when lots fall well, and with no more than 1.534 W when one table slot idles a lot. At the ceiling of 1.924 W (a scan of 36.96 mm at 0.370 m/s): at least 142.5 wafers an hour in that worst listed case and 149.1 when lots fall well. A layer needing more dose is reported at its own rate and is not held to 130 (U13).
@@ -312,7 +312,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-32  The contact layer's image under four poles
 
-- **Settles:** ledger E38, E37; budget rows: image - contacts under four poles, steepness 2.0
+- **Settles:** ledger E38, E37, E59; budget rows: image - contacts under four poles, steepness 2.0
 - **Test article:** The illuminator set to four poles on the diagonals of the pupil (radius 0.18, centred at 0.5 of the pupil's radius along each axis) and a mask of contacts at 54 nm pitch.
 - **Measure:** Printed contact size through dose and focus in both directions; the position of the contacts through focus with the four poles deliberately unequal by 5%.
 - **Pass:** Image steepness 2.0 or more in both directions over 70 nm of defocus either way with 5% flare and 3 nm of blur (the model expects 2.56 there and 2.85 in focus; imaging/contact17.py); the contacts slide with focus by no more than 0.05 nm over 70 nm whatever the inequality of the poles (the model expects none).
@@ -421,6 +421,8 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E54 | OPEN-UNVERIFIED | BT-10, BT-11, BT-21, BT-30, BT-31, BT-33, BT-34 |
 | E55 | OPEN-UNVERIFIED | BT-03, BT-24, BT-26, BT-28, BT-30, BT-34, BT-35, BT-36 |
 | E57 | OPEN-UNVERIFIED | BT-20, BT-21 |
+| E59 | OPEN-UNVERIFIED | BT-18, BT-32 |
+| E60 | OPEN-UNVERIFIED | BT-01, BT-20 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G2 | OPEN-UNVERIFIED | BT-15 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
@@ -447,6 +449,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G29 | OPEN-UNVERIFIED | BT-10, BT-30, BT-31, BT-33, BT-34 |
 | G30 | OPEN-UNVERIFIED | BT-05, BT-20, BT-24, BT-27, BT-28, BT-30, BT-34, BT-35, BT-36 |
 | G31 | OPEN-UNVERIFIED | BT-21 |
+| G32 | OPEN-UNVERIFIED | BT-01 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
@@ -463,6 +466,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | H17 | OPEN-UNVERIFIED | BT-03, BT-27 |
 | H18 | OPEN-UNVERIFIED | BT-03, BT-26 |
 | H19 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13, BT-27, BT-36 |
+| H20 | OPEN-UNVERIFIED | BT-03 |
 | J2 | OPEN-UNVERIFIED | BT-07 |
 | J3 | REPORTED | BT-02 |
 | J4 | REPORTED | BT-02 |
@@ -484,6 +488,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | U29 | REPORTED | BT-22 |
 | U30 | REPORTED | BT-05 |
 | U31 | REPORTED | BT-03, BT-27, BT-36 |
+| U32 | REPORTED | BT-01 |
 
 Unverified or reported rows that BLUEPRINT.md cites and no test settles, with the reason:
 
