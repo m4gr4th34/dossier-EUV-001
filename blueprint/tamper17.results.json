@@ -29,7 +29,7 @@
   "missed": [],
   "tried": 23
  },
- "g. the proposal table's column for version 1.6": {
+ "g. the proposal table, the first number of each row (the newest referee's column)": {
   "caught": 6,
   "missed": [],
   "tried": 6
@@ -55,9 +55,14 @@
   "tried": 11
  },
  "l. what is written by hand": {
-  "caught": 48,
+  "caught": 127,
   "missed": [],
-  "tried": 48
+  "tried": 127
  },
- "script_sha256": "eaddda2cd54ce39b27517c96e9401930e955ffe11c28b66cd52410baf12004fb"
+ "m. the drafter's column of the proposal table for version 1.6": {
+  "caught": 4,
+  "missed": [],
+  "tried": 4
+ },
+ "script_sha256": "8e99c826007ceb1648a3ebfcc92ad3ba2eb7659dfecadd0371c5db00cac15b87"
 }

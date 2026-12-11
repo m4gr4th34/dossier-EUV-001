@@ -5295,6 +5295,78 @@
     "hi": 2.5
    },
    {
+    "label": "First rung: if 0.43 nm is what averaging ten wafers leaves, one reading of the image sensor is about 1.36 nm",
+    "expr": "0.43 * sqrt(10)",
+    "lo": 1.35,
+    "hi": 1.37
+   },
+   {
+    "label": "First rung: that is about eight times the 0.167 nm the pair of layers needs of one reading",
+    "expr": "0.43 * sqrt(10) / 0.167",
+    "lo": 8.0,
+    "hi": 8.2
+   },
+   {
+    "label": "First rung: about 66 readings would have to be averaged to bring 1.36 nm down to 0.167 nm",
+    "expr": "(0.43 * sqrt(10) / 0.167) ** 2",
+    "lo": 65,
+    "hi": 68
+   },
+   {
+    "label": "First rung: the illuminator's four factors other than steering multiply to about 0.715",
+    "expr": "0.90 * 0.88 * 0.95 * 0.95",
+    "lo": 0.71,
+    "hi": 0.72
+   },
+   {
+    "label": "First rung: with poles filling 13.3 percent of the pupil where 20 percent is free of loss, the illuminator passes about 48 percent",
+    "expr": "100 * 0.90 * 0.88 * 0.95 * 0.95 * 13.3 / 20",
+    "lo": 47,
+    "hi": 48.5
+   },
+   {
+    "label": "First rung: the ceiling at the wafer with 370 W then falls from 1.924 W to about 1.39 W",
+    "expr": "1.924 * 0.477 / 0.66",
+    "lo": 1.38,
+    "hi": 1.4
+   },
+   {
+    "label": "First rung: that is short of the 1.452 W needed in the worst listed case by about 4 percent",
+    "expr": "100 * (1.396 - 1.452) / 1.396",
+    "lo": -4.3,
+    "hi": -3.8
+   },
+   {
+    "label": "First rung: if 1 percent of reflectivity is one point, eleven reflections keep about 85 percent",
+    "expr": "100 * (0.66 / 0.67) ** 11",
+    "lo": 84,
+    "hi": 85.5
+   },
+   {
+    "label": "First rung: the pair's fifth under 2.0 nm is 0.021 nm deep",
+    "expr": "0.8 * 2.0 - 1.579",
+    "lo": 0.02,
+    "hi": 0.022
+   },
+   {
+    "label": "First rung: the machine's part of the pair at 1.124 nm leaves 19.7 percent under 1.4 nm, not a fifth",
+    "expr": "100 * (1.4 - 1.124) / 1.4",
+    "lo": 19.5,
+    "hi": 19.9
+   },
+   {
+    "label": "First rung: the eleventh review made 20 findings: 7 major, 10 moderate and 3 minor",
+    "expr": "7 + 10 + 3",
+    "lo": 20,
+    "hi": 20
+   },
+   {
+    "label": "First rung: 24 claims of the chapter keep the caveated label after seven more were lowered",
+    "expr": "31 - 7",
+    "lo": 24,
+    "hi": 24
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

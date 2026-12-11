@@ -884,9 +884,21 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: in the worst case counted, 1.534 W needed of 1.924 W leaves 20 percent
 - [PASS] First rung: a layer at 30 mJ/cm2 gets the scan speed of one at 20 mJ/cm2 at two thirds of the light: 1.283 W
 - [PASS] First rung: the mask-height row is carried 2.3 percent above its own conversion
+- [PASS] First rung: if 0.43 nm is what averaging ten wafers leaves, one reading of the image sensor is about 1.36 nm
+- [PASS] First rung: that is about eight times the 0.167 nm the pair of layers needs of one reading
+- [PASS] First rung: about 66 readings would have to be averaged to bring 1.36 nm down to 0.167 nm
+- [PASS] First rung: the illuminator's four factors other than steering multiply to about 0.715
+- [PASS] First rung: with poles filling 13.3 percent of the pupil where 20 percent is free of loss, the illuminator passes about 48 percent
+- [PASS] First rung: the ceiling at the wafer with 370 W then falls from 1.924 W to about 1.39 W
+- [PASS] First rung: that is short of the 1.452 W needed in the worst listed case by about 4 percent
+- [PASS] First rung: if 1 percent of reflectivity is one point, eleven reflections keep about 85 percent
+- [PASS] First rung: the pair's fifth under 2.0 nm is 0.021 nm deep
+- [PASS] First rung: the machine's part of the pair at 1.124 nm leaves 19.7 percent under 1.4 nm, not a fifth
+- [PASS] First rung: the eleventh review made 20 findings: 7 major, 10 moderate and 3 minor
+- [PASS] First rung: 24 claims of the chapter keep the caveated label after seven more were lowered
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 855 checks · 855 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 867 checks · 867 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

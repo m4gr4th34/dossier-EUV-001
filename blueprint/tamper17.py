@@ -10,8 +10,8 @@ BLUEPRINT.md (everything before History) and of BUILD_TESTS.md:
   (b) the table of the requirement as it stands (between REQ17 BEGIN / END);
   (c) the 'Numbers' line of each specification sheet - its first number, then its last;
   (d) the 'Pass' line of each build test in BUILD_TESTS.md - its first number, then its last;
-  (e) the status; (f) the claim and its judgements; (g) the proposal table's column for version 1.6 (the first number of each
-  row, which lies in that column); (h) the acceptance table; (i) the design point; (j) the budgets and the 34 overlay rows;
+  (e) the status; (f) the claim and its judgements; (g) the proposal table, the first number of each row (it lies in the
+  newest referee's column since the eleventh review) and (m) the first number of the drafter's column for version 1.6; (h) the acceptance table; (i) the design point; (j) the budgets and the 34 overlay rows;
   (k) the twelve work packages - for (e) to (k) the first number of each line;
   (l) every line written by hand (the introduction, the proposal test with the earlier referees' columns, section notes, the
       walls, the second rung) - its last number.
@@ -26,6 +26,11 @@ def variants(line, which):
     ms = [m for m in NUM.finditer(line)]
     if not ms: return None
     m = ms[0] if which == "first" else ms[-1]; return line[:m.start(1)] + change(m.group(1)) + line[m.end(1):]
+def cell_variant(line, k):
+    """The first number of the k-th cell of a table row, changed."""
+    c = line.split("|"); v = variants(c[k], "first") if k < len(c) else None
+    if v is None: return None
+    c[k] = v; return "|".join(c)
 def run(bp):
     p = subprocess.run([sys.executable, "consistency.py"], cwd=bp, capture_output=True, text=True, timeout=300)
     return p.returncode != 0 or any(l.startswith("FAIL") for l in p.stdout.split("\n"))
@@ -39,6 +44,7 @@ def main():
     def block(tag): return [l for l in lines_between(cur, "<!-- %s BEGIN" % tag, "<!-- %s END -->" % tag)[1:] if l.strip()]
     req = lines_between(cur, "## The requirement\n", "## What v1.6 claims"); tab = set(lines_between(cur, "<!-- REQ17 BEGIN", "<!-- REQ17 END -->"))
     sys.path.insert(0, os.path.join(bp, "budget")); import claim16 as C16; hw = set(C16.handwritten(cur).split("\n")); prow = [l for l in cur.split("\n") if re.match(r"\| P[1-6] \|", l)]
+    hd = [l for l in cur.split("\n") if l.startswith("| # | Proposal condition |")][0].split("|"); k16 = [i for i, x in enumerate(hd) if x.strip().startswith("Drafter's reading of v1.6")][0]
     hand = [l for l in cur.split("\n") if l in hw and l.strip() and not l.startswith("<") and not l.startswith("|---")] + prow      # a proposal row's last number lies in an earlier column, kept as the record
     surfaces = [("a. the requirement's prose", F, B, [l for l in req if l.strip() and l not in tab and not l.startswith("<!--") and not l.startswith("## ")], ("first",)),
                 ("b. the requirement as it stands", F, B, [l for l in lines_between(cur, "<!-- REQ17 BEGIN", "<!-- REQ17 END -->")[1:] if l.startswith("| ") and not l.startswith("|---")], ("first",)),
@@ -46,7 +52,8 @@ def main():
                 ("d. the build tests' pass marks", G, T, [l for l in T.split("\n") if l.startswith("- **Pass:**")], ("first", "last")),
                 ("e. the status", F, B, block("STATUS16"), ("first",)),
                 ("f. the claim and its judgements", F, B, block("CLAIM16") + block("JUDGE16"), ("first",)),
-                ("g. the proposal table's column for version 1.6", F, B, [l for l in cur.split("\n") if re.match(r"\| P[1-6] \|", l)], ("first",)),
+                ("g. the proposal table, the first number of each row (the newest referee's column)", F, B, prow, ("first",)),
+                ("m. the drafter's column of the proposal table for version 1.6", F, B, prow, ("cell16",)),
                 ("h. the acceptance table", F, B, [l for l in block("ACCEPT16") if l.startswith("| A")], ("first",)),
                 ("i. the design point", F, B, [l for l in block("DESIGN16") if not l.startswith("|---")][1:], ("first",)),
                 ("j. the budgets and the overlay rows", F, B, [l for l in block("BUDGETS16") + block("OVERLAY16") if l.startswith("| ") and not l.startswith("|---")], ("first",)),
@@ -58,7 +65,7 @@ def main():
             tried = caught = 0; missed = []
             for l in lines:
                 for w in whiches:
-                    v = variants(l, w)
+                    v = cell_variant(l, k16) if w == "cell16" else variants(l, w)
                     head = cur if path == F else text                      # a line of BLUEPRINT.md is changed in the current part only: History may hold a copy of it
                     if v is None or v == l or head.count(l) != 1: continue
                     open(path, "w", encoding="utf-8").write(text.replace(l, v, 1) if path == F and text.index(l) < len(cur) else text.replace(l, v)); c = run(bp); tried += 1; caught += c

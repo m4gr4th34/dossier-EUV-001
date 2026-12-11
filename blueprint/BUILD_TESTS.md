@@ -87,7 +87,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-07  In-machine wavefront sensor
 
-- **Settles:** ledger G6, E14; budget rows: wavefront - alignment residual 0.05
+- **Settles:** ledger G6, E14, J2; budget rows: wavefront - alignment residual 0.05
 - **Test article:** The image and wavefront sensor on the wafer table, with a reference optic.
 - **Measure:** Repeatability of the measured wavefront over days, kind by kind, and against a deliberately introduced known change.
 - **Pass:** Repeatable to 0.02 nm RMS, which is what it takes to show the 0.05 nm left after alignment in the machine (the wavefront table's alignment row): with the sensor at 0.02 nm, a measured residual of 0.046 nm or less shows the row is met.
@@ -96,7 +96,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-08  Mirror mounts and position sensors
 
-- **Settles:** ledger G6, G8, E26; budget rows: cross - mirror drift, as restored; overlay - mirror drift 0.28; wavefront - drift 0.035; focus - mirror drift 10; frame - sensor 6 pm; frame - calibration every lot; mirror - all six mirrors, tilt and sideways; mirror - along the axis 0.3-4.0 nm
+- **Settles:** ledger G6, G8, E26, D8; budget rows: cross - mirror drift, as restored; overlay - mirror drift 0.28; wavefront - drift 0.035; focus - mirror drift 10; frame - sensor 6 pm; frame - calibration every lot; mirror - all six mirrors, tilt and sideways; mirror - along the axis 0.3-4.0 nm
 - **Test article:** First a dummy of the last mirror on its real mount, with six-axis sensors, on a piece of the sensor frame, in vacuum; then each of the six mirrors in the assembled optics.
 - **Measure:** Position against the frame over one lot, 11.5 minutes, under the floor vibration and table reaction forces of the real machine; each sensor's drift over the same time on a NULL ARTICLE: sensor head and target both fixed to one block of zero-expansion glass held steady to 0.8 mK, so that any change it reads is its own.
 - **Pass:** Held for one lot of 11.5 minutes, mirror by mirror (tilt in nrad / sideways in nm / along the axis in nm): first 0.14 / 0.51 / 1.9; second 0.10 / 0.16 / 5.7; third 0.21 / 0.14 / 1.9; fourth 0.11 / 0.13 / 0.51; fifth 0.23 / 0.11 / 0.4; last 0.06 / 0.03 / 0.63 (D8's own figures, since the mirror-drift row is 0.28 nm again: G27). Each sensor steady to 6 pm at the mirror's edge over that time: on the null article it reads a change of no more than 6 pm in 11.5 minutes, which it must resolve to about 2 pm to show.
@@ -114,7 +114,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-10  Wafer table
 
-- **Settles:** ledger E26, G3, G17, E43, E19, E4, E2, U19, U22, G29, U25, E53, E54; budget rows: cross - two tables between two layers 0.201; overlay - two tables between two layers 0.397; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - marks a conforming machine fails one time in twenty
+- **Settles:** ledger E26, G3, G17, E43, E19, E4, E2, U19, U22, G29, U25, E53, E54, B2; budget rows: cross - two tables between two layers 0.201; overlay - two tables between two layers 0.397; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - marks a conforming machine fails one time in twenty
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
 - **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.370 m/s with 20 m/s2 reversals and after the 26 mm sideways step, over at least forty exposures, read by the loop's own sensors and by a second set on the frame that the loop does not use.
 - **Pass:** The largest in-plane error of an exposure, for every point that enters the strip 16 ms or more after the end of acceleration, at 0.370 m/s, read on sensors the loop does not use. Over 40 exposures the mean plus three standard deviations is no more than 0.118 nm along the scan (the model expects 0.111 nm with the allowed 100 ppm of force varying with position) and 0.100 nm after the sideways step (the model expects 0.094 nm). Marks set this way are failed one time in twenty by a machine that behaves as the model does, and at least 99 times in a hundred by one whose errors are a quarter larger. Jitter 0.2 nm (the model expects 0.12 nm); 15 nm vertically; tilt no more than 70.7 nrad, with the measuring point within 0.5 mm of the wafer's surface (BT-34); resonances at 1 kHz or above, known to 1%. The feedforward's gain is re-identified before each lot (BT-31).
@@ -132,7 +132,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-12  Wafer heating and the cooling plates
 
-- **Settles:** ledger E5, E15, H6, E26, E48, E53, H19; budget rows: overlay - wafer heating, the part that does not repeat; wafer heating - removal matched to the dose within 2.1%; overlay - wafer heating pattern repeats, 0.03 left
+- **Settles:** ledger E5, E15, H6, E26, E48, E53, H19, B6, E3; budget rows: overlay - wafer heating, the part that does not repeat; wafer heating - removal matched to the dose within 2.1%; overlay - wafer heating pattern repeats, 0.03 left
 - **Test article:** A wafer on the real table under a heat load equal to 20 mJ/cm2 at 0.30 m/s, with two cooled plates 2.5 mm long beside the strip.
 - **Measure:** The position of marks printed at the full heat load against a reference layer printed on the same wafer and machine through a nearly dark mask, which heats the wafer by a few percent as much; before and after the per-field correction. The heat the plates remove, from their coolant's heat balance.
 - **Pass:** At the ceiling each plate removes 14800 W/m2 and, with 400 Pa in a 0.1 mm gap, sits 16.6 to 33.3 K below the wafer, depending on how fully the gas takes up each wall's temperature, read by thermometers in the plates; the heat the plates remove equals the heat the dose puts in within 2.1%, from the coolant's heat balance. The pattern left with the plates matched (0.202 nm at its largest in the model at the ceiling) REPEATS: printed twice on one wafer at the same dose, through the same mask and with the same field layout, the two prints differ from this cause by no more than 0.03 nm at three standard deviations. The gas raises the pressure around the optics by no more than 0.5 Pa (a mark proposed here, not computed).
@@ -159,7 +159,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-15  Alignment on real marks
 
-- **Settles:** ledger E26, G6, G27, U15, E52; budget rows: overlay - wafer alignment 0.224 on 60 marks; overlay - mask alignment 0.10
+- **Settles:** ledger E26, G6, G27, U15, E52, G2; budget rows: overlay - wafer alignment 0.224 on 60 marks; overlay - mask alignment 0.10
 - **Test article:** The alignment sensor on wafers that have been through film deposition and polishing; the mask alignment sensor.
 - **Measure:** Mark position on one wafer loaded 20 times; the difference between two mark designs side by side on the same wafer, before and after film deposition and polishing; and, if one can be found, an independent measurement of where the marks truly are.
 - **Pass:** Each mark repeats to 1.0 nm (three standard deviations) or better on processed marks - the one published figure for weak marks (U15); with 60 marks a wafer, read on the table that is not exposing, the wafer's position is then known to 0.224 nm on average and 0.289 nm at its edge (E52); the 60 marks are read within 8.4 s; the two mark designs agree to 0.20 nm after processing; 0.4 nm at the mask, as repeatability through the optics. These bound the row from below. ACCURACY on processed marks needs an independent position reference good to 0.07 nm, and none is on file.
@@ -379,8 +379,12 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 
 | Ledger row | Label | Build tests |
 |---|---|---|
+| B2 | OPEN-UNVERIFIED | BT-10 |
+| B6 | OPEN-UNVERIFIED | BT-12 |
+| D8 | OPEN-UNVERIFIED | BT-08 |
 | E1 | OPEN-UNVERIFIED | BT-04, BT-25 |
 | E2 | OPEN-UNVERIFIED | BT-10 |
+| E3 | OPEN-UNVERIFIED | BT-12 |
 | E4 | OPEN-UNVERIFIED | BT-10, BT-11 |
 | E5 | OPEN-UNVERIFIED | BT-12 |
 | E9 | OPEN-UNVERIFIED | BT-14 |
@@ -418,6 +422,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E55 | OPEN-UNVERIFIED | BT-03, BT-24, BT-26, BT-28, BT-30, BT-34, BT-35, BT-36 |
 | E57 | OPEN-UNVERIFIED | BT-20, BT-21 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
+| G2 | OPEN-UNVERIFIED | BT-15 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
 | G6 | OPEN-UNVERIFIED | BT-07, BT-08, BT-09, BT-15, BT-16, BT-24 |
@@ -458,6 +463,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | H17 | OPEN-UNVERIFIED | BT-03, BT-27 |
 | H18 | OPEN-UNVERIFIED | BT-03, BT-26 |
 | H19 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13, BT-27, BT-36 |
+| J2 | OPEN-UNVERIFIED | BT-07 |
 | J3 | REPORTED | BT-02 |
 | J4 | REPORTED | BT-02 |
 | J6 | OPEN-UNVERIFIED | BT-02 |
@@ -483,6 +489,7 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 
 - B0: a conjecture about the maker's budget, not this design
 - C0: the small-field machine of section 10, not this machine
+- D4: checks on the design recovered for the second rung, which this candidate does not build; its label was lowered at the eleventh pass
 - D5: second rung (13 nm), not this machine
 - D6: third rung (8 nm), not this machine
 - E12: second rung (13 nm), not this machine
@@ -495,6 +502,7 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - E36: the drafter's reruns of the eighth referee's points
 - E49: the drafter's reruns of the tenth referee pass: every figure repeats a row a test already covers (E48, E46, G24, G20, E47)
 - E56: the record of what was regenerated here and of the checker's measured catch rates: not a property of the machine
+- E58: the drafter's reruns of the eleventh referee pass: a record of what the review found, not a property of the machine
 - E6: an early overlay roll-up, superseded by E9 and by the budgets since
 - E8: superseded by the rigorous image calculation (E10, E13)
 - G12: a classing of the tests themselves against the measurements on file: settled by reading metrology sources, not by a build test

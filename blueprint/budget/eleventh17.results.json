@@ -1,0 +1,326 @@
+{
+ "against_referee": {
+  "across, scale row too": {
+   "agrees": true,
+   "mine": 1.162,
+   "referee": 1.158,
+   "required": true
+  },
+  "bias": {
+   "agrees": true,
+   "mine": [
+    1.697,
+    1.9
+   ],
+   "referee": [
+    1.694,
+    1.904
+   ],
+   "required": true
+  },
+  "both limits": {
+   "agrees": true,
+   "mine": [
+    1.494,
+    1.622
+   ],
+   "referee": [
+    1.493,
+    1.623
+   ],
+   "required": true
+  },
+  "ceiling": {
+   "agrees": true,
+   "mine": [
+    1.346,
+    1.39
+   ],
+   "referee": [
+    1.344,
+    1.386
+   ],
+   "required": true
+  },
+  "cycling and limits, alike": {
+   "agrees": true,
+   "mine": [
+    0.979,
+    1.12
+   ],
+   "referee": [
+    0.979,
+    1.116
+   ],
+   "required": true
+  },
+  "cycling pair": {
+   "agrees": true,
+   "mine": [
+    1.528,
+    1.656
+   ],
+   "referee": [
+    1.528,
+    1.658
+   ],
+   "required": true
+  },
+  "gap": {
+   "agrees": true,
+   "mine": 8.1,
+   "referee": 8.1,
+   "required": true
+  },
+  "half lot bound": {
+   "agrees": true,
+   "mine": [
+    1.536,
+    1.663
+   ],
+   "referee": [
+    1.535,
+    1.665
+   ],
+   "required": true
+  },
+  "pair D at 1.36 nm": {
+   "agrees": true,
+   "mine": [
+    2.539,
+    2.655
+   ],
+   "referee": [
+    2.539,
+    2.656
+   ],
+   "required": true
+  },
+  "picked rows factor (NOT reproduced: stated as a difference)": {
+   "agrees": false,
+   "mine": 1.044,
+   "referee": 1.012,
+   "required": false
+  },
+  "source if a point": {
+   "agrees": true,
+   "mine": 436.6,
+   "referee": 436.8,
+   "required": true
+  },
+  "tables seeds": {
+   "agrees": true,
+   "mine": [
+    0.1273,
+    0.1345
+   ],
+   "referee": [
+    0.127,
+    0.134
+   ]
+  }
+ },
+ "checker": {
+  "blueprint": [
+   77,
+   77
+  ],
+  "build_tests": [
+   16,
+   16
+  ],
+  "missed": [
+   "MISSED [kept copy AND document together (a referee's score, tenth P6)] referee/v16.handwritten.md: 'the margin rests on the per-wafer image reading; l'; BLUEPRINT.md: 'the margin rests on the per-wafe",
+   "MISSED [ledger: a number in a claim's prose] ../claim_ledger.csv: ('E54', '0.917', '0.817')",
+   "MISSED [history: a figure of the tenth findings] H:BLUEPRINT.md: '0.872 / 0.741'",
+   "MISSED [research note: a figure a requirement rests on] ../expedition/research_notes/packages_read_2026-12-11.md: '(~0.43-nm after 10 wafers averaging)'"
+  ],
+  "other": [
+   15,
+   19
+  ],
+  "skipped": 0
+ },
+ "designs": {
+  "channel_length_m_assumed": 0.2,
+  "film_drop_mK": [
+   411,
+   489
+  ],
+  "force_N": 400.0,
+  "stiffness_N_per_m": 5000,
+  "times_the_trim": [
+   7.6,
+   9.1
+  ],
+  "trim_mK": 54
+ },
+ "light": {
+  "ceiling_370W": [
+   1.346,
+   1.39
+  ],
+  "ceiling_415W_end_of_life": [
+   1.352,
+   1.396
+  ],
+  "factor_if_one_point": 0.8475,
+  "floor": 0.526,
+  "needed_well": [
+   1.336,
+   1.405
+  ],
+  "needed_worst": [
+   1.452,
+   1.534
+  ],
+  "other_four_factors": 0.7148,
+  "passes": [
+   0.477,
+   0.462
+  ],
+  "source_if_one_point": 436.6,
+  "spare_well_end_of_life": [
+   -3.9,
+   4.3
+  ],
+  "spare_worst_end_of_life": [
+   -13.5,
+   -4.0
+  ],
+  "steering": [
+   0.667,
+   0.646
+  ]
+ },
+ "pair": {
+  "at_limits": {
+   "alike": 1.12,
+   "pair": [
+    1.714,
+    1.838
+   ]
+  },
+  "base": [
+   1.449,
+   1.579
+  ],
+  "both_limits": [
+   1.494,
+   1.622
+  ],
+  "changing_at_reading_limit": 1.081,
+  "cycling": {
+   "alike": 0.979,
+   "pair": [
+    1.528,
+    1.656
+   ]
+  },
+  "depth_of_the_fifth_nm": 0.021,
+  "fixed_as_bias": [
+   1.697,
+   1.9
+  ],
+  "half_lot_bound": {
+   "alike": 1.024,
+   "pair": [
+    1.536,
+    1.663
+   ]
+  },
+  "machine_part_against_1p4": {
+   "D": [
+    1.093,
+    1.124
+   ],
+   "E": [
+    1.059,
+    1.061
+   ]
+  },
+  "machine_part_spare": {
+   "D": [
+    19.7,
+    21.9
+   ],
+   "E": [
+    24.2,
+    24.4
+   ]
+  },
+  "masks_at_writer_limit": 0.421,
+  "picked_rows_5_percent": [
+   1.474,
+   1.603
+  ],
+  "picked_rows_factor_losing_the_fifth": 1.044,
+  "whole_lot_bound": {
+   "alike": 1.291,
+   "pair": [
+    1.773,
+    1.897
+   ]
+  }
+ },
+ "reading": {
+  "across_printed": 0.988,
+  "across_with_scale_row": 1.162,
+  "alike": [
+   2.13,
+   2.075
+  ],
+  "gap": 8.1,
+  "needed_nm": 0.167,
+  "one_reading_nm": 1.36,
+  "pair_along_D": [
+   2.539,
+   2.655
+  ],
+  "plate_16_readings": 0.983,
+  "plate_at_1nm": 1.685,
+  "readings_to_average": 66.3,
+  "seconds_a_wafer": 13.7,
+  "without_reading": 1.3,
+  "wph_at_ceiling": [
+   95.1,
+   96.8
+  ]
+ },
+ "script_sha256": "ef3a7714872922cd21ed7d71c29e29b858794966aadfc1724758249fe674475c",
+ "stale": {
+  "alignment_at_edge": 0.2887,
+  "alike_at_edge": 0.954,
+  "alike_with_it": 0.947,
+  "frame_scale_at_15mK": 0.045,
+  "frame_scale_carried": 0.0024,
+  "mask_row": {
+   "carried": 0.1395,
+   "geometric": 0.1363
+  },
+  "plates_mismatch_carried": 2.1,
+  "plates_mismatch_derived_at_ceiling": 0.0
+ },
+ "strings": {
+  "present": 27,
+  "searched": 27
+ },
+ "tables": {
+  "by_seeds": {
+   "120": {
+    "along_drift": 0.3946,
+    "mask_one": 0.0693,
+    "wafer_one": 0.1345
+   },
+   "60": {
+    "along_drift": 0.3863,
+    "mask_one": 0.0695,
+    "wafer_one": 0.1273
+   }
+  },
+  "carried": 0.111,
+  "mark": 0.118,
+  "pair_row_carried": 0.397
+ },
+ "validation_ok": true
+}

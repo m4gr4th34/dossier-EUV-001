@@ -519,7 +519,7 @@ scheduled. The author's rulings are needed BEFORE a next chain builds anything:
    (tables, heaters, cooling, source) so that 130 wph keeps a fifth with every per-wafer cost counted?
 4. Does a contact layer at 30-50 mJ/cm2 count against his 130? Another chain at all?
 
-## QUEUE 11 = CHAIN 9 (RUNNING since 2026-12-11 09:28 PT: the author's 'yes, go, keep spinning the cycle, and use your best judgement ... until you're ready to say to me hey, i think i have a blueprint')
+## QUEUE 11 = CHAIN 9 (ENDED 2026-12-11 with the eleventh referee pass; ran since 09:28 PT: the author's 'yes, go, keep spinning the cycle, and use your best judgement ... until you're ready to say to me hey, i think i have a blueprint')
 
 What this chain does, drawn from the findings. Not more arithmetic on the same allowances.
 
@@ -540,7 +540,7 @@ Stop only when a fresh referee scores P1-P6 all MET, or at a genuine wall as CLA
 | 5 | Designs, or sourced figures, for the things the claim rests on | DONE 2026-12-11: U23-U31, E55, G30. Twelve packages: 2 first designs by hand (cooling channels; fine-stage actuators), 6 sourced (isolation corner 0.5 Hz -> carriers 947 Hz; illuminator's 66% by inference; device instrument; mask writer 0.99 nm; contamination; pole-setting mechanism), 2 reported practice with no figure (heaters; each mask's light: OPEN, no design), dose an open range (averaging raw pulses WITHDRAWN; source loop 0.35%), 1 WALL with a gap (per-wafer reading: 0.43 nm published, 0.167 nm needed for the pair). Contamination's 1% a mirror costs light: SOURCE NOW 415 W. |
 | 6 | Row 6: sheets and build tests generated from results; the checker re-measured | DONE 2026-12-11: E56. Nine sheets and twenty tests' marks from results; four new tests (36, of which 24 at a wall); tables' marks with a one-in-twenty false-fail rate; the checker compares sheets, tests and walls whole and the requirement row by row. Measured (tamper17.py): requirement as refereed 12 of 14, as it stands 10 of 10, sheets 20 of 20, marks 72 of 72; the referee's own scripts 38 of 48 (were 30 of 60). |
 | 7 | Row 7 and v1.6-candidate as one current document | DONE 2026-12-11: G31, E57. `budget/claim16.py` writes eleven blocks of the current document from results (status, requirement, claim, judgements, the tenth referee's list answered, acceptance scores re-scored, design point, budgets, the 34 overlay rows, twelve packages); v1.5's sections are in History. The claim: alike 0.917 / 0.782 nm and the pair 1.449-1.579 / 1.284-1.418 nm as an ALLOCATION on seven conditions, one of them a wall; light a fifth to the end of life IF 415 W; dose OPEN; 10 of 12 packages without a design. Drafter's reading: no proposal condition met. Checker: 302 of 302 single changes caught on 12 kinds of line. Row 7 of the queue below (the wavefront's hair) was NOT worked: stated in v1.6 as 0.0032 nm inside the fifth. |
-| 8 | ELEVENTH hostile-referee pass; publish; then decide and CONTINUE (chain 10) unless MET or a wall | next |
+| 8 | ELEVENTH hostile-referee pass; publish; then decide and CONTINUE (chain 10) unless MET or a wall | DONE 2026-12-11: v1.6 FAILED (P1-P5 NOT MET, P6 MET; 20 findings, 7 major). The arithmetic was reproduced; four figures failed against the repository's own records (the per-wafer reading 8.1x too coarse; the illuminator's 66% spent twice, so no light margin; the pair's fifth 0.021 nm deep; table marks from 30 seeds). E58 holds the drafter's reruns. Seven labels lowered. Not a wall by the definition; P1 and P4 as written cannot be met from public sources. CHAIN 10 follows. |
 
 | # | Work | From finding |
 |---|---|---|
@@ -556,3 +556,56 @@ Stop only when a fresh referee scores P1-P6 all MET, or at a genuine wall as CLA
 Standing rules, added to those above: a ruling on the requirement is put to the author WITH the facts against it
 before anything is built on it; every figure says how the machine would do the thing it assumes (marks, not device
 patterns; one plate, not the wafer); an allowance is not a result.
+
+## CHAIN 9 ENDED (2026-12-11) - verdict of the eleventh referee pass: v1.6 FAILS (P1-P5 NOT MET, P6 MET)
+
+Full findings: `blueprint/BLUEPRINT.md`, section 'What the eleventh referee pass found'; the referee's report, figures and tamper
+list in `blueprint/referee/eleventh_*`; the drafter's reruns in `blueprint/budget/eleventh17.py` (ledger E58). The arithmetic of
+v1.6 was reproduced. What failed:
+
+1. The reading through the optics at every wafer: 8.1 times finer than the one published figure (one reading 1.36 nm against 0.167 nm needed). At the published figure both overlay results are outside their requirements.
+2. Light: the illuminator's 66% was justified twice. On the dossier's own factors the wafer gets 1.352-1.396 W at end of life with 415 W against 1.452-1.534 W needed in the worst listed case. No fifth; the rating is not shown.
+3. The pair of layers: fifth 0.021 nm deep; lost with conditions (2) and (5) at their limits together (1.494-1.622 nm).
+4. U13 (2.0 nm for unlike layers): a change of test after a failure; cannot count toward P2 until the AUTHOR rules.
+5. Table marks: 0.111 nm was 30 seeds; 0.127 / 0.135 nm on 60 / 120.
+6. P1: 12 of 12 packages without a design. 7. P4: at least 26 of 36 tests cannot be run.
+
+IS IT A WALL? Not by the definition on file: findings 1, 2, 3, 5 can be answered by work in reach, and 4 by the author. But the
+tenth and the eleventh pass both say that P1 and P4 AS WRITTEN cannot be met from public sources. The drafter does NOT amend
+them. The author has been told plainly; re-scoping P1 / P4 (or naming the deliverable an allocation specification with open work
+packages) is his.
+
+DECISIONS OF THE DRAFTER under the author's delegation of 2026-12-11 (he may overrule any):
+D1 the reading is carried at 1.36 nm a reading; the next design needs nothing finer than ~0.4 nm, or counts the averaging against throughput.
+D2 light is stated as NOT keeping a fifth; 415 W stands and is not raised again before the illuminator is traced or the poles enlarged.
+D3 the pair's fifth is NOT shown; one joint budget with every condition at its limit and the fixed term per machine.
+D4 the pair is scored TWO WAYS until the author rules: machine's part against 1.4 nm with a fifth, whole pair against 2.0 nm with 1.9 beside; nothing about it counts toward P2 meanwhile.
+D5 'fails one time in twenty' and 'the model expects 0.111 nm' are withdrawn; 200+ seeds, marks by resampling.
+D6 12 of 12 packages without a design; 'first design' withdrawn. D7 at least 26 of 36 tests cannot be run.
+D8 D8, B2, B6, D4, E3, J2, G2 lowered to OPEN-UNVERIFIED; U26's note corrected.
+D9 chain 10 runs; P1 / P4 are not amended; STOP RULE below.
+
+## QUEUE 12 = CHAIN 10 (RUNNING since 2026-12-11, under the author's 'keep spinning the cycle')
+
+STOP RULE: if the TWELFTH referee pass leaves NOT MET only conditions that rest on data nobody publishes (P1's designs, P4's
+instruments, a real machine's error budget), that is the GENUINE WALL of the author's definition: stop, report plainly, do not
+start chain 11. Say "I think I have a blueprint" only if that referee scores P1-P6 all MET.
+
+STANDING RULES added: before a figure is used, read the ledger row it comes from to its end; list what each allowance already
+pays for before giving it a second justification; a new model is tested against an independent answer before it supersedes
+anything; more seeds before a mark; every condition of a claim at its limit TOGETHER with the others.
+
+| # | Work | From finding | Status |
+|---|---|---|---|
+| 1 | THE ILLUMINATOR AND THE POLES. Either trace the illuminator's losses from a stated layout, or enlarge the poles to the 20% fill the maker's slides give as free of loss and RECOMPUTE THE IMAGE (steepness, focus range, the heaters' zones, the fixed term between settings) with the existing models. Then the light budget ONCE: ceiling, source, margin in one convention, at end of life, reflectivity loss read as stated in its source. No raise of the source without that. | 2, 13 | next |
+| 2 | AN OVERLAY BUDGET WITHOUT A FINE PER-WAFER READING. Carry the reading at 1.36 nm (or 0.43 nm as a ten-wafer running average, with what a running average cannot follow charged as a row). Options to test, each against the 34 rows: re-zero once a lot with a thermal design that makes the frame rows smaller (what would they have to be?); a running average over the lot; a reading on the idle table. Scale row and plate mark at their sourced figures. Frame scale at 15 mK, alignment at the wafer's edge, plates' mismatch as derived. | 1, 11 | - |
+| 3 | THE TABLES ON 200+ SEEDS; marks set by RESAMPLING forty exposures from the model's own runs, with a stated false-fail rate that is then CHECKED by simulation; the same for the two-layer marks. | 5 | - |
+| 4 | ONE JOINT BUDGET FOR THE PAIR OF LAYERS: every condition at its stated limit together; slow states cycling; the fixed term as a per-machine statistic (90th percentile of machines, a bias); scored the two ways of D4. State plainly what it gives; no fifth is claimed unless both scorings keep it. | 3, 4, 9, 10 | - |
+| 5 | THE TWO HAND DESIGNS AS HONEST FIRST NUMBERS (film drop, flow split, print-through; parasitic stiffness, cable forces) and the package table restated as 12 of 12 with what each would need; dose; the knock-ons not recomputed (mirror-heat transient, heat upstream at end of life, mask, plates' gas load). | 6, 13, 16 | - |
+| 6 | THE DOCUMENTS: the 19 contradictions; the eleven tests with old text regenerated; classing 26+ of 36; wording above label; G12 -> G15; U10's coverage line; `once_a_lot`; the checker reading the chapter page's key figures and the ledger rows' numbers. | 7, 8, 15, 17, 18, 19 | - |
+| 7 | v1.7 AS ONE CURRENT DOCUMENT, named for what it is (a requirement and an allocation with open work packages), generated from results; drafter's column of the proposal table. | - | - |
+| 8 | TWELFTH hostile-referee pass; publish every finding; apply the STOP RULE. | - | - |
+
+Carried over, not queued: the wavefront's hair (0.0032 nm inside its fifth); 17 picked rows; two machines; the measure-and-rewrite
+route's four unshown conditions; heaters and zone light (no figure to design to).
+

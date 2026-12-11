@@ -66,14 +66,14 @@
    "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
    "budget/sourced17.results.json": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444",
    "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
-   "build_tests.py": "2942be8a700b735fd165bd1436c027d30c0664ea5cb23e669efcdb0b9697b943",
+   "build_tests.py": "16b71c7a3eadbe53f56a0d27af8f6d59ff29a7cc2da56286ff3b88486c2a4aa2",
    "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
    "imaging/across17.results.json": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8",
    "imaging/contact17.results.json": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5"
   },
   "how": "re-run",
   "on": "2026-12-11",
-  "results": "2c13f60a6a10c235fe819f078c3f83d5ab3dcae9d5144c4d96a4033649c37e90"
+  "results": "f75fa218400c07686631087c6f22dfdf1b5fbb5bfa52ca7efa9498ad0ef457c0"
  },
  "budget/crossrows17.results.json": {
   "deps": {
@@ -102,6 +102,31 @@
   "how": "re-run",
   "on": "2026-12-09",
   "results": "478c6654c9d17da2bc4e4af24c2b40c6d959a16b62bbd204e83d523f3f7477c1"
+ },
+ "budget/eleventh17.results.json": {
+  "deps": {
+   "budget/budget15.py": "0726ba2277fc1f3d35b6c390387f87fc9116e56d8feb155afee3ff678dcdcac3",
+   "budget/claim16.results.json": "f75fa218400c07686631087c6f22dfdf1b5fbb5bfa52ca7efa9498ad0ef457c0",
+   "budget/light17.py": "cc981284aacbd4a620e2c71e1731486d04899890c81ee6d3c2795c2fc032a810",
+   "budget/light17.results.json": "af857c312c000544e4bf4c6c41887073e0ebf6094e03197b50d9afe112009710",
+   "budget/missing17.results.json": "3a8b519515bf36d12a4b8171f6865fa952f4d7f5378eccf7e67111ce2e9dde86",
+   "budget/packages17.py": "9ee2aaf3ef0009d6815babab9fdae4d07fc7b52ccc430398dae8714bdab4ae72",
+   "budget/packages17.results.json": "260b81017f79209c4f198c65538ab193de2ef86671dde4081cae8ca8c056a7b0",
+   "budget/placed17.results.json": "440bbbaaa60bcb8bc5640250e66ba55c703355bd0953b68f74adef44e10d63d8",
+   "budget/rows17.py": "de12c6c5314d89d1bcdac3608d7ca60c09df349e2716ed9f14343d0f86554b49",
+   "budget/rows17.results.json": "91e4e3be78aaa6a97da8b2d7a49267313d919ea58d181a23a5d0aeb0aacf8a41",
+   "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
+   "budget/sourced17.results.json": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444",
+   "build_tests.py": "16b71c7a3eadbe53f56a0d27af8f6d59ff29a7cc2da56286ff3b88486c2a4aa2",
+   "imaging/across17.results.json": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8",
+   "referee/BLUEPRINT.as_refereed_eleventh.md": "6f2b88e76f2b8473b631e5129e5f9c9c44f90c806ac66d62130da1656ce24f9d",
+   "referee/BUILD_TESTS.as_refereed_eleventh.md": "3aa04b6b046a1c598c5a2b04a1bcf5b020939b0bdefb81a74c8823b602094edf",
+   "referee/eleventh_figures.json": "8483d76f1c770eb584c1588d2d45f0ce930d13a1c3fd4af4b70dc25479cee058",
+   "referee/eleventh_tamper.rerun.json": "e24b477baa0e75f7ab7cb14109d59977e725f5b6bf1f93d5a21d3cba85e1a31d"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "30ef32f98abb25cd5063ba5a3699cf6b219eea9e5ceb9bb7a5e6dc4ce2c298d4"
  },
  "budget/grouping17.results.json": {
   "deps": {

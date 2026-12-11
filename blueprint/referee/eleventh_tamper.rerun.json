@@ -1,0 +1,21 @@
+{
+ "blueprint": [
+  77,
+  77
+ ],
+ "build_tests": [
+  16,
+  16
+ ],
+ "missed": [
+  "MISSED [kept copy AND document together (a referee's score, tenth P6)] referee/v16.handwritten.md: 'the margin rests on the per-wafer image reading; l'; BLUEPRINT.md: 'the margin rests on the per-wafe",
+  "MISSED [ledger: a number in a claim's prose] ../claim_ledger.csv: ('E54', '0.917', '0.817')",
+  "MISSED [history: a figure of the tenth findings] H:BLUEPRINT.md: '0.872 / 0.741'",
+  "MISSED [research note: a figure a requirement rests on] ../expedition/research_notes/packages_read_2026-12-11.md: '(~0.43-nm after 10 wafers averaging)'"
+ ],
+ "other": [
+  15,
+  19
+ ],
+ "skipped": 0
+}

@@ -1,0 +1,726 @@
+{
+ "overlay alike along/across nm": {
+  "mine": [
+   0.919,
+   0.782
+  ],
+  "theirs": [
+   0.917,
+   0.782
+  ],
+  "agrees": true,
+  "note": "own Monte Carlo, 2e6 draws, from the 34 printed rows; rows of one cause share a draw; 99.73rd percentile"
+ },
+ "overlay unlike along/across nm": {
+  "mine": [
+   1.057,
+   0.892
+  ],
+  "theirs": [
+   1.056,
+   0.89
+  ],
+  "agrees": true,
+  "note": "needs the unlike rows' one-exposure figures (wafer pattern 0.2025/0.0605), which the document does not print; read from a run of the drafter's functions on a copy"
+ },
+ "overlay alike, image re-zeroed once a lot, along nm": {
+  "mine": 1.296,
+  "theirs": 1.3,
+  "agrees": true,
+  "note": "frame rows x5, plate rows dropped; the drafter's once_a_lot also multiplies the new frame-scale row by five (trivial)"
+ },
+ "overlay alike, tables' row doubled nm": {
+  "mine": [
+   1.15,
+   0.857
+  ],
+  "theirs": [
+   1.148,
+   0.856
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "the same, once a lot nm": {
+  "mine": 1.48,
+  "theirs": 1.482,
+  "agrees": true,
+  "note": ""
+ },
+ "overlay alike, reading at 0.43 nm": {
+  "mine": [
+   1.103,
+   0.988
+  ],
+  "theirs": [
+   1.098,
+   0.988
+  ],
+  "agrees": true,
+  "note": "as the drafter did it: only the 'per-wafer reading' row changed"
+ },
+ "overlay alike ACROSS, reading at 0.43 nm with the same sensor's figure also in the cross-scan scale row": {
+  "mine": 1.158,
+  "theirs": 0.988,
+  "agrees": false,
+  "note": "the scale row keeps a 0.035 nm sensor while the reading row is set to 0.43 nm; with both changed: +17.3 percent, no fifth"
+ },
+ "overlay alike, reading at 1.36 nm": {
+  "mine": [
+   2.132,
+   2.074
+  ],
+  "theirs": [
+   2.13,
+   2.075
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "other wafer table along/across nm": {
+  "mine": [
+   0.971,
+   0.843
+  ],
+  "theirs": [
+   0.97,
+   0.843
+  ],
+  "agrees": true,
+  "note": "quadrature with 0.316; by Monte Carlo with the two rows added: [0.973, 0.845]"
+ },
+ "alike: picked rows x1.25 / x1.5 / x2 along nm": {
+  "mine": [
+   1.034,
+   1.158,
+   1.419
+  ],
+  "theirs": null,
+  "agrees": null,
+  "note": "not printed for v1.6; the fifth is lost when the 17 picked rows are x1.44"
+ },
+ "pair D: factor on the 17 picked rows at which the fifth is lost (upper end)": {
+  "mine": 1.012,
+  "theirs": null,
+  "agrees": null,
+  "note": "about 1 percent: the pair's fifth has no room for its own picked values"
+ },
+ "alike, slow states cycling (arcsine) / at limits along nm": {
+  "mine": [
+   0.979,
+   1.116
+  ],
+  "theirs": null,
+  "agrees": null,
+  "note": "judgement 6 refused"
+ },
+ "pair along A nm": {
+  "mine": [
+   2.024,
+   2.457
+  ],
+  "theirs": [
+   2.026,
+   2.46
+  ],
+  "agrees": true,
+  "note": "spare under 2.0: [-22.8, -1.2]; under 1.9: [-29.3, -6.5]; under 1.4: [-75.5, -44.6]"
+ },
+ "pair along B nm": {
+  "mine": [
+   1.908,
+   2.158
+  ],
+  "theirs": [
+   1.907,
+   2.162
+  ],
+  "agrees": true,
+  "note": "spare under 2.0: [-7.9, 4.6]; under 1.9: [-13.6, -0.4]; under 1.4: [-54.1, -36.3]"
+ },
+ "pair along C nm": {
+  "mine": [
+   1.732,
+   1.972
+  ],
+  "theirs": [
+   1.732,
+   1.974
+  ],
+  "agrees": true,
+  "note": "spare under 2.0: [1.4, 13.4]; under 1.9: [-3.8, 8.8]; under 1.4: [-40.9, -23.7]"
+ },
+ "pair along D nm": {
+  "mine": [
+   1.448,
+   1.58
+  ],
+  "theirs": [
+   1.449,
+   1.579
+  ],
+  "agrees": true,
+  "note": "spare under 2.0: [21.0, 27.6]; under 1.9: [16.8, 23.8]; under 1.4: [-12.9, -3.5]"
+ },
+ "pair along E nm": {
+  "mine": [
+   1.416,
+   1.518
+  ],
+  "theirs": [
+   1.416,
+   1.518
+  ],
+  "agrees": true,
+  "note": "spare under 2.0: [24.1, 29.2]; under 1.9: [20.1, 25.5]; under 1.4: [-8.4, -1.1]"
+ },
+ "pair across B nm": {
+  "mine": [
+   1.939,
+   2.197
+  ],
+  "theirs": [
+   1.943,
+   2.193
+  ],
+  "agrees": true,
+  "note": "spare under 2.0: [-9.8, 3.1]; under 1.9: [-15.6, -2.1] (differences of 0.004 nm are the two-decimal fixed terms printed)"
+ },
+ "pair across D nm": {
+  "mine": [
+   1.285,
+   1.42
+  ],
+  "theirs": [
+   1.284,
+   1.418
+  ],
+  "agrees": true,
+  "note": "spare under 2.0: [29.0, 35.7]; under 1.9: [25.3, 32.4] (differences of 0.004 nm are the two-decimal fixed terms printed)"
+ },
+ "pair across E nm": {
+  "mine": [
+   1.26,
+   1.363
+  ],
+  "theirs": [
+   1.26,
+   1.363
+  ],
+  "agrees": true,
+  "note": "spare under 2.0: [31.8, 37.0]; under 1.9: [28.3, 33.7] (differences of 0.004 nm are the two-decimal fixed terms printed)"
+ },
+ "pair along D with the fixed term added as a bias, nm": {
+  "mine": [
+   1.694,
+   1.904
+  ],
+  "theirs": [
+   1.449,
+   1.579
+  ],
+  "agrees": false,
+  "note": "a per-machine fixed profile is a bias at a field point; spare [4.8, 15.3]"
+ },
+ "pair along D with conditions 2 and 5 BOTH at their stated limits (writer 1.19 nm, reading 0.167 nm), nm": {
+  "mine": [
+   1.493,
+   1.623
+  ],
+  "theirs": [
+   1.449,
+   1.579
+  ],
+  "agrees": false,
+  "note": "each limit was derived with the other at its nominal value; together +18.8 to +25.4 percent: no fifth at the upper end"
+ },
+ "pair along D, slow states cycling (arcsine), nm": {
+  "mine": [
+   1.528,
+   1.658
+  ],
+  "theirs": [
+   1.449,
+   1.579
+  ],
+  "agrees": false,
+  "note": "+17.1 to +23.6 percent"
+ },
+ "pair along D, a slow state covers half its lot bound inside a wafer, nm": {
+  "mine": [
+   1.535,
+   1.665
+  ],
+  "theirs": [
+   1.449,
+   1.579
+  ],
+  "agrees": false,
+  "note": "+16.8 to +23.2 percent"
+ },
+ "pair along D, reading 1.36 nm (0.43 nm is 'after 10 wafers averaging'), nm": {
+  "mine": [
+   2.539,
+   2.656
+  ],
+  "theirs": [
+   1.599,
+   1.725
+  ],
+  "agrees": false,
+  "note": "theirs is the pair at 0.43 nm; the document gives no pair figure at 1.36 nm; OUTSIDE 2.0 nm"
+ },
+ "gap of the per-wafer reading: published single reading / needed": {
+  "mine": 8.1,
+  "theirs": 2.6,
+  "agrees": false,
+  "note": "2.6 takes the 0.43 nm as one reading; the ledger's own quotation says it is after averaging ten wafers"
+ },
+ "scan_length_mm": {
+  "mine": 36.963,
+  "theirs": 36.96,
+  "agrees": true,
+  "note": ""
+ },
+ "watts_well": {
+  "mine": [
+   1.336,
+   1.405
+  ],
+  "theirs": [
+   1.336,
+   1.405
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "watts_worst": {
+  "mine": [
+   1.452,
+   1.534
+  ],
+  "theirs": [
+   1.452,
+   1.534
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "speed_for_rating": {
+  "mine": [
+   0.257,
+   0.295
+  ],
+  "theirs": [
+   0.257,
+   0.295
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "wph_at_1.30": {
+  "mine": [
+   125.2,
+   128.2
+  ],
+  "theirs": [
+   125.2,
+   128.2
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "wph_at_1.30_idle": {
+  "mine": [
+   120.6,
+   123.4
+  ],
+  "theirs": [
+   120.6,
+   123.4
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "wph_at_ceiling": {
+  "mine": [
+   149.1,
+   153.4
+  ],
+  "theirs": [
+   149.1,
+   153.4
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "wph_at_ceiling_idle": {
+  "mine": [
+   142.5,
+   146.5
+  ],
+  "theirs": [
+   142.5,
+   146.5
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "margin_worst": {
+  "mine": [
+   20.3,
+   24.5
+  ],
+  "theirs": [
+   20.3,
+   24.5
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "margin_well": {
+  "mine": [
+   27.0,
+   30.6
+  ],
+  "theirs": [
+   27.0,
+   30.6
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "eol_factor": {
+  "mine": 0.8953,
+  "theirs": 0.8953,
+  "agrees": true,
+  "note": ""
+ },
+ "ceiling_eol": {
+  "mine": 1.723,
+  "theirs": 1.723,
+  "agrees": true,
+  "note": ""
+ },
+ "margin_worst_eol_370W": {
+  "mine": [
+   10.9,
+   15.7
+  ],
+  "theirs": [
+   11.0,
+   15.7
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "source_for_eol": {
+  "mine": 413.3,
+  "theirs": 415,
+  "agrees": true,
+  "note": "413.3 W rounded up to 5 W"
+ },
+ "laser_kW": {
+  "mine": 35.7,
+  "theirs": 35.7,
+  "agrees": true,
+  "note": ""
+ },
+ "illuminator_floor": {
+  "mine": 52.6,
+  "theirs": 52.6,
+  "agrees": true,
+  "note": ""
+ },
+ "pellicle_83": {
+  "mine": 1.325,
+  "theirs": 1.325,
+  "agrees": true,
+  "note": ""
+ },
+ "wph_30_mJ": {
+  "mine": [
+   124.4,
+   127.4
+  ],
+  "theirs": [
+   124.4,
+   127.4
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "wph_50_mJ": {
+  "mine": [
+   93.4,
+   95.1
+  ],
+  "theirs": [
+   93.4,
+   95.1
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "wavefront": {
+  "mine": 0.2368,
+  "theirs": 0.2368,
+  "agrees": true,
+  "note": ""
+ },
+ "pulses": {
+  "mine": 135.1,
+  "theirs": 135,
+  "agrees": true,
+  "note": ""
+ },
+ "slit_ms": {
+  "mine": 2.7,
+  "theirs": 2.7,
+  "agrees": true,
+  "note": ""
+ },
+ "dose_source_may_be": {
+  "mine": 0.346,
+  "theirs": 0.35,
+  "agrees": true,
+  "note": ""
+ },
+ "dose_at_0.2": {
+  "mine": 0.283,
+  "theirs": 0.283,
+  "agrees": true,
+  "note": ""
+ },
+ "dose_at_0.5": {
+  "mine": 0.539,
+  "theirs": 0.539,
+  "agrees": true,
+  "note": ""
+ },
+ "dose_raw_3pc": {
+  "mine": 0.774,
+  "theirs": 0.78,
+  "agrees": true,
+  "note": ""
+ },
+ "cooling_W": {
+  "mine": 10.84,
+  "theirs": 10.8,
+  "agrees": true,
+  "note": ""
+ },
+ "cooling_flow_lmin": {
+  "mine": 5.76,
+  "theirs": 5.8,
+  "agrees": true,
+  "note": ""
+ },
+ "reynolds_8": {
+  "mine": 3053,
+  "theirs": 3053,
+  "agrees": true,
+  "note": ""
+ },
+ "reynolds_16": {
+  "mine": 1527,
+  "theirs": 1527,
+  "agrees": true,
+  "note": ""
+ },
+ "cooling_rise_mK": {
+  "mine": 27.0,
+  "theirs": 27,
+  "agrees": true,
+  "note": ""
+ },
+ "fine_stage_ppm": {
+  "mine": 83.2,
+  "theirs": 83,
+  "agrees": true,
+  "note": ""
+ },
+ "magnet_K": {
+  "mine": [
+   0.083,
+   0.286
+  ],
+  "theirs": [
+   0.08,
+   0.29
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "yaw_nm": {
+  "mine": 0.0068,
+  "theirs": 0.0067,
+  "agrees": true,
+  "note": "with e1 = 0.111 nm; theirs uses 0.099-0.110"
+ },
+ "tilt_nm": {
+  "mine": 0.0354,
+  "theirs": 0.035,
+  "agrees": true,
+  "note": ""
+ },
+ "frame_scale_nm": {
+  "mine": 0.0024,
+  "theirs": 0.0024,
+  "agrees": true,
+  "note": ""
+ },
+ "particle_pass": {
+  "mine": [
+   96.8,
+   7.0
+  ],
+  "theirs": [
+   96.8,
+   7.0
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "mask height row nm (8.1 nm at 3.86 degrees)": {
+  "mine": 0.1366,
+  "theirs": 0.14,
+  "agrees": false,
+  "note": "the row carries 0.140; the conversion gives 0.136-0.137 (the drafter's own catch)"
+ },
+ "isolation: carrier Hz for a 0.5 Hz corner, Q 3/5/10": {
+  "mine": [
+   634,
+   723,
+   947
+  ],
+  "theirs": [
+   634,
+   null,
+   947
+  ],
+  "agrees": true,
+  "note": "own sum over third-octave bands; gain 4.51"
+ },
+ "isolation: carrier Hz for a 1.5 Hz corner, Q 10": {
+  "mine": 1393,
+  "theirs": 1393,
+  "agrees": true,
+  "note": ""
+ },
+ "light at end of life if 'one percent of reflectivity' is one POINT (67 to 66): source W": {
+  "mine": 436.8,
+  "theirs": 415,
+  "agrees": false,
+  "note": "the note read does not say whether the one percent is relative; then 415 W keeps [16.1, 20.6] percent in the worst case"
+ },
+ "illuminator: the dossier's five factors (G16) with steering replaced by pole fill / 0.20": {
+  "mine": [
+   0.475,
+   0.461
+  ],
+  "theirs": 0.66,
+  "agrees": false,
+  "note": "G16 took steering as 1.00; U24 says loss-free only down to a fill of 0.20; floor 0.526"
+ },
+ "ceiling at the wafer with that illuminator, W (370 W source)": {
+  "mine": [
+   1.344,
+   1.386
+  ],
+  "theirs": 1.924,
+  "agrees": false,
+  "note": "needed 1.452-1.534 W in the worst listed case, 1.336-1.405 W when lots fall well"
+ },
+ "cooling: film drop glass to water in laminar flow, mK": {
+  "mine": [
+   173,
+   491
+  ],
+  "theirs": null,
+  "agrees": null,
+  "note": "not in the 'first design'; 0.2 m channels assumed; 173 mK with the flow still developing thermally (Hausen, mean Nusselt number about 10), 412-491 mK developed; against a trim of 54 mK and a rise of 27 mK"
+ },
+ "fine stage: parasitic stiffness between coarse and fine stage that alone uses 100 ppm, N/m": {
+  "mine": 5000,
+  "theirs": null,
+  "agrees": null,
+  "note": "100 ppm of 400 N over 8 micrometres of relative motion; not in the 'first design'"
+ },
+ "wafer table one exposure, mean+3sd, nm: 30 / 60 / 120 / 240 seeds": {
+  "mine": [
+   0.111,
+   0.127,
+   0.134,
+   0.129
+  ],
+  "theirs": 0.111,
+  "agrees": false,
+  "note": "the drafter's own function on a copy; the printed figure and the BT-10 mark (0.118 nm) rest on 30 seeds"
+ },
+ "two tables between two layers with drift, nm: 30 / 60 / 120 / 240 seeds": {
+  "mine": [
+   0.389,
+   0.386,
+   0.395,
+   0.398
+  ],
+  "theirs": 0.397,
+  "agrees": true,
+  "note": ""
+ },
+ "BT-10 mark 0.118 nm: share of 40-exposure tests that a machine behaving as the model FAILS": {
+  "mine": 0.914,
+  "theirs": 0.05,
+  "agrees": false,
+  "note": "resampled from 200 exposures of the drafter's model (median 0.078, mean+3sd 0.133 nm)"
+ },
+ "the same for a mark rebuilt by the drafter's formula from 200 exposures (0.144 nm)": {
+  "mine": 0.127,
+  "theirs": 0.05,
+  "agrees": false,
+  "note": "the statistic is skewed; the normal approximation understates its scatter"
+ },
+ "one-calibration tests of 40 exposures failing the 0.118 nm mark": {
+  "mine": [
+   5,
+   8
+  ],
+  "theirs": null,
+  "agrees": null,
+  "note": "eight tests, each with one calibration as in one lot"
+ },
+ "checker: single changes to the current part of BLUEPRINT.md caught": {
+  "mine": [
+   77,
+   77
+  ],
+  "theirs": [
+   302,
+   302
+  ],
+  "agrees": true,
+  "note": "by section in the report"
+ },
+ "checker: single changes to BUILD_TESTS.md caught": {
+  "mine": [
+   16,
+   16
+  ],
+  "theirs": [
+   72,
+   72
+  ],
+  "agrees": true,
+  "note": ""
+ },
+ "checker: other changes (results alone, two files together, ledger, History, notes) caught": {
+  "mine": [
+   15,
+   19
+  ],
+  "theirs": null,
+  "agrees": null,
+  "note": "missed: a referee's P6 wording changed in the document and the kept copy together; a number in a ledger row's prose; a figure in History; a figure in a research note. The public chapter page is not read by the checker"
+ }
+}

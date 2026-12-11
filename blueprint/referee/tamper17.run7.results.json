@@ -1,0 +1,63 @@
+{
+ "a. the requirement's prose": {
+  "caught": 4,
+  "missed": [],
+  "tried": 4
+ },
+ "b. the requirement as it stands": {
+  "caught": 10,
+  "missed": [],
+  "tried": 10
+ },
+ "c. the sheets' numbers": {
+  "caught": 20,
+  "missed": [],
+  "tried": 20
+ },
+ "d. the build tests' pass marks": {
+  "caught": 72,
+  "missed": [],
+  "tried": 72
+ },
+ "e. the status": {
+  "caught": 9,
+  "missed": [],
+  "tried": 9
+ },
+ "f. the claim and its judgements": {
+  "caught": 23,
+  "missed": [],
+  "tried": 23
+ },
+ "g. the proposal table's column for version 1.6": {
+  "caught": 6,
+  "missed": [],
+  "tried": 6
+ },
+ "h. the acceptance table": {
+  "caught": 12,
+  "missed": [],
+  "tried": 12
+ },
+ "i. the design point": {
+  "caught": 19,
+  "missed": [],
+  "tried": 19
+ },
+ "j. the budgets and the overlay rows": {
+  "caught": 68,
+  "missed": [],
+  "tried": 68
+ },
+ "k. the twelve work packages": {
+  "caught": 11,
+  "missed": [],
+  "tried": 11
+ },
+ "l. what is written by hand": {
+  "caught": 48,
+  "missed": [],
+  "tried": 48
+ },
+ "script_sha256": "eaddda2cd54ce39b27517c96e9401930e955ffe11c28b66cd52410baf12004fb"
+}

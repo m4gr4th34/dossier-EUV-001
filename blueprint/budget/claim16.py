@@ -276,7 +276,9 @@ def maynot_table(D=None, T=None):
     """The tenth referee's list of what may not be said, item by item. T: the checker's measured catch counts (tamper17.results.json), if on file."""
     D = data() if D is None else D; k = _k(D); R, C, f, n = k["R"], k["C"], k["f"], k["n"]; cnt = k["cnt"]
     if T is None:
-        p = HERE + "/../tamper17.results.json"; T = json.load(open(p)) if os.path.exists(p) else None
+        p = HERE + "/../referee/tamper17.run7.results.json"      # the counts as the eleventh referee read them (the live file is re-measured after every change to the document)
+        if not os.path.exists(p): p = HERE + "/../tamper17.results.json"
+        T = json.load(open(p)) if os.path.exists(p) else None
     ck = "; ".join("%s %d of %d" % (name.split(". ", 1)[1], v["caught"], v["tried"]) for name, v in sorted(T.items()) if isinstance(v, dict)) if T else "not yet measured for this version"
     rows = [("that it is a proposed blueprint, or that P2, P3, P4 or P5 is met in any part", "it says candidate, not reviewed; the drafter's column of the proposal table claims no condition met"),
             ("that overlay keeps a fifth, in a sentence or a table cell, for any case", "every sentence and every cell says 'expected', names the conditions and says 'allocation'; nothing is called closed"),
@@ -314,9 +316,11 @@ def handwritten(cur):
         i, j = t.find("<!-- %s BEGIN" % tag), t.find("<!-- %s END -->" % tag)
         if i < 0 or j < 0: return None
         t = t[:i] + "<%s>" % tag + t[j + len("<!-- %s END -->" % tag):]
-    out = []
+    out = []; k16 = 3
     for l in t.split("\n"):
-        if l.startswith("| # | Proposal condition |") or l.startswith("|---|---| --- |") or re.match(r"\| P[1-6] \|", l): c = l.split("|"); c.pop(3); l = "|".join(c)
+        if l.startswith("| # | Proposal condition |"):
+            c = l.split("|"); k16 = [i for i, x in enumerate(c) if x.strip().startswith("Drafter's reading of v1.6")][0]; c.pop(k16); l = "|".join(c)      # since the eleventh review the referee's column stands before it
+        elif l.startswith("|---|---| --- |") or re.match(r"\| P[1-6] \|", l): c = l.split("|"); c.pop(k16); l = "|".join(c)
         out.append(l)
     return "\n".join(out)
 def main():

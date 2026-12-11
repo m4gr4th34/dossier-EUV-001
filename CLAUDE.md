@@ -1379,6 +1379,64 @@ verification script, and its claim ledger all live here.
   findings on the 22 contradictions, the uncorrected pair, the table cells and the stale lines RESOLVED; the acceptance table
   scored again RESOLVED; two new OPEN (v1.6 itself; the mask-row catch); notes on seven. 855 checks (852 numeric); 157 resolved /
   145 open. NEXT: run 8, the ELEVENTH referee pass.
+  **Chain 9 run 8, ELEVENTH REFEREE PASS (2026-12-11): v1.6 FAILED - 20 findings, 7 major (10 moderate, 3 minor); the referee
+  scored P1-P5 NOT MET, P6 MET. It is a CANDIDATE, NOT a proposed blueprint; never say otherwise.** Rebuilt independently and found
+  to AGREE: the 34 overlay rows (0.919 / 0.782 nm against 0.917 / 0.782), unlike layers, once a lot, the tables' row doubled, all
+  eight cases of the pair, the scan length, every watt and wafers-per-hour figure, the 415 W, the wavefront, the dose arithmetic,
+  both hand designs' arithmetic, isolation, the particle test; the checker caught 77 of 77 and 16 of 16 of the referee's single
+  changes to the two documents (15 of 19 others). Not rebuilt: heat, the image model, the fixed term, the ray trace. What failed is
+  FOUR FIGURES AGAINST THE REPOSITORY'S OWN RECORDS, each confirmed by the drafter (`E58`, OPEN-UNVERIFIED; `budget/eleventh17.py`
+  + results, compared with `referee/eleventh_figures.json`; the referee's report, figures and tamper list are kept whole in
+  `blueprint/referee/eleventh_*`): (1) **the per-wafer reading is 8.1 times too coarse, not 2.6** - U26's own quotation says 0.43 nm
+  is after ten wafers' averaging, so one reading is 1.36 nm against 0.167 needed: alike 2.130 nm (OUTSIDE 1.4), pair
+  2.539-2.655 (OUTSIDE 2.0); the scale row had kept its old sensor figure (across at 0.43 nm: 1.162, not 0.988); the
+  plate's mark was a picked 0.05 nm (1.0 nm on file: 1.685 nm); (2) **the illuminator's 66% was spent twice** (G16's five
+  factors with steering 1.00, then U24's pole-fill inference): on the dossier's own unsourced factors it passes 47.7% /
+  46.2% (floor 52.6%), ceiling 1.352-1.396 W with 415 W at end of life against 1.452-1.534 W needed worst
+  (-13.5% to -4.0%): LIGHT KEEPS NO FIFTH AND THE 130 wph RATING IS NOT SHOWN; '+20.3% to +24.5%' WITHDRAWN; (3) **the
+  pair's fifth is 0.021 nm deep**: conditions (2) and (5) at their limits together 1.494-1.622 nm, slow states cycling
+  1.528-1.656, fixed term as a bias 1.697-1.900 (the referee's 'picked rows +1.2%' NOT reproduced: the drafter finds
+  x1.044); (4) **U13 IS A CHANGE OF TEST AFTER A FAILURE (1.4 -> 2.5 -> 2.0 nm) AND CANNOT COUNT TOWARD P2 UNTIL THE AUTHOR
+  RULES**; the 2.0 nm is the maker's matched-machine, mark-to-mark figure, not a figure for unlike layers; (5) **'fails one time in
+  twenty' is FALSE**: 0.111 nm was 30 seeds; 0.127 / 0.135 nm on 60 / 120 seeds, above the 0.118 nm mark (the referee: a
+  conforming machine fails 91% of tests; not rerun); the two-layer row stands; (6) **P1: 12 of 12 packages without a design** -
+  'first design by hand' WITHDRAWN for cooling (glass-to-water drop 411-489 mK against a 54 mK trim, channel length assumed)
+  and the fine stage (5000 N/m of parasitic stiffness uses the 100 ppm); (7) **P4: at least 26 of 36 tests cannot be run.** Moderate:
+  19 contradictions (360 W acceptance run vs 415 W; writer 1.0 vs 1.19 nm; five sensor figures; eleven tests with earlier versions'
+  text); the fixed term's statistic is for a population, not one machine; judgements 5 and 6 refused take the fifth; stale inputs
+  (frame scale 0.045 nm not 0.0024; alignment at the edge; plates' 2.1%; focus rows of v1.2); the measure-and-rewrite-mask
+  route is not shown; the source 300 -> 360 -> 370 -> 415 W in two days; **SEVEN MORE LABELS LOWERED to OPEN-UNVERIFIED: `D8`,
+  `B2`, `B6`, `D4`, `E3`, `J2`, `G2`** (24 rows of chapter 2 keep OPEN-CAVEATED; earlier paragraphs of this file still show old
+  labels: the ledger is right); U26's note corrected; dose open; the checker guards text against scripts, not scripts against the
+  world. WHAT MAY NOT BE SAID (the referee's list, accepted; in BLUEPRINT.md): that any of P1-P5 is met in any part; that light
+  keeps a fifth or 130 wph is shown; 'two and a half times'; '+34.5%' / '+44.1%' without 2.130 and 1.300 beside them; that the
+  pair keeps a fifth 'if every one of the following holds'; that 2.0 nm is the maker's figure for unlike layers; 'one time in
+  twenty'; 'first design'; that 66% is sourced; 24 of 36 as a full count; that a number cannot be changed in one place, of anything
+  but the generated blocks. BLUEPRINT.md is v1.6 AS REFEREED: a hand-written status paragraph above STATUS16, the section '## What
+  the eleventh referee pass found (2026-12-11)' above the requirement (findings table, the 19 contradictions, withdrawn sentences,
+  the wall judgement, the drafter's six decisions), a new FIRST column in the proposal table (the referee's), the drafter's v1.6
+  column renamed 'before that review'. consistency.py: chk_eleventh / chk_eleventh_col (29 + 9 statements, nine tamper self-tests),
+  a check that v1.6's generated blocks are character for character what the referee read
+  (`referee/BLUEPRINT.as_refereed_eleventh.md`); `claim16.handwritten()` finds the drafter's column by its header; MAYNOT16 quotes
+  `referee/tamper17.run7.results.json`; tamper17.py has 13 surfaces (m = the drafter's column). TRAP: `lock_deps.py` does not
+  re-run a script whose OWN text changed - run it by hand. **THE WALL JUDGEMENT (the referee's, accepted): NOT a genuine wall by
+  the definition above - four majors can be answered by work in reach (trace the illuminator or enlarge the poles to 20% fill;
+  200+ seeds and resampled marks; one joint pair budget with a per-machine statistic; the reading traded against throughput or
+  designed out) and one needs the author's ruling (U13). BUT TWO REVIEWS IN A ROW SAY P1 AND P4 AS WRITTEN CANNOT BE MET FROM
+  PUBLIC SOURCES (the tests wait on makers' instruments; half the overlay rows are a real machine's unpublished error budget). No
+  chain will turn them into MET. THE DRAFTER DOES NOT AMEND P1 / P4: the bar is the author's.** DECIDED under the author's
+  delegation (he may overrule): the reading is carried at 1.36 nm (design it out, or count the averaging against throughput); light
+  is stated as NOT keeping a fifth, 415 W stands and is NOT raised again before the illuminator is traced; the pair is scored TWO
+  WAYS until the author rules (machine's part vs 1.4 nm: 1.093-1.124 nm order 8, 1.059-1.061 at 17 places; whole
+  pair vs 2.0 with 1.9 beside) and counts toward nothing meanwhile; tables on 200+ seeds, marks by resampling; counts 12 of 12 and
+  26 of 36. **STOP RULE FOR CHAIN 10: if the TWELFTH pass leaves NOT MET only what rests on data nobody publishes, that is the
+  genuine wall - stop and report; do not manufacture a pass.** LESSON (a seventh time): a figure was quoted against the reading of
+  a source that the ledger's own quotation contradicted, and an allowance was justified twice by two different arguments - before
+  a figure is used, read the ledger row it comes from to its end, and list what each allowance already pays for. **CHAIN 9 ENDED.
+  CHAIN 10 (QUEUE 12 in the plan, eight runs, the last a TWELFTH referee pass) follows under the author's 'keep spinning the
+  cycle'.** For the AUTHOR, pending: whether U13 (2.0 nm for unlike layers) stands, or the referee's two tests; whether P1 and P4
+  are re-scoped (or the deliverable is named an allocation specification with open packages, not a blueprint); plus the older ones
+  ('release chapter 1' + F1-F5; the REPORTED doctrine question). 867 checks (864 numeric); 158 resolved / 166 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1404,7 +1462,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 157 RESOLVED and 145 OPEN (including
+  `editions/dossier.source.html` publishes 158 RESOLVED and 166 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
