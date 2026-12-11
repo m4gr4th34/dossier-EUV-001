@@ -5037,6 +5037,72 @@
     "hi": 31.9
    },
    {
+    "label": "First rung: 15 nm of mask height moves the pattern 0.25 nm at the wafer",
+    "expr": "15 * sin_deg(3.86) / sqrt(1 - sin_deg(3.86) ** 2) / 4",
+    "lo": 0.25,
+    "hi": 0.26
+   },
+   {
+    "label": "First rung: the example mask’s 0.31 nm at 6 degrees is 11.8 nm of height",
+    "expr": "0.31 * 4 / (sin_deg(6) / sqrt(1 - sin_deg(6) ** 2))",
+    "lo": 11.7,
+    "hi": 11.9
+   },
+   {
+    "label": "First rung: front and back together leave 8.1 nm, as half of peak to valley",
+    "expr": "sqrt((0.31 * 4 / (sin_deg(6) / sqrt(1 - sin_deg(6) ** 2))) ** 2 + (0.29 * 4 / (sin_deg(6) / sqrt(1 - sin_deg(6) ** 2))) ** 2) / 2",
+    "lo": 8.0,
+    "hi": 8.2
+   },
+   {
+    "label": "First rung: which is 0.14 nm at the wafer in this design",
+    "expr": "8.08 * sin_deg(3.86) / sqrt(1 - sin_deg(3.86) ** 2) / 4",
+    "lo": 0.13,
+    "hi": 0.14
+   },
+   {
+    "label": "First rung: two sensors 0.3 m apart resolve 0.5 nrad of table yaw, 0.007 nm at the field’s edge",
+    "expr": "0.013 * 0.11 * sqrt(2) / 0.3",
+    "lo": 0.0066,
+    "hi": 0.0068
+   },
+   {
+    "label": "First rung: 71 nrad of tilt through a 0.5 mm arm is 0.035 nm",
+    "expr": "15 * sqrt(2) / 0.3 * 0.0005",
+    "lo": 0.035,
+    "hi": 0.036
+   },
+   {
+    "label": "First rung: the smaller measured motor ripple is 12 times the fine stage’s allowance",
+    "expr": "0.0012 / 0.0001",
+    "lo": 11.9,
+    "hi": 12.1
+   },
+   {
+    "label": "First rung: and the larger is 110 times it",
+    "expr": "0.011 / 0.0001",
+    "lo": 109.9,
+    "hi": 110.1
+   },
+   {
+    "label": "First rung: the pair along the scan keeps 21 percent of 2.0 nm at its upper figure",
+    "expr": "100 * (2.0 - 1.579) / 2.0",
+    "lo": 21.0,
+    "hi": 21.2
+   },
+   {
+    "label": "First rung: and across the scan 29 percent",
+    "expr": "100 * (2.0 - 1.418) / 2.0",
+    "lo": 29.0,
+    "hi": 29.2
+   },
+   {
+    "label": "First rung: with the tables’ row doubled the best case along the scan keeps 14 percent",
+    "expr": "100 * (2.0 - 1.713) / 2.0",
+    "lo": 14.2,
+    "hi": 14.5
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

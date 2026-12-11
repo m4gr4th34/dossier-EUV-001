@@ -67,7 +67,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-05  Source
 
-- **Settles:** ledger G1, G7, E15, G5, G20, G28; budget rows: light - source 300 W; light - dose margin 0.90; dose - pulse noise 1.5%
+- **Settles:** ledger G1, G7, E15, G5, G20, G28, U20; budget rows: light - source 300 W; light - dose margin 0.90; dose - pulse noise 1.5%
 - **Test article:** The source itself, at its maker's acceptance test.
 - **Measure:** In-band power at the doorway over an 8-hour run; repetition rate; the energy of every pulse, so that sums over any run of pulses can be formed afterwards; plasma size.
 - **Pass:** 360 W in band for 8 hours (the requirement since 2026-12-10; the design uses 250 W of it at its design level and 300 W at its ceiling of 1.56 W at the wafer); 50 kHz; the energy summed over any 167 consecutive pulses (those that land on a point at 0.30 m/s; 200 at 0.25 m/s), weighted as the strip weights them, repeats to 0.36% at 3 sigma - a mark on the SUM, because a single-pulse figure (1.5%, 1 sigma, if pulses are independent) does not bound the dose when the noise is correlated; plasma no larger than 0.2 mm.
@@ -112,7 +112,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-10  Wafer table
 
-- **Settles:** ledger E26, G3, G17, E43, E19, E4, E2; budget rows: cross - wafer table after the step 0.19; overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - rows at nine exposures in ten
+- **Settles:** ledger E26, G3, G17, E43, E19, E4, E2, U19, U22, G29; budget rows: cross - wafer table after the step 0.19; overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - rows at nine exposures in ten
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
 - **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.30 m/s with 20 m/s2 reversals and after the 26 mm sideways step, over at least forty exposures, read by the loop's own sensors and by a second set on the frame that the loop does not use.
 - **Pass:** The largest in-plane error of an exposure, for every point that enters the strip 16 ms or more after the end of acceleration: in nine exposures of ten no more than 0.222 nm along the scan and 0.228 nm after the sideways step, with medians no more than 0.189 and 0.195 nm (the budget's booked row of 0.19 nm is the median exposure, not the largest; budget/layer17.py); 0.2 nm of jitter and 15 nm vertically; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
@@ -121,7 +121,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-11  Mask table and mask height
 
-- **Settles:** ledger E26, G17, E19, E4, U14; budget rows: overlay - mask table 0.19; overlay - mask height 0.19; focus - mask 1
+- **Settles:** ledger E26, G17, E19, E4, U14, U21, E54; budget rows: overlay - mask table 0.19; overlay - mask height 0.19; focus - mask 1
 - **Test article:** The mask stage at four times the wafer's speed, with a clamped mask.
 - **Measure:** Position error at wafer scale over at least forty exposures; height of the patterned surface over the lit strip.
 - **Pass:** In nine exposures of ten no more than 0.202 nm at wafer scale along the scan (0.81 nm at the mask; median 0.185) and 0.038 nm standing across it, on sensors the loop does not use (the booked row of 0.19 nm is the median exposure); height of the patterned surface within 11 nm over the lit strip.
@@ -376,6 +376,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E51 | OPEN-UNVERIFIED | BT-30 |
 | E52 | OPEN-UNVERIFIED | BT-21 |
 | E53 | OPEN-UNVERIFIED | BT-20 |
+| E54 | OPEN-UNVERIFIED | BT-11 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
@@ -398,6 +399,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G26 | OPEN-UNVERIFIED | BT-30 |
 | G27 | OPEN-UNVERIFIED | BT-15 |
 | G28 | OPEN-UNVERIFIED | BT-05 |
+| G29 | OPEN-UNVERIFIED | BT-10 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
@@ -422,6 +424,10 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | U15 | REPORTED | BT-15 |
 | U16 | REPORTED | BT-29 |
 | U18 | REPORTED | BT-28 |
+| U19 | REPORTED | BT-10 |
+| U20 | REPORTED | BT-05 |
+| U21 | REPORTED | BT-11 |
+| U22 | REPORTED | BT-10 |
 
 Unverified or reported rows that BLUEPRINT.md cites and no test settles, with the reason:
 

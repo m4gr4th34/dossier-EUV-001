@@ -841,9 +841,20 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the wafer then moves at 0.37 m/s under the strip
 - [PASS] First rung: and 135 pulses land on each point where 167 did
 - [PASS] First rung: the drive laser for 370 W at the 2019 efficiency is 32 kW
+- [PASS] First rung: 15 nm of mask height moves the pattern 0.25 nm at the wafer
+- [PASS] First rung: the example mask’s 0.31 nm at 6 degrees is 11.8 nm of height
+- [PASS] First rung: front and back together leave 8.1 nm, as half of peak to valley
+- [PASS] First rung: which is 0.14 nm at the wafer in this design
+- [PASS] First rung: two sensors 0.3 m apart resolve 0.5 nrad of table yaw, 0.007 nm at the field’s edge
+- [PASS] First rung: 71 nrad of tilt through a 0.5 mm arm is 0.035 nm
+- [PASS] First rung: the smaller measured motor ripple is 12 times the fine stage’s allowance
+- [PASS] First rung: and the larger is 110 times it
+- [PASS] First rung: the pair along the scan keeps 21 percent of 2.0 nm at its upper figure
+- [PASS] First rung: and across the scan 29 percent
+- [PASS] First rung: with the tables’ row doubled the best case along the scan keeps 14 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 812 checks · 812 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 823 checks · 823 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

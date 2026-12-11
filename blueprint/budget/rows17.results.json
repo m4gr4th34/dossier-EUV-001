@@ -1,0 +1,1386 @@
+{
+ "ceiling": {
+  "W": 1.924,
+  "level": 1.48,
+  "speed": 0.37
+ },
+ "changing_allowed_for_a_fifth": {
+  "across B": null,
+  "across D": 1.093,
+  "across E": 1.142,
+  "along A": null,
+  "along B": null,
+  "along C": 0.28,
+  "along D": 1.08,
+  "along E": 1.142
+ },
+ "counts": {
+  "allowances": 17,
+  "rows": 34,
+  "sourced": 1
+ },
+ "final": {
+  "keeps": true,
+  "like": [
+   0.917,
+   0.782
+  ],
+  "name": "+ the rows the budget lacked: ALL OF THIS RUN",
+  "once_a_lot": 1.3,
+  "pair_across": {
+   "B": {
+    "fixed": [
+     1.335,
+     1.516
+    ],
+    "keeps": false,
+    "keeps_next": false,
+    "name": "calibrated on device patterns and nothing else",
+    "outside": true,
+    "pair": [
+     1.943,
+     2.193
+    ],
+    "spare": [
+     -9.7,
+     2.8
+    ],
+    "spare_next": [
+     -15.4,
+     -2.3
+    ]
+   },
+   "D": {
+    "fixed": [
+     0.225,
+     0.346
+    ],
+    "keeps": true,
+    "keeps_next": true,
+    "name": "the profile written into one mask, to a curve of order 8",
+    "outside": false,
+    "pair": [
+     1.284,
+     1.418
+    ],
+    "spare": [
+     29.1,
+     35.8
+    ],
+    "spare_next": [
+     25.3,
+     32.4
+    ]
+   },
+   "E": {
+    "fixed": [
+     0.07,
+     0.098
+    ],
+    "keeps": true,
+    "keeps_next": true,
+    "name": "the profile taken as measured at 17 places",
+    "outside": false,
+    "pair": [
+     1.26,
+     1.363
+    ],
+    "spare": [
+     31.9,
+     37.0
+    ],
+    "spare_next": [
+     28.3,
+     33.7
+    ]
+   }
+  },
+  "pair_along": {
+   "A": {
+    "keeps": false,
+    "keeps_next": false,
+    "outside": true,
+    "pair": [
+     2.026,
+     2.46
+    ],
+    "spare": [
+     -23.0,
+     -1.3
+    ],
+    "spare_next": [
+     -29.5,
+     -6.6
+    ]
+   },
+   "B": {
+    "keeps": false,
+    "keeps_next": false,
+    "outside": true,
+    "pair": [
+     1.907,
+     2.162
+    ],
+    "spare": [
+     -8.1,
+     4.7
+    ],
+    "spare_next": [
+     -13.8,
+     -0.4
+    ]
+   },
+   "C": {
+    "keeps": false,
+    "keeps_next": false,
+    "outside": false,
+    "pair": [
+     1.732,
+     1.974
+    ],
+    "spare": [
+     1.3,
+     13.4
+    ],
+    "spare_next": [
+     -3.9,
+     8.8
+    ]
+   },
+   "D": {
+    "keeps": true,
+    "keeps_next": false,
+    "outside": false,
+    "pair": [
+     1.449,
+     1.579
+    ],
+    "spare": [
+     21.1,
+     27.5
+    ],
+    "spare_next": [
+     16.9,
+     23.7
+    ]
+   },
+   "E": {
+    "keeps": true,
+    "keeps_next": true,
+    "outside": false,
+    "pair": [
+     1.416,
+     1.518
+    ],
+    "spare": [
+     24.1,
+     29.2
+    ],
+    "spare_next": [
+     20.1,
+     25.5
+    ]
+   }
+  },
+  "spare_like": [
+   34.5,
+   44.1
+  ],
+  "spare_once_a_lot": 7.1,
+  "unlike": [
+   1.056,
+   0.89
+  ]
+ },
+ "kept_across": [
+  "D",
+  "E"
+ ],
+ "kept_along": [
+  "D",
+  "E"
+ ],
+ "kept_both": [
+  "D",
+  "E"
+ ],
+ "mask": {
+  "back_nc_nm": 11.04,
+  "front_nc_nm": 11.8,
+  "mapped_nm": 8.08,
+  "mapped_row": 0.1363,
+  "metrology_6sigma_nm": 1.0,
+  "metrology_row": 0.0169,
+  "nc_pv_nm": 16.16,
+  "per_nm": 0.01687,
+  "roadmap_pv_nm": 8.6,
+  "roadmap_row": 0.0725,
+  "share_left": 0.47,
+  "unmapped_nm": 15.0,
+  "unmapped_row": 0.253
+ },
+ "missing": {
+  "abbe_arm_mm": 0.5,
+  "baseline_m": 0.3,
+  "frame_scale": 0.0024,
+  "mask_table_across": 0.047,
+  "tilt": 0.0354,
+  "tilt_nrad": 70.7,
+  "yaw": 0.0067,
+  "yaw_nrad": 0.519
+ },
+ "ripple": {
+  "0": {
+   "along": 0.227,
+   "along_drift": 0.27,
+   "field_ms": 99.9,
+   "mask": {
+    "accel_ms": 23.5,
+    "blur": 0.051,
+    "blur_median": 0.039,
+    "drift": 0.105,
+    "one": 0.051,
+    "pair": 0.073,
+    "scatter_ppm": 0.519
+   },
+   "wafer": {
+    "accel_ms": 23.5,
+    "blur": 0.121,
+    "blur_median": 0.083,
+    "drift": 0.164,
+    "one": 0.106,
+    "pair": 0.154,
+    "scatter_ppm": 1.093
+   }
+  },
+  "0.0001": {
+   "along": 0.271,
+   "along_drift": 0.389,
+   "field_ms": 99.9,
+   "mask": {
+    "accel_ms": 23.5,
+    "blur": 0.053,
+    "blur_median": 0.039,
+    "drift": 0.171,
+    "one": 0.074,
+    "pair": 0.105,
+    "scatter_ppm": 42.582
+   },
+   "ratio_drift": 1.442,
+   "ratio_pair": 1.196,
+   "wafer": {
+    "accel_ms": 23.5,
+    "blur": 0.121,
+    "blur_median": 0.083,
+    "drift": 0.218,
+    "one": 0.111,
+    "pair": 0.166,
+    "scatter_ppm": 68.763
+   }
+  },
+  "0.0012": {
+   "along": 3.264,
+   "along_drift": 3.275,
+   "field_ms": 99.9,
+   "mask": {
+    "accel_ms": 23.5,
+    "blur": 0.129,
+    "blur_median": 0.053,
+    "drift": 1.251,
+    "one": 0.863,
+    "pair": 1.255,
+    "scatter_ppm": 512.035
+   },
+   "ratio_drift": 12.15,
+   "ratio_pair": 14.395,
+   "wafer": {
+    "accel_ms": 23.5,
+    "blur": 0.187,
+    "blur_median": 0.102,
+    "drift": 2.024,
+    "one": 1.274,
+    "pair": 2.01,
+    "scatter_ppm": 824.613
+   }
+  },
+  "0.011": {
+   "along": 30.195,
+   "along_drift": 30.026,
+   "field_ms": 99.9,
+   "mask": {
+    "accel_ms": 23.5,
+    "blur": 1.108,
+    "blur_median": 0.333,
+    "drift": 11.34,
+    "one": 7.982,
+    "pair": 11.461,
+    "scatter_ppm": 4696.73
+   },
+   "ratio_drift": 111.402,
+   "ratio_pair": 133.161,
+   "wafer": {
+    "accel_ms": 23.5,
+    "blur": 1.648,
+    "blur_median": 0.63,
+    "drift": 18.686,
+    "one": 11.888,
+    "pair": 18.734,
+    "scatter_ppm": 7556.81
+   }
+  },
+  "3e-05": {
+   "along": 0.227,
+   "along_drift": 0.284,
+   "field_ms": 99.9,
+   "mask": {
+    "accel_ms": 23.5,
+    "blur": 0.052,
+    "blur_median": 0.038,
+    "drift": 0.116,
+    "one": 0.05,
+    "pair": 0.073,
+    "scatter_ppm": 12.716
+   },
+   "ratio_drift": 1.052,
+   "ratio_pair": 1.0,
+   "wafer": {
+    "accel_ms": 23.5,
+    "blur": 0.121,
+    "blur_median": 0.083,
+    "drift": 0.168,
+    "one": 0.106,
+    "pair": 0.154,
+    "scatter_ppm": 20.681
+   }
+  }
+ },
+ "ripple_cases": {
+  "0.0001": {
+   "along_D": [
+    1.449,
+    1.579
+   ],
+   "along_E": [
+    1.416,
+    1.518
+   ],
+   "keeps_along_D": true,
+   "keeps_along_E": true,
+   "keeps_like": true,
+   "like": [
+    0.917,
+    0.782
+   ],
+   "row": 0.397,
+   "spare_like": [
+    34.5,
+    44.1
+   ],
+   "unlike": [
+    1.056,
+    0.89
+   ]
+  },
+  "0.0012": {
+   "along_D": [
+    3.823,
+    3.933
+   ],
+   "along_E": [
+    3.813,
+    3.913
+   ],
+   "keeps_along_D": false,
+   "keeps_along_E": false,
+   "keeps_like": false,
+   "like": [
+    3.452,
+    0.782
+   ],
+   "row": 3.341,
+   "spare_like": [
+    -146.6,
+    44.1
+   ],
+   "unlike": [
+    3.494,
+    0.89
+   ]
+  },
+  "0.011": {
+   "along_D": [
+    31.002,
+    31.103
+   ],
+   "along_E": [
+    31.001,
+    31.101
+   ],
+   "keeps_along_D": false,
+   "keeps_along_E": false,
+   "keeps_like": false,
+   "like": [
+    30.69,
+    0.782
+   ],
+   "row": 30.636,
+   "spare_like": [
+    -2092.1,
+    44.1
+   ],
+   "unlike": [
+    30.699,
+    0.89
+   ]
+  },
+  "3e-05": {
+   "along_D": [
+    1.415,
+    1.546
+   ],
+   "along_E": [
+    1.381,
+    1.483
+   ],
+   "keeps_along_D": true,
+   "keeps_along_E": true,
+   "keeps_like": true,
+   "like": [
+    0.876,
+    0.782
+   ],
+   "row": 0.289,
+   "spare_like": [
+    37.4,
+    44.1
+   ],
+   "unlike": [
+    1.019,
+    0.89
+   ]
+  }
+ },
+ "ripple_hand": {
+  "after_16ms_nm_per_unit": 386,
+  "during_nm_per_unit": 7875,
+  "model_nm_per_unit": 1062
+ },
+ "ripple_quadrature_nm_per_100ppm": 0.28,
+ "roadmap_mask": {
+  "along_D": [
+   1.394,
+   1.525
+  ],
+  "along_D_keeps": true,
+  "along_E": [
+   1.36,
+   1.462
+  ],
+  "unlike": [
+   0.996,
+   0.871
+  ]
+ },
+ "script_sha256": "de12c6c5314d89d1bcdac3608d7ca60c09df349e2716ed9f14343d0f86554b49",
+ "steps": [
+  {
+   "keeps": true,
+   "like": [
+    1.026,
+    0.83
+   ],
+   "name": "as read at the ceiling (run 3)",
+   "once_a_lot": 1.38,
+   "pair_across": {
+    "B": {
+     "fixed": [
+      1.335,
+      1.516
+     ],
+     "keeps": false,
+     "keeps_next": false,
+     "name": "calibrated on device patterns and nothing else",
+     "outside": true,
+     "pair": [
+      1.967,
+      2.215
+     ],
+     "spare": [
+      -10.7,
+      1.7
+     ],
+     "spare_next": [
+      -16.6,
+      -3.5
+     ]
+    },
+    "D": {
+     "fixed": [
+      0.225,
+      0.346
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile written into one mask, to a curve of order 8",
+     "outside": false,
+     "pair": [
+      1.323,
+      1.456
+     ],
+     "spare": [
+      27.2,
+      33.9
+     ],
+     "spare_next": [
+      23.4,
+      30.4
+     ]
+    },
+    "E": {
+     "fixed": [
+      0.07,
+      0.098
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile taken as measured at 17 places",
+     "outside": false,
+     "pair": [
+      1.3,
+      1.403
+     ],
+     "spare": [
+      29.9,
+      35.0
+     ],
+     "spare_next": [
+      26.2,
+      31.6
+     ]
+    }
+   },
+   "pair_along": {
+    "A": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      2.081,
+      2.506
+     ],
+     "spare": [
+      -25.3,
+      -4.1
+     ],
+     "spare_next": [
+      -31.9,
+      -9.5
+     ]
+    },
+    "B": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      1.976,
+      2.225
+     ],
+     "spare": [
+      -11.3,
+      1.2
+     ],
+     "spare_next": [
+      -17.1,
+      -4.0
+     ]
+    },
+    "C": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      1.81,
+      2.045
+     ],
+     "spare": [
+      -2.2,
+      9.5
+     ],
+     "spare_next": [
+      -7.6,
+      4.8
+     ]
+    },
+    "D": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.544,
+      1.672
+     ],
+     "spare": [
+      16.4,
+      22.8
+     ],
+     "spare_next": [
+      12.0,
+      18.7
+     ]
+    },
+    "E": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.514,
+      1.616
+     ],
+     "spare": [
+      19.2,
+      24.3
+     ],
+     "spare_next": [
+      15.0,
+      20.3
+     ]
+    }
+   },
+   "spare_like": [
+    26.7,
+    40.7
+   ],
+   "spare_once_a_lot": 1.5,
+   "unlike": [
+    1.159,
+    0.933
+   ]
+  },
+  {
+   "keeps": true,
+   "like": [
+    0.868,
+    0.78
+   ],
+   "name": "+ the mask's height mapped and written out",
+   "once_a_lot": 1.244,
+   "pair_across": {
+    "B": {
+     "fixed": [
+      1.335,
+      1.516
+     ],
+     "keeps": false,
+     "keeps_next": false,
+     "name": "calibrated on device patterns and nothing else",
+     "outside": true,
+     "pair": [
+      1.943,
+      2.193
+     ],
+     "spare": [
+      -9.6,
+      2.9
+     ],
+     "spare_next": [
+      -15.4,
+      -2.2
+     ]
+    },
+    "D": {
+     "fixed": [
+      0.225,
+      0.346
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile written into one mask, to a curve of order 8",
+     "outside": false,
+     "pair": [
+      1.283,
+      1.418
+     ],
+     "spare": [
+      29.1,
+      35.9
+     ],
+     "spare_next": [
+      25.4,
+      32.5
+     ]
+    },
+    "E": {
+     "fixed": [
+      0.07,
+      0.098
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile taken as measured at 17 places",
+     "outside": false,
+     "pair": [
+      1.259,
+      1.362
+     ],
+     "spare": [
+      31.9,
+      37.0
+     ],
+     "spare_next": [
+      28.3,
+      33.7
+     ]
+    }
+   },
+   "pair_along": {
+    "A": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      2.003,
+      2.441
+     ],
+     "spare": [
+      -22.1,
+      -0.2
+     ],
+     "spare_next": [
+      -28.5,
+      -5.4
+     ]
+    },
+    "B": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      1.878,
+      2.136
+     ],
+     "spare": [
+      -6.8,
+      6.1
+     ],
+     "spare_next": [
+      -12.4,
+      1.2
+     ]
+    },
+    "C": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.7,
+      1.945
+     ],
+     "spare": [
+      2.8,
+      15.0
+     ],
+     "spare_next": [
+      -2.4,
+      10.5
+     ]
+    },
+    "D": {
+     "keeps": true,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.409,
+      1.539
+     ],
+     "spare": [
+      23.0,
+      29.6
+     ],
+     "spare_next": [
+      19.0,
+      25.8
+     ]
+    },
+    "E": {
+     "keeps": true,
+     "keeps_next": true,
+     "outside": false,
+     "pair": [
+      1.375,
+      1.477
+     ],
+     "spare": [
+      26.2,
+      31.3
+     ],
+     "spare_next": [
+      22.3,
+      27.6
+     ]
+    }
+   },
+   "spare_like": [
+    38.0,
+    44.3
+   ],
+   "spare_once_a_lot": 11.1,
+   "unlike": [
+    1.012,
+    0.889
+   ]
+  },
+  {
+   "keeps": true,
+   "like": [
+    0.915,
+    0.78
+   ],
+   "name": "+ force on the fine stage varying with position by 100 ppm",
+   "once_a_lot": 1.283,
+   "pair_across": {
+    "B": {
+     "fixed": [
+      1.335,
+      1.516
+     ],
+     "keeps": false,
+     "keeps_next": false,
+     "name": "calibrated on device patterns and nothing else",
+     "outside": true,
+     "pair": [
+      1.943,
+      2.193
+     ],
+     "spare": [
+      -9.6,
+      2.9
+     ],
+     "spare_next": [
+      -15.4,
+      -2.2
+     ]
+    },
+    "D": {
+     "fixed": [
+      0.225,
+      0.346
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile written into one mask, to a curve of order 8",
+     "outside": false,
+     "pair": [
+      1.283,
+      1.418
+     ],
+     "spare": [
+      29.1,
+      35.9
+     ],
+     "spare_next": [
+      25.4,
+      32.5
+     ]
+    },
+    "E": {
+     "fixed": [
+      0.07,
+      0.098
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile taken as measured at 17 places",
+     "outside": false,
+     "pair": [
+      1.259,
+      1.362
+     ],
+     "spare": [
+      31.9,
+      37.0
+     ],
+     "spare_next": [
+      28.3,
+      33.7
+     ]
+    }
+   },
+   "pair_along": {
+    "A": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      2.024,
+      2.458
+     ],
+     "spare": [
+      -22.9,
+      -1.2
+     ],
+     "spare_next": [
+      -29.4,
+      -6.5
+     ]
+    },
+    "B": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      1.904,
+      2.159
+     ],
+     "spare": [
+      -8.0,
+      4.8
+     ],
+     "spare_next": [
+      -13.6,
+      -0.2
+     ]
+    },
+    "C": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.729,
+      1.971
+     ],
+     "spare": [
+      1.4,
+      13.6
+     ],
+     "spare_next": [
+      -3.7,
+      9.0
+     ]
+    },
+    "D": {
+     "keeps": true,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.445,
+      1.575
+     ],
+     "spare": [
+      21.2,
+      27.7
+     ],
+     "spare_next": [
+      17.1,
+      23.9
+     ]
+    },
+    "E": {
+     "keeps": true,
+     "keeps_next": true,
+     "outside": false,
+     "pair": [
+      1.412,
+      1.514
+     ],
+     "spare": [
+      24.3,
+      29.4
+     ],
+     "spare_next": [
+      20.3,
+      25.7
+     ]
+    }
+   },
+   "spare_like": [
+    34.6,
+    44.3
+   ],
+   "spare_once_a_lot": 8.4,
+   "unlike": [
+    1.052,
+    0.889
+   ]
+  },
+  {
+   "keeps": true,
+   "like": [
+    0.917,
+    0.782
+   ],
+   "name": "+ the rows the budget lacked: ALL OF THIS RUN",
+   "once_a_lot": 1.3,
+   "pair_across": {
+    "B": {
+     "fixed": [
+      1.335,
+      1.516
+     ],
+     "keeps": false,
+     "keeps_next": false,
+     "name": "calibrated on device patterns and nothing else",
+     "outside": true,
+     "pair": [
+      1.943,
+      2.193
+     ],
+     "spare": [
+      -9.7,
+      2.8
+     ],
+     "spare_next": [
+      -15.4,
+      -2.3
+     ]
+    },
+    "D": {
+     "fixed": [
+      0.225,
+      0.346
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile written into one mask, to a curve of order 8",
+     "outside": false,
+     "pair": [
+      1.284,
+      1.418
+     ],
+     "spare": [
+      29.1,
+      35.8
+     ],
+     "spare_next": [
+      25.3,
+      32.4
+     ]
+    },
+    "E": {
+     "fixed": [
+      0.07,
+      0.098
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile taken as measured at 17 places",
+     "outside": false,
+     "pair": [
+      1.26,
+      1.363
+     ],
+     "spare": [
+      31.9,
+      37.0
+     ],
+     "spare_next": [
+      28.3,
+      33.7
+     ]
+    }
+   },
+   "pair_along": {
+    "A": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      2.026,
+      2.46
+     ],
+     "spare": [
+      -23.0,
+      -1.3
+     ],
+     "spare_next": [
+      -29.5,
+      -6.6
+     ]
+    },
+    "B": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      1.907,
+      2.162
+     ],
+     "spare": [
+      -8.1,
+      4.7
+     ],
+     "spare_next": [
+      -13.8,
+      -0.4
+     ]
+    },
+    "C": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.732,
+      1.974
+     ],
+     "spare": [
+      1.3,
+      13.4
+     ],
+     "spare_next": [
+      -3.9,
+      8.8
+     ]
+    },
+    "D": {
+     "keeps": true,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.449,
+      1.579
+     ],
+     "spare": [
+      21.1,
+      27.5
+     ],
+     "spare_next": [
+      16.9,
+      23.7
+     ]
+    },
+    "E": {
+     "keeps": true,
+     "keeps_next": true,
+     "outside": false,
+     "pair": [
+      1.416,
+      1.518
+     ],
+     "spare": [
+      24.1,
+      29.2
+     ],
+     "spare_next": [
+      20.1,
+      25.5
+     ]
+    }
+   },
+   "spare_like": [
+    34.5,
+    44.1
+   ],
+   "spare_once_a_lot": 7.1,
+   "unlike": [
+    1.056,
+    0.89
+   ]
+  },
+  {
+   "keeps": false,
+   "like": [
+    1.148,
+    0.856
+   ],
+   "name": "the same, the tables' row doubled (its noise has no anchor)",
+   "once_a_lot": 1.482,
+   "pair_across": {
+    "B": {
+     "fixed": [
+      1.335,
+      1.516
+     ],
+     "keeps": false,
+     "keeps_next": false,
+     "name": "calibrated on device patterns and nothing else",
+     "outside": true,
+     "pair": [
+      1.982,
+      2.229
+     ],
+     "spare": [
+      -11.4,
+      0.9
+     ],
+     "spare_next": [
+      -17.3,
+      -4.3
+     ]
+    },
+    "D": {
+     "fixed": [
+      0.225,
+      0.346
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile written into one mask, to a curve of order 8",
+     "outside": false,
+     "pair": [
+      1.348,
+      1.48
+     ],
+     "spare": [
+      26.0,
+      32.6
+     ],
+     "spare_next": [
+      22.1,
+      29.1
+     ]
+    },
+    "E": {
+     "fixed": [
+      0.07,
+      0.098
+     ],
+     "keeps": true,
+     "keeps_next": true,
+     "name": "the profile taken as measured at 17 places",
+     "outside": false,
+     "pair": [
+      1.326,
+      1.428
+     ],
+     "spare": [
+      28.6,
+      33.7
+     ],
+     "spare_next": [
+      24.8,
+      30.2
+     ]
+    }
+   },
+   "pair_along": {
+    "A": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      2.14,
+      2.554
+     ],
+     "spare": [
+      -27.7,
+      -7.0
+     ],
+     "spare_next": [
+      -34.4,
+      -12.6
+     ]
+    },
+    "B": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      2.048,
+      2.292
+     ],
+     "spare": [
+      -14.6,
+      -2.4
+     ],
+     "spare_next": [
+      -20.6,
+      -7.8
+     ]
+    },
+    "C": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": true,
+     "pair": [
+      1.889,
+      2.118
+     ],
+     "spare": [
+      -5.9,
+      5.5
+     ],
+     "spare_next": [
+      -11.5,
+      0.6
+     ]
+    },
+    "D": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.64,
+      1.765
+     ],
+     "spare": [
+      11.7,
+      18.0
+     ],
+     "spare_next": [
+      7.1,
+      13.7
+     ]
+    },
+    "E": {
+     "keeps": false,
+     "keeps_next": false,
+     "outside": false,
+     "pair": [
+      1.612,
+      1.713
+     ],
+     "spare": [
+      14.3,
+      19.4
+     ],
+     "spare_next": [
+      9.8,
+      15.2
+     ]
+    }
+   },
+   "spare_like": [
+    18.0,
+    38.8
+   ],
+   "spare_once_a_lot": -5.9,
+   "unlike": [
+    1.261,
+    0.96
+   ]
+  }
+ ],
+ "tables_row": {
+  "across": 0.201,
+  "at_ceiling": 0.275,
+  "design_ppm": 100.0,
+  "name": "assumed sensor noise (60 pm a sample) and force noise through a simulated loop",
+  "noise_doubled": 0.55,
+  "pitch_m": 0.025,
+  "with_ripple": {
+   "0.0001": 0.397,
+   "0.0012": 3.341,
+   "0.011": 30.636,
+   "3e-05": 0.289
+  }
+ },
+ "validation_ok": true,
+ "without_mask_map": {
+  "across_E": [
+   1.303,
+   1.405
+  ],
+  "along_E": [
+   1.552,
+   1.654
+  ],
+  "keeps_along_E": false,
+  "like": [
+   1.07,
+   0.832
+  ],
+  "unlike": [
+   1.199,
+   0.936
+  ]
+ }
+}

@@ -235,6 +235,24 @@
   "on": "2026-12-10",
   "results": "f1f4dfc75c5b4fa288e47979d12a56d09c84ce84884753e00dff588ea4d86fa9"
  },
+ "budget/rows17.results.json": {
+  "deps": {
+   "budget/budget15.py": "0726ba2277fc1f3d35b6c390387f87fc9116e56d8feb155afee3ff678dcdcac3",
+   "budget/light17.py": "cc981284aacbd4a620e2c71e1731486d04899890c81ee6d3c2795c2fc032a810",
+   "budget/light17.results.json": "af857c312c000544e4bf4c6c41887073e0ebf6094e03197b50d9afe112009710",
+   "budget/placed17.results.json": "440bbbaaa60bcb8bc5640250e66ba55c703355bd0953b68f74adef44e10d63d8",
+   "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
+   "budget/sourced17.results.json": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444",
+   "budget/tables17.py": "fc467069a56cd2db9063f97b54bdc0d851d612b39f7dbc0740df370433a5eb97",
+   "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
+   "imaging/across17.results.json": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8",
+   "stage/design17.py": "60509088901a4752ed67aeb657ce01777de6c2882f837e04d3f9add4d8854016",
+   "stage/flex.py": "d9237e313592fd81dbea6f45fbed8324965cdd5a8f00954e41caa34096485630"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "91e4e3be78aaa6a97da8b2d7a49267313d919ea58d181a23a5d0aeb0aacf8a41"
+ },
  "budget/seventh17.results.json": {
   "deps": {
    "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",
@@ -353,6 +371,18 @@
   "how": "re-run",
   "on": "2026-12-10",
   "results": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc"
+ },
+ "imaging/across17.results.json": {
+  "deps": {
+   "imaging/contact17.py": "3802f4e9cc9dedf0600d50050186a8c0c81a79af3ae088ca3f45120d6370c136",
+   "imaging/direct17.py": "03afc2941236cdc6074fbd7c942dad4cb9764f9968a7c7e449300626c03e6075",
+   "imaging/edge17.py": "bbb72764dbebf0deddb72e05e6df468232b4d32d7adebeb27ce9e516e1a1ef87",
+   "imaging/profile17.py": "67f62835b39ddb7813d5261c62cb8f98b2043b6398de9319d3dcb553b5d7ebff",
+   "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8"
  },
  "imaging/contact17.results.json": {
   "deps": {

@@ -899,7 +899,7 @@ for name, probs_ in (("a figure of the tables changed by hand", chk_sourced(S92_
 # chain 9 run 3: light in one convention, the ceiling re-sized
 print("\nCHAIN 9 RUN 3: light in one convention, against light17.results.json")
 import light17 as LT17
-L93 = results('budget/light17.results.json'); S93_RAW = B[B.index("## Since the tenth review: light in one convention"):B.index("## The requirement: what a useful 17 nm machine must do")]; _n93 = L93["new"]; _k93 = list(_n93["cases"]); _c93 = [_n93["cases"][k] for k in _k93]; _m93 = (L93["mirrors"]["old"], L93["mirrors"]["new"]); _d93 = L93["dose"]; _v93 = L93["overlay"]["new"]
+L93 = results('budget/light17.results.json'); S93_RAW = B[B.index("## Since the tenth review: light in one convention"):B.index("## Since the tenth review: the tables, the missing rows")]; _n93 = L93["new"]; _k93 = list(_n93["cases"]); _c93 = [_n93["cases"][k] for k in _k93]; _m93 = (L93["mirrors"]["old"], L93["mirrors"]["new"]); _d93 = L93["dose"]; _v93 = L93["overlay"]["new"]
 need(L93["validation_ok"] is True and L93["overlay"]["requirement_one"] == RQ17.REQUIREMENT_ONE and L93["overlay"]["requirement_two"] == RQ17.REQUIREMENT_TWO and LT17.RATING == 130.0 and LT17.RULE == 0.20, "light17.py passes its own seven checks; the rating is the author's 130 wafers an hour and the rule a fifth")
 def chk_light(text, head):
     out = []
@@ -940,6 +940,53 @@ for name, probs_ in (("a figure of the tables changed by hand", chk_light(S93_RA
                      ("the pair made to keep a fifth", chk_light(S93_RAW.replace("as before, no case of the pair", "and now every case of the pair", 1), HEAD10)),
                      ("the status made to say dose keeps a fifth", chk_light(S93_RAW, HEAD10.replace("**, not a fifth**" if "**, not a fifth**" in HEAD10 else ", not a fifth**", ", a fifth**", 1))),
                      ("the status's ruling changed", chk_light(S93_RAW, HEAD10.replace("with no separate reserve", "with a separate reserve", 1)))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 9 run 4: the tables, the missing rows, the mask's height, the pair in both directions
+print("\nCHAIN 9 RUN 4: the tables, the missing rows and the mask's height, against rows17.results.json and across17.results.json")
+import rows17 as RW17
+L94 = results('budget/rows17.results.json'); A94 = results('imaging/across17.results.json'); S94_RAW = B[B.index("## Since the tenth review: the tables, the missing rows"):B.index("## The requirement: what a useful 17 nm machine must do")]
+_f94 = L94["final"]; _s94 = L94["steps"]; _m94 = L94["mask"]; _g94 = L94["missing"]; _t94 = L94["tables_row"]; _c94 = L94["counts"]; _pa94 = _f94["pair_along"]; _px94 = _f94["pair_across"]; _x94 = A94["fixed3"]
+need(L94["validation_ok"] is True and A94["validation_ok"] is True and RW17.ONE == RQ17.REQUIREMENT_ONE and RW17.TWO == RQ17.REQUIREMENT_TWO and RW17.RULE == 0.20 and RW17.RIPPLE_DESIGN == 1e-4, "rows17.py and across17.py pass their own checks; the requirement is 1.4 / 2.0 nm, the rule a fifth, the fine stage's allowance 100 ppm")
+def chk_rows(text, head):
+    out = []
+    blk = text[text.index("<!-- ROWS17 BEGIN"):text.index("<!-- ROWS17 END -->")].split("\n", 1)[1].strip() if "<!-- ROWS17 BEGIN" in text else ""
+    if blk != RW17.table(L94).strip(): out.append("rows: the tables are not what rows17.py builds from its results")
+    flat = " ".join(text.split()); r1 = "%g" % RW17.RIPPLE_DESIGN; ra, rb = ("%g" % x for x in RW17.RIPPLES_READ); s0, s1, s4 = _s94[0], _s94[1], _s94[4]
+    want = [("the direct drive", "the two tables between two layers come to %.1f nm and %.0f nm. That is a table driven directly by a planar motor; **it is rejected, not booked.**" % (_t94["with_ripple"][ra], _t94["with_ripple"][rb])),
+        ("the response", "(about %d nm per unit of ripple in one exposure; a hand estimate gives %d, the same order)" % (L94["ripple_hand"]["model_nm_per_unit"], L94["ripple_hand"]["after_16ms_nm_per_unit"])),
+        ("the calibration", "whose scatter goes from 1 to %.0f parts per million" % L94["ripple"][r1]["wafer"]["scatter_ppm"]), ("the allowance", "given an ALLOWANCE of 100 parts per million of force that varies with position; how its actuators reach that has no design here."),
+        ("the mask", "the row falls from %.3f to %.3f nm, and layers printed alike from %.3f to %.3f nm along the scan. It rests on one vendor's example mask." % (_m94["unmapped_row"], _m94["mapped_row"], s0["like"][0], s1["like"][0])),
+        ("the tables", "**The tables' row grows**, from %.3f to %.3f nm, once 100 parts per million of position-dependent force are in. Its noise has no anchor." % (_t94["at_ceiling"], _t94["with_ripple"][r1])),
+        ("the rows", "yaw %.4f nm, tilt %.3f nm (an allowance that fixes the Abbe arm at %.1f mm), frame scale %.4f nm. The budget now has %d rows, %d of them still picked values." % (_g94["yaw"], _g94["tilt"], _g94["abbe_arm_mm"], _g94["frame_scale"], _c94["rows"], _c94["allowances"])),
+        ("across", "contacts against line ends are %.2f-%.2f nm apart once calibrated on device patterns, %.2f-%.2f nm with the profile written into the mask to a curve of order 8." % (*_x94["calibrated"], *_x94["order8"])),
+        ("the pair", "profile is written into one mask: %.3f-%.3f nm along the scan (%+.1f%% to %+.1f%%) and %.3f-%.3f nm across it (%+.1f%% to %+.1f%%) to order 8; under 1.9 nm only with the profile taken at 17 places." % (*_pa94["D"]["pair"], *_pa94["D"]["spare"], *_px94["D"]["pair"], *_px94["D"]["spare"])),
+        ("the conditions", "the image re-zeroed at every wafer by a sensor nothing read shows to exist (G24); and the %d picked rows met. It is an allocation, not a closed budget." % _c94["allowances"]),
+        ("what undoes it", "With the tables' row doubled no case along the scan keeps a fifth (%.3f-%.3f nm at best); without the mask map the best case along the scan is %.3f-%.3f nm, not a fifth." % (*s4["pair_along"]["E"]["pair"], *L94["without_mask_map"]["along_E"])),
+        ("alike", "**Layers printed alike**: %.3f / %.3f nm (%+.1f%% / %+.1f%% under 1.4 nm); with the image re-zeroed once a lot %.3f nm (%+.1f%%): the fifth still depends on the reading at every wafer." % (*_f94["like"], *_f94["spare_like"], _f94["once_a_lot"], _f94["spare_once_a_lot"])),
+        ("the noise", "the 60 pm a sample the stage model assumes stays an assumption"), ("dose", "run 3's open entry on dose stays open"), ("not simulated", "yaw and tilt are rows computed by hand, not simulated"), ("not reviewed", "No referee has read this section.")]
+    out += ["rows: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in flat]
+    hw = [("the mask", "(%.1f nm of height left where 15 nm was carried)" % _m94["mapped_nm"]), ("alike", "layers printed alike come to %.3f / %.3f nm along / across the scan" % tuple(_f94["like"])),
+          ("the pair", "**the pair of layers a chip uses is expected to keep a fifth under 2.0 nm in both directions when its profile is written into one mask**: %.3f-%.3f nm along the scan and %.3f-%.3f nm across it." % (*_pa94["D"]["pair"], *_px94["D"]["pair"])),
+          ("an allocation", "It is an allocation, not a closed budget: %d of %d rows are picked values, with the tables' row doubled no case along the scan keeps a fifth, and the reading at every wafer is still a sensor nothing read shows to exist" % (_c94["allowances"], _c94["rows"]))]
+    return out + ["status: %s does not match rows17.results.json ('%s')" % (n, t) for n, t in hw if t not in head]
+_p94 = chk_rows(S94_RAW, HEAD10)
+for pr in _p94: need(False, pr)
+need(not _p94, "the three tables are rows17.py's own; sixteen statements of the section and four of the status are the results' own")
+need(L94["kept_both"] == ["D", "E"] and all(_pa94[k]["keeps"] and _px94[k]["keeps"] for k in "DE") and not any(_pa94[k]["keeps"] for k in "ABC") and not _px94["B"]["keeps"] and not _pa94["D"]["keeps_next"] and _pa94["E"]["keeps_next"]
+     and not any(_s94[4]["pair_along"][k]["keeps"] for k in "ABCDE") and not L94["without_mask_map"]["keeps_along_E"] and _f94["keeps"] and _f94["spare_once_a_lot"] < 20 and not L94["ripple_cases"]["0.0012"]["keeps_like"] and L94["ripple_cases"]["0.0001"]["keeps_along_D"]
+     and _c94["allowances"] == 17 and _c94["rows"] == 34 and _m94["mapped_nm"] < _m94["unmapped_nm"] and _t94["with_ripple"]["0.0001"] > _t94["at_ceiling"],
+     "rows17: cases D and E keep a fifth in both directions and A to C do not; under 1.9 nm only E does along the scan; with the tables' row doubled no case along the scan does, nor without the mask map; a directly driven table loses everything; once a lot there is no fifth; 17 of 34 rows are allowances")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E54", "G29")) and all(LED[i][4] == "REPORTED" for i in ("U19", "U20", "U21", "U22")) and "REJECTED" in LED["E54"][1] and "ONLY IF" in LED["E54"][1] and "NO case along the scan keeps a fifth" in LED["E54"][1] and "an allocation, not a closed budget" in LED["G29"][1] and "has no design here" in LED["G29"][1] and "nothing read anchors the 60 pm" in LED["U19"][1] and "One mask, one vendor's paper." in LED["U21"][1],
+     "ledger: E54 and G29 are unverified and U19 to U22 reported; E54 names the rejected direct drive, the conditions and what undoes the result; G29 says it is an allocation and that the fine stage's 100 ppm has no design; U19 says nothing anchors the noise; U21 says one mask, one vendor")
+need(B.index("## Since the tenth review: light in one convention") < B.index("## Since the tenth review: the tables, the missing rows") < B.index("## The requirement: what a useful 17 nm machine must do"), "the new section stands after run 3's and before the requirement")
+for name, probs_ in (("a figure of the tables changed by hand", chk_rows(S94_RAW.replace("| %.3f-%.3f |" % tuple(_pa94["D"]["pair"]), "| 1.349-1.479 |", 1), HEAD10)),
+                     ("the direct drive booked", chk_rows(S94_RAW.replace("**it is rejected, not booked.**", "**it is booked.**", 1), HEAD10)),
+                     ("the pair made to keep a fifth under 1.9 nm", chk_rows(S94_RAW.replace("under 1.9 nm only with the profile taken at 17 places", "under 1.9 nm as well", 1), HEAD10)),
+                     ("the budget called closed", chk_rows(S94_RAW.replace("It is an allocation, not a closed budget.", "It is a closed budget.", 1), HEAD10)),
+                     ("the doubled row made harmless", chk_rows(S94_RAW.replace("With the tables' row doubled no case along the scan keeps a fifth", "With the tables' row doubled every case along the scan keeps a fifth", 1), HEAD10)),
+                     ("the count of picked rows lowered", chk_rows(S94_RAW.replace("%d of them still picked values" % _c94["allowances"], "7 of them still picked values", 1), HEAD10)),
+                     ("the status made to say the pair keeps a fifth outright", chk_rows(S94_RAW, HEAD10.replace("is expected to keep a fifth under 2.0 nm in both directions when", "keeps a fifth under 2.0 nm in both directions when", 1))),
+                     ("the status's doubled row dropped", chk_rows(S94_RAW, HEAD10.replace("with the tables' row doubled no case along the scan keeps a fifth, ", "", 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

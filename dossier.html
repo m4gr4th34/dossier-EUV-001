@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 80 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>145 resolved · 145 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 82 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>148 resolved · 145 open</b></span>
   </div>
 
 <section>
@@ -1791,7 +1791,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Tenth referee pass (moderate): the tables’ row is the model’s assumed noise and nothing else</summary>
-    <div class="body">The budget calls the row for the two tables simulated. The referee ran the dossier’s table model with its noise switched off and got zero; the row is the noise the model assumes for its sensor and motor, passed through the control loop, and nothing else. With four times that noise the whole budget no longer keeps a fifth. What limits a real table, such as motor force that varies with position, cable forces and the other five directions of motion, is not in the model. Scaled by the drafter: at four times the assumed noise the budget keeps 15.2 percent.</div>
+    <div class="body">The budget calls the row for the two tables simulated. The referee ran the dossier’s table model with its noise switched off and got zero; the row is the noise the model assumes for its sensor and motor, passed through the control loop, and nothing else. With four times that noise the whole budget no longer keeps a fifth. What limits a real table, such as motor force that varies with position, cable forces and the other five directions of motion, is not in the model. Scaled by the drafter: at four times the assumed noise the budget keeps 15.2 percent. 11 December 2026: the literature was read for a sensor-noise figure or a current machine’s table error and none was found; the row is now named ‘assumed sensor noise and force noise through a simulated loop’; position-dependent force is in the model as an allowance; and the budget is shown with the row doubled, where no case of the pair along the scan keeps a fifth. Still open: nothing anchors the noise.</div>
   </details>
 
   <details class="finding resolved">
@@ -1814,9 +1814,9 @@
     <div class="body">The requirement of 1.4 nm is the maker’s figure for one machine and one wafer table. The drafter had read it as a figure for the same mask at the same dose. Nothing the referee or the drafter read says that; the maker’s page gives only whole field and whole wafer. The referee also found that four allowances in the budget are the tightened values an earlier run chose to pass the old target, and that the ledger rows cited for them hold looser numbers. With the looser numbers the budget still keeps a fifth with the reading at every wafer, and is outside the requirement without it. The drafter’s rerun: with the looser values 1.08 nm with the reading at every wafer and 1.42 nm without. 11 December 2026: the four values are put back (mask height to the 15 nm the flatness standard gives, mirror drift to 0.28 nm, frame drift to 0.15 nm, wafer alignment to a model at 0.22 nm). On the scope: a trade article’s description of the maker’s test, one special mask of marks printed twice and read by the machine, supports the like-on-like reading without proving it; the mask and dose of the EUV test are still not stated in anything read, and the entry says so. Resolved as far as reading can take it.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Tenth referee pass (moderate): rows still missing</summary>
-    <div class="body">The budget has no row for a table turning or tilting, only for it moving along one line, and none for the frame growing across the wafer or for a wafer that reaches the wrong table when a lot is disturbed.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Tenth referee pass (moderate): rows still missing</summary>
+    <div class="body">The budget has no row for a table turning or tilting, only for it moving along one line, and none for the frame growing across the wafer or for a wafer that reaches the wrong table when a lot is disturbed. 11 December 2026: rows added for table yaw (0.0067 nm, computed), table tilt (0.035 nm, an allowance that fixes the Abbe arm at 0.5 mm) and the frame’s scale across the wafer (0.0024 nm, computed); the mask table across the scan was already inside the across-scan table figure (0.047 nm). They are hand computations, not simulations: the stage model still has one axis. Resolved as rows; the one-axis model is noted under the tables’ entry.</div>
   </details>
 
   <details class="finding">
@@ -1846,7 +1846,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The remedy for the real pair rests on four things nobody has shown</summary>
-    <div class="body">The design position is to measure the lines against the contacts once per machine and pair of illumination settings on circuit patterns after etching, and to write the profile found into one of the two masks. It assumes that a chip factory’s electron-microscope overlay instrument is accurate to 0.4 nm on these patterns, which rests on one abstract; that a mask writer can place a smooth profile of about a nanometre without adding to its own placement error; that etching moves lines and contacts alike; and that the case across the scan, not yet computed, behaves like the case along it. It also ties the masks of a critical pair to one machine. Ledger G26.</div>
+    <div class="body">The design position is to measure the lines against the contacts once per machine and pair of illumination settings on circuit patterns after etching, and to write the profile found into one of the two masks. It assumes that a chip factory’s electron-microscope overlay instrument is accurate to 0.4 nm on these patterns, which rests on one abstract; that a mask writer can place a smooth profile of about a nanometre without adding to its own placement error; that etching moves lines and contacts alike; and that the case across the scan, not yet computed, behaves like the case along it. It also ties the masks of a critical pair to one machine. Ledger G26. 11 December 2026: one of the four is now computed. Across the scan, with the line ends placed at 33 points of the strip, the correction leaves 0.23 to 0.35 nm to order eight and 0.07 to 0.10 nm at 17 places. The other three stand.</div>
   </details>
 
   <details class="finding">
@@ -1856,17 +1856,17 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Read, not picked: sixteen of the overlay budget’s rows are still chosen values, and nothing published supports their sizes</summary>
-    <div class="body">After the tenth review the open literature was read for each of the eighteen rows of the overlay budget whose size the drafter had chosen. One row, mask height, now rests on the industry standard for mask flatness. One, wafer alignment, is a model on two published inputs. Sixteen remain chosen values, and they carry 47 percent of the budget’s variance along the scan and 60 percent across. The only measurements found for mask clamping are from tools of 2009 to 2011 and are six to nineteen times the size the budget assumes; no figure at all was found for the wafer clamp of a production machine, for the image sensor, or for the alignment sensor’s specification; and no production machine’s budget is published row by row. The sixteen rows are now stated as requirements on subsystems, each with a build test, and the budget is not called closed. With the rows as read the fifth to spare is lost if they are 21 percent larger. Ledger E52, G27, U14 to U18.</div>
+    <div class="body">After the tenth review the open literature was read for each of the eighteen rows of the overlay budget whose size the drafter had chosen. One row, mask height, now rests on the industry standard for mask flatness. One, wafer alignment, is a model on two published inputs. Sixteen remain chosen values, and they carry 47 percent of the budget’s variance along the scan and 60 percent across. The only measurements found for mask clamping are from tools of 2009 to 2011 and are six to nineteen times the size the budget assumes; no figure at all was found for the wafer clamp of a production machine, for the image sensor, or for the alignment sensor’s specification; and no production machine’s budget is published row by row. The sixteen rows are now stated as requirements on subsystems, each with a build test, and the budget is not called closed. With the rows as read the fifth to spare is lost if they are 21 percent larger. Ledger E52, G27, U14 to U18. 11 December 2026: the budget now has 34 rows, 17 of them picked values (table tilt is the new one); the mask-height row is sourced from a mapped example mask.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>With the rows as read, the real pair of layers keeps its fifth in no case computed</summary>
-    <div class="body">The earlier entry expected fine lines over contacts to keep a fifth to spare under 2.0 nm once the difference between the two illumination settings was measured on circuit patterns and written into a mask. That used the budget’s chosen values as they stood. With the rows as read the changing errors between unlike layers come to 1.144 nm along the scan where 1.008 had been carried, and the best cases are 1.531 to 1.658 nm and 1.500 to 1.602 nm: inside 2.0 nm, not a fifth inside it. For a fifth the changing errors may be at most 1.142 nm. The expectation is withdrawn. Not yet tried: mapping each mask’s height once and correcting it, and testing the mask-clamping row instead of choosing it. Ledger E52.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>With the rows as read, the real pair of layers keeps its fifth in no case computed</summary>
+    <div class="body">The earlier entry expected fine lines over contacts to keep a fifth to spare under 2.0 nm once the difference between the two illumination settings was measured on circuit patterns and written into a mask. That used the budget’s chosen values as they stood. With the rows as read the changing errors between unlike layers come to 1.144 nm along the scan where 1.008 had been carried, and the best cases are 1.531 to 1.658 nm and 1.500 to 1.602 nm: inside 2.0 nm, not a fifth inside it. For a fifth the changing errors may be at most 1.142 nm. The expectation is withdrawn. Not yet tried: mapping each mask’s height once and correcting it, and testing the mask-clamping row instead of choosing it. Ledger E52. 11 December 2026 (chain 9, run 4): superseded. With the mask’s flatness mapped and corrected, the pair is expected to keep a fifth in two cases in both directions; the conditions are a separate open entry. Resolved by supersession, not by review.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Layers printed alike keep their fifth only if the image is re-zeroed at every wafer</summary>
-    <div class="body">With the rows as read, layers printed alike on one machine and one wafer table are expected at 1.019 nm along the scan, 27 percent inside the 1.4 nm requirement, when the position of the image is read through the optics at every wafer. With that reading taken once a lot the figure is 1.375 nm, 1.8 percent inside. Reading at every wafer is reported as ordinary practice on the maker’s machines, so the idea has a precedent; no figure for how well such a reading repeats was found, and the sensor the design needs remains a measurement nobody has shown. Scored the way the maker’s own test is described, as a lot’s mean plus three standard deviations, three lots in a row are expected inside 1.151 nm nine times in ten, and 1.674 nm if every slow drift sits at opposite limits in the two layers. Ledger E52, G24.</div>
+    <div class="body">With the rows as read, layers printed alike on one machine and one wafer table are expected at 1.019 nm along the scan, 27 percent inside the 1.4 nm requirement, when the position of the image is read through the optics at every wafer. With that reading taken once a lot the figure is 1.375 nm, 1.8 percent inside. Reading at every wafer is reported as ordinary practice on the maker’s machines, so the idea has a precedent; no figure for how well such a reading repeats was found, and the sensor the design needs remains a measurement nobody has shown. Scored the way the maker’s own test is described, as a lot’s mean plus three standard deviations, three lots in a row are expected inside 1.151 nm nine times in ten, and 1.674 nm if every slow drift sits at opposite limits in the two layers. Ledger E52, G24. 11 December 2026: with the mask correction and the added rows, once a lot gives 1.300 nm (7.1 percent); every wafer, 0.917 nm. Unchanged in kind.</div>
   </details>
 
   <details class="finding resolved">
@@ -1881,12 +1881,27 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>At the higher ceiling the dose budget keeps about a tenth, not a fifth</summary>
-    <div class="body">The faster the wafer moves under the strip of light, the fewer pulses land on each point, and the less their noise averages out. At the old ceiling 167 pulses landed on a point and the dose budget kept 17.4 percent, already short of a fifth. At the new ceiling of 1.924 W it is 135 pulses and 10.3 percent; at the rated speed, 17.9 to 22.1 percent. A fifth at the ceiling would need pulse-to-pulse noise of 1.29 percent where 1.5 percent is assumed, or a source that fires 67 thousand times a second where 50 thousand is assumed. No published figure for that noise has been read, so the assumed value has not been tightened to close the gap. Ledger E53, G28.</div>
+    <div class="body">The faster the wafer moves under the strip of light, the fewer pulses land on each point, and the less their noise averages out. At the old ceiling 167 pulses landed on a point and the dose budget kept 17.4 percent, already short of a fifth. At the new ceiling of 1.924 W it is 135 pulses and 10.3 percent; at the rated speed, 17.9 to 22.1 percent. A fifth at the ceiling would need pulse-to-pulse noise of 1.29 percent where 1.5 percent is assumed, or a source that fires 67 thousand times a second where 50 thousand is assumed. No published figure for that noise has been read, so the assumed value has not been tightened to close the gap. Ledger E53, G28. 11 December 2026: the source maker’s own review was read for pulse noise. It reports dose held within 0.5 percent through the source’s control loop, with power kept back to do it, and gives no pulse-to-pulse figure. Still open.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The higher ceiling is paid for in heater requirements that have no design</summary>
     <div class="body">To keep the same budget rows with a quarter more light on the mirrors, each heater zone must be steady to 2.4 mW where it was 3.0, each mask’s light must be known zone by zone to 0.45 percent where it was 0.69, the temperature at which each mirror’s glass stops expanding must be trimmed to 54 mK where it was 66, and the heater pattern must sit within 23 micrometres on the first mirror where it was 35. The mask’s temperature model must take out 77 percent of its heating where it was 71. None of these had a design or a sourced figure before, and none has now; the ceiling makes each harder. The wavefront budget keeps its fifth by 0.0032 nm. The wafer’s heating pattern grows from 0.194 to 0.202 nm and is carried in the overlay totals as it is. Ledger H19.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch: a first model of uneven motor force described a machine this design is not</summary>
+    <div class="body">The stage model applies exactly the force it commands. To answer the tenth review it was run with a force that varies with position, at the two measured figures found for a magnetically levitated planar motor, 0.12 and 1.1 percent. The two tables between two layers then came to 3.3 nm and 31 nm, against a row of 0.275 nm. Before anything was superseded the result was checked three ways: with no variation the changed model returns the original’s error sample for sample; the response is proportional to the variation; and a hand estimate of the same thing gives the same order of size. The figures are right for what was modelled, and what was modelled is a table driven directly by such a motor. The design has a fine stage carried on a coarse one so that it is not; the direct drive is recorded as rejected, and the fine stage is given a stated allowance of 100 parts per million, which has no design. Ledger E54, G29, U22.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The pair of layers is expected to keep its fifth in both directions, as an allocation that rests on stated conditions</summary>
+    <div class="body">With each mask blank’s flatness mapped and corrected in the mask writer, 100 parts per million of position-dependent force on the fine stage, and rows added for table yaw, table tilt and the frame’s scale, the pair of layers a chip uses is expected at 1.449 to 1.579 nm along the scan and 1.284 to 1.418 nm across it when the measured difference between the two lighting settings is written into one mask to a curve of order eight: 21.1 to 27.5 percent and 29.1 to 35.8 percent inside 2.0 nm. Under 1.9 nm only the case measured at 17 places keeps a fifth. This is not a closed budget. It holds only if the masks of a critical pair are made for the one machine; if the mask correction works as one vendor’s 2016 example suggests; if the fine stage meets an allowance that has no design; if the image is re-zeroed at every wafer by a sensor nothing read shows to exist; and if 17 picked values among 34 rows are met. With the tables’ row doubled, whose noise nothing anchors, the best case along the scan is 1.612 to 1.713 nm and no case keeps a fifth. Without the mask correction the best case is 1.552 to 1.654 nm. No referee has read this. Ledger E54, G29.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The fine stage is allowed 100 parts per million of uneven force, and nothing shows how it gets there</summary>
+    <div class="body">The requirement that the fine stage sees no more than 100 parts per million of force that varies with position was chosen as the size the design already allows the tables’ calibration to drift within a lot. Measured figures for planar motors are 12 and 110 times larger; they are for the motor that would carry the coarse stage, and no figure was found for the short-stroke actuators of a fine stage. At 100 parts per million the tables’ row grows by 44 percent and the tables’ calibration scatters by up to 69 parts per million where it scattered by 1. At 30 parts per million the row grows by 5 percent. The pitch of the variation, 25 mm, is assumed, and the variation is taken as unrelated in the two layers, which is the harsher reading. Ledger E54, G29.</div>
   </details>
 </section>
 
@@ -2216,6 +2231,16 @@ const cites = [
  [
   "alignabs",
   "An SPIE abstract on ASML’s alignment sensor (year not confirmed) — ‘Integration of a new alignment sensor for advanced technology nodes’, SPIE proceedings, as indexed by CiNii Research, https://cir.nii.ac.jp/crid/1873398392476757120",
+  "R"
+ ],
+ [
+  "ballman2016",
+  "Ballman, Lee, Dunn and Bean (Corning Tropel, 2016) — Ballman, K., Lee, C., Dunn, T. and Bean, A., ‘Error Analysis of Overlay Compensation Methodologies and Proposed Functional Tolerances for EUV Photomask Flatness’ (2016), Corning Tropel, corning.com; companion paper Proc. SPIE 9985 (2016), doi:10.1117/12.2240956",
+  "R"
+ ],
+ [
+  "ripple2015",
+  "IEEE Transactions on Magnetics (2015), on a levitated planar motor — ‘Force Ripple Attenuation of 6-DOF Direct Drive Permanent Magnet Planar Levitating Synchronous Motors’, IEEE Transactions on Magnetics (2015), doi:10.1109/TMAG.2015.2461611",
   "R"
  ],
  [

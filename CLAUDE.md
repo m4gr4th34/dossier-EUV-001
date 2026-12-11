@@ -1228,6 +1228,41 @@ verification script, and its claim ledger all live here.
   Audit: tenth finding 4 (light) RESOLVED on paper; the 360 W catch RESOLVED by supersession; decision entry RESOLVED;
   two new OPEN (dose keeps a tenth; the ceiling is paid in heater requirements without designs). 812 checks (809
   numeric); 145 resolved / 145 open. NEXT: run 4, the tables and the missing rows, mask height mapped, pair across.
+  Chain 9 run 4 - **THE TABLES, THE MISSING ROWS, THE MASK'S HEIGHT MAPPED, THE PAIR IN BOTH DIRECTIONS: THE REAL PAIR IS
+  EXPECTED TO KEEP A FIFTH UNDER 2.0 nm (cases D, E) - AS AN ALLOCATION ON STATED CONDITIONS, NOT A CLOSED BUDGET.** `U19`-`U22`
+  (REPORTED; notes in `expedition/research_notes/tables_and_mask_read_2026-12-11.md`), `E54` (OPEN-UNVERIFIED,
+  `budget/rows17.py` ~4.5 min + `imaging/across17.py` ~2.5 min, results files; eight checks; no model edited), `G29`
+  (OPEN-UNVERIFIED design position). READ: U19 nothing anchors the 60 pm sensor noise of the stage model (Heertjes et al.
+  2020 gives none; patents define moving average / moving standard deviation) - the tables' row is now NAMED 'assumed sensor
+  noise and force noise through a simulated loop'; U20 the source maker reports DOSE at 0.5% through its own loop with power
+  kept back, no pulse noise (Fomenkov et al. 2017) - dose stays OPEN; U21 mask flatness is mapped and written out in the
+  mask writer (Corning Tropel 2016: front 0.31 of 0.66 nm, back 0.29 of 0.61 nm not correctable on one example mask; roadmap
+  8.6 nm); U22 planar-motor force ripple 1.1% / 0.12% (IEEE Trans. Magn. 2015, abstract). **DRAFTING CATCH (published,
+  RESOLVED): the first ripple model put those two figures straight on the table: 3.3 / 31 nm between two layers. Checked
+  before it superseded anything (zero ripple = flex.run sample for sample; proportional; hand estimate same order): right
+  for a DIRECTLY DRIVEN table, which the design is not - REJECTED case. The fine stage gets an ALLOWANCE of 100 ppm of
+  position-dependent force (no design; the calibration's scatter rises 1 -> 69 ppm): tables' row 0.275 -> 0.397 nm (30 ppm:
+  0.289).** rows17 runs flex.run's SOURCE with one line changed (stage/flex.py not edited); phase unrelated between layers
+  (harsh). ROWS ADDED: yaw 0.0067 nm (computed, 0.3 m sensor spacing assumed), tilt 0.035 nm (ALLOWANCE: Abbe arm 0.5 mm, a
+  requirement), frame scale 0.0024 nm; mask table across was already in. MASK HEIGHT: 15 nm (0.253 nm) -> 8.1 nm (0.136 nm).
+  ACROSS THE SCAN (across17: line ends at 33 places; reproduces profile17 at its nine): fixed term 1.33-1.52 nm calibrated,
+  0.23-0.35 order 8, 0.07-0.10 at 17 places. BUDGET AS READ, all in (34 rows, 17 allowances): alike 0.917 / 0.782 nm (+34.5% /
+  +44.1% under 1.4), once a lot 1.300 (+7.1%: still depends on G24); unlike 1.056 / 0.890. **PAIR vs 2.0 nm: along D
+  1.449-1.579 (+21.1% to +27.5%), E 1.416-1.518 (+24.1% to +29.2%); across D 1.284-1.418 (+29.1% to +35.8%), E 1.260-1.363; under
+  1.9 nm only E. A, B, C still outside or short.** CONDITIONS (say them with the figure, always): masks of a critical pair
+  written for the machine with the measured profile in BOTH directions and each blank's flatness map; <= 100 ppm on the fine
+  stage; the per-wafer reading (a metrology wall); 17 picked rows met. UNDONE BY: the tables' row doubled (best case along
+  1.612-1.713: no fifth; alike +18.0%); no mask map (1.552-1.654). NOT DONE: no rotational axis in the stage model; dose; contact
+  layer at 30-50 mJ/cm2 at the ceiling. TRAP MET: `'rows17.results.json' not in s` is false because of crossrows17 - test
+  for the quoted key with its folder. BLUEPRINT.md: fourth status paragraph ADDED (it says it replaces the 'no case keeps a
+  fifth' statements of runs 2 and 3, which stay above it as dated record), section '## Since the tenth review: the tables,
+  the missing rows and the mask's height (chain 9, run 4)' before the requirement, block ROWS17 BEGIN / END (three
+  tables). consistency.py: chk_rows (tables, 16 + 4 statements, eight tamper self-tests); S93_RAW ends at the new section.
+  deps.lock 35 files. Build tests: 32, rows covered 87 (U19, U22, G29 on Wafer table; U21, E54 on Mask table and mask
+  height; U20 on Source). Cite cards ballman2016, ripple2015. Audit: tenth finding 'rows still missing' RESOLVED as rows;
+  'pair keeps a fifth in no case' RESOLVED by supersession; the catch RESOLVED; two new OPEN (the pair's fifth is an
+  allocation on conditions; the 100 ppm has no design); notes on five. 823 checks (820 numeric); 148 resolved / 145 open.
+  NEXT: run 5, designs or sourced figures for the things the claim rests on.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1253,7 +1288,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 145 RESOLVED and 145 OPEN (including
+  `editions/dossier.source.html` publishes 148 RESOLVED and 145 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
