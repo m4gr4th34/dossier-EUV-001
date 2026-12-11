@@ -1,0 +1,14 @@
+{
+ "budgets15_sha256": "c69f608d20c107427f3a90d3d464377b716377a639c8fda40ad6a534b97866b2",
+ "claim15_sha256": "c3614df6d914996b2e7ffaa0231996db558844a7a81896bb8770df6689687380",
+ "design15_sha256": "0df1999811b5ce41f05bd78ce0d60a8f625565a16ef022392ce16ed73ef697d6",
+ "focus": 45.6,
+ "linewidth": 0.148,
+ "not_claimed": 9,
+ "packages15_sha256": "3c8ba97b5c57de84bbc744fff152e658c5a3780f2acf1b50c962fb6cc6bb405e",
+ "script_sha256": "6f536313a39b3e4256cdf12457d7e6523962c93e12790537c3a1972e8cd6ca37",
+ "statements": 13,
+ "validation_ok": true,
+ "wavefront": 0.2364,
+ "wavefront_spare": 21.2
+}

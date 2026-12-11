@@ -30,6 +30,25 @@
   "on": "2026-12-10",
   "results": "31d509186d052bbec1ff36454e98574df1e8d44e5213a9e812cae9854107e785"
  },
+ "budget/claim15.results.json": {
+  "deps": {
+   "budget/budget15.py": "0726ba2277fc1f3d35b6c390387f87fc9116e56d8feb155afee3ff678dcdcac3",
+   "budget/budget15.results.json": "31d509186d052bbec1ff36454e98574df1e8d44e5213a9e812cae9854107e785",
+   "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",
+   "budget/layer17.results.json": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704",
+   "budget/ninth17.results.json": "e270b598b8079d1b4f04578da5189a86554bf0c413c04eb800f2b130e610404c",
+   "budget/point17.results.json": "f90cbc4da1bf9ba50a8866785b000144f72d47cfe2895783008d0efbf6d48e56",
+   "budget/product17.results.json": "9912405624be5af1ecf42465a71e71375f1afb7548bc813c0235cf7466c741e8",
+   "budget/require17.py": "131f7b040641a508344a1186ef5dce5187c67101dc3d7ad76ad10d79ab63692c",
+   "budget/require17.results.json": "f1f4dfc75c5b4fa288e47979d12a56d09c84ce84884753e00dff588ea4d86fa9",
+   "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
+   "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
+   "imaging/contact17.results.json": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "a87b52acc07e2e2c5ea567878a4b03f2415ee76764fb620c05f61e8d981a4382"
+ },
  "budget/crossrows17.results.json": {
   "deps": {
    "budget/frame17.py": "3d82b1d7e6525f759565c372331d8763808db2a5b5c48745a5ed415c307d4fdd",

@@ -1005,6 +1005,38 @@ verification script, and its claim ledger all live here.
   false-fail rate, BT-10 / BT-11), other line widths in one layer, the scale transient at 15 mm. Audit: ninth
   findings 6, 8, 10, 11, 14 RESOLVED on paper; 13 noted; three OPEN entries (the design change, the judgements,
   mask seating), two RESOLVED (the catch, the labels). 761 checks (758 numeric); 135 resolved / 125 open.
+  Chain 8 run 5 - **`blueprint/BLUEPRINT.md` is v1.5-CANDIDATE: ONE CURRENT DOCUMENT, NOT REVIEWED (the tenth pass = run 6).
+  It is a CANDIDATE, NOT a proposed blueprint; never say otherwise.** `G25` (OPEN-UNVERIFIED) = the claim of v1.5 as a
+  position (G19 superseded). `budget/claim15.py` (+results; NO physics) assembles FOUR BLOCKS from results files
+  (budget15, tables17, require17, product17, layer17, two17, contact17, point17; budgets17.py): CLAIM15 (13 statements +
+  9 things NOT claimed), DESIGN15 (15 rows, v1.5 beside v1.4), BUDGETS15 (six budgets at the ceiling + the wavefront rows),
+  PACKAGES15 (seven open work packages). LAYOUT (current, before '## History', 511 lines): title; status (what changed
+  since v1.4, what v1.5 does NOT yet do); '## The requirement: what a useful 17 nm machine must do' (U9, U10, G20; the
+  guard); **'## What v1.5 claims, and where the claim stops' (the ONLY place the claim is stated; the generated block,
+  the seven judgements, and the ninth referee's 'may not be said' list answered item by item)**; 'Two tests' (proposal
+  table with a new column, the DRAFTER's reading of v1.5: P1 NOT MET, P2 NOT MET as a whole, P3 / P4 not claimed, P5
+  NOT YET RUN, P6 stated); the acceptance table (NOT re-scored); '## The design point of version 1.5'; '## The budgets of
+  version 1.5' (BUDGETS15, then '### The overlay budget of record' = budget15's BUDGET15 / CASES15 blocks, a second copy
+  of those in the run-4 record); '## Open work packages'; sheets and walls (generated, STILL v1.4's); walls; rung 2.
+  HISTORY gained, in this order before 'The fifth referee pass': v1.4's status as left by the ninth pass and chain 8
+  runs 1-4, the ninth findings table, the requirement section as written 2026-12-10 with its 24-case table, the three
+  'Since the ninth review' sections, v1.4's claim, present design point, design table, budgets, 'what v1.4 said it was',
+  and 'Figures withdrawn in the work toward v1.5'. WHAT v1.5 EXPECTS: like layers 0.870 / 0.740 nm (+37.9% / +47.1% under
+  1.4) under stated rules; as the design stood 1.123 (+19.8%); two judgements refused 1.257 (+10.2%); wavefront 0.236 of
+  0.30 (+21.2%; three rows added: zero-expansion 0.035, shared heater reference, heater position); focus 46 of 70; line
+  width 0.15 of 0.34; dose +17.4% (NOT a fifth); light 13.6-19.3% in watts (NOT a fifth); wph at 20 mJ/cm2 with every
+  reading and rule 125.2-128.2 at the design level (BELOW 130), 136.5-140.1 at the ceiling (lots falling well). NOT DONE IN
+  v1.5 (stated in its status): (d) sheets and build tests NOT regenerated (nine stale tests, 'strict' / 'proposed 1.5'
+  wording, finding 12's marks); acceptance table not re-scored; the checker not re-measured against the referee's 100
+  changes (their list is not on file). TRAPS MET: the generated blocks' BEGIN markers sit one line ABOVE their '##'
+  headers (SPEC SHEETS, METROLOGY WALLS) - cut sections at the marker, not the header, or build_tests.py duplicates half
+  the file; the sheets' intro text lives in build_tests.py. consistency.py: `ST14` = v1.4's status record (the checks of
+  chain 8 runs 1-4 on 'the status' now read it); v1.4's slices re-pointed into History; NEW chk_v15 (six generated
+  blocks of the current part, twelve statements, the drafter's column claims nothing met; eight tamper self-tests);
+  refused in the current part: 'v1.4 AS REFEREED', 'version 1.5 has not been written'. `/tmp/b/r5/q1.py` rebuilds
+  BLUEPRINT.md from `/tmp/b/BLUEPRINT.pre85.md` (scratch, not in the repo). Build tests: 32, rows covered 60, allowances
+  97. Audit: one OPEN entry for v1.5 itself; notes on four ninth-pass findings (all still open). 768 checks (765
+  numeric); 135 resolved / 126 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1030,7 +1062,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 135 RESOLVED and 125 OPEN (including
+  `editions/dossier.source.html` publishes 135 RESOLVED and 126 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

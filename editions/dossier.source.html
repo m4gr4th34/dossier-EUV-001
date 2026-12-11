@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 76 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>135 resolved · 125 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>135 resolved · 126 open</b></span>
   </div>
 
 <section>
@@ -1200,7 +1200,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Ninth referee pass (major): no design for four subsystems, and for three further things the claim leans on (admitted)</summary>
-    <div class="body">Four subsystems have requirements and no design, as the file says. The referee adds three: whatever keeps the tables’ force calibration steady between layers, the instrument that would measure device patterns to 0.3 nm, and a way to correct a mask more finely than masks are written. The drafter’s rerun: CONFIRMED; nothing to rerun.</div>
+    <div class="body">Four subsystems have requirements and no design, as the file says. The referee adds three: whatever keeps the tables’ force calibration steady between layers, the instrument that would measure device patterns to 0.3 nm, and a way to correct a mask more finely than masks are written. The drafter’s rerun: CONFIRMED; nothing to rerun. 11 December 2026: version 1.5 lists seven open work packages, each with its requirement in numbers, what would count as a design and its build test. None has a design. The mass condition is replaced by a calibration whose hardware limit is an allowance; the image sensor on the wafer table is added to the list; a corrector finer than mask writing is dropped because under the ruling for unlike layers nothing in the claim depends on it.</div>
   </details>
 
   <details class="finding resolved">
@@ -1220,7 +1220,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Ninth referee pass (major): contradictions and stale text in the current part and in the build tests</summary>
-    <div class="body">The rewrite left more than twenty places where the current document or its build tests disagree with the claim: figures of earlier versions, a reserve still called a margin in three tests, a lot time for a slower machine, a test article with one illumination setting. None is repaired yet. The drafter’s rerun: CONFIRMED: 19 of the 19 strings searched for are present. NOT repaired in this run.</div>
+    <div class="body">The rewrite left more than twenty places where the current document or its build tests disagree with the claim: figures of earlier versions, a reserve still called a margin in three tests, a lot time for a slower machine, a test article with one illumination setting. None is repaired yet. The drafter’s rerun: CONFIRMED: 19 of the 19 strings searched for are present. NOT repaired in this run. 11 December 2026: the current part of the working document was rewritten for version 1.5 and its claim, design point and budgets are generated from results; version 1.4’s text is in its History. The build tests and specification sheets are NOT rewritten and still carry the stale figures and the old wording. Open.</div>
   </details>
 
   <details class="finding resolved">
@@ -1235,7 +1235,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): marks set at the model’s own expectation</summary>
-    <div class="body">Several pass marks were set at exactly what the model expects, so hardware that conforms would fail them a fifth to a third of the time by the referee’s count. The drafter’s rerun: accepted; the percentages are the referee’s and were not rerun.</div>
+    <div class="body">Several pass marks were set at exactly what the model expects, so hardware that conforms would fail them a fifth to a third of the time by the referee’s count. The drafter’s rerun: accepted; the percentages are the referee’s and were not rerun. 11 December 2026: not done in version 1.5, except for the tables’ test, whose marks were set a tenth above the model in chain 8. Open.</div>
   </details>
 
   <details class="finding">
@@ -1265,7 +1265,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the checking script misses 48 of 100 single changes</summary>
-    <div class="body">The dossier’s own checking script caught 52 of 100 single alterations the referee made to copies. It missed changes to the conditions in the claim, to the carried-over tables, to most pass marks, and to statements about what the author has decided. The drafter’s rerun: accepted; the referee’s count.</div>
+    <div class="body">The dossier’s own checking script caught 52 of 100 single alterations the referee made to copies. It missed changes to the conditions in the claim, to the carried-over tables, to most pass marks, and to statements about what the author has decided. The drafter’s rerun: accepted; the referee’s count. 11 December 2026: the script now rebuilds six blocks of version 1.5 from the results and fails on any difference, with eight more self-tests. It has not been measured again against the referee’s hundred changes, whose list is not on file, so how many of the 48 it would now catch is not known. Open.</div>
   </details>
 
   <details class="finding resolved">
@@ -1331,6 +1331,11 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Labels: ten more claims lowered to unverified after every caveated claim of the chapter was re-read</summary>
     <div class="body">Lowered from OPEN-CAVEATED to OPEN-UNVERIFIED on 11 December 2026: H7 and H12 (mirror heat at absorbed powers nobody has verified), E21 (focus ranges on an assumed spread of lens errors and an assumed resist blur), E34 (placement between unlike patterns on assumed polishing spectra), E33 (measurement times that are allowances), E32 (a scoring of totals built on allowances), and the four records of the drafter’s reruns of earlier reviews, E18, E27, E31 and E36. Each carries a note naming what still stands within its scope. Forty-one others report properties of a stated model, prescription or arithmetic and keep their label; E30 carries a note for one item.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Version 1.5 of the working blueprint (11 December 2026): written, not reviewed, and not finished</summary>
+    <div class="body">Version 1.5 is one current document against the requirement set after the ninth review. Its claim, design point, budgets and open work packages are assembled from the models’ results by a script and checked against them. It expects two layers printed alike within 0.87 nm along the scan, 38 percent inside 1.4 nm, under rules it states and on a budget nobody has reviewed; 19.8 percent as the design stood; 10 percent with two judgements refused together. It does not claim a light margin of a fifth, a design for any of seven work packages, two-machine overlay across the scan, or that its tests can be run. Not finished: the specification sheets and build tests are still version 1.4’s, pass marks with a stated false-fail rate are not written, the acceptance table is not re-scored, and the checking script has not been measured again. In the drafter’s reading two of the six proposal conditions are not met, two are not claimed and one has not been run. Claim G25.</div>
   </details>
 </section>
 

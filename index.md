@@ -790,9 +790,16 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the first tally of the rebuilt budget was about 5.5 percent optimistic
 - [PASS] First rung: water at 3.7 litres a minute in one 5 mm channel runs at a Reynolds number near 15,700
 - [PASS] First rung: two wafer tables each calibrated to 0.20 and 0.10 nm differ by 0.32 nm
+- [PASS] First rung: with three rows added the wavefront budget comes to 0.236 nm
+- [PASS] First rung: which keeps about 21 percent of the 0.30 nm allowed
+- [PASS] First rung: the focus budget keeps about 35 percent of 70 nm
+- [PASS] First rung: a 360 W source is a fifth above the 300 W the ceiling uses
+- [PASS] First rung: the ceiling of 1.56 W is 14 to 19 percent above the light that 130 wafers an hour need
+- [PASS] First rung: at most 19 percent above it
+- [PASS] First rung: one more reading of a tenth of a second takes 137.0 wafers an hour to 136.5
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 761 checks · 761 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 768 checks · 768 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

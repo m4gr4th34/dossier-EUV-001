@@ -4731,6 +4731,48 @@
     "hi": 0.32
    },
    {
+    "label": "First rung: with three rows added the wavefront budget comes to 0.236 nm",
+    "expr": "sqrt(0.10 ** 2 + (2 * 0.035 * sqrt(6)) ** 2 + (2 * 0.02 * sqrt(6)) ** 2 + 0.024 ** 2 + 0.05 ** 2 + 0.035 ** 2 + 0.035 ** 2 + 0.035 ** 2 + 0.0116 ** 2 + 0.0033 ** 2)",
+    "lo": 0.236,
+    "hi": 0.237
+   },
+   {
+    "label": "First rung: which keeps about 21 percent of the 0.30 nm allowed",
+    "expr": "100 * (0.30 - sqrt(0.10 ** 2 + (2 * 0.035 * sqrt(6)) ** 2 + (2 * 0.02 * sqrt(6)) ** 2 + 0.024 ** 2 + 0.05 ** 2 + 0.035 ** 2 + 0.035 ** 2 + 0.035 ** 2 + 0.0116 ** 2 + 0.0033 ** 2)) / 0.30",
+    "lo": 20.9,
+    "hi": 21.4
+   },
+   {
+    "label": "First rung: the focus budget keeps about 35 percent of 70 nm",
+    "expr": "100 * (70 - sqrt(20 ** 2 + 30 ** 2 + 15 ** 2 + 1 ** 2 + 10 ** 2 + 15 ** 2 + 15 ** 2)) / 70",
+    "lo": 34.5,
+    "hi": 35.3
+   },
+   {
+    "label": "First rung: a 360 W source is a fifth above the 300 W the ceiling uses",
+    "expr": "100 * (360 / 300 - 1)",
+    "lo": 19.9,
+    "hi": 20.1
+   },
+   {
+    "label": "First rung: the ceiling of 1.56 W is 14 to 19 percent above the light that 130 wafers an hour need",
+    "expr": "100 * (1.56 / 1.374 - 1)",
+    "lo": 13.4,
+    "hi": 13.7
+   },
+   {
+    "label": "First rung: at most 19 percent above it",
+    "expr": "100 * (1.56 / 1.308 - 1)",
+    "lo": 19.1,
+    "hi": 19.4
+   },
+   {
+    "label": "First rung: one more reading of a tenth of a second takes 137.0 wafers an hour to 136.5",
+    "expr": "3600 / (3600 / 137.0 + 0.1)",
+    "lo": 136.4,
+    "hi": 136.6
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
