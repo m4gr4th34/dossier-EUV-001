@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 88 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>150 resolved · 147 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>152 resolved · 147 open</b></span>
   </div>
 
 <section>
@@ -1370,11 +1370,11 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Tenth referee pass (major): twenty-two contradictions between the claim and what a builder would read</summary>
-    <div class="body">Version 1.5 said at its head that its specification sheets and build tests were still those of version 1.4 and that only wording differed. The referee listed twenty-two places where a builder reading them would be misled, and showed that pass marks differ, not wording. The test of the whole machine’s overlay passes at a target the dossier no longer uses. One test’s pass mark is failed by the design’s own budget row, and another’s by the claim’s own throughput figure, so a machine built exactly to the design would fail them.</div>
+    <div class="body">Version 1.5 said at its head that its specification sheets and build tests were still those of version 1.4 and that only wording differed. The referee listed twenty-two places where a builder reading them would be misled, and showed that pass marks differ, not wording. The test of the whole machine’s overlay passes at a target the dossier no longer uses. One test’s pass mark is failed by the design’s own budget row, and another’s by the claim’s own throughput figure, so a machine built exactly to the design would fail them. 11 December 2026 (chain 9, run 6): the sheets and twenty of the build tests are now generated from the results files for the present design point, and the three marks the budget’s own figures failed are replaced by those figures. The contradictions that sat in the sheets and tests are gone with their text. Those inside the sections of version 1.5 kept as reviewed remain until the document is rewritten as version 1.6; the claim section still counts 32 tests where there are now 36. Still open.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Tenth referee pass (moderate): the checking script guards the generated blocks and little else</summary>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Tenth referee pass (moderate): the checking script guards the generated blocks and little else</summary>
     <div class="body">The script that checks the document against the models’ results caught 30 of 60 single changes the referee made to the current text, and 3 of 10 changes to build-test pass marks. It caught every change to the claim, the design table and the budget tables, which are now generated. It caught none of seven changes to the requirement itself, such as 1.4 nm altered to 1.6 nm. The drafter ran the referee’s scripts and got the same counts. Not repaired.</div>
   </details>
 
@@ -1516,6 +1516,16 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Withdrawn: the dose budget counted raw pulses averaging out</summary>
     <div class="body">The dose budget assumed each pulse of the source varies by 1.5 percent and that the 135 pulses landing on a point average out. No pulse-to-pulse figure of the maker’s source was found, and other laser-plasma sources report 3 percent and more, at which averaging gives 0.78 percent against 0.5 allowed. The assumption is withdrawn. The dose is now a requirement on the bought-in source’s own control loop: 0.35 percent (three standard deviations) over the 2.7 milliseconds a point spends in the strip. The source’s maker reports 0.2 percent at 40 W in 2013 and 0.5 percent later, over exposures of two seconds. Whether the loop holds that over a few milliseconds is not shown; that part stays open under the dose entry. Ledger E55, G30, U30.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>What the checking script still does not notice</summary>
+    <div class="body">After the rework of 11 December 2026 the script compares the generated sheets, tests and tables whole. It still does not notice: a change to the generator, or to a results file made together with its record of what it was built on; the prose of the tests that were not regenerated; and 10 of the 48 changes on the tenth reviewer’s own list that still find their text, all of them in sections of version 1.5 kept as reviewed (the acceptance table’s scores, a judgement’s wording, two sentences of budget prose, the walls and the second rung). Two of fourteen lines of the old requirement section also escape it; both hold only version numbers. Ledger E56.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Pass marks set at a model’s expectation fail a good machine: restated with a stated rate</summary>
+    <div class="body">The ninth and tenth reviews found build-test marks placed exactly at what the stage model expects, which a machine built to the design would fail about half the time. The marks on the wafer table, the mask table and the two tables between two layers are now stated for the mean plus three standard deviations over 40 exposures and placed where a machine behaving as the model fails one time in twenty: 0.118, 0.100, 0.079 nm and 0.423 and 0.214 nm. A machine whose errors are a quarter larger fails at least 99 times in a hundred. The rate is a normal approximation built on the model’s own statistics, and the model’s noise is an assumption nothing read anchors. One mark, the scatter of the identified gain, is still a tenth above the model with no rate computed. Ledger E56.</div>
   </details>
 </section>
 

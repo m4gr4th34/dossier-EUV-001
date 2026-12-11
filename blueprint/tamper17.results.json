@@ -1,0 +1,26 @@
+{
+ "a. the requirement section as refereed": {
+  "caught": 12,
+  "missed": [
+   "version 1.4 scored against it, is in History.",
+   "| To spare in every budget | a fifth | this dossier's rule since version 1.0 |"
+  ],
+  "tried": 14
+ },
+ "b. the requirement as it stands": {
+  "caught": 10,
+  "missed": [],
+  "tried": 10
+ },
+ "c. the sheets' numbers": {
+  "caught": 20,
+  "missed": [],
+  "tried": 20
+ },
+ "d. the build tests' pass marks": {
+  "caught": 72,
+  "missed": [],
+  "tried": 72
+ },
+ "script_sha256": "0bbc79cd0ab26ed9f27a1bb021741268efcc236ab57bbc3ade3f1f9d05f9df09"
+}

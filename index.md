@@ -866,9 +866,17 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: and 9.6 times the reading the design carried
 - [PASS] First rung: 0.99 nm at the mask is a quarter of a nanometre at the wafer
 - [PASS] First rung: sixteen channels of 5 mm at 5.8 litres a minute run at a Reynolds number near 1,500
+- [PASS] First rung: an estimate of mean plus three standard deviations from 40 exposures scatters by 0.37 of one standard deviation
+- [PASS] First rung: so the wafer table’s mark sits at 0.118 nm where the model expects 0.111
+- [PASS] First rung: a machine at 1 particle per 10,000 wafers adds 9 or fewer in 50,000 wafers 97 times in a hundred
+- [PASS] First rung: with a sensor at 0.167 nm the scale row across the scan is 0.22 nm
+- [PASS] First rung: 0.15 nm over 0.5 m at 20 parts per billion a kelvin is 15 mK
+- [PASS] First rung: and 8 pm over the same length is 0.8 mK
+- [PASS] First rung: layers printed alike must show 1.12 nm or less to keep a fifth of 1.4 nm
+- [PASS] First rung: the checker now notices 38 of the reviewer’s 48 changes that still find their text, 79 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 837 checks · 837 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 845 checks · 845 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
