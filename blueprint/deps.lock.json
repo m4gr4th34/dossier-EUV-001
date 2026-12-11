@@ -222,6 +222,17 @@
   "on": "2026-12-10",
   "results": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363"
  },
+ "budget/tenth17.results.json": {
+  "deps": {
+   "budget/budget15.results.json": "31d509186d052bbec1ff36454e98574df1e8d44e5213a9e812cae9854107e785",
+   "budget/claim15.results.json": "a87b52acc07e2e2c5ea567878a4b03f2415ee76764fb620c05f61e8d981a4382",
+   "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
+   "imaging/marks17.results.json": "13f44d71ad649939e4526930a33214877f0b7416e47f379e5e66e71eaa19d909"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "c51cd59028444b7d3242a8ff00c0ce00207b062ca61e9bdbd86edb6300b872e2"
+ },
  "budget/usecase17.results.json": {
   "deps": {
    "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",

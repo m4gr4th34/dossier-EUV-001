@@ -4773,6 +4773,90 @@
     "hi": 136.6
    },
    {
+    "label": "First rung: against 2.0 nm the pair of layers keeps about 13 percent at its high end",
+    "expr": "100 * (2.0 - sqrt(1.008 ** 2 + 1.365 ** 2 + 0.354 ** 2)) / 2.0",
+    "lo": 13.0,
+    "hi": 13.6
+   },
+   {
+    "label": "First rung: and about 21 percent at its low end, so not a fifth throughout",
+    "expr": "100 * (2.0 - sqrt(1.008 ** 2 + 1.158 ** 2 + 0.354 ** 2)) / 2.0",
+    "lo": 21.0,
+    "hi": 21.5
+   },
+   {
+    "label": "First rung: marks and circuit patterns sit apart by about 1.2 nm at the least",
+    "expr": "sqrt((3 * 0.5641) ** 2 - 1.158 ** 2)",
+    "lo": 1.22,
+    "hi": 1.25
+   },
+   {
+    "label": "First rung: and about 1.5 nm at the most",
+    "expr": "sqrt((3 * 0.6729) ** 2 - 1.365 ** 2)",
+    "lo": 1.47,
+    "hi": 1.5
+   },
+   {
+    "label": "First rung: positioned from marks the pair comes to 2.0 nm at the least",
+    "expr": "sqrt(1.008 ** 2 + (3 * 0.5641) ** 2 + 0.354 ** 2)",
+    "lo": 1.99,
+    "hi": 2.01
+   },
+   {
+    "label": "First rung: and 2.4 nm at the most",
+    "expr": "sqrt(1.008 ** 2 + (3 * 0.7311) ** 2 + 0.354 ** 2)",
+    "lo": 2.43,
+    "hi": 2.45
+   },
+   {
+    "label": "First rung: with calibration and readings counted 130 wafers an hour need 1.33 W at the least",
+    "expr": "0.03696 / ((3600 / 130 - 4 - 0.16 - 0.2 - 0.1) / 96 - 0.098) * 200 * 0.026",
+    "lo": 1.33,
+    "hi": 1.34
+   },
+   {
+    "label": "First rung: and 1.40 W at the most",
+    "expr": "0.03696 / ((3600 / 130 - 4 - 0.84 - 0.2 - 0.1) / 96 - 0.098) * 200 * 0.026",
+    "lo": 1.4,
+    "hi": 1.41
+   },
+   {
+    "label": "First rung: the ceiling of 1.56 W is about 17 percent above the least of those",
+    "expr": "100 * (1.56 / 1.335 - 1)",
+    "lo": 16.7,
+    "hi": 17.0
+   },
+   {
+    "label": "First rung: and about 11 percent above the most",
+    "expr": "100 * (1.56 / 1.404 - 1)",
+    "lo": 11.0,
+    "hi": 11.3
+   },
+   {
+    "label": "First rung: 60 W held back of a 360 W source is a sixth of it",
+    "expr": "100 * 60 / 360",
+    "lo": 16.6,
+    "hi": 16.8
+   },
+   {
+    "label": "First rung: a wavefront budget of 0.2364 nm is 0.0036 nm inside a fifth of 0.30 nm",
+    "expr": "0.8 * 0.30 - 0.2364",
+    "lo": 0.003,
+    "hi": 0.004
+   },
+   {
+    "label": "First rung: ten billionths of a radian of turn moves the end of a 26 mm strip by 0.13 nm",
+    "expr": "10 * 0.013",
+    "lo": 0.12,
+    "hi": 0.14
+   },
+   {
+    "label": "First rung: one idle slot in a lot of 25 costs about 1.1 s a wafer",
+    "expr": "3600 / 130 / 25",
+    "lo": 1.1,
+    "hi": 1.12
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

@@ -447,7 +447,7 @@ Run 8. DONE (E44; budget/ninth17.py): NINTH hostile-referee pass - v1.4 FAILED, 
        CHAIN 7 ENDED; reported to the author; nothing scheduled.
        Original text: NINTH hostile-referee pass and verdict; STOP and report.
 
-## QUEUE 10 = CHAIN 8 (RUNNING since 2026-12-10 18:43 PT: the author's 'do research and make an informed decision ... then make the claim and move forward')
+## QUEUE 10 = CHAIN 8 (ENDED 2026-12-11 with the tenth referee pass; ran since 2026-12-10 18:43 PT: the author's 'do research and make an informed decision ... then make the claim and move forward')
 
 RULINGS IT WORKS UNDER (CLAUDE.md has the full text; research note in expedition/research_notes/):
 the overlay requirement is 1.4 nm (one machine, same wafer table) and 2.0 nm (other table or other machine),
@@ -461,7 +461,7 @@ comparison only; the source requirement is 360 W; 130 wafers/hour at 20 mJ/cm2 (
 | 3 | THE PAIR OF LAYERS (finding 3). Count the calibration as an offset. READ for what is published on measuring device patterns (SEM overlay, in-die targets) and on mask registration and write accuracy; size the correction on sourced figures. Then THINK about the design, not the bookkeeping: can both layers use ONE illumination setting (contacts under the lines' two poles failed at 1.41 - what about a setting that serves both, or contacts on a pitch that images under two poles, or the lower layer chosen so the pair is lines over lines)? Which layer pairs of a real 7 nm-generation chip did EUV print, and under what settings? Test any new model against an independent answer before it replaces a figure. | DONE (U10-U12, E47, G23; budget/product17.py). Read: device SEM overlay and mask placement are reported practice. One common setting exists (four poles, radius 0.06) but passes ~45% of the light: rejected. RULING U10: unlike layers scored against the machine's 2.5 of 3.5 nm on product - pair 1.66-1.81 nm along, 1.79-1.92 across uncorrected, a fifth kept; as a machine figure the pair stays OUTSIDE 1.4 nm. |
 | 4 | THE REST OF THE BUDGET (findings 7, 8, 10-14): tolerance-type groups at twice their size or a stated reason; cross-scan heat rows for seven zones at 15 mm; heater channels with common causes; marks with a stated false-fail rate; the five missing rows; isolation over Q and six carriers. Labels (finding 6): re-read every OPEN-CAVEATED row of chapter 2. | DONE (E48, H18, G24; budget/budget15.py = the budget of record for v1.5). Every row typed by how it behaves between two layers; total by Monte Carlo. As the design stood 1.123 nm (+19.8%: not a fifth). DESIGN CHANGE G24: image re-zeroed at every wafer -> 0.870 nm along (+37.9%), 0.740 across; +21.6% with slow states at limits; +10.2% with two judgements refused at once. Ten labels lowered. NOT done: finding 12 (marks with a false-fail rate: BT-10, BT-11), other line widths in one layer, scale transient at 15 mm. |
 | 5 | ONE DOCUMENT: BLUEPRINT.md v1.5-candidate rewritten from results against the new requirement (findings 9, 15, 16, 17); the nine stale build tests and the sheets regenerated; the seven missing designs stated as open work packages; consistency.py against the referee's 48 misses. Claim from tables17 / budget15 (its record, its readings and its seven judgements stated beside the figure) / require17 / product17; overlay table of record = budget15's generated blocks; G24 and the run-4 rules written into the sheets; finding 12's marks. | DONE IN PART (G25; budget/claim15.py). v1.5-candidate is one current document: claim, design point, budgets and seven work packages generated from results; proposal column added (P1, P2 not met; P3, P4 not claimed; P5 not run); v1.4 moved to History; chk_v15 with eight tamper self-tests. NOT DONE: sheets and build tests regenerated (nine stale tests, old wording, finding 12's marks), acceptance table re-scored, checker re-measured. |
-| 6 | TENTH hostile-referee pass and verdict; STOP and report. | next |
+| 6 | TENTH hostile-referee pass and verdict; STOP and report. | DONE 2026-12-11: v1.5 FAILED (P1-P5 NOT MET, P6 MET; 16 findings, 6 major; E49). Published; nothing reworked; no further run scheduled. |
 
 Each run: gates, commit, push, preview, then schedule the next. Standing rules: a figure that is right under a
 condition is quoted WITH the condition written into the design (a rule, a row, a test); a new model is tested
@@ -504,3 +504,36 @@ the layer pair a device uses, is expected at about 1.2-1.4 nm on one machine, no
 proposed 1.5 nm with less than a fifth to spare, outside the strict 1.046 nm by 13-36%. More arithmetic will
 not move that; a design change or a sourced metrology figure might.
 
+## CHAIN 8 ENDED (2026-12-11) - verdict of the tenth referee pass: v1.5 FAILS (P1-P5 NOT MET, P6 MET)
+
+16 findings, 6 major; all published in the audit trail and above the claim in BLUEPRINT.md; the drafter's reruns are
+ledger E49 (`blueprint/budget/tenth17.py`). The arithmetic was reproduced; the reading was refused. Nothing is
+scheduled. The author's rulings are needed BEFORE a next chain builds anything:
+
+1. **U10** (unlike layers against 2.5 nm of 3.5 nm on product): the referee judged it a widened tolerance in
+   substance. Keep it, strike it, or score the pair against 2.0 nm (U9's own figure when anything but like layers on
+   one table is in play)? The cited article also gives 2.4 / 1.9 nm for the next generation.
+2. May a like-on-like overlay figure count toward P2 at all (his 2026-12-09 16:21 'useful' ruling says the narrow
+   case does not close)?
+3. Light: accept 'no margin of a fifth' and a design level of 125-128 wph for a first attempt, or re-size the ceiling
+   (tables, heaters, cooling, source) so that 130 wph keeps a fifth with every per-wafer cost counted?
+4. Does a contact layer at 30-50 mJ/cm2 count against his 130? Another chain at all?
+
+## QUEUE 11 (written after the tenth referee pass; NOT started - waits for the author)
+
+What a next chain would do, drawn from the findings. Not more arithmetic on the same allowances.
+
+| # | Work | From finding |
+|---|---|---|
+| 1 | THE PAIR AS A MACHINE PLACES IT. One budget for fine lines over contacts with each layer placed from overlay MARKS: either marks designed to move as the device does under each pole setting (segmented marks; test with the image model against marks17.py), or an instrument for device patterns as a stated requirement of the claim and of P1. Score against whatever the author rules (and print 2.0 and 1.9 nm beside it). Add U8's second line everywhere the first is quoted. | 1, 2 |
+| 2 | READ, DO NOT PICK: the four allowances that carry 64% of the like-on-like variance (mask height / seating, mask clamping, wafer alignment, wafer clamp) and the image sensor on the wafer table. Search the open literature for measured repeatabilities (alignment-sensor reproducibility, reticle clamp and height repeatability, wafer-table clamping, through-the-lens image sensors) and replace each allowance by a sourced figure or a model; give every allowance ONE ledger row that owns it. Restore the four values tightened in chain 4 run 4 unless a source supports the tighter one. | 3, 8, 13 |
+| 3 | THE MAKER'S TEST. Read a definition of 'dedicated chuck overlay' (how many wafers, lots, days; which mask, dose and marks) or say plainly none was found; word U9's scope accordingly; compute the budget the way the test is run (per lot, mean plus three sigma over fields and wafers). | 13 |
+| 4 | LIGHT AS ONE CONVENTION. Every margin as (allowed - needed) / allowed; the light row with every per-wafer cost (readings, calibration, plate reading, idle slots for broken lots); if the author wants the fifth, a ceiling sized for it with tables, heaters and cooling re-run at that ceiling. | 4, 16 |
+| 5 | THE TABLES. Anchor the stage model's noise to a published figure; add position-dependent motor force and one rotational axis (yaw); relabel the budget row 'assumed noise through a simulated loop' until then. Rows for yaw, tilt, the mask table across the scan and the frame's scale across the wafer. | 9, 14 |
+| 6 | THE DOCUMENT. Sheets and build tests GENERATED from the same results as the claim (as the claim, design table and budgets are), with pass marks a conforming machine passes at a stated false-fail rate; the work-package table extended to everything the claim rests on (at least nine); 'is expected to, under ...' in every cell; consistency.py to compare the requirement table with require17 / product17 constants and the sheets and marks whole. Then re-measure the checker with the referee's two scripts (on file since this run: `blueprint/referee/tenth_tamper.py` and `tenth_tamper_bt.py`; they run only on a copy). | 5, 6, 7, 11, 15 |
+| 7 | THE WAVEFRONT'S HAIR. A sourced substrate figure with its area, and the band between figure and flare modelled. | 12 |
+| 8 | v1.6-candidate as one current document, then an ELEVENTH hostile-referee pass; STOP and report. | - |
+
+Standing rules, added to those above: a ruling on the requirement is put to the author WITH the facts against it
+before anything is built on it; every figure says how the machine would do the thing it assumes (marks, not device
+patterns; one plate, not the wafer); an allowance is not a result.

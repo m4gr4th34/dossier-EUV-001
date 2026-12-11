@@ -1037,6 +1037,63 @@ verification script, and its claim ledger all live here.
   BLUEPRINT.md from `/tmp/b/BLUEPRINT.pre85.md` (scratch, not in the repo). Build tests: 32, rows covered 60, allowances
   97. Audit: one OPEN entry for v1.5 itself; notes on four ninth-pass findings (all still open). 768 checks (765
   numeric); 135 resolved / 126 open.
+  **Chain 8 run 6, TENTH REFEREE PASS (2026-12-11): v1.5 FAILED - 16 findings, 6 major (8 moderate, 2 minor); the
+  referee scored P1-P5 NOT MET, P6 MET. It is a CANDIDATE, NOT a proposed blueprint; never say otherwise.** Rebuilt
+  independently and found to AGREE: the overlay of record from its 31 rows (0.872 / 0.741 nm against 0.870 / 0.740),
+  unlike layers, the other table, eight variants, the scan length, every throughput figure, the watts for 130 wph, the
+  wavefront sum, the pair-of-layers sums. Not rebuilt: heat, the image model, the fixed term between the pole settings.
+  What failed is the READING. Every major that could be rerun is confirmed by the drafter (`E49`, OPEN-UNVERIFIED;
+  `budget/tenth17.py`, 53 figures each within tolerance of the referee's): (1) **U10 IS A WIDENED TOLERANCE IN
+  SUBSTANCE (the referee's verdict)** - adopted the run after the pair failed 1.4 nm; its 2.5 nm is the two-machine half
+  of the superseded U5 and what the cited article says the OLDER machines reach (NXE:3350B / NXT:1980D); the same
+  article gives 2.4 / 1.9 nm for the next generation on the NXE:3400B (U9's own standard; the line was missing from
+  `U8`, now added after the drafter's own search confirmed it); U9 already says 2.0 nm when table or machine differs:
+  against 2.0 nm the pair keeps +13.3% to +21.2% along, +10.9% to +18.0% across - NOT a fifth. **U10 is NOT
+  withdrawn by the drafter (made under the author's delegation) but NOTHING may be said to keep a fifth under it
+  until the AUTHOR rules on it himself.** (2) the 'nothing corrected' pair had each layer fitted to DEVICE patterns;
+  placed from plain marks (E41) it is 2.001-2.284 nm (nine marks) or 2.163-2.440 (two ends): NOT a fifth even under
+  2.5 nm. (3) the like-on-like margin (0.870 nm, +37.9%) is one unreviewed design position (G24) plus unsourced
+  allowances: 18 allowance rows x 1.25 -> 1.069 nm, x 1.5 -> 1.266, x 2 -> 1.666 (OUTSIDE); the fifth is lost at x 1.32;
+  without G24 1.126 nm (+19.5%); 'any one judgement refused, at least +21.1%' is FALSE (+19.8%: WITHDRAWN); of eleven
+  pairs of refusals one keeps a fifth; and by the author's 2026-12-09 16:21 ruling a like-on-like figure does not by
+  itself answer 'useful'. (4) light: with the calibration (0.2 s a wafer) and plate reading (0.1 s) the claim itself
+  counts, 130 wph needs 1.335-1.404 W: the ceiling is 11.1-16.9% above the need (10.0-14.4% of the ceiling), 1.7-7.0%
+  with a slot idling; '13.6-19.3%' WITHDRAWN; the reserve is 60 of 360 W = 16.7% of the source. (5) at least NINE
+  things have no design (the seven + the zone-light sensor + any number for contamination; also named: the alignment
+  sensor reading the plate to 0.05 nm, the pole-setting changer, lot handling). (6) 22 contradictions between the claim
+  and the sheets / build tests / ledger; BT-26's mark (0.09 nm) is failed by the budget's own row (0.145), BT-20's
+  (138.0) by the claim's ceiling figure (136.5; 131.2 idle), BT-21's marks are 1.05 / 1.166 nm. Moderate: the checker
+  catches 30 of 60 single changes to the current part (requirement 0 of 7; sheets 2 of 10) and 3 of 10 build-test
+  marks (the drafter re-ran the referee's scripts: same counts); G24 unproven where it carries weight (share inside a
+  wafer one half / 0.8 / 0.9 / whole: +32.7 / +25.2 / +22.3 / +19.3%; sensor patents only); the tables' row is the
+  model's ASSUMED NOISE and nothing else (x 4: +15.2%); **eleven more labels LOWERED to OPEN-UNVERIFIED: `E19`, `E4`,
+  `E2`, `E17`, `E30`, `H10`, `E6`, `G1`, `H1`, `H2`, `J6`** (31 rows of chapter 2 keep OPEN-CAVEATED; earlier
+  paragraphs of this file still show old labels: the ledger is right; the chain-6 ruling that kept H10 is withdrawn);
+  table cells saying 'keeps a fifth' flatly; the wavefront keeps its fifth by 0.0036 nm; U9's SCOPE (same mask, same
+  dose) is the drafter's reading, in no source read - its numbers were accepted as NOT a widened tolerance; four
+  allowances are the values tightened in chain 4 run 4 (restored: 1.078 nm with G24, 1.421 OUTSIDE without); rows missing
+  (table yaw and tilt, mask table across the scan, frame scale across the wafer). WHAT MAY NOT BE SAID (the referee's
+  list, accepted): that overlay keeps a fifth for any case, in a sentence or a table cell; that the pair keeps a fifth
+  with nothing corrected; that 2.5 nm is the machine's share for one machine and one table; that the maker's 1.4 nm is
+  measured between layers printed alike, as a fact; that the like-on-like figure answers 'useful'; 13.6-19.3% as the
+  light margin; 130 wph without 'only above 1.33-1.40 W, lots falling well, at 20 mJ/cm2'; that seven things lack a
+  design; that the tables' figures are a simulated property; that the image is re-zeroed at every wafer without 'by a
+  sensor nothing read shows to exist, on one plate'; that the checker guards the requirement, sheets or marks.
+  BLUEPRINT.md is v1.5 AS REFEREED with the findings above the claim ('## What the tenth referee pass found', with
+  the list of withdrawn sentences), NOT reworked; its pre-review status is in History ('### The status of v1.5 before
+  its tenth referee pass'); consistency.py: `ST15` = that record, chk_v15's status checks read it, NEW chk_tenth /
+  chk_tenth_col (21 figures, the pairs table, nine status statements, the tenth column; eight tamper self-tests).
+  `/tmp/b/r6/t2.py` rebuilds BLUEPRINT.md from `/tmp/b/BLUEPRINT.pre86.md` (scratch). Build tests: 32, rows covered 69
+  (the lowered rows added to existing tests; E49, E17, E6 exempt with reasons). LESSON (a sixth time): a ruling on
+  the REQUIREMENT made by the party under test, after a failure, is read as a widened tolerance however it is
+  argued - put such a ruling to the author WITH the facts against it before building on it; and say what a figure
+  assumes about HOW THE MACHINE WOULD DO IT (marks, not device patterns). **CHAIN 8 ENDED. No chain is running: run 6
+  was set as the point to report to the author and wait. QUEUE 11 in the plan lists what a next chain would do.**
+  Author's decisions now pending: whether U10 stands, is struck, or becomes 2.0 nm (and whether he accepts U9 and its
+  scope); whether a like-on-like overlay figure may count toward P2 at all; whether a first-attempt blueprint may
+  state 'no light margin' and a design level below 130 wph (or the ceiling is re-sized); whether a contact layer at
+  30-50 mJ/cm2 counts against his 130; whether to run another chain; plus the older ones ('release chapter 1' +
+  F1-F5; the REPORTED doctrine question). 782 checks (779 numeric); 136 resolved / 142 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1062,7 +1119,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 135 RESOLVED and 126 OPEN (including
+  `editions/dossier.source.html` publishes 136 RESOLVED and 142 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

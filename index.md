@@ -797,9 +797,23 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the ceiling of 1.56 W is 14 to 19 percent above the light that 130 wafers an hour need
 - [PASS] First rung: at most 19 percent above it
 - [PASS] First rung: one more reading of a tenth of a second takes 137.0 wafers an hour to 136.5
+- [PASS] First rung: against 2.0 nm the pair of layers keeps about 13 percent at its high end
+- [PASS] First rung: and about 21 percent at its low end, so not a fifth throughout
+- [PASS] First rung: marks and circuit patterns sit apart by about 1.2 nm at the least
+- [PASS] First rung: and about 1.5 nm at the most
+- [PASS] First rung: positioned from marks the pair comes to 2.0 nm at the least
+- [PASS] First rung: and 2.4 nm at the most
+- [PASS] First rung: with calibration and readings counted 130 wafers an hour need 1.33 W at the least
+- [PASS] First rung: and 1.40 W at the most
+- [PASS] First rung: the ceiling of 1.56 W is about 17 percent above the least of those
+- [PASS] First rung: and about 11 percent above the most
+- [PASS] First rung: 60 W held back of a 360 W source is a sixth of it
+- [PASS] First rung: a wavefront budget of 0.2364 nm is 0.0036 nm inside a fifth of 0.30 nm
+- [PASS] First rung: ten billionths of a radian of turn moves the end of a 26 mm strip by 0.13 nm
+- [PASS] First rung: one idle slot in a lot of 25 costs about 1.1 s a wafer
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 768 checks · 768 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 782 checks · 782 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

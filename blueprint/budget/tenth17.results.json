@@ -1,0 +1,700 @@
+{
+ "against_referee": {
+  "across, high end, to spare under 1.9 nm, percent": {
+   "agrees": true,
+   "mine": 6.2,
+   "referee": 6.2
+  },
+  "along, high end, to spare under 2.0 nm, percent": {
+   "agrees": true,
+   "mine": 13.3,
+   "referee": 13.3
+  },
+  "base, across the scan (budget15: 0.740)": {
+   "agrees": true,
+   "mine": 0.7436,
+   "referee": 0.741
+  },
+  "base, along the scan (budget15: 0.870)": {
+   "agrees": true,
+   "mine": 0.8754,
+   "referee": 0.872
+  },
+  "common factor on the allowances at which the fifth is lost": {
+   "agrees": true,
+   "mine": 1.3181,
+   "referee": 1.32
+  },
+  "image re-zeroed once a lot, plate rows removed (G24 refused)": {
+   "agrees": true,
+   "mine": 1.1265,
+   "referee": 1.127
+  },
+  "least margin with ONE listed judgement refused, percent": {
+   "agrees": true,
+   "mine": 19.8,
+   "referee": 19.8
+  },
+  "mask height alone doubled": {
+   "agrees": true,
+   "mine": 1.1623,
+   "referee": 1.159
+  },
+  "noise x 2: total along the scan": {
+   "agrees": true,
+   "mine": 0.9469,
+   "referee": 0.956
+  },
+  "noise x 4: total along the scan": {
+   "agrees": true,
+   "mine": 1.1872,
+   "referee": 1.183
+  },
+  "pair across the scan, high": {
+   "agrees": true,
+   "mine": 1.7823,
+   "referee": 1.782
+  },
+  "pair across the scan, low": {
+   "agrees": true,
+   "mine": 1.6399,
+   "referee": 1.64
+  },
+  "pair along the scan, high": {
+   "agrees": true,
+   "mine": 1.7334,
+   "referee": 1.733
+  },
+  "pair along the scan, low": {
+   "agrees": true,
+   "mine": 1.5755,
+   "referee": 1.575
+  },
+  "pair placed from plain marks, nine marks, high": {
+   "agrees": true,
+   "mine": 2.284,
+   "referee": 2.285
+  },
+  "pair placed from plain marks, nine marks, low": {
+   "agrees": true,
+   "mine": 2.0013,
+   "referee": 1.999
+  },
+  "pair placed from plain marks, two ends, high": {
+   "agrees": true,
+   "mine": 2.4397,
+   "referee": 2.437
+  },
+  "pair placed from plain marks, two ends, low": {
+   "agrees": true,
+   "mine": 2.1627,
+   "referee": 2.162
+  },
+  "reserve as a share of the source, percent": {
+   "agrees": true,
+   "mine": 16.7,
+   "referee": 16.7
+  },
+  "restored, re-zeroed once a lot": {
+   "agrees": true,
+   "mine": 1.4209,
+   "referee": 1.426
+  },
+  "restored, with the image re-zeroed at every wafer": {
+   "agrees": true,
+   "mine": 1.0775,
+   "referee": 1.073
+  },
+  "room for one more row, nm": {
+   "agrees": true,
+   "mine": 0.0414,
+   "referee": 0.043
+  },
+  "share 0.5: to spare under 1.4 nm, percent": {
+   "agrees": true,
+   "mine": 32.6676,
+   "referee": 32.7
+  },
+  "share 0.8: to spare under 1.4 nm, percent": {
+   "agrees": true,
+   "mine": 25.2173,
+   "referee": 25.1
+  },
+  "share 0.9: to spare under 1.4 nm, percent": {
+   "agrees": true,
+   "mine": 22.3366,
+   "referee": 22.2
+  },
+  "share 1.0: to spare under 1.4 nm, percent": {
+   "agrees": true,
+   "mine": 19.2693,
+   "referee": 19.2
+  },
+  "substrate figure at which the fifth is lost, nm": {
+   "agrees": true,
+   "mine": 0.036,
+   "referee": 0.0361
+  },
+  "the 18 allowance rows x 1.25": {
+   "agrees": true,
+   "mine": 1.0688,
+   "referee": 1.065
+  },
+  "the 18 allowance rows x 1.50": {
+   "agrees": true,
+   "mine": 1.2657,
+   "referee": 1.262
+  },
+  "the 18 allowance rows x 2.00": {
+   "agrees": true,
+   "mine": 1.6656,
+   "referee": 1.658
+  },
+  "the image reading at 0.3 nm, not 0.045": {
+   "agrees": true,
+   "mine": 0.9727,
+   "referee": 0.972
+  },
+  "three refusals: G24, heat as booked, states cycling": {
+   "agrees": true,
+   "mine": 1.4355,
+   "referee": 1.444
+  },
+  "to spare with substrates at 0.040 nm, percent": {
+   "agrees": true,
+   "mine": 15.0916,
+   "referee": 15.2
+  },
+  "two refusals: G24 refused + allowances x 1.25": {
+   "agrees": true,
+   "mine": 1.3873,
+   "referee": 1.394
+  },
+  "two refusals: G24 refused + heat rows as booked": {
+   "agrees": true,
+   "mine": 1.3164,
+   "referee": 1.322
+  },
+  "two refusals: G24 refused + slow states cycling": {
+   "agrees": true,
+   "mine": 1.2695,
+   "referee": 1.276
+  },
+  "two refusals: allowances x 1.25 + heat rows as booked": {
+   "agrees": true,
+   "mine": 1.2498,
+   "referee": 1.247
+  },
+  "two refusals: allowances x 1.25 + slow states cycling": {
+   "agrees": true,
+   "mine": 1.1604,
+   "referee": 1.155
+  },
+  "two refusals: frame share one half + allowances x 1.5": {
+   "agrees": true,
+   "mine": 1.3704,
+   "referee": 1.372
+  },
+  "two refusals: frame share one half + heat rows as booked": {
+   "agrees": true,
+   "mine": 1.1571,
+   "referee": 1.161
+  },
+  "two refusals: frame share one half + slow states at their limits": {
+   "agrees": true,
+   "mine": 1.2558,
+   "referee": 1.253
+  },
+  "two refusals: frame share one half + slow states cycling": {
+   "agrees": true,
+   "mine": 1.0407,
+   "referee": 1.04
+  },
+  "two refusals: heat rows as booked + slow states at their limits": {
+   "agrees": true,
+   "mine": 1.2596,
+   "referee": 1.259
+  },
+  "two refusals: heat rows as booked + slow states cycling": {
+   "agrees": true,
+   "mine": 1.1561,
+   "referee": 1.155
+  },
+  "wafer alignment at 1 nm (the only figure on file, G14)": {
+   "agrees": true,
+   "mine": 1.6505,
+   "referee": 1.64
+  },
+  "watts for 130, and one slot idling a lot, high": {
+   "agrees": true,
+   "mine": 1.5329,
+   "referee": 1.533
+  },
+  "watts for 130, and one slot idling a lot, low": {
+   "agrees": true,
+   "mine": 1.4509,
+   "referee": 1.451
+  },
+  "watts for 130, readings only, high": {
+   "agrees": true,
+   "mine": 1.3724,
+   "referee": 1.372
+  },
+  "watts for 130, readings only, low": {
+   "agrees": true,
+   "mine": 1.3063,
+   "referee": 1.306
+  },
+  "watts for 130, with the calibration and the plate reading, high": {
+   "agrees": true,
+   "mine": 1.4037,
+   "referee": 1.404
+  },
+  "watts for 130, with the calibration and the plate reading, low": {
+   "agrees": true,
+   "mine": 1.3346,
+   "referee": 1.335
+  },
+  "with every cost: of the ceiling, high, percent": {
+   "agrees": true,
+   "mine": 14.4,
+   "referee": 14.4
+  },
+  "with every cost: of the ceiling, low, percent": {
+   "agrees": true,
+   "mine": 10.0,
+   "referee": 10.0
+  }
+ },
+ "checker": {
+  "build_test_marks_caught": 3,
+  "build_test_marks_tried": 10,
+  "referee_caught": 30,
+  "referee_tried": 60,
+  "requirement_caught": 0,
+  "requirement_tried": 7,
+  "rerun": "the referee's own script, run by the drafter on a copy: see the ledger note of E49"
+ },
+ "finding1": {
+  "across": {
+   "pair": [
+    1.64,
+    1.782
+   ],
+   "spare_1.9": [
+    13.7,
+    6.2
+   ],
+   "spare_2.0": [
+    18.0,
+    10.9
+   ],
+   "spare_2.5": [
+    34.4,
+    28.7
+   ]
+  },
+  "along": {
+   "pair": [
+    1.576,
+    1.733
+   ],
+   "spare_1.9": [
+    17.1,
+    8.8
+   ],
+   "spare_2.0": [
+    21.2,
+    13.3
+   ],
+   "spare_2.5": [
+    37.0,
+    30.7
+   ]
+  },
+  "keeps_a_fifth_under_2.0": false,
+  "keeps_a_fifth_under_2.5": true
+ },
+ "finding12": {
+  "margin_nm": 0.0036,
+  "room_one_row": 0.041,
+  "spare_at_0040": 15.1,
+  "substrate_losing_the_fifth": 0.036,
+  "total": 0.2364
+ },
+ "finding13": {
+  "restored": [
+   1.078,
+   23.0
+  ],
+  "restored_once_a_lot": [
+   1.421,
+   -1.5
+  ]
+ },
+ "finding16": {
+  "idle_slot_s": 1.108
+ },
+ "finding2": {
+  "keeps_a_fifth_under_2.5": false,
+  "marks_get_wrong": [
+   1.23,
+   1.49
+  ],
+  "nine marks": {
+   "fixed": [
+    1.69,
+    2.02
+   ],
+   "pair": [
+    2.001,
+    2.284
+   ],
+   "spare_2.0": [
+    -0.1,
+    -14.2
+   ],
+   "spare_2.5": [
+    19.9,
+    8.6
+   ]
+  },
+  "two ends": {
+   "fixed": [
+    1.88,
+    2.19
+   ],
+   "pair": [
+    2.163,
+    2.44
+   ],
+   "spare_2.0": [
+    -8.1,
+    -22.0
+   ],
+   "spare_2.5": [
+    13.5,
+    2.4
+   ]
+  }
+ },
+ "finding3": {
+  "alignment_1nm": [
+   1.651,
+   -17.9
+  ],
+  "allowance_rows": 18,
+  "allowances": {
+   "1.25": [
+    1.069,
+    23.7
+   ],
+   "1.50": [
+    1.266,
+    9.6
+   ],
+   "2.00": [
+    1.666,
+    -19.0
+   ]
+  },
+  "base": [
+   0.875,
+   0.744
+  ],
+  "claimed_least": 21.1,
+  "factor_losing_the_fifth": 1.32,
+  "four_largest_share_percent": 63,
+  "g24_refused": [
+   1.126,
+   19.5
+  ],
+  "least_spare_one_judgement_refused": 19.8,
+  "mask_height_doubled": [
+   1.162,
+   17.0
+  ],
+  "mask_seating_share_percent": 40,
+  "pairs": [
+   {
+    "keeps_a_fifth": false,
+    "name": "heat rows as booked + slow states at their limits",
+    "nm": 1.26,
+    "spare": 10.0
+   },
+   {
+    "keeps_a_fifth": false,
+    "name": "G24 refused + heat rows as booked",
+    "nm": 1.316,
+    "spare": 6.0
+   },
+   {
+    "keeps_a_fifth": false,
+    "name": "G24 refused + slow states cycling",
+    "nm": 1.269,
+    "spare": 9.3
+   },
+   {
+    "keeps_a_fifth": false,
+    "name": "frame share one half + heat rows as booked",
+    "nm": 1.157,
+    "spare": 17.4
+   },
+   {
+    "keeps_a_fifth": true,
+    "name": "frame share one half + slow states cycling",
+    "nm": 1.041,
+    "spare": 25.7
+   },
+   {
+    "keeps_a_fifth": false,
+    "name": "frame share one half + slow states at their limits",
+    "nm": 1.256,
+    "spare": 10.3
+   },
+   {
+    "keeps_a_fifth": false,
+    "name": "heat rows as booked + slow states cycling",
+    "nm": 1.156,
+    "spare": 17.4
+   },
+   {
+    "keeps_a_fifth": false,
+    "name": "allowances x 1.25 + slow states cycling",
+    "nm": 1.16,
+    "spare": 17.1
+   },
+   {
+    "keeps_a_fifth": false,
+    "name": "allowances x 1.25 + heat rows as booked",
+    "nm": 1.25,
+    "spare": 10.7
+   },
+   {
+    "keeps_a_fifth": false,
+    "name": "frame share one half + allowances x 1.5",
+    "nm": 1.37,
+    "spare": 2.1
+   },
+   {
+    "keeps_a_fifth": false,
+    "name": "G24 refused + allowances x 1.25",
+    "nm": 1.387,
+    "spare": 0.9
+   }
+  ],
+  "pairs_keeping_a_fifth": 1,
+  "pairs_tried": 11,
+  "rows": 31,
+  "three": [
+   1.436,
+   -2.5
+  ]
+ },
+ "finding4": {
+  "below_130_at_design_level": true,
+  "calibration_s_per_wafer": 0.2,
+  "cases": {
+   "and one slot idling a lot": {
+    "ceiling_over_need_percent": [
+     1.8,
+     7.5
+    ],
+    "of_the_ceiling_percent": [
+     1.7,
+     7.0
+    ],
+    "watts": [
+     1.451,
+     1.533
+    ],
+    "wph_ceiling": [
+     131.0,
+     134.3
+    ],
+    "wph_design": [
+     120.6,
+     123.4
+    ]
+   },
+   "readings only": {
+    "ceiling_over_need_percent": [
+     13.7,
+     19.4
+    ],
+    "of_the_ceiling_percent": [
+     12.0,
+     16.3
+    ],
+    "watts": [
+     1.306,
+     1.372
+    ],
+    "wph_ceiling": [
+     138.1,
+     141.8
+    ],
+    "wph_design": [
+     126.6,
+     129.7
+    ]
+   },
+   "with the calibration and the plate reading": {
+    "ceiling_over_need_percent": [
+     11.1,
+     16.9
+    ],
+    "of_the_ceiling_percent": [
+     10.0,
+     14.4
+    ],
+    "watts": [
+     1.335,
+     1.404
+    ],
+    "wph_ceiling": [
+     136.5,
+     140.1
+    ],
+    "wph_design": [
+     125.3,
+     128.3
+    ]
+   }
+  },
+  "claimed_margin": [
+   13.6,
+   19.3
+  ],
+  "idle_slot_s": 1.108,
+  "plate_s": 0.1,
+  "reserve_of_source_percent": 16.7,
+  "reserve_over_used_percent": 20.0
+ },
+ "finding5": {
+  "also_needed": [
+   {
+    "in_current_part": true,
+    "in_work_packages": false,
+    "what": "the sensor that reads each mask's light zone by zone"
+   },
+   {
+    "in_current_part": true,
+    "in_work_packages": false,
+    "what": "contamination and the life of the optics"
+   }
+  ],
+  "at_least": 9,
+  "listed": 7,
+  "named_by_referee_not_counted": [
+   "the alignment sensor reading the plate's mark to 0.05 nm",
+   "the mechanism and time for changing pole settings",
+   "lot handling that returns a wafer to its table"
+  ]
+ },
+ "finding6": {
+  "contradictions_listed_by_referee": 22,
+  "marks": {
+   "bt20_fails_design": true,
+   "bt20_mark": 138.0,
+   "bt21_mark": 1.05,
+   "bt21_not_the_requirement": true,
+   "bt26_fails_design": true,
+   "bt26_mark": 0.09,
+   "budget_row": 0.145,
+   "ceiling_best": 136.5,
+   "ceiling_idle": 131.2,
+   "requirement": 1.4
+  },
+  "strings": {
+   "0.23 of an allowed": [
+    true,
+    false
+   ],
+   "1.165-1.166": [
+    true,
+    false
+   ],
+   "1.166": [
+    true,
+    true
+   ],
+   "126.5-129.6": [
+    true,
+    false
+   ],
+   "138.0": [
+    true,
+    true
+   ],
+   "926 Hz": [
+    true,
+    true
+   ],
+   "QUEUE 7": [
+    true,
+    false
+   ],
+   "held to 0.01%": [
+    true,
+    false
+   ],
+   "mass condition": [
+    true,
+    true
+   ],
+   "proposed": [
+    true,
+    true
+   ],
+   "strict": [
+    true,
+    true
+   ],
+   "v1.2 has not been reviewed": [
+    true,
+    false
+   ]
+  },
+  "strings_present": 12,
+  "strings_searched": 12
+ },
+ "finding8": {
+  "0.5": [
+   0.943,
+   32.7
+  ],
+  "0.8": [
+   1.047,
+   25.2
+  ],
+  "0.9": [
+   1.087,
+   22.3
+  ],
+  "1.0": [
+   1.13,
+   19.3
+  ],
+  "reading_0.3nm": [
+   0.973,
+   30.5
+  ]
+ },
+ "finding9": {
+  "drift_part": 0.159,
+  "noise_part": 0.203,
+  "x2": [
+   0.436,
+   0.947,
+   32.4
+  ],
+  "x4": [
+   0.827,
+   1.187,
+   15.2
+  ]
+ },
+ "script_sha256": "e5911ccc8dfb76f8b8901975dadfe8817d6ffebec528e92ca9ea00ad167c3e09",
+ "validation_ok": true
+}
