@@ -1,14 +1,22 @@
 #!/usr/bin/env python3
-"""The drafter's own tamper test of consistency.py (chain 9 run 6, ledger E56). Not the referee's: theirs are in referee/.
+"""The drafter's own tamper test of consistency.py (chain 9 run 6, ledger E56; widened in run 7 for version 1.6, ledger E57).
+Not the referee's: theirs are in referee/.
 
-It copies the repository to a throw-away folder, and there changes ONE number on ONE line at a time, in four places a builder
-reads, and counts how often consistency.py notices:
-  (a) the requirement section of BLUEPRINT.md as the tenth referee read it;
+It copies the repository to a throw-away folder, and there changes ONE number on ONE line at a time in the places a builder
+reads, and counts how often consistency.py notices. Since version 1.6 the surfaces are those of the CURRENT part of
+BLUEPRINT.md (everything before History) and of BUILD_TESTS.md:
+  (a) the prose of the section 'The requirement' of version 1.6 (it was the requirement section of version 1.5 in run 6;
+      that run's counts are kept in referee/tamper17.run6.results.json);
   (b) the table of the requirement as it stands (between REQ17 BEGIN / END);
   (c) the 'Numbers' line of each specification sheet - its first number, then its last;
-  (d) the 'Pass' line of each build test in BUILD_TESTS.md - its first number, then its last.
+  (d) the 'Pass' line of each build test in BUILD_TESTS.md - its first number, then its last;
+  (e) the status; (f) the claim and its judgements; (g) the proposal table's column for version 1.6 (the first number of each
+  row, which lies in that column); (h) the acceptance table; (i) the design point; (j) the budgets and the 34 overlay rows;
+  (k) the twelve work packages - for (e) to (k) the first number of each line;
+  (l) every line written by hand (the introduction, the proposal test with the earlier referees' columns, section notes, the
+      walls, the second rung) - its last number.
 Numbers inside dates and ledger ids are left alone; a line with no other number is skipped. Nothing in the repository is
-edited. Writes tamper17.results.json beside this script. Run: python3 tamper17.py (about three minutes)."""
+edited. Writes tamper17.results.json beside this script. Run: python3 tamper17.py (about six minutes)."""
 import os, re, sys, json, shutil, subprocess, tempfile, hashlib
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 NUM = re.compile(r"(?<![A-Za-z0-9.\-])(\d+(?:\.\d+)?)(?![0-9]*-\d\d)(?![A-Za-z0-9])")
@@ -28,10 +36,22 @@ def main():
     assert not run(bp), "the copy does not pass before any change"
     cur = B[:B.index("## History")]
     def lines_between(text, a, b): i = text.index(a); return text[i:text.index(b, i)].split("\n")
-    surfaces = [("a. the requirement section as refereed", F, B, [l for l in lines_between(cur, "## The requirement: what a useful 17 nm machine must do", "## What v1.5 claims") if l.strip()], ("first",)),
+    def block(tag): return [l for l in lines_between(cur, "<!-- %s BEGIN" % tag, "<!-- %s END -->" % tag)[1:] if l.strip()]
+    req = lines_between(cur, "## The requirement\n", "## What v1.6 claims"); tab = set(lines_between(cur, "<!-- REQ17 BEGIN", "<!-- REQ17 END -->"))
+    sys.path.insert(0, os.path.join(bp, "budget")); import claim16 as C16; hw = set(C16.handwritten(cur).split("\n")); prow = [l for l in cur.split("\n") if re.match(r"\| P[1-6] \|", l)]
+    hand = [l for l in cur.split("\n") if l in hw and l.strip() and not l.startswith("<") and not l.startswith("|---")] + prow      # a proposal row's last number lies in an earlier column, kept as the record
+    surfaces = [("a. the requirement's prose", F, B, [l for l in req if l.strip() and l not in tab and not l.startswith("<!--") and not l.startswith("## ")], ("first",)),
                 ("b. the requirement as it stands", F, B, [l for l in lines_between(cur, "<!-- REQ17 BEGIN", "<!-- REQ17 END -->")[1:] if l.startswith("| ") and not l.startswith("|---")], ("first",)),
                 ("c. the sheets' numbers", F, B, [l for l in lines_between(cur, "<!-- SPEC SHEETS BEGIN", "<!-- SPEC SHEETS END -->") if l.startswith("- **Numbers:**")], ("first", "last")),
-                ("d. the build tests' pass marks", G, T, [l for l in T.split("\n") if l.startswith("- **Pass:**")], ("first", "last"))]
+                ("d. the build tests' pass marks", G, T, [l for l in T.split("\n") if l.startswith("- **Pass:**")], ("first", "last")),
+                ("e. the status", F, B, block("STATUS16"), ("first",)),
+                ("f. the claim and its judgements", F, B, block("CLAIM16") + block("JUDGE16"), ("first",)),
+                ("g. the proposal table's column for version 1.6", F, B, [l for l in cur.split("\n") if re.match(r"\| P[1-6] \|", l)], ("first",)),
+                ("h. the acceptance table", F, B, [l for l in block("ACCEPT16") if l.startswith("| A")], ("first",)),
+                ("i. the design point", F, B, [l for l in block("DESIGN16") if not l.startswith("|---")][1:], ("first",)),
+                ("j. the budgets and the overlay rows", F, B, [l for l in block("BUDGETS16") + block("OVERLAY16") if l.startswith("| ") and not l.startswith("|---")], ("first",)),
+                ("k. the twelve work packages", F, B, [l for l in block("PACKAGES16") if not l.startswith("|---")][1:], ("first",)),
+                ("l. what is written by hand", F, B, hand, ("last",))]
     out = {}
     try:
         for name, path, text, lines, whiches in surfaces:
@@ -39,8 +59,9 @@ def main():
             for l in lines:
                 for w in whiches:
                     v = variants(l, w)
-                    if v is None or v == l or text.count(l) != 1: continue
-                    open(path, "w", encoding="utf-8").write(text.replace(l, v)); c = run(bp); tried += 1; caught += c
+                    head = cur if path == F else text                      # a line of BLUEPRINT.md is changed in the current part only: History may hold a copy of it
+                    if v is None or v == l or head.count(l) != 1: continue
+                    open(path, "w", encoding="utf-8").write(text.replace(l, v, 1) if path == F and text.index(l) < len(cur) else text.replace(l, v)); c = run(bp); tried += 1; caught += c
                     if not c: missed.append(l[:90])
             open(path, "w", encoding="utf-8").write(text); out[name] = dict(tried=tried, caught=caught, missed=missed); print("%-40s caught %d of %d" % (name, caught, tried), flush=True)
     finally: shutil.rmtree(tmp, ignore_errors=True)

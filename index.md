@@ -874,9 +874,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: and 8 pm over the same length is 0.8 mK
 - [PASS] First rung: layers printed alike must show 1.12 nm or less to keep a fifth of 1.4 nm
 - [PASS] First rung: the checker now notices 38 of the reviewer’s 48 changes that still find their text, 79 percent
+- [PASS] First rung: of the 12 things the claim rests on, 10 have no design
+- [PASS] First rung: 17 of the overlay budget’s 34 rows are picked sizes, one half
+- [PASS] First rung: the pair at 1.579 nm is 21 percent inside 2.0 nm
+- [PASS] First rung: and 16.9 percent inside 1.9 nm, not a fifth
+- [PASS] First rung: on the other wafer table, 0.917 nm and 0.316 nm in quadrature are 0.97 nm
+- [PASS] First rung: the one published reading, 0.43 nm, is 2.6 times the 0.167 nm the pair needs
+- [PASS] First rung: the wavefront total, 0.2368 nm, is 0.0032 nm inside a fifth under 0.30 nm
+- [PASS] First rung: in the worst case counted, 1.534 W needed of 1.924 W leaves 20 percent
+- [PASS] First rung: a layer at 30 mJ/cm2 gets the scan speed of one at 20 mJ/cm2 at two thirds of the light: 1.283 W
+- [PASS] First rung: the mask-height row is carried 2.3 percent above its own conversion
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 845 checks · 845 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 855 checks · 855 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

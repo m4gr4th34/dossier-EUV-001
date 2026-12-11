@@ -6,7 +6,7 @@ Each test settles numbers this design assumes but cannot prove on paper. Report 
 ledger rows and budget rows it touches are listed with it. The order is by how early a test can be run and how much
 of the design it puts at risk. Level: what to test and the pass mark. No process recipes. Nothing here is ASML's.
 
-**Regenerated from results on 2026-12-11 (chain 9, run 6; the drafter's work; no referee has read it).** The tenth referee pass found twenty-two contradictions between the claim and this list, and marks that the budget's own figures fail. Since then the marks of BT-01, BT-03, BT-05, BT-08 to BT-13, BT-15, BT-20 to BT-22, BT-24, BT-26 to BT-28, BT-30 and BT-31 are written from the results files for the design point of chain 9: a source of 415 W of which a fresh machine uses 370 W, a ceiling of 1.924 W at the wafer, 0.370 m/s, an overlay requirement of 1.4 nm for layers printed alike and 2.0 nm for the pair of layers a chip uses. BT-33 to BT-36 are new. Marks on the tables are stated so that a machine behaving as the model fails them one time in twenty. The other tests are as they were. The list as the tenth referee read it is kept in `referee/BUILD_TESTS.as_refereed_tenth.md`. The paragraphs below are the record of earlier passes; where they name figures, those are figures of their day.
+**These are the tests of version 1.6 of the candidate, regenerated from results on 2026-12-11 (chain 9, run 6; the drafter's work; no referee has read them).** The tenth referee pass found twenty-two contradictions between the claim and this list, and marks that the budget's own figures fail. Since then the marks of BT-01, BT-03, BT-05, BT-08 to BT-13, BT-15, BT-20 to BT-22, BT-24, BT-26 to BT-28, BT-30 and BT-31 are written from the results files for the design point of chain 9: a source of 415 W of which a fresh machine uses 370 W, a ceiling of 1.924 W at the wafer, 0.370 m/s, an overlay requirement of 1.4 nm for layers printed alike and 2.0 nm for the pair of layers a chip uses. BT-33 to BT-36 are new. Marks on the tables are stated so that a machine behaving as the model fails them one time in twenty. The other tests are as they were. The list as the tenth referee read it is kept in `referee/BUILD_TESTS.as_refereed_tenth.md`. The paragraphs below are the record of earlier passes; where they name figures, those are figures of their day.
 
 **Sixth referee pass, 2026-12-09, finding 9, and what was done about it (chain 5, run 4).** The referee found that several tests
 could not be run or could not fail as written. Since then every pass mark is a number (the generator refuses one that is not), every
@@ -204,7 +204,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-20  Throughput
 
-- **Settles:** ledger G5, G7, G9, G11, G13, G17, G20, E33, H2, E53, G28, G30; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms; throughput - per layer
+- **Settles:** ledger G5, G7, G9, G11, G13, G17, G20, E33, H2, E53, G28, G30, E57; budget rows: throughput - exchange 4 s; throughput - 20 m/s2 and 26 ms; throughput - per layer
 - **Test article:** The two tables and the wafer handler.
 - **Measure:** Time per field and time to exchange wafers over a full lot, for each layer at its own dose, with the per-wafer measurements of BT-28 included.
 - **Pass:** At 20 mJ/cm2, with 4 s per exchange, 0.16 to 0.84 s of readings through the optics, the plate reading and the tables' calibration counted: 130 wafers an hour with no more than 1.405 W at the wafer when lots fall well, and with no more than 1.534 W when one table slot idles a lot. At the ceiling of 1.924 W (a scan of 36.96 mm at 0.370 m/s): at least 142.5 wafers an hour in that worst listed case and 149.1 when lots fall well. A layer needing more dose is reported at its own rate and is not held to 130 (U13).
@@ -213,7 +213,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25, E52, E54, E51, U9, U13; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
+- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25, E52, E54, E51, U9, U13, G31, E57; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
 - **Test article:** One machine against itself over days, with reference wafers carrying 17 nm lines and coarse marks. A second machine only to report the two-machine figure, which is a stated limit of this design and not a pass mark.
 - **Measure:** Overlay of a second layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 nm lines, and 17 nm lines over a coarse feature. Then the same with the second layer given half the dose, so that the heat in wafer and mask differs between the layers while the heaters hold the mirrors' heat as it was, and the overlay averaged over the wafers to leave the part that repeats. Then, at full dose, with every heater zone of every mirror stepped by its steadiness figure between the layers.
 - **Pass:** Mean plus three standard deviations, one machine, both layers on the same wafer table with the same field layout. LAYERS PRINTED ALIKE (the same mask or masks of equal light, the same dose): the requirement is 1.4 nm; with its fifth to spare the mark is 1.12 nm or less along the scan and across it (the budget as read expects 0.917 and 0.782 nm; E54). THE PAIR OF LAYERS A CHIP USES (17 nm lines under two poles over contacts under four, each placed from its marks, the measured profile written into one mask), read on the device patterns: the requirement is 2.0 nm; with its fifth the mark is 1.6 nm or less in both directions (expected 1.449-1.579 nm along the scan and 1.284-1.418 nm across it). The other wafer table or a second machine: 2.0 nm (a stated limit; not claimed with a fifth).
@@ -416,6 +416,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E53 | OPEN-UNVERIFIED | BT-10, BT-12, BT-20 |
 | E54 | OPEN-UNVERIFIED | BT-10, BT-11, BT-21, BT-30, BT-31, BT-33, BT-34 |
 | E55 | OPEN-UNVERIFIED | BT-03, BT-24, BT-26, BT-28, BT-30, BT-34, BT-35, BT-36 |
+| E57 | OPEN-UNVERIFIED | BT-20, BT-21 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
@@ -440,6 +441,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G28 | OPEN-UNVERIFIED | BT-05, BT-20, BT-35 |
 | G29 | OPEN-UNVERIFIED | BT-10, BT-30, BT-31, BT-33, BT-34 |
 | G30 | OPEN-UNVERIFIED | BT-05, BT-20, BT-24, BT-27, BT-28, BT-30, BT-34, BT-35, BT-36 |
+| G31 | OPEN-UNVERIFIED | BT-21 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
@@ -470,6 +472,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | U22 | REPORTED | BT-10, BT-34 |
 | U23 | REPORTED | BT-24 |
 | U24 | REPORTED | BT-01 |
+| U26 | REPORTED | BT-28 |
 | U27 | REPORTED | BT-30 |
 | U28 | REPORTED | BT-22, BT-35 |
 | U29 | REPORTED | BT-22 |

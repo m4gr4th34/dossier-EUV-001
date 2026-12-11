@@ -49,6 +49,32 @@
   "on": "2026-12-10",
   "results": "a87b52acc07e2e2c5ea567878a4b03f2415ee76764fb620c05f61e8d981a4382"
  },
+ "budget/claim16.results.json": {
+  "deps": {
+   "budget/budget15.py": "0726ba2277fc1f3d35b6c390387f87fc9116e56d8feb155afee3ff678dcdcac3",
+   "budget/budget15.results.json": "31d509186d052bbec1ff36454e98574df1e8d44e5213a9e812cae9854107e785",
+   "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",
+   "budget/layer17.results.json": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704",
+   "budget/light17.py": "cc981284aacbd4a620e2c71e1731486d04899890c81ee6d3c2795c2fc032a810",
+   "budget/light17.results.json": "af857c312c000544e4bf4c6c41887073e0ebf6094e03197b50d9afe112009710",
+   "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
+   "budget/packages17.py": "9ee2aaf3ef0009d6815babab9fdae4d07fc7b52ccc430398dae8714bdab4ae72",
+   "budget/packages17.results.json": "260b81017f79209c4f198c65538ab193de2ef86671dde4081cae8ca8c056a7b0",
+   "budget/placed17.results.json": "440bbbaaa60bcb8bc5640250e66ba55c703355bd0953b68f74adef44e10d63d8",
+   "budget/rows17.py": "de12c6c5314d89d1bcdac3608d7ca60c09df349e2716ed9f14343d0f86554b49",
+   "budget/rows17.results.json": "91e4e3be78aaa6a97da8b2d7a49267313d919ea58d181a23a5d0aeb0aacf8a41",
+   "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
+   "budget/sourced17.results.json": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444",
+   "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
+   "build_tests.py": "2942be8a700b735fd165bd1436c027d30c0664ea5cb23e669efcdb0b9697b943",
+   "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
+   "imaging/across17.results.json": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8",
+   "imaging/contact17.results.json": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "2c13f60a6a10c235fe819f078c3f83d5ab3dcae9d5144c4d96a4033649c37e90"
+ },
  "budget/crossrows17.results.json": {
   "deps": {
    "budget/frame17.py": "3d82b1d7e6525f759565c372331d8763808db2a5b5c48745a5ed415c307d4fdd",

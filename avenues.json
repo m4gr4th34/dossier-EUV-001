@@ -5235,6 +5235,66 @@
     "hi": 79.3
    },
    {
+    "label": "First rung: of the 12 things the claim rests on, 10 have no design",
+    "expr": "12 - 2",
+    "lo": 10,
+    "hi": 10
+   },
+   {
+    "label": "First rung: 17 of the overlay budget’s 34 rows are picked sizes, one half",
+    "expr": "100 * 17 / 34",
+    "lo": 50,
+    "hi": 50
+   },
+   {
+    "label": "First rung: the pair at 1.579 nm is 21 percent inside 2.0 nm",
+    "expr": "100 * (2.0 - 1.579) / 2.0",
+    "lo": 21.0,
+    "hi": 21.1
+   },
+   {
+    "label": "First rung: and 16.9 percent inside 1.9 nm, not a fifth",
+    "expr": "100 * (1.9 - 1.579) / 1.9",
+    "lo": 16.8,
+    "hi": 17.0
+   },
+   {
+    "label": "First rung: on the other wafer table, 0.917 nm and 0.316 nm in quadrature are 0.97 nm",
+    "expr": "sqrt(0.917 ** 2 + 0.316 ** 2)",
+    "lo": 0.969,
+    "hi": 0.971
+   },
+   {
+    "label": "First rung: the one published reading, 0.43 nm, is 2.6 times the 0.167 nm the pair needs",
+    "expr": "0.43 / 0.167",
+    "lo": 2.5,
+    "hi": 2.6
+   },
+   {
+    "label": "First rung: the wavefront total, 0.2368 nm, is 0.0032 nm inside a fifth under 0.30 nm",
+    "expr": "0.8 * 0.30 - 0.2368",
+    "lo": 0.0031,
+    "hi": 0.0033
+   },
+   {
+    "label": "First rung: in the worst case counted, 1.534 W needed of 1.924 W leaves 20 percent",
+    "expr": "100 * (1.924 - 1.534) / 1.924",
+    "lo": 20.2,
+    "hi": 20.4
+   },
+   {
+    "label": "First rung: a layer at 30 mJ/cm2 gets the scan speed of one at 20 mJ/cm2 at two thirds of the light: 1.283 W",
+    "expr": "1.924 * 20 / 30",
+    "lo": 1.28,
+    "hi": 1.29
+   },
+   {
+    "label": "First rung: the mask-height row is carried 2.3 percent above its own conversion",
+    "expr": "100 * (0.1395 / 0.1363 - 1)",
+    "lo": 2.2,
+    "hi": 2.5
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
