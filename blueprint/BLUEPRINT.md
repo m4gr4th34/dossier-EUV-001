@@ -30,6 +30,16 @@ allows; it is not called closed (E60, G32). With the poles as they were the need
 1.452-1.534 W). Not re-derived for the new poles: the heater zones, and the fixed difference between the two pole settings on
 which every figure for the pair of layers rests. No reviewer has read this.
 
+**Chain 10, run 2 (2026-12-11): on the sensor that is published, overlay has no fifth.** Version 1.6 re-zeroed the image at every
+wafer from one reading taken as good to 0.045 nm; one reading of the published sensor is 1.36 nm if its noise averages (U26). The
+position now taken is to re-zero from a running average of the last 10 wafers' readings, which is how the published figure of
+0.43 nm is stated (G33). With three stale inputs corrected as well, two layers printed alike are expected within 1.294 nm of each
+other along the scan and 1.334 nm across it: inside the 1.4 nm requirement by 7.6% and 4.7%, not by a fifth, and only if the
+frame's slow states take about four lots or more to swing (E61). A fifth would need one reading good to 0.61 nm, 2.2 times better
+than the published sensor read as noise, where version 1.6 needed 8.1 times. The pair of layers, on fixed terms that are still
+those of the old poles, is expected at or just outside 1.4 nm for the machine's part and +5.6% to +13.0% inside 2.0 nm as
+a whole. Overlay is not closed for any case. This run has had no review.
+
 The status, the requirement, the claim and every table of this document down to the specification sheets are assembled by
 `budget/claim16.py` from the results the models last wrote (the requirement's table and the sheets by `build_tests.py`).
 `consistency.py` rebuilds each block and fails if a character differs; what is written by hand is compared with a kept copy.
@@ -252,6 +262,85 @@ reflections leave. It is a requirement on a subsystem, reported to exist for mac
 - The fixed difference between the two pole settings, on which every figure for the pair of layers rests, was NOT recomputed. It will change: under the leaf the lines are expected to move 2.131 nm per nm of coma where they moved 0.793, and 5.016 nm per nm of trefoil where they moved 6.474; the contacts 3.984 nm per nm of coma where they moved 4.556. The only indication on file is that the contacts moved by 0.03 nm (1 sigma) when their poles went from 0.18 to 0.12.
 - The marks, the pole balance and the dose at the wafer were not recomputed for the new poles.
 - The claim, the design point, the sheets and the build tests below still describe the poles of version 1.6.
+
+## Since the eleventh review: an overlay budget without a fine reading at every wafer (chain 10, run 2)
+
+*Added 2026-12-11. Unreviewed. Ledger U33 (REPORTED), E61 and G33 (both OPEN-UNVERIFIED); script `budget/noread17.py`, which edits no
+model. The sections below this one are still v1.6 AS REFEREED.*
+
+**What was wrong.** Version 1.6 took out the frame's slow drift by reading the image through the optics at every wafer and
+re-zeroing on that one reading, carried at 0.045 nm. The one published figure for such a sensor is 0.43 nm "after 10 wafers
+averaging" (U26). If that is noise that averages, one reading is 1.36 nm; used as version 1.6 used it, layers printed alike come
+to 2.194 nm along the scan and 2.874 nm across it, outside the 1.4 nm requirement (the eleventh referee's finding 1). The
+same sensor reads the scale across the scan, and the alignment sensor reads a mark on the same plate; both rows are now carried
+at what is on file (1.36 nm, and 1.0 nm a mark with 16 marks read on the idle table, 2.24 s of its slot).
+
+**Three stale inputs, corrected first** (finding 11). The frame's scale across the wafer is carried at the 15 mK bound on its mean
+temperature (0.045 nm, not 0.0024); alignment at the wafer's edge (0.289 nm, not the 0.224 nm of the wafer's average); the cooling
+plates' mismatch of 2.1% is named what it is, a picked requirement. 18 of the 34 rows are now picked values. By
+themselves these take version 1.6's figure from 0.917 / 0.782 nm to 0.982 / 0.855 nm.
+
+**What was read for this run** (U33). Aligning the mask's image to the wafer table at every wafer is reported practice on the
+makers' machines. Nothing read gives the reproducibility of one such alignment, anything of the kind for an EUV machine, or how
+far the reference drifts inside a lot. The abstract behind U26 adds one constraint: it puts its 0.58 nm at about 30% of that
+scanner's one-machine overlay, so about 1.9 nm, and two layers each aligned to 1.36 nm would come to 1.92 nm by themselves. So
+1.36 nm is the most one alignment can be, not what it is expected to be. That is this dossier's inference; the budget below
+carries the figure as published, an average over ten wafers.
+
+**The ways the image could be re-zeroed.** Every figure is the model's expectation for two layers printed alike on one machine
+and one wafer table, at the ceiling, with the 34 rows rebuilt and all other rows as in version 1.6.
+
+<!-- NOREAD17 BEGIN (generated by budget/noread17.py; do not edit) -->
+| | How the image is re-zeroed | Layers alike, along / across (nm) | Spare under 1.4 nm | Inside 1.4 nm? | A fifth to spare? | What it rests on |
+|---|---|---|---|---|---|---|
+| W0 | Version 1.6 as it stood: one reading at every wafer, taken as good to 0.045 nm | 0.917 / 0.782 | +34.5% / +44.1% | yes | yes | the reading is 30 times finer than one reading of the published sensor |
+| W0s | the same with the stale inputs corrected | 0.982 / 0.855 | +29.9% / +38.9% | yes | yes | frame scale 0.045 nm (was 0.0024), alignment 0.289 nm (was 0.224) |
+| W1 | The published sensor read once at every wafer (1.36 nm), the plate's mark from 16 marks | 2.194 / 2.874 | -56.7% / -105.3% | NO | NO | nothing averaged over wafers |
+| W2 | No re-zero inside a lot, a perfect zero at its start (as on file) | 1.300 / 1.172 | +7.1% / +16.3% | yes | NO | the figure version 1.6 printed |
+| W2s | the same with the stale inputs corrected | 1.378 / 1.252 | +1.6% / +10.6% | yes | NO | still a perfect zero, and no reading at all |
+| W2, K = 10 | the same, the zero at the lot's start from 10 alignments of the published sensor | 1.525 / 1.547 | -8.9% / -10.5% | NO | NO | 10 alignments and 100 plate marks once a lot |
+| W2, K = 66 | the same, the zero at the lot's start from 66 alignments of the published sensor | 1.405 / 1.309 | -0.4% / +6.5% | NO | NO | 66 alignments and 100 plate marks once a lot |
+| W3 | **A running average of the last 10 wafers' readings: the published sensor as published (the position taken)** | 1.294 / 1.334 | +7.6% / +4.7% | yes | NO | the frame's state taken to cross its bound steadily in one lot; noise 0.43 nm, lag 0.56 of the bound |
+| W3h | the running average if the frame's state could move a fifth of its bound in every wafer (best: 8 wafers) | 1.501 / 1.558 | -7.2% / -11.3% | NO | NO | the harsh reading of version 1.6's own allowance |
+| W3a | the same if 0.43 nm were the figure for ONE alignment: no averaging | 1.205 / 1.257 | +13.9% / +10.2% | yes | NO | the other reading of the source |
+| W3b | and with that figure averaged over 4 wafers | 1.080 / 1.006 | +22.9% / +28.1% | yes | yes | only if what is left at 0.43 nm still averages |
+| W4, K = 4 | 4 readings at every wafer and a running average of 5 wafers, IF the readings are independent | 1.135 / 1.106 | +18.9% / +21.0% | yes | NO | nothing read says readings a fraction of a second apart are independent |
+| W4, K = 10 | 10 readings at every wafer and a running average of 4 wafers, IF the readings are independent | 1.080 / 1.006 | +22.9% / +28.1% | yes | yes | nothing read says readings a fraction of a second apart are independent |
+
+| The position taken (W3), pair of layers; fixed terms as on file, for the poles of version 1.6 | Along the scan (nm) | Spare | Across the scan (nm) | Spare |
+|---|---|---|---|---|
+| Layers unlike, changing errors only | 1.393 | | 1.401 | |
+| The machine's part against 1.4 nm, profile fitted to order 8 | 1.421 to 1.445 | -3.2% to -1.5% | 1.419 to 1.443 | -3.1% to -1.4% |
+| The whole pair against 2.0 nm, profile fitted to order 8 | 1.765 to 1.888 | +5.6% to +11.8% (under 1.9 nm: +0.6% to +7.1%) | 1.762 to 1.886 | +5.7% to +11.9% (under 1.9 nm: +0.7% to +7.3%) |
+| The machine's part against 1.4 nm, profile measured at 17 places | 1.395 to 1.396 | +0.3% to +0.4% | 1.403 to 1.404 | -0.3% to -0.2% |
+| The whole pair against 2.0 nm, profile measured at 17 places | 1.739 to 1.841 | +8.0% to +13.0% (under 1.9 nm: +3.1% to +8.5%) | 1.747 to 1.848 | +7.6% to +12.6% (under 1.9 nm: +2.7% to +8.1%) |
+| Layers alike with slow states cycling / at their limits (judgement 6) | 1.399 / 1.635 | +0.1% / -16.8% | 1.417 / 1.619 | -1.2% / -15.6% |
+<!-- NOREAD17 END -->
+
+**How the running average is counted.** Averaging 10 readings divides the noise by the square root of 10: 0.43 nm, the
+published figure. What the average cannot follow is the frame's drift during the wafers it spans. The frame's three slow rows
+(mirror mounts on the frame, frame drift, the hand-over between alignment sensor and image) are bounds over a lot; a state
+taken to cross its bound steadily in one lot of 25 wafers leaves a ten-wafer average 0.36 of the bound behind, on top of
+the fifth version 1.6 already allowed inside one wafer: 0.56 in all. Checked against an independent answer before use: a time
+series of a ramp read with noise, averaged, and differenced between two layers agrees with the two rows the budget carries
+within 0.5%. The check also shows where the count stops holding: of a state that swings as a sine once in one, two or four
+lots, the same average cannot follow 0.964, 0.544 or 0.28 of its size. So the figure holds for a frame whose states take about
+four lots, three quarters of an hour, or more to swing. That is now a requirement on the frame.
+
+**The position taken** (G33; the drafter's decision under the author's delegation of 2026-12-11, for him to overrule; it
+supersedes G24 where they differ). The image is re-zeroed from a running average of the last 10 wafers' readings. Each wafer is
+read once through the optics, as before, so the time counted and the light budget do not change. Two layers printed alike are
+then expected within 1.294 nm along the scan and 1.334 nm across it: inside the requirement, by 7.6% and 4.7%.
+
+**What this does not show, and what it costs.**
+
+- Overlay has no fifth, for layers alike or for the pair. It is a wall with a measured gap: a fifth (1.12 nm) needs one reading good to 0.61 nm, 2.2 times better than the published sensor read as noise, or the frame's three bounds at 0.35 of what is carried (position sensors steady to 2.1 pm, mounts to 2.8 pm, the frame to 0.3 mK, where under 10 pm over minutes is on file for a standards laboratory's instrument; G14). With no frame drift at all the figure would still be 1.035 nm.
+- With the slow states cycling it is 1.399 / 1.417 nm and with them at their limits 1.635 / 1.619 nm: at the edge of the requirement or outside it (judgement 6 of version 1.6, refused).
+- If the frame could move a fifth of its bound in every wafer, which is how hard version 1.6's own allowance can be read, the best average is over 8 wafers and gives 1.501 / 1.558 nm: outside.
+- Two readings of the source would restore the fifth and neither is shown: that 0.43 nm is the figure for one alignment and still averages (1.080 / 1.006 nm over 4 wafers), or that ten readings a fraction of a second apart are independent (1.080 / 1.006 nm; 0.79 s a wafer with a plate that carries three detectors, which leaves light's worst listed case at +20.6% at the allotted share).
+- The pair of layers is scored the two ways of decision D4 in the table's second part, on the fixed terms on file. Those were computed for the poles of version 1.6 and not for the poles of chain 10 run 1, so they are a placeholder until that term is recomputed. On them the machine's part does not stay inside 1.4 nm throughout and the whole pair has +5.6% to +13.0% under 2.0 nm.
+- Not tried: fitting a trend to the readings instead of averaging them; predicting the frame's drift from its own temperature sensors.
+- The claim, the design point, the sheets and the build tests below still describe one reading at every wafer.
 
 ## The requirement
 

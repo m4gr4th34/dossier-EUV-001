@@ -1243,7 +1243,7 @@ for name, probs_ in (("a rerun figure of the eleventh findings table changed", c
 print("\nCHAIN 10 RUN 1: poles filling a fifth of the pupil and the light budget counted once, against poles20 / light20 results and the ledger")
 sys.path.insert(0, HERE + '/imaging')
 import poles20 as PM20, light20 as LM20
-P20 = results('imaging/poles20.results.json'); L20 = results('budget/light20.results.json'); S101_RAW = B[B.index("## Since the eleventh review: the illuminator and the light budget"):B.index("## The requirement\n")]; S101 = " ".join(S101_RAW.split())
+P20 = results('imaging/poles20.results.json'); L20 = results('budget/light20.results.json'); S101_RAW = B[B.index("## Since the eleventh review: the illuminator and the light budget"):B.index("## Since the eleventh review: an overlay budget without a fine reading at every wafer")]; S101 = " ".join(S101_RAW.split())
 def chk_light20(text, head, raw):
     Ln, Cn, K = P20["lines"], P20["contacts"], L20["cases"]; A1, A2, B1, B2, FLr, Hh = K["A1"], K["A2"], K["B1"], K["B2"], L20["floor"], L20["heat"]["corners_enlarged"]
     out = []
@@ -1282,6 +1282,52 @@ for name, probs_ in (("the spare at the allocation changed in the status", chk_l
                      ("a figure of the image table changed", chk_light20(S101, HEAD11, S101_RAW.replace("| %d / %d / %d |" % (_Ln["leaf20"]["range_mean"], _Ln["leaf20"]["range_p5"], _Ln["leaf20"]["range_worst"]), "| %d / 190 / %d |" % (_Ln["leaf20"]["range_mean"], _Ln["leaf20"]["range_worst"]), 1))),
                      ("'not recomputed' removed", chk_light20(S101.replace("was NOT recomputed", "was recomputed", 1), HEAD11, S101_RAW)),
                      ("the status made to say a reviewer has read it", chk_light20(S101, HEAD11.replace("No reviewer has read this.", "A reviewer has read this.", 1), S101_RAW))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+print("\nCHAIN 10 RUN 2: an overlay budget without a fine reading at every wafer, against noread17's results")
+import noread17 as NRM
+NR = results('budget/noread17.results.json'); S102_RAW = B[B.index("## Since the eleventh review: an overlay budget without a fine reading at every wafer"):B.index("## The requirement\n")]; S102 = " ".join(S102_RAW.split())
+def chk_noread(text, head, raw):
+    C, ch, FF, I, T = NR["cases"], NR["chosen"], NR["for_a_fifth"], NR["inputs"], NR["time"]; P = ch["pair"]; l = lambda k: tuple(C[k]["like"]); sp = lambda k: tuple(C[k]["spare"])
+    out = []
+    if _block(raw, "NOREAD17") != NRM.table(NR).strip(): out.append("chain 10 run 2: the table of the ways to re-zero the image is not what noread17.py builds from its results")
+    want = [("one reading used as version 1.6 used it", "layers printed alike come to %.3f nm along the scan and %.3f nm across it, outside the 1.4 nm requirement" % l("R1")),
+            ("the plate's marks", "1.0 nm a mark with %d marks read on the idle table, %s s of its slot" % (I["plate_marks"], I["plate_marks_s"])),
+            ("the stale inputs", "(%s nm, not %s); alignment at the wafer's edge (%s nm, not the %s nm of the wafer's average)" % (I["frame_scale_at_15mK"], I["frame_scale_was"], I["alignment_at_edge"], I["alignment_was"])),
+            ("the picked rows", "%d of the %d rows are now picked values" % (I["allowances"], I["rows"])), ("the stale inputs' effect", "from %.3f / %.3f nm to %.3f / %.3f nm" % (*l("R0"), *l("R0s"))),
+            ("the averaged noise", "divides the noise by the square root of %d: %s nm, the published figure" % (ch["N"], ch["noise_nm"])), ("the lag", "%.2f of the bound behind, on top of the fifth version 1.6 already allowed inside one wafer: %s in all" % ((ch["N"] - 1) / 25.0, ch["lag"])),
+            ("the independent check", "agrees with the two rows the budget carries within %s%%" % NR["average_check"]["worst_percent"]),
+            ("the sine", "the same average cannot follow %s, %s or %s of its size" % tuple(NR["sine"]["lots_per_swing"][k_]["10"] for k_ in ("1", "2", "4"))),
+            ("the position's figure", "then expected within %.3f nm along the scan and %.3f nm across it: inside the requirement, by %.1f%% and %.1f%%" % (*l("R3"), *sp("R3"))),
+            ("what a fifth needs", "a fifth (%s nm) needs one reading good to %s nm, %s times better than the published sensor read as noise, or the frame's three bounds at %s of what is carried (position sensors steady to %s pm, mounts to %s pm, the frame to %s mK" % (FF["limit_nm"], FF["one_reading_nm"], FF["gap"], FF["frame_factor"], FF["frame_then"]["sensors_pm"], FF["frame_then"]["mounts_pm"], FF["frame_then"]["frame_mK"])),
+            ("no frame drift", "With no frame drift at all the figure would still be %s nm" % FF["with_no_frame_drift_nm"]), ("judgement 6", "With the slow states cycling it is %.3f / %.3f nm and with them at their limits %.3f / %.3f nm" % (*ch["cycling"], *ch["limits"])),
+            ("the harsh reading", "the best average is over %d wafers and gives %.3f / %.3f nm: outside" % (C["R3h"]["N"], *l("R3h"))),
+            ("the two unshown readings", "(%.3f / %.3f nm over %d wafers), or that ten readings a fraction of a second apart are independent (%.3f / %.3f nm; %s s a wafer" % (*l("R3b"), C["R3b"]["N"], *l("R4k10"), T["ten_readings_s"])),
+            ("the pair", "the whole pair has %+.1f%% to %+.1f%% under 2.0 nm" % (P["along"]["D"]["whole_spare"][0], P["along"]["E"]["whole_spare"][1])),
+            ("no fifth", "Overlay has no fifth, for layers alike or for the pair."), ("a placeholder", "so they are a placeholder until that term is recomputed"), ("the inference is the dossier's", "That is this dossier's inference"),
+            ("the frame requirement", "That is now a requirement on the frame."), ("the labels", "Ledger U33 (REPORTED), E61 and G33 (both OPEN-UNVERIFIED)")]
+    out += ["chain 10 run 2: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in text]
+    hw = [("the position's figure", "are expected within %.3f nm of each other along the scan and %.3f nm across it: inside the 1.4 nm requirement by %.1f%% and %.1f%%, not by a fifth" % (*l("R3"), *sp("R3"))),
+          ("the gap", "A fifth would need one reading good to %s nm, %s times better than the published sensor read as noise, where version 1.6 needed 8.1 times" % (FF["one_reading_nm"], FF["gap"])),
+          ("the pair", "%+.1f%% to %+.1f%% inside 2.0 nm as a whole" % (P["along"]["D"]["whole_spare"][0], P["along"]["E"]["whole_spare"][1])), ("not closed", "Overlay is not closed for any case."), ("unreviewed", "This run has had no review.")]
+    return out + ["chain 10 run 2, status: %s does not match the results ('%s')" % (n, t) for n, t in hw if t not in head]
+_p102 = chk_noread(S102, HEAD11, S102_RAW)
+for pr in _p102: need(False, pr)
+need(not _p102, "chain 10 run 2: the generated table is the script's own; twenty-one statements of the section and five of the status are noread17 results' own")
+_C = NR["cases"]; _ch = NR["chosen"]
+need(NR["validation_ok"] and NR["average_check"]["worst_percent"] <= 1.0 and not _C["R1"]["inside"] and _C["R3"]["inside"] and not _C["R3"]["fifth"] and not _C["R2"]["fifth"] and not _C["R3h"]["inside"] and not _C["R3a"]["fifth"] and _ch["N"] == NR["inputs"]["wafers_averaged"]
+     and max(_ch["limits"]) > 1.4 and NR["for_a_fifth"]["gap"] > 1.5 and NR["for_a_fifth"]["frame_factor"] < 1.0 and all(v_["whole_spare"][0] < 20.0 for d_ in _ch["pair"].values() for v_ in d_.values()),
+     "noread17: its checks pass; one reading at every wafer is outside the requirement; the running average over the published ten wafers is inside it without a fifth; neither is the lot-start zero; at the limits of the slow states it is outside; a fifth needs a better reading or a steadier frame; no case of the pair has a fifth throughout")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E61", "G33")) and LED["U33"][4] == "REPORTED" and "the author may overrule it" in LED["G33"][1] and "NOT closed" in LED["G33"][1] and "NOT a fifth" in LED["G33"][1] and "THE DRAFTER'S INFERENCE" in LED["U33"][1] and "CHAIN 10 RUN 2" in LED["G24"][1] and "CHAIN 10 RUN 2" in LED["U26"][1]
+     and "CHAIN 10 RUN 2" in LED["E58"][1] and "CHAIN 10 RUN 2" in LED["E54"][1] and all(i in [r_ for t_ in BTm.BT for r_ in t_[1]] for i in ("E61", "G33", "U33")),
+     "ledger: the budget and the position are OPEN-UNVERIFIED and the reading is REPORTED; the position says it is the drafter's for the author to overrule, that it has no fifth and that overlay is not closed; the inference from the abstract is marked as the drafter's; G24, U26, E58 and E54 carry notes; every new row is on a build test")
+for name, probs_ in (("the position's figure changed in the status", chk_noread(S102, HEAD11.replace("along the scan and %.3f nm across it: inside the 1.4 nm requirement by" % _C["R3"]["like"][1], "along the scan and 1.101 nm across it: inside the 1.4 nm requirement by", 1), S102_RAW)),
+                     ("the status made to say overlay is closed", chk_noread(S102, HEAD11.replace("Overlay is not closed for any case.", "Overlay is closed for layers alike.", 1), S102_RAW)),
+                     ("the gap shrunk in the status", chk_noread(S102, HEAD11.replace("%s times better than the published sensor read as noise, where" % NR["for_a_fifth"]["gap"], "1.1 times better than the published sensor read as noise, where", 1), S102_RAW)),
+                     ("the section made to say overlay has a fifth", chk_noread(S102.replace("Overlay has no fifth, for layers alike or for the pair.", "Overlay has a fifth for layers alike.", 1), HEAD11, S102_RAW)),
+                     ("the frame requirement removed", chk_noread(S102.replace("That is now a requirement on the frame.", "", 1), HEAD11, S102_RAW)),
+                     ("the inference passed off as the source's", chk_noread(S102.replace("That is this dossier's inference", "That is the source's statement", 1), HEAD11, S102_RAW)),
+                     ("a figure of the table changed", chk_noread(S102, HEAD11, S102_RAW.replace("| %.3f / %.3f | %+.1f%% / %+.1f%% |" % (*_C["R3"]["like"], *_C["R3"]["spare"]), "| 1.094 / %.3f | %+.1f%% / %+.1f%% |" % (_C["R3"]["like"][1], *_C["R3"]["spare"]), 1))),
+                     ("the placeholder warning removed", chk_noread(S102.replace("so they are a placeholder until that term is recomputed", "so they stand", 1), HEAD11, S102_RAW))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

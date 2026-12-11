@@ -5427,6 +5427,72 @@
     "hi": 1.255
    },
    {
+    "label": "First rung: if 0.43 nm is what is left after ten wafers are averaged, one reading is about 1.36 nm",
+    "expr": "0.43 * sqrt(10)",
+    "lo": 1.35,
+    "hi": 1.37
+   },
+   {
+    "label": "First rung: two layers each aligned to 1.36 nm would differ by 1.92 nm from that alone",
+    "expr": "1.36 * sqrt(2)",
+    "lo": 1.91,
+    "hi": 1.93
+   },
+   {
+    "label": "First rung: 0.58 nm at about 30 percent of a scanner's overlay puts that overlay near 1.9 nm",
+    "expr": "0.58 / 0.30",
+    "lo": 1.9,
+    "hi": 1.96
+   },
+   {
+    "label": "First rung: a state crossing its bound in a lot of 25 wafers leaves a ten-wafer average 0.36 of the bound behind, 0.56 with the fifth allowed inside a wafer",
+    "expr": "0.2 + (10 - 1) / 25",
+    "lo": 0.555,
+    "hi": 0.565
+   },
+   {
+    "label": "First rung: 1.294 nm is inside the 1.4 nm requirement by 7.6 percent",
+    "expr": "100 * (1.4 - 1.294) / 1.4",
+    "lo": 7.5,
+    "hi": 7.7
+   },
+   {
+    "label": "First rung: 1.334 nm across the scan is inside it by 4.7 percent",
+    "expr": "100 * (1.4 - 1.334) / 1.4",
+    "lo": 4.6,
+    "hi": 4.8
+   },
+   {
+    "label": "First rung: a fifth to spare under 1.4 nm means 1.12 nm",
+    "expr": "1.4 * 0.8",
+    "lo": 1.119,
+    "hi": 1.121
+   },
+   {
+    "label": "First rung: a reading good to 0.61 nm is 2.2 times better than 1.36 nm",
+    "expr": "1.36 / 0.61",
+    "lo": 2.15,
+    "hi": 2.25
+   },
+   {
+    "label": "First rung: frame bounds at 0.35 of those carried ask sensors steady to 2.1 pm",
+    "expr": "6 * 0.35",
+    "lo": 2.05,
+    "hi": 2.15
+   },
+   {
+    "label": "First rung: sixteen plate marks at 1.0 nm each average to 0.25 nm and take 2.24 s",
+    "expr": "1.0 / sqrt(16) + 16 * 0.14",
+    "lo": 2.48,
+    "hi": 2.5
+   },
+   {
+    "label": "First rung: ten readings a wafer with a three-detector plate take 0.79 s",
+    "expr": "0.16 + 9 * 0.07",
+    "lo": 0.785,
+    "hi": 0.795
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

@@ -1475,6 +1475,45 @@ verification script, and its claim ledger all live here.
   design change; light at an allocation; not re-derived for the new poles), two RESOLVED (the enlarged rectangle rejected; the leaf
   at the old fill recorded). 877 checks (874 numeric); 160 resolved / 169 open. NEXT: run 2, an overlay budget without a fine
   per-wafer reading (QUEUE 12 row 2).
+  Chain 10 run 2 - **AN OVERLAY BUDGET ON THE PUBLISHED SENSOR: THE IMAGE RE-ZEROED FROM A RUNNING AVERAGE OF TEN WAFERS; INSIDE
+  1.4 nm, NO FIFTH FOR ANY CASE - A WALL WITH A MEASURED GAP OF 2.2 TIMES.** `U33` (REPORTED; search excerpts + one stored copy),
+  `E61` (OPEN-UNVERIFIED, `budget/noread17.py` + results, four checks, ~4 min; imports eleventh17 and calls its rows_both / total;
+  no model edited), `G33` (OPEN-UNVERIFIED design position + decision under the author's delegation; SUPERSEDES G24 in part). READ:
+  aligning the mask's image to the wafer table at every wafer is reported practice (Sluijk et al., Proc. SPIE 4346, 2001,
+  doi:10.1117/12.435752; ASML patent US 9,134,625; an NXT:1980Di abstract); the abstract behind U26 puts its 0.58 nm at ~30% of
+  that scanner's one-machine overlay (~1.9 nm) - THE DRAFTER'S INFERENCE, not used in the budget: 1.36 nm is the MOST one alignment
+  can be (two layers at 1.36 would alone be 1.92 nm). NOT FOUND: one alignment's repeatability; anything for EUV; drift inside a
+  lot. THREE STALE INPUTS CORRECTED in the script (finding 11): frame scale 0.045 nm (was 0.0024), alignment at the wafer's edge
+  0.289 (was 0.224), plates' mismatch named an allowance - 18 of 34 rows are picked; alone they take 0.917 / 0.782 to
+  0.982 / 0.855 nm. CASES (layers alike, along / across, vs 1.4 nm; the table's labels are W0-W4 because ledger ids
+  R1-R6 exist; results keys stay R*): one reading a wafer at 1.36 nm (scale row too; plate mark from 16 marks at 1.0 nm)
+  2.194 / 2.874 OUTSIDE; once a lot, perfect zero 1.300 / 1.172 (stale corrected 1.378 / 1.252); zero from
+  10 / 66 alignments 1.525 / 1.405 along, OUTSIDE; **RUNNING AVERAGE OF THE LAST 10 WAFERS (noise 0.43 nm as
+  published; frame rows at 0.56 of their per-lot bound = the fifth inside a wafer + (N-1)/25 for a state crossing its bound
+  steadily in one lot): 1.294 / 1.334 nm, +7.6% / +4.7% - INSIDE, NOT A FIFTH**; if the frame can move a fifth
+  of its bound every wafer 1.501 / 1.558 OUTSIDE; if 0.43 nm is ONE alignment 1.205 / 1.257, averaged over 4
+  wafers 1.080 / 1.006 (a fifth - NOT claimed); ten independent readings a wafer 1.080 / 1.006 (0.79 s a
+  wafer; independence not shown - NOT claimed). A FIFTH (1.12 nm) NEEDS one reading good to 0.61 nm (gap 2.2x; v1.6 needed
+  8.1x) or the frame's three per-lot bounds x 0.35 (sensors 2.1 pm, mounts 2.8 pm, 0.3 mK); with no frame drift 1.035 nm.
+  CHECK: running average vs an independent time series within 0.5%; the same check shows a ten-wafer average cannot follow
+  0.964 / 0.544 / 0.28 of a state swinging once in 1 / 2 / 4 lots (0.36 carried) -> REQUIREMENT: the frame's states take about four
+  lots or more to swing (nothing read on that). POSITION TAKEN (G33): unlike 1.393 / 1.401; slow states cycling
+  1.399 / 1.417, at limits 1.635 / 1.619 (outside); THE PAIR, ON FIXED TERMS STILL THOSE OF THE OLD POLES (a
+  placeholder until run 4): machine's part 1.421-1.445 (order 8) / 1.395-1.396 (17 places) vs 1.4 nm - at or just
+  outside; whole pair 1.765-1.888 (+5.6% to +11.8% under 2.0) / 1.739-1.841 (+8.0% to
+  +13.0%). **OVERLAY IS NOT CLOSED FOR ANY CASE; never quote 0.917 / 0.782 nm or the pair's 1.449-1.579 as current - they
+  rest on a reading nothing published supports.** Time and light for the readings unchanged (one reading a wafer). NOT TRIED: a
+  trend fitted to the readings; predicting drift from the frame's temperature sensors. The claim, design point, sheets and build
+  tests are STILL v1.6 AS REFEREED (one reading at every wafer). BLUEPRINT.md: a third hand-written status paragraph ('Chain 10,
+  run 2 ...', ending 'This run has had no review.' - the run-1 paragraph owns 'No reviewer has read this.') and the section
+  '## Since the eleventh review: an overlay budget without a fine reading at every wafer (chain 10, run 2)' after the run-1
+  section, block NOREAD17 BEGIN / END. consistency.py: chk_noread (table, 21 + 5 statements, eight tamper self-tests); S101_RAW
+  ends at the new section; deps.lock 41 files. TRAP MET: a case label that looks like a ledger id (R2, R3, R4) in BLUEPRINT.md
+  makes build_tests.py report it UNCOVERED. Build tests 36, rows covered 113 (E61, G33, U33 on BT-28; G33 on BT-09; E61 on BT-21;
+  tests NOT regenerated). Cite card sluijk2001; pmj2019's card extended. Audit: the eleventh pass's reading finding and stale-input
+  finding noted (open); four new OPEN (the design change; no fifth on the published sensor; the slow-frame requirement; two
+  unshown readings that would restore the fifth), one RESOLVED (one reading a wafer and the once-a-lot zero rejected). 888
+  checks (885 numeric); 161 resolved / 173 open. NEXT: run 3, the tables on 200+ seeds and marks by resampling (QUEUE 12 row 3).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1500,7 +1539,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 160 RESOLVED and 169 OPEN (including
+  `editions/dossier.source.html` publishes 161 RESOLVED and 173 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

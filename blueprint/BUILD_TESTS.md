@@ -105,7 +105,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-09  Sensor frame
 
-- **Settles:** ledger G6, G8, G24; budget rows: overlay - frame 0.15; frame - mounts 8 pm; frame - slow states a fifth of their lot bound inside one wafer
+- **Settles:** ledger G6, G8, G24, G33; budget rows: overlay - frame 0.15; frame - mounts 8 pm; frame - slow states a fifth of their lot bound inside one wafer
 - **Test article:** The frame, or a full-length section of it, with its temperature control.
 - **Measure:** Temperature along the frame between alignments; the expansion of the frame's material on witness pieces; movement of one mirror's sensor mounts against each other over one lot, read by a sensor of BT-08 bridged across them.
 - **Pass:** Mean temperature within 15 mK between alignments and the material's expansion 20 ppb/K or less, which together give 0.15 nm over 0.5 m (the length change itself is inferred and not measured: no length reference that fine is on file); a mirror's sensor mounts steady against each other to 8 pm over one lot, which over 0.5 m at 20 ppb/K is a temperature difference steady to 0.8 mK, read to 0.3 mK (G27). With the image re-zeroed at every wafer (G24) the marks that matter are those inside one wafer: between one wafer's reading and the next the mean temperature moves by no more than 3 mK and the difference between a mirror's sensor mounts by no more than 0.16 mK, a fifth of the marks above.
@@ -213,7 +213,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25, E52, E54, E51, U9, U13, G31, E57; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
+- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25, E52, E54, E51, U9, U13, G31, E57, E61; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
 - **Test article:** One machine against itself over days, with reference wafers carrying 17 nm lines and coarse marks. A second machine only to report the two-machine figure, which is a stated limit of this design and not a pass mark.
 - **Measure:** Overlay of a second layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 nm lines, and 17 nm lines over a coarse feature. Then the same with the second layer given half the dose, so that the heat in wafer and mask differs between the layers while the heaters hold the mirrors' heat as it was, and the overlay averaged over the wafers to leave the part that repeats. Then, at full dose, with every heater zone of every mirror stepped by its steadiness figure between the layers.
 - **Pass:** Mean plus three standard deviations, one machine, both layers on the same wafer table with the same field layout. LAYERS PRINTED ALIKE (the same mask or masks of equal light, the same dose): the requirement is 1.4 nm; with its fifth to spare the mark is 1.12 nm or less along the scan and across it (the budget as read expects 0.917 and 0.782 nm; E54). THE PAIR OF LAYERS A CHIP USES (17 nm lines under two poles over contacts under four, each placed from its marks, the measured profile written into one mask), read on the device patterns: the requirement is 2.0 nm; with its fifth the mark is 1.6 nm or less in both directions (expected 1.449-1.579 nm along the scan and 1.284-1.418 nm across it). The other wafer table or a second machine: 2.0 nm (a stated limit; not claimed with a fifth).
@@ -276,7 +276,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-28  Offset of fine lines through the optics, at every wafer
 
-- **Settles:** ledger H13, G13, G17, G24, U18, U26, E55, G30; budget rows: overlay - reading through the optics at every wafer, 0.167 nm needed; throughput - per-wafer measurement 0.16-0.84 s; overlay - image re-zeroed at every wafer; overlay - plate reading 0.05
+- **Settles:** ledger H13, G13, G17, G24, U18, U26, E55, G30, G33, E61, U33; budget rows: overlay - reading through the optics at every wafer, 0.167 nm needed; throughput - per-wafer measurement 0.16-0.84 s; overlay - image re-zeroed at every wafer; overlay - plate reading 0.05
 - **Test article:** A plate of three detector pairs on the wafer table, 20 mm off the path to the first field; marks at the product's pitch and coarse marks on the mask.
 - **Measure:** The position of the image of a mark of 34 nm pitch and of a coarse mark at three places across the arc, read inside each wafer exchange; the wafer table's own error during each reading, from sensors its loop does not use; the time the reading adds to each wafer.
 - **Pass:** The fine lines' offset and the scale across the scan, read through the optics at three places of the arc at every wafer. WHAT THE CLAIM NEEDS: one reading repeating to 0.167 nm (three standard deviations) for the pair of layers a chip uses to keep its fifth, and to 0.457 nm for layers printed alike. The budget carries 0.045 nm along the scan and 0.05 nm across it, tighter than the claim needs. Of the reading, the wafer table's own motion takes no more than 0.02 nm: it starts 30 ms after the table's move ends and lasts 40 ms. No more than 0.84 s a wafer. THIS IS A WALL WITH A MEASURED GAP: the one repeatability figure found for a scanner's image sensor is 0.43 nm, for mask alignment on a deep-ultraviolet machine (U26).
@@ -423,6 +423,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E57 | OPEN-UNVERIFIED | BT-20, BT-21 |
 | E59 | OPEN-UNVERIFIED | BT-18, BT-32 |
 | E60 | OPEN-UNVERIFIED | BT-01, BT-20 |
+| E61 | OPEN-UNVERIFIED | BT-21, BT-28 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G2 | OPEN-UNVERIFIED | BT-15 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
@@ -450,6 +451,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G30 | OPEN-UNVERIFIED | BT-05, BT-20, BT-24, BT-27, BT-28, BT-30, BT-34, BT-35, BT-36 |
 | G31 | OPEN-UNVERIFIED | BT-21 |
 | G32 | OPEN-UNVERIFIED | BT-01 |
+| G33 | OPEN-UNVERIFIED | BT-09, BT-28 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
@@ -489,6 +491,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | U30 | REPORTED | BT-05 |
 | U31 | REPORTED | BT-03, BT-27, BT-36 |
 | U32 | REPORTED | BT-01 |
+| U33 | REPORTED | BT-28 |
 
 Unverified or reported rows that BLUEPRINT.md cites and no test settles, with the reason:
 

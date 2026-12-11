@@ -8,8 +8,8 @@ active: dossier.html
 <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 90 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>160 resolved · 169 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 91 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>161 resolved · 173 open</b></span>
   </div>
 
 <section>
@@ -1550,7 +1550,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (major): the reading at every wafer is eight times finer than what is published, not two and a half</summary>
-    <div class="body">The ledger’s own quotation of the one published figure for such a sensor says 0.43 nm ‘after 10 wafers averaging’. One reading is then 1.36 nm against the 0.167 nm the pair of layers needs: 8.1 times. At that figure layers printed alike are expected at 2.130 nm (outside 1.4 nm) and the pair at 2.539 to 2.655 nm (outside 2.0 nm). The same sensor reads the scale across the scan, and that row had been left at its old value when the reading row was changed: with both changed, across the scan at 0.43 nm is 1.162 nm where 0.988 nm was printed. The mark the alignment sensor reads on the same plate was a picked 0.05 nm where the one figure on file for such a sensor is 1.0 nm. Averaging enough readings would cost 13.7 seconds a wafer. Confirmed by the drafter’s rerun. The sentences that said ‘two and a half times’ and ‘may be ten wafers’ average’ are withdrawn. The next version must not lean on a reading finer than what is published, or must count the readings it averages against throughput.</div>
+    <div class="body">SINCE (chain 10, run 2): answered by a change of design. The image is re-zeroed from a running average of the last 10 wafers’ readings, the published sensor as published, and what the average cannot follow of the frame’s drift is charged to the budget. Layers printed alike are then expected within 1.294 nm along the scan and 1.334 nm across it: inside the 1.4 nm requirement, without a fifth. The gap to a fifth is 2.2 times in the single reading. Left open because overlay has no fifth and nobody has reviewed it. As first written: The ledger’s own quotation of the one published figure for such a sensor says 0.43 nm ‘after 10 wafers averaging’. One reading is then 1.36 nm against the 0.167 nm the pair of layers needs: 8.1 times. At that figure layers printed alike are expected at 2.130 nm (outside 1.4 nm) and the pair at 2.539 to 2.655 nm (outside 2.0 nm). The same sensor reads the scale across the scan, and that row had been left at its old value when the reading row was changed: with both changed, across the scan at 0.43 nm is 1.162 nm where 0.988 nm was printed. The mark the alignment sensor reads on the same plate was a picked 0.05 nm where the one figure on file for such a sensor is 1.0 nm. Averaging enough readings would cost 13.7 seconds a wafer. Confirmed by the drafter’s rerun. The sentences that said ‘two and a half times’ and ‘may be ten wafers’ average’ are withdrawn. The next version must not lean on a reading finer than what is published, or must count the readings it averages against throughput.</div>
   </details>
 
   <details class="finding">
@@ -1600,7 +1600,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (moderate): ‘generated from results’ carries stale and wrong inputs the checker cannot see</summary>
-    <div class="body">The cooling plates’ 2.1 percent is called computed though its own derivation gives nothing at the ceiling. The frame’s scale row used the bound on temperature differences where a scale follows the mean temperature: it is 0.045 nm, not 0.0024. The focus rows are unchanged since version 1.2. Table figures rest on 30 runs. Alignment at the wafer’s edge is 0.289 nm, not the centre’s figure. The mask’s flatness was halved to a bound without saying what statistic the source gives. Confirmed; with the frame’s scale corrected layers alike are 0.947 nm.</div>
+    <div class="body">SINCE (chain 10, run 2): three of the stale inputs are corrected in the new budget script (the frame’s scale at 0.045 nm, alignment at the wafer’s edge at 0.289 nm, the cooling plates’ mismatch named a picked value); by themselves they take the like-on-like figure from 0.917 / 0.782 nm to 0.982 / 0.855 nm. The focus rows of version 1.2 are not yet redone. As first written: The cooling plates’ 2.1 percent is called computed though its own derivation gives nothing at the ceiling. The frame’s scale row used the bound on temperature differences where a scale follows the mean temperature: it is 0.045 nm, not 0.0024. The focus rows are unchanged since version 1.2. Table figures rest on 30 runs. Alignment at the wafer’s edge is 0.289 nm, not the centre’s figure. The mask’s flatness was halved to a bound without saying what statistic the source gives. Confirmed; with the frame’s scale corrected layers alike are 0.947 nm.</div>
   </details>
 
   <details class="finding">
@@ -1676,6 +1676,31 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Recorded, and not used: at the old fill a leaf-shaped pole would nearly double the focus range</summary>
     <div class="body">The leaf cut down to the fill of version 1.6 is expected to give a focus range of 270 nm at the fifth percentile against the rectangle’s 140 nm, because it keeps the source points nearest the symmetric position. It is recorded because it shows the rectangle was a poor choice of shape. It is not used, because at that fill the illuminator is reported to lose light. Ledger E59.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Design change (11 December 2026, under the author’s delegation): the image is re-zeroed from an average over ten wafers</summary>
+    <div class="body">Decided by the drafter, for the author to overrule. Version 1.6 set the image position at every wafer from one reading taken as good to 0.045 nm. The one published figure for such a sensor is 0.43 nm after ten wafers are averaged, so one reading is 1.36 nm if its noise averages; used as version 1.6 used it, layers printed alike would come to 2.194 nm along the scan and 2.874 nm across it, outside the 1.4 nm requirement. The image is now corrected from the average of the last 10 wafers’ readings. The noise is then the published figure, and the frame’s drift during those wafers, 0.56 of its per-lot bound, is charged to three rows of the budget. Checked before use against an independent time series, which agrees within 0.5 percent. The time and the light counted for the readings do not change. Ledger G33, E61, U33.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>On the published sensor, overlay has no fifth for any case: a wall with a measured gap</summary>
+    <div class="body">With the running average and three stale inputs corrected, layers printed alike are expected within 1.294 nm along the scan and 1.334 nm across it, 7.6 and 4.7 percent inside the 1.4 nm requirement, where a fifth is asked. With the slow states cycling it is 1.399 / 1.417 nm, with them at their limits 1.635 / 1.619 nm. A fifth needs one reading good to 0.61 nm, 2.2 times better than the published sensor read as noise, or the frame’s three per-lot bounds at 0.35 of what is carried (position sensors steady to 2.1 pm, mounts to 2.8 pm, the frame to 0.3 mK). The machine’s part of the pair of unlike layers is at or just outside 1.4 nm and the whole pair has +5.6 to +13.0 percent under 2.0 nm, on fixed terms that are still those of the old poles. Nothing read gives the repeatability of one alignment on any machine, or any figure for an EUV machine.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The running average holds only for a slow frame, which is now a requirement nobody has shown</summary>
+    <div class="body">The budget takes the frame’s slow states to cross their per-lot bound steadily in one lot. The independent check shows where that stops holding: of a state that swings as a sine once in one, two or four lots, an average over ten wafers cannot follow 0.964, 0.544 or 0.28 of its size, against the 0.36 the budget carries. So the figure holds for a frame whose states take about four lots, three quarters of an hour, or more to swing. If the frame could move a fifth of its bound in every wafer, the best average gives 1.501 / 1.558 nm, outside the requirement. Nothing read says how fast a real machine’s frame moves.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Two readings of the published figure would restore the fifth; neither is shown, and neither is claimed</summary>
+    <div class="body">If 0.43 nm were the figure for one alignment and still averaged down over wafers, an average over 4 wafers would give 1.080 / 1.006 nm, with a fifth to spare. The same abstract puts its 0.58 nm at about 30 percent of that scanner’s overlay, so about 1.9 nm, and two layers each aligned to 1.36 nm would come to 1.92 nm by themselves; so one alignment is probably better than 1.36 nm. That is this dossier’s inference and the budget does not use it. Separately, if ten readings taken within a second were independent, the figure would be 1.080 / 1.006 nm at a cost of 0.79 s a wafer. Nothing read says they are.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Tested and rejected: one reading at every wafer on the published sensor, and a zero taken once a lot</summary>
+    <div class="body">One reading at every wafer at 1.36 nm gives 2.194 / 2.874 nm, outside the requirement. No re-zero inside a lot, with a perfect zero at its start and the stale inputs corrected, gives 1.378 / 1.252 nm, inside by 1.6 and 10.6 percent; with that zero taken from 10 or 66 alignments of the published sensor, 1.525 / 1.547 and 1.405 / 1.309 nm, outside. Both rejected in favour of the running average. Ledger E61.</div>
   </details>
 </section>
 
@@ -2065,6 +2090,11 @@ const cites = [
   "pmj2019",
   "A Photomask Japan paper on mask alignment in the scanner (2019) — ‘The impact of the reticle and wafer alignment mark placement accuracy on the intra-field mask-to-mask overlay’, Photomask Japan 2019, Proc. SPIE 11178, 111780R, doi:10.1117/12.2535900",
   "R"
+ ],
+ [
+  "sluijk2001",
+  "Sluijk, Castenmiller, du Croo de Jongh, Jasper, Modderman, Levasier, Loopstra, Savenije, Boonman and Cox (ASML, 2001) — Sluijk, B. G. et al., ‘Performance results of a new generation of 300-mm lithography systems’, Proc. SPIE 4346, Optical Microlithography XIV (2001), doi:10.1117/12.435752",
+  "RS"
  ],
  [
   "meiling2003",

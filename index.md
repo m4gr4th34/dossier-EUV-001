@@ -906,9 +906,20 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: that leaves 15.7 percent over the worst listed need, not a fifth
 - [PASS] First rung: for a fifth to spare the illuminator must pass 65.5 percent of what the reflections leave
 - [PASS] First rung: with the old contact poles the wafer would get about 1.25 W at the end of the mirrors' life
+- [PASS] First rung: if 0.43 nm is what is left after ten wafers are averaged, one reading is about 1.36 nm
+- [PASS] First rung: two layers each aligned to 1.36 nm would differ by 1.92 nm from that alone
+- [PASS] First rung: 0.58 nm at about 30 percent of a scanner's overlay puts that overlay near 1.9 nm
+- [PASS] First rung: a state crossing its bound in a lot of 25 wafers leaves a ten-wafer average 0.36 of the bound behind, 0.56 with the fifth allowed inside a wafer
+- [PASS] First rung: 1.294 nm is inside the 1.4 nm requirement by 7.6 percent
+- [PASS] First rung: 1.334 nm across the scan is inside it by 4.7 percent
+- [PASS] First rung: a fifth to spare under 1.4 nm means 1.12 nm
+- [PASS] First rung: a reading good to 0.61 nm is 2.2 times better than 1.36 nm
+- [PASS] First rung: frame bounds at 0.35 of those carried ask sensors steady to 2.1 pm
+- [PASS] First rung: sixteen plate marks at 1.0 nm each average to 0.25 nm and take 2.24 s
+- [PASS] First rung: ten readings a wafer with a three-detector plate take 0.79 s
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 877 checks · 877 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 888 checks · 888 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
