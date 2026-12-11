@@ -1263,6 +1263,44 @@ verification script, and its claim ledger all live here.
   'pair keeps a fifth in no case' RESOLVED by supersession; the catch RESOLVED; two new OPEN (the pair's fifth is an
   allocation on conditions; the 100 ppm has no design); notes on five. 823 checks (820 numeric); 148 resolved / 145 open.
   NEXT: run 5, designs or sourced figures for the things the claim rests on.
+  Chain 9 run 5 - **THE THINGS THE CLAIM RESTS ON, READ ONE BY ONE: ONE WALL WITH A MEASURED GAP (the per-wafer reading); THE
+  SOURCE REQUIREMENT IS NOW 415 W (end-of-life mirrors); DOSE BY AVERAGING RAW PULSES IS WITHDRAWN; HEATERS STILL HAVE NO DESIGN
+  AND NO FIGURE.** `U23`-`U31` (REPORTED; notes in `expedition/research_notes/packages_read_2026-12-11.md`), `E55`
+  (OPEN-UNVERIFIED, `budget/packages17.py` + results, five checks, seconds; no model edited), `G30` (OPEN-UNVERIFIED design
+  positions + ONE RULING under the author's delegation; AMENDS G28). TWELVE PACKAGES, each given one outcome (a requirement
+  restated is NOT a design): 2 FIRST DESIGN BY HAND, 6 SOURCED, 2 REPORTED PRACTICE with no figure, 1 open range, 1 WALL.
+  (1) heaters (38.1 W over 42 zones, 2.4 mW = 0.08% a zone at the tightest): patents + a review describe the method, NO figure
+  -> OPEN, no design. (2) each mask's light known to 0.45%: makers describe a heating MODEL fed by the mask's diffraction
+  pattern and temperature measurement, no accuracy -> OPEN; temperature feedback per zone is the alternative to study.
+  (3) cooling: FIRST DESIGN BY HAND - first mirror 10.8 W, 16 channels of 5 mm, 5.8 l/min, rise 27 mK, Re 1527 (the flow on file,
+  3.7 l/min in 8 channels, was Re 1963). (4) isolation: SOURCED - air mounts 'typically 0.5 Hz' (Heertjes et al. 2020) ->
+  carriers 634-947 Hz (were 1092-1393 at 1.5 Hz); no frame layout. (5) illuminator: SOURCED BY INFERENCE - Zeiss/ASML 2016 slides:
+  no loss down to 20% pupil fill (newer kind), ~40% (older); the design fills 13.3% / 12.9% -> 67% / 65% if channels are
+  switched off in proportion = the 66% allocation (the DRAFTER's inference; older kind 33%, below the 52.6% floor); setting
+  changed by tilting field facets, no time found. (6) fine stage: FIRST DESIGN BY HAND - voice coil falling 5% at the ends of
+  a 1 mm half-stroke (trade figure; stroke ASSUMED), centred to 0.1 mm, coarse stage following to 8 um -> 83 ppm of 100;
+  magnets steady to 0.08 K (NdFeB; textbook coefficient, not read). (7) device-pattern instrument: unchanged (U11). (8) mask
+  writer: SOURCED - 0.99 nm 3 sigma global (MBM-4000, 2025) = the 0.25 nm carried; second-generation multi-beam 1.5 nm ->
+  pair 1.515-1.643 nm, NO fifth; at most 1.19 nm at the mask; Zeiss ForTune EUV corrects written EUV masks (0.2-0.5 nm claimed).
+  **(9) THE PER-WAFER READING: WALL WITH A GAP - the one figure found is 0.43 nm (Proc. SPIE 11178 111780R, abstract: mask
+  alignment on a DUV machine, 'after 10 wafers averaging') against 0.045 nm carried: at 0.43 alike 1.098 nm (+21.5%), pair
+  1.599-1.725 (NO fifth); if it is a ten-wafer average, one reading 1.36 nm and alike 2.130 nm (OUTSIDE). The pair keeps its fifth
+  below 0.167 nm a reading, alike below 0.457: the 0.045 carried was tighter than needed; the gap is 2.6x, not 10x.** (10)
+  contamination, FIRST NUMBERS: 1% reflectivity a mirror over 30,000 h (Meiling et al. 2003; van Kampen 2016), <= 1 particle
+  >= 52 nm per 10,000 wafers (ASML 2018-2019 slides), NO pellicle (83% film twice = 1.325 W: below the need). **COST: 11
+  reflections x 1% = 1.723 W at end of life, +11.0% to +15.7% worst case -> RULING: SOURCE 415 W (370 W is what a fresh machine
+  uses), laser 35.7 kW at the 2019 efficiency; heat upstream at end of life (up to +6%) NOT re-run.** (11) pole-setting changer:
+  sourced mechanism. **(12) DOSE: no pulse figure for the maker's source; others 3%+ (1.5% was assumed) -> averaging raw pulses
+  WITHDRAWN (135 pulses at 3% = 0.78% of 0.5%); the source's closed loop must give 0.35% (3 sigma) over 2.7 ms; maker reports
+  0.2% (2013, 40 W, 2 s dies) to 0.5%: OPEN.** A fetch of the SPIE page for (9) asked for a permission nobody answered: not
+  retried. packages17's quadrature shortcut (one row replaced) is tested on three Monte Carlo steps of rows17.
+  BLUEPRINT.md: fifth status paragraph ADDED, section '## Since the tenth review: the things the claim rests on (chain 9,
+  run 5)' before the requirement, block PACKAGES17 BEGIN / END (one table of twelve). consistency.py: chk_packages (table, 18 +
+  4 statements, eight tamper self-tests); S94_RAW ends at the new section. deps.lock 36 files. Build tests: 32, rows covered
+  91 (new rows attached to existing tests; tests NOT regenerated: run 6). Six cite cards (pmj2019, meiling2003, yen2018,
+  brandt2013, zimmermann2016, mbm4000). Audit: two RESOLVED (the 415 W decision; the dose averaging withdrawn), two new OPEN
+  (the reading's gap; heaters and zone light without design or figure), notes on six. 837 checks (834 numeric); 150 resolved /
+  147 open. NEXT: run 6, sheets and build tests from results (now also 415 W, 0.5 Hz, the writer, the contamination numbers).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1288,7 +1326,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 148 RESOLVED and 145 OPEN (including
+  `editions/dossier.source.html` publishes 150 RESOLVED and 147 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

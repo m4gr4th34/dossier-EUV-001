@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 82 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>148 resolved · 145 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 88 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>150 resolved · 147 open</b></span>
   </div>
 
 <section>
@@ -1771,7 +1771,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Tenth referee pass (major): at least nine things have a requirement and no design</summary>
-    <div class="body">The document listed seven things that have a requirement and no design. The referee found more that the claim leans on and the list leaves out: a sensor that measures how each mask spreads its light over the mirrors, any number at all for contamination and the life of the optics, an alignment sensor twenty times finer than the figure on file, the mechanism that changes between the two illumination settings, and the handling that returns a wafer to its own table. At least nine, by the count the drafter can confirm by search.</div>
+    <div class="body">The document listed seven things that have a requirement and no design. The referee found more that the claim leans on and the list leaves out: a sensor that measures how each mask spreads its light over the mirrors, any number at all for contamination and the life of the optics, an alignment sensor twenty times finer than the figure on file, the mechanism that changes between the two illumination settings, and the handling that returns a wafer to its own table. At least nine, by the count the drafter can confirm by search. 11 December 2026 (chain 9, run 5): twelve packages were read for. Two have a first design by hand (the fine stage’s actuators; the cooling channels under the first mirror). Six have a sourced figure: the isolation corner, the illuminator’s loss by inference, the device-pattern instrument, the mask writer, contamination, and the mechanism that changes the pole setting. Two have reported practice and no figure (the heaters; each mask’s light). Dose is an open range. The reading at every wafer is a wall with a measured gap. A requirement restated was not counted as a design, so by that count ten of twelve still have none. Still open.</div>
   </details>
 
   <details class="finding">
@@ -1846,7 +1846,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The remedy for the real pair rests on four things nobody has shown</summary>
-    <div class="body">The design position is to measure the lines against the contacts once per machine and pair of illumination settings on circuit patterns after etching, and to write the profile found into one of the two masks. It assumes that a chip factory’s electron-microscope overlay instrument is accurate to 0.4 nm on these patterns, which rests on one abstract; that a mask writer can place a smooth profile of about a nanometre without adding to its own placement error; that etching moves lines and contacts alike; and that the case across the scan, not yet computed, behaves like the case along it. It also ties the masks of a critical pair to one machine. Ledger G26. 11 December 2026: one of the four is now computed. Across the scan, with the line ends placed at 33 points of the strip, the correction leaves 0.23 to 0.35 nm to order eight and 0.07 to 0.10 nm at 17 places. The other three stand.</div>
+    <div class="body">The design position is to measure the lines against the contacts once per machine and pair of illumination settings on circuit patterns after etching, and to write the profile found into one of the two masks. It assumes that a chip factory’s electron-microscope overlay instrument is accurate to 0.4 nm on these patterns, which rests on one abstract; that a mask writer can place a smooth profile of about a nanometre without adding to its own placement error; that etching moves lines and contacts alike; and that the case across the scan, not yet computed, behaves like the case along it. It also ties the masks of a critical pair to one machine. Ledger G26. 11 December 2026: one of the four is now computed. Across the scan, with the line ends placed at 33 points of the strip, the correction leaves 0.23 to 0.35 nm to order eight and 0.07 to 0.10 nm at 17 places. The other three stand. 11 December 2026 (chain 9, run 5): the placement asked of the mask writer is reported for a 2025 writer (0.99 nm at the mask); with the writers of the 7 nm generation’s own time the pair is 1.515 to 1.643 nm and loses its fifth. A laser tool that corrects a finished EUV mask is on sale. Neither is shown on this design’s profile.</div>
   </details>
 
   <details class="finding">
@@ -1866,7 +1866,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Layers printed alike keep their fifth only if the image is re-zeroed at every wafer</summary>
-    <div class="body">With the rows as read, layers printed alike on one machine and one wafer table are expected at 1.019 nm along the scan, 27 percent inside the 1.4 nm requirement, when the position of the image is read through the optics at every wafer. With that reading taken once a lot the figure is 1.375 nm, 1.8 percent inside. Reading at every wafer is reported as ordinary practice on the maker’s machines, so the idea has a precedent; no figure for how well such a reading repeats was found, and the sensor the design needs remains a measurement nobody has shown. Scored the way the maker’s own test is described, as a lot’s mean plus three standard deviations, three lots in a row are expected inside 1.151 nm nine times in ten, and 1.674 nm if every slow drift sits at opposite limits in the two layers. Ledger E52, G24. 11 December 2026: with the mask correction and the added rows, once a lot gives 1.300 nm (7.1 percent); every wafer, 0.917 nm. Unchanged in kind.</div>
+    <div class="body">With the rows as read, layers printed alike on one machine and one wafer table are expected at 1.019 nm along the scan, 27 percent inside the 1.4 nm requirement, when the position of the image is read through the optics at every wafer. With that reading taken once a lot the figure is 1.375 nm, 1.8 percent inside. Reading at every wafer is reported as ordinary practice on the maker’s machines, so the idea has a precedent; no figure for how well such a reading repeats was found, and the sensor the design needs remains a measurement nobody has shown. Scored the way the maker’s own test is described, as a lot’s mean plus three standard deviations, three lots in a row are expected inside 1.151 nm nine times in ten, and 1.674 nm if every slow drift sits at opposite limits in the two layers. Ledger E52, G24. 11 December 2026: with the mask correction and the added rows, once a lot gives 1.300 nm (7.1 percent); every wafer, 0.917 nm. Unchanged in kind. 11 December 2026 (chain 9, run 5): the one published figure for such a sensor is 0.43 nm; see the separate entry on the reading at every wafer.</div>
   </details>
 
   <details class="finding resolved">
@@ -1881,12 +1881,12 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>At the higher ceiling the dose budget keeps about a tenth, not a fifth</summary>
-    <div class="body">The faster the wafer moves under the strip of light, the fewer pulses land on each point, and the less their noise averages out. At the old ceiling 167 pulses landed on a point and the dose budget kept 17.4 percent, already short of a fifth. At the new ceiling of 1.924 W it is 135 pulses and 10.3 percent; at the rated speed, 17.9 to 22.1 percent. A fifth at the ceiling would need pulse-to-pulse noise of 1.29 percent where 1.5 percent is assumed, or a source that fires 67 thousand times a second where 50 thousand is assumed. No published figure for that noise has been read, so the assumed value has not been tightened to close the gap. Ledger E53, G28. 11 December 2026: the source maker’s own review was read for pulse noise. It reports dose held within 0.5 percent through the source’s control loop, with power kept back to do it, and gives no pulse-to-pulse figure. Still open.</div>
+    <div class="body">The faster the wafer moves under the strip of light, the fewer pulses land on each point, and the less their noise averages out. At the old ceiling 167 pulses landed on a point and the dose budget kept 17.4 percent, already short of a fifth. At the new ceiling of 1.924 W it is 135 pulses and 10.3 percent; at the rated speed, 17.9 to 22.1 percent. A fifth at the ceiling would need pulse-to-pulse noise of 1.29 percent where 1.5 percent is assumed, or a source that fires 67 thousand times a second where 50 thousand is assumed. No published figure for that noise has been read, so the assumed value has not been tightened to close the gap. Ledger E53, G28. 11 December 2026: the source maker’s own review was read for pulse noise. It reports dose held within 0.5 percent through the source’s control loop, with power kept back to do it, and gives no pulse-to-pulse figure. Still open. 11 December 2026 (chain 9, run 5): the averaging of raw pulses is withdrawn; the dose is a requirement of 0.35 percent on the source’s closed loop, inside the 0.2 to 0.5 percent its maker reports over a longer window. Open.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The higher ceiling is paid for in heater requirements that have no design</summary>
-    <div class="body">To keep the same budget rows with a quarter more light on the mirrors, each heater zone must be steady to 2.4 mW where it was 3.0, each mask’s light must be known zone by zone to 0.45 percent where it was 0.69, the temperature at which each mirror’s glass stops expanding must be trimmed to 54 mK where it was 66, and the heater pattern must sit within 23 micrometres on the first mirror where it was 35. The mask’s temperature model must take out 77 percent of its heating where it was 71. None of these had a design or a sourced figure before, and none has now; the ceiling makes each harder. The wavefront budget keeps its fifth by 0.0032 nm. The wafer’s heating pattern grows from 0.194 to 0.202 nm and is carried in the overlay totals as it is. Ledger H19.</div>
+    <div class="body">To keep the same budget rows with a quarter more light on the mirrors, each heater zone must be steady to 2.4 mW where it was 3.0, each mask’s light must be known zone by zone to 0.45 percent where it was 0.69, the temperature at which each mirror’s glass stops expanding must be trimmed to 54 mK where it was 66, and the heater pattern must sit within 23 micrometres on the first mirror where it was 35. The mask’s temperature model must take out 77 percent of its heating where it was 71. None of these had a design or a sourced figure before, and none has now; the ceiling makes each harder. The wavefront budget keeps its fifth by 0.0032 nm. The wafer’s heating pattern grows from 0.194 to 0.202 nm and is carried in the overlay totals as it is. Ledger H19. 11 December 2026 (chain 9, run 5): nothing read gives a figure for the heaters; see the separate entry.</div>
   </details>
 
   <details class="finding resolved">
@@ -1901,7 +1901,27 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The fine stage is allowed 100 parts per million of uneven force, and nothing shows how it gets there</summary>
-    <div class="body">The requirement that the fine stage sees no more than 100 parts per million of force that varies with position was chosen as the size the design already allows the tables’ calibration to drift within a lot. Measured figures for planar motors are 12 and 110 times larger; they are for the motor that would carry the coarse stage, and no figure was found for the short-stroke actuators of a fine stage. At 100 parts per million the tables’ row grows by 44 percent and the tables’ calibration scatters by up to 69 parts per million where it scattered by 1. At 30 parts per million the row grows by 5 percent. The pitch of the variation, 25 mm, is assumed, and the variation is taken as unrelated in the two layers, which is the harsher reading. Ledger E54, G29.</div>
+    <div class="body">The requirement that the fine stage sees no more than 100 parts per million of force that varies with position was chosen as the size the design already allows the tables’ calibration to drift within a lot. Measured figures for planar motors are 12 and 110 times larger; they are for the motor that would carry the coarse stage, and no figure was found for the short-stroke actuators of a fine stage. At 100 parts per million the tables’ row grows by 44 percent and the tables’ calibration scatters by up to 69 parts per million where it scattered by 1. At 30 parts per million the row grows by 5 percent. The pitch of the variation, 25 mm, is assumed, and the variation is taken as unrelated in the two layers, which is the harsher reading. Ledger E54, G29. 11 December 2026 (chain 9, run 5): a first design by hand. A voice coil whose force falls by 5 percent at the ends of a 1 mm half-stroke, centred to 0.1 mm, with the coarse stage following to 8 micrometres, varies by 83 parts per million. The 5 percent is a trade article’s typical figure and the stroke is assumed; no figure for a scanner’s own actuators was found. Open.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Decision (11 December 2026, under the author’s delegation): the source is asked for 415 W, so that the light margin lasts as long as the mirrors</summary>
+    <div class="body">The design had no number for contamination. The maker’s own definition of the optics’ lifetime was read: a mirror may lose 1 percent of its reflectivity, about a tenth of the light over all the mirrors. Counted over this design’s 11 reflecting surfaces, a 370 W source would then deliver 1.723 W at the wafer where the ceiling is 1.924 W, and the light budget would keep 11.0 to 15.7 percent in the worst case listed, not a fifth. The drafter ruled that the source requirement is 415 W, of which a fresh machine uses 370; the drive laser at the 2019 efficiency is 35.7 kW, inside the 20 to 40 kW on file. It is a specification on a bought-in source, reasonable on the same reported precedent as before, and the author may overrule it. The heat on the mirrors nearest the mask rises by up to 6 percent over the machine’s life and has not been run again. Ledger G30, E55, U28.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The reading at every wafer is asked to repeat about three times better than the one figure published for such a sensor</summary>
+    <div class="body">The margin for layers printed alike, and through it the pair of layers a chip uses, rests on reading the image through the optics at every wafer. The requirement carried was 0.045 nm a reading. The one repeatability figure found for a scanner’s image sensor is 0.43 nm, for aligning the mask on a deep-ultraviolet machine, in an abstract that says ‘after 10 wafers averaging’. With 0.43 nm a reading, layers printed alike come to 1.098 nm (21.5 percent to spare) and the pair to 1.599 to 1.725 nm, which is not a fifth. If 0.43 nm is what averaging ten wafers leaves, one reading is 1.36 nm and layers printed alike are outside 1.4 nm. The claim needs less than was carried: the pair keeps its fifth if a reading repeats to 0.167 nm. That is 2.6 times better than the published figure, on a different kind of machine. A metrology wall with a measured gap; nothing read shows a sensor that closes it. Ledger E55, G30, U26.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Two things the claim rests on have neither a design nor a published figure to design to: the mirror heaters and the knowledge of each mask’s light</summary>
+    <div class="body">The heaters must hold 38.1 W over 42 zones with each zone steady to 2.4 mW, 0.08 percent of a zone at the tightest, and the light each mask sends to each zone must be known to 0.45 percent. Patents by the optics’ maker and by ASML describe the method: infrared heaters by sector, turned down as the exposure light comes up, and a model that predicts mirror heating from the mask’s diffraction pattern. No power, steadiness or accuracy was found in anything read. Holding each zone’s temperature by feedback, in place of knowing its light, is an alternative not yet studied. Ledger G30, U31.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Withdrawn: the dose budget counted raw pulses averaging out</summary>
+    <div class="body">The dose budget assumed each pulse of the source varies by 1.5 percent and that the 135 pulses landing on a point average out. No pulse-to-pulse figure of the maker’s source was found, and other laser-plasma sources report 3 percent and more, at which averaging gives 0.78 percent against 0.5 allowed. The assumption is withdrawn. The dose is now a requirement on the bought-in source’s own control loop: 0.35 percent (three standard deviations) over the 2.7 milliseconds a point spends in the strip. The source’s maker reports 0.2 percent at 40 W in 2013 and 0.5 percent later, over exposures of two seconds. Whether the loop holds that over a few milliseconds is not shown; that part stays open under the dose entry. Ledger E55, G30, U30.</div>
   </details>
 </section>
 
@@ -2241,6 +2261,36 @@ const cites = [
  [
   "ripple2015",
   "IEEE Transactions on Magnetics (2015), on a levitated planar motor — ‘Force Ripple Attenuation of 6-DOF Direct Drive Permanent Magnet Planar Levitating Synchronous Motors’, IEEE Transactions on Magnetics (2015), doi:10.1109/TMAG.2015.2461611",
+  "R"
+ ],
+ [
+  "pmj2019",
+  "A Photomask Japan paper on mask alignment in the scanner (2019) — ‘The impact of the reticle and wafer alignment mark placement accuracy on the intra-field mask-to-mask overlay’, Photomask Japan 2019, Proc. SPIE 11178, 111780R, doi:10.1117/12.2535900",
+  "R"
+ ],
+ [
+  "meiling2003",
+  "Meiling, Banine, Kürz and colleagues (ASML, Zeiss, TNO, 2003) — Meiling, H., Banine, V., Kürz, P. et al., ‘The EUV Program at ASML: an update’, SPIE (2003), copy at publications.tno.nl; the same lifetime in Mertens, B. et al., Microelectronic Engineering 73–74 (2004), ‘Progress in EUV optics lifetime expectations’",
+  "R"
+ ],
+ [
+  "yen2018",
+  "Yen (ASML, 2018) — Yen, A., 2018 EUVL Workshop, Berkeley, 14 June 2018, https://www.euvlitho.com/2018/P3.pdf",
+  "R"
+ ],
+ [
+  "brandt2013",
+  "Brandt, Fomenkov, Farrar and colleagues (Cymer, 2013) — Brandt, D. C., Fomenkov, I. V., Farrar, N. R. et al., ‘CO2 / Sn LPP EUV Sources for device development and HVM’, SPIE Advanced Lithography (2013), copy at cymer.com",
+  "R"
+ ],
+ [
+  "zimmermann2016",
+  "Zimmermann, Gräupner, Gehrke, Winkler, Hennerkes and Hsu (Zeiss and ASML, 2016) — Zimmermann, J. et al., ‘Flexible illumination for ultra-fine resolution with 0.33 NA EUV lithography’, 2016 International Symposium on EUV Lithography, Hiroshima, https://euvlsymposium.lbl.gov/pdf/2016/Oral/Mon_S3-3.pdf",
+  "R"
+ ],
+ [
+  "mbm4000",
+  "NuFlare, on its MBM-4000 mask writer (2025) — ‘Multi-beam mask writer MBM-4000 for high-NA EUV era’, 40th European Mask and Lithography Conference, Proc. SPIE 13787 (2025)",
   "R"
  ],
  [

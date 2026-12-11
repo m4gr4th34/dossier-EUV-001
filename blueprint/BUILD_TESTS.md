@@ -31,7 +31,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-01  Illuminator geometric efficiency
 
-- **Settles:** ledger G5, G4, H4, G9, G11, G16; budget rows: light - illuminator geometry 66%; light - reserve counted once as margin
+- **Settles:** ledger G5, G4, H4, G9, G11, G16, U24; budget rows: light - illuminator geometry 66%; light - reserve counted once as margin
 - **Test article:** First a ray-traced model of a facet illuminator filling a 26 x 1 mm arc with two poles (13% of the pupil) from a 0.2 mm, 5 sr source; then a bench mock-up at a convenient wavelength.
 - **Measure:** Fraction of the light entering the illuminator that lands inside the arc and inside the poles, mirror reflectivity excluded.
 - **Pass:** At least 66% (at least 43% if the coatings reach 70%).
@@ -49,7 +49,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-03  Mirror heat: seven driven zones, a steady load and a hot figure
 
-- **Settles:** ledger H8, H11, H6, H5, H15, H13, H17, H16, H7, H18, H10, H19; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - seven driven zones, two settings; heat - cooling 15 mm under the surface; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb; heat - heater pattern held in place on each mirror; heat - shared heater reference 0.5%
+- **Settles:** ledger H8, H11, H6, H5, H15, H13, H17, H16, H7, H18, H10, H19, U31, E55; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - seven driven zones, two settings; heat - cooling 15 mm under the surface; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb; heat - heater pattern held in place on each mirror; heat - shared heater reference 0.5%
 - **Test article:** Stage A, on a bench: a substrate of the mirror glass with its heat taken away 15 mm under the surface, in vacuum, carrying seven independently driven heater zones: the two pole spots and the centre for the setting that prints lines, and the four corners of the pupil for the setting that prints contacts. A second set of heaters stands in for the exposure light. Stage B, in the machine: the assembled optics with real light, both pole settings, and the image sensor on the wafer table.
 - **Measure:** Stage A: the surface by interferometry while one zone at a time is stepped and followed until it settles (the slowest shape takes about 118 s at this depth); each zone's absorbed power, from the heaters' meters and the coolant's heat balance; the glass's zero-expansion temperature, on witness pieces from the same blank and as the temperature at which the heated surface stops moving. Stage B: the position of 17 nm lines along the scan, the wavefront and best focus when the machine changes between the two pole settings with all seven zones held, and when the exposure light is replaced by the heaters at the same nominal absorbed power.
 - **Pass:** Stage A: each zone's absorbed power steady to 3.0 mW (0.12% of its power; the second mirror binds, through the placement of fine lines) with the glass within 0.5 K of its zero-expansion temperature (2.7 mW), and to 2.2 mW anywhere within 2 K of it; the zones together carry 30.9 W over the six mirrors and the hottest surface sits 25.8 K above the cooled plane (heat/two17.py). The response of the surface to one watt in one zone agrees with the model within a fifth. The zero-expansion temperature is within 1 K of the value the mirror was figured for, over all the used area. Stage B: changing the pole setting with all zones held adds no more than 0.035 nm of wavefront (the heat row; left unheated, the contact layer's light is expected to add 0.44 nm), moves 17 nm lines by no more than 0.11 nm along the scan (the overlay row) and best focus by no more than 15 nm (the focus budget's heat row). Stage B tests the whole set and cannot say which mirror is off. Each mirror's radius of curvature must hold to 0.3 ppb on the tightest mirror and 5.4 on the loosest, which no surface map on file resolves, so that mark is tested only in the machine, as the position and scale of the image (BT-06, BT-26). Two causes that move many zones together have marks of their own (budget/budget15.py): the heaters' pattern stays where it is on the first mirror to within 35 micrometres across the scan and 114 along it (looser on the other mirrors), and all heater powers together stay within 0.5 parts in a hundred of their set values between two layers.
@@ -67,7 +67,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-05  Source
 
-- **Settles:** ledger G1, G7, E15, G5, G20, G28, U20; budget rows: light - source 300 W; light - dose margin 0.90; dose - pulse noise 1.5%
+- **Settles:** ledger G1, G7, E15, G5, G20, G28, U20, U30, G30; budget rows: light - source 300 W; light - dose margin 0.90; dose - pulse noise 1.5%
 - **Test article:** The source itself, at its maker's acceptance test.
 - **Measure:** In-band power at the doorway over an 8-hour run; repetition rate; the energy of every pulse, so that sums over any run of pulses can be formed afterwards; plasma size.
 - **Pass:** 360 W in band for 8 hours (the requirement since 2026-12-10; the design uses 250 W of it at its design level and 300 W at its ceiling of 1.56 W at the wafer); 50 kHz; the energy summed over any 167 consecutive pulses (those that land on a point at 0.30 m/s; 200 at 0.25 m/s), weighted as the strip weights them, repeats to 0.36% at 3 sigma - a mark on the SUM, because a single-pulse figure (1.5%, 1 sigma, if pulses are independent) does not bound the dose when the noise is correlated; plasma no larger than 0.2 mm.
@@ -112,7 +112,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-10  Wafer table
 
-- **Settles:** ledger E26, G3, G17, E43, E19, E4, E2, U19, U22, G29; budget rows: cross - wafer table after the step 0.19; overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - rows at nine exposures in ten
+- **Settles:** ledger E26, G3, G17, E43, E19, E4, E2, U19, U22, G29, U25; budget rows: cross - wafer table after the step 0.19; overlay - wafer table 0.19; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - rows at nine exposures in ten
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
 - **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.30 m/s with 20 m/s2 reversals and after the 26 mm sideways step, over at least forty exposures, read by the loop's own sensors and by a second set on the frame that the loop does not use.
 - **Pass:** The largest in-plane error of an exposure, for every point that enters the strip 16 ms or more after the end of acceleration: in nine exposures of ten no more than 0.222 nm along the scan and 0.228 nm after the sideways step, with medians no more than 0.189 and 0.195 nm (the budget's booked row of 0.19 nm is the median exposure, not the largest; budget/layer17.py); 0.2 nm of jitter and 15 nm vertically; moving mass known to the feedforward to 0.03%; resonances at 1 kHz or above, known to 1%.
@@ -220,7 +220,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-22  Vacuum, hydrogen and particles on a mask with no membrane
 
-- **Settles:** ledger G3, G10, H1; budget rows: vacuum - particles without a membrane; particles - none in 100 loads
+- **Settles:** ledger G3, G10, H1, U28, U29; budget rows: vacuum - particles without a membrane; particles - none in 100 loads
 - **Test article:** The mask compartment and mask handling path.
 - **Measure:** Particles of 50 nm and larger added to a mask's pattern area, counted by inspecting the mask before and after.
 - **Pass:** None added in 100 consecutive mask loads and 100 hours of exposure. That level is this dossier's proposal; a mask owner may set a stricter one.
@@ -238,7 +238,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-24  Vibration: the floor, the isolation and how far the image moves
 
-- **Settles:** ledger G10, G6, E7, G16, G17, E48; budget rows: isolation - rows met on a VC-D floor; isolation - first resonance and corner restated; isolation - carriers at 1,400 Hz with a 1.5 Hz corner; overlay - table reaction forces 0.03; overlay - coolant flow 0.03, laminar
+- **Settles:** ledger G10, G6, E7, G16, G17, E48, U23; budget rows: isolation - rows met on a VC-D floor; isolation - first resonance and corner restated; isolation - carriers at 1,400 Hz with a 1.5 Hz corner; overlay - table reaction forces 0.03; overlay - coolant flow 0.03, laminar
 - **Test article:** The assembled frame, tables and at least the last mirror on their isolators, on a floor that can be shaken.
 - **Measure:** Table error and mirror position against the frame, with both tables scanning at full acceleration, while the floor is driven to 6.25 micrometres per second in each third-octave band from 0.25 to 80 Hz (the level below 1 Hz is an assumption carried down from above it); the frame's own motion as a spectrum; the first resonance of the structure that sets each mirror's tilt against the others; and how far the image moves for a known bending of that structure, read through the optics.
 - **Pass:** Image motion from the floor no more than 0.08 nm (three standard deviations; the overlay row), using the MEASURED ratio of image motion to bending, not the 3.24 assumed here for the last mirror on a 0.3 m carrier. By the model that asks for a first resonance of 926 Hz or more with the isolators' corner at 1.5 Hz or below (1338 Hz on the harshest reading tried), or a corner of 0.44 Hz with 500 Hz carriers (budget/layer17.py). The table marks of BT-10 and BT-11 and the last mirror's tolerances of BT-08 are met under the same floor. The floor level is ASSUMED: the real site's spectrum must be measured and the test repeated at it. Over isolator damping from Q 3 to Q 10 and with all six carriers bending, the same model asks for 1393 Hz (budget/budget15.py), which is the requirement now carried. With both tables scanning at full acceleration the image moves by no more than 0.03 nm more than with the tables at rest; and with every mirror's coolant flowing at its design rate, in laminar flow, by no more than 0.03 nm more than with the flow stopped.
@@ -274,7 +274,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-28  Offset of fine lines through the optics, at every wafer
 
-- **Settles:** ledger H13, G13, G17, G24, U18; budget rows: overlay - fine-line offset through the optics 0.04; throughput - per-wafer measurement 0.16-0.84 s; overlay - image re-zeroed at every wafer; overlay - plate reading 0.05
+- **Settles:** ledger H13, G13, G17, G24, U18, U26; budget rows: overlay - fine-line offset through the optics 0.04; throughput - per-wafer measurement 0.16-0.84 s; overlay - image re-zeroed at every wafer; overlay - plate reading 0.05
 - **Test article:** A plate of three detector pairs on the wafer table, 20 mm off the path to the first field; marks at the product's pitch and coarse marks on the mask.
 - **Measure:** The position of the image of a mark of 34 nm pitch and of a coarse mark at three places across the arc, read inside each wafer exchange; the wafer table's own error during each reading, from sensors its loop does not use; the time the reading adds to each wafer.
 - **Pass:** Fine-line offset repeatable to 0.04 nm and the scale across the scan to 0.05 nm, of which the wafer table's own motion during the reading takes no more than 0.02 nm: the reading starts 30 ms after the table's move ends and lasts 40 ms (a 10 ms reading 16 ms after the move would carry 0.12 nm of the table's leftover motion, and a table at rest still averages to 0.036 nm over 10 ms; budget/layer17.py). No more than 0.16 s added to each wafer with three detector pairs on one plate, 0.84 s with one pair at three positions. Used as the machine's position reference (G24): the alignment sensor reads the plate's own mark at every wafer to 0.05 nm, and the offset, rotation and bow along the scan and the scale across it set from the three readings repeat to 0.05 nm when the reading is made twice in succession.
@@ -292,7 +292,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-30  The difference between the two pole settings, measured on device patterns and written into the mask
 
-- **Settles:** ledger E34, E35, E38, E40, E42, E39, E41, E47, G23, E50, E51, G26; budget rows: overlay - absolute calibration on device patterns, 0.3 nm at 17 points
+- **Settles:** ledger E34, E35, E38, E40, E42, E39, E41, E47, G23, E50, E51, G26, U27; budget rows: overlay - absolute calibration on device patterns, 0.3 nm at 17 points
 - **Test article:** A pair of masks: 17 nm lines for the two-pole setting and contacts at 54 nm pitch for the four-pole setting, both carrying device patterns and plain overlay marks; test wafers; the same pair written again with the measured difference taken out.
 - **Measure:** The distance between the printed lines and the printed contacts themselves, not their marks, at 17 or more places along the arc, as an ABSOLUTE distance on the wafer, averaged over the fields of a test wafer; the same from the overlay marks, to show what marks miss; then again with the rewritten masks; then again a month later.
 - **Pass:** Before correction, after an offset and a rotation per layer: 1.365 nm or less (three standard deviations; the model's upper figure for lines under two poles against contacts under four). The marks disagree with the device patterns by no more than 1.50 nm (the model's upper figure; it is why marks cannot supply the correction). After correction from the device patterns at 17 points: the difference known to 0.3 nm, no more than 0.098 nm left between the points, and changed by no more than 0.05 nm a month later.
@@ -377,6 +377,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E52 | OPEN-UNVERIFIED | BT-21 |
 | E53 | OPEN-UNVERIFIED | BT-20 |
 | E54 | OPEN-UNVERIFIED | BT-11 |
+| E55 | OPEN-UNVERIFIED | BT-03 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
 | G5 | OPEN-UNVERIFIED | BT-01, BT-04, BT-05, BT-20, BT-23 |
@@ -400,6 +401,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G27 | OPEN-UNVERIFIED | BT-15 |
 | G28 | OPEN-UNVERIFIED | BT-05 |
 | G29 | OPEN-UNVERIFIED | BT-10 |
+| G30 | OPEN-UNVERIFIED | BT-05 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
@@ -428,6 +430,8 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | U20 | REPORTED | BT-05 |
 | U21 | REPORTED | BT-11 |
 | U22 | REPORTED | BT-10 |
+| U23 | REPORTED | BT-24 |
+| U31 | REPORTED | BT-03 |
 
 Unverified or reported rows that BLUEPRINT.md cites and no test settles, with the reason:
 

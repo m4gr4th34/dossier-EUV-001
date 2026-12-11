@@ -944,7 +944,7 @@ for name, probs_ in (("a figure of the tables changed by hand", chk_light(S93_RA
 # chain 9 run 4: the tables, the missing rows, the mask's height, the pair in both directions
 print("\nCHAIN 9 RUN 4: the tables, the missing rows and the mask's height, against rows17.results.json and across17.results.json")
 import rows17 as RW17
-L94 = results('budget/rows17.results.json'); A94 = results('imaging/across17.results.json'); S94_RAW = B[B.index("## Since the tenth review: the tables, the missing rows"):B.index("## The requirement: what a useful 17 nm machine must do")]
+L94 = results('budget/rows17.results.json'); A94 = results('imaging/across17.results.json'); S94_RAW = B[B.index("## Since the tenth review: the tables, the missing rows"):B.index("## Since the tenth review: the things the claim rests on")]
 _f94 = L94["final"]; _s94 = L94["steps"]; _m94 = L94["mask"]; _g94 = L94["missing"]; _t94 = L94["tables_row"]; _c94 = L94["counts"]; _pa94 = _f94["pair_along"]; _px94 = _f94["pair_across"]; _x94 = A94["fixed3"]
 need(L94["validation_ok"] is True and A94["validation_ok"] is True and RW17.ONE == RQ17.REQUIREMENT_ONE and RW17.TWO == RQ17.REQUIREMENT_TWO and RW17.RULE == 0.20 and RW17.RIPPLE_DESIGN == 1e-4, "rows17.py and across17.py pass their own checks; the requirement is 1.4 / 2.0 nm, the rule a fifth, the fine stage's allowance 100 ppm")
 def chk_rows(text, head):
@@ -987,6 +987,58 @@ for name, probs_ in (("a figure of the tables changed by hand", chk_rows(S94_RAW
                      ("the count of picked rows lowered", chk_rows(S94_RAW.replace("%d of them still picked values" % _c94["allowances"], "7 of them still picked values", 1), HEAD10)),
                      ("the status made to say the pair keeps a fifth outright", chk_rows(S94_RAW, HEAD10.replace("is expected to keep a fifth under 2.0 nm in both directions when", "keeps a fifth under 2.0 nm in both directions when", 1))),
                      ("the status's doubled row dropped", chk_rows(S94_RAW, HEAD10.replace("with the tables' row doubled no case along the scan keeps a fifth, ", "", 1)))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 9 run 5: the things the claim rests on, package by package
+print("\nCHAIN 9 RUN 5: the things the claim rests on, against packages17.results.json")
+import packages17 as PK17
+L95 = results('budget/packages17.results.json'); S95_RAW = B[B.index("## Since the tenth review: the things the claim rests on"):B.index("## The requirement: what a useful 17 nm machine must do")]
+_rd95 = L95["reading"]; _lg95 = L95["light"]; _ds95 = L95["dose"]; _w95 = L95["writer"]["cases"]; _i95 = L95["isolation"]; _c95 = L95["counts"]; _r295 = _rd95["cases"]["the reported figure as it stands"]; _r395 = _rd95["cases"]["the reported figure if it is what averaging ten wafers leaves (x 3.16 for one)"]
+need(L95["validation_ok"] is True and PK17.ONE == RQ17.REQUIREMENT_ONE and PK17.TWO == RQ17.REQUIREMENT_TWO and PK17.RULE == 0.20 and PK17.LOSS_PER_MIRROR == 0.01 and PK17.REFLECTIONS == 11, "packages17.py passes its own five checks; the requirement is 1.4 / 2.0 nm, the rule a fifth, the end of life 1% a mirror over eleven reflections")
+def chk_packages(text, head):
+    out = []
+    blk = text[text.index("<!-- PACKAGES17 BEGIN"):text.index("<!-- PACKAGES17 END -->")].split("\n", 1)[1].strip() if "<!-- PACKAGES17 BEGIN" in text else ""
+    if blk != PK17.table(L95).strip(): out.append("packages: the table is not what packages17.py builds from its results")
+    flat = " ".join(text.split()); w1, w2 = _w95["a writer of 2025"], _w95["the second-generation multi-beam writer"]; fs, c, h, il = L95["fine_stage"], L95["cooling"], L95["heaters"], L95["illuminator"]
+    want = [("the reading asked", "reading the image through the optics at every wafer to %.3f nm" % _rd95["design"][0]), ("the figure found", "The one repeatability figure found for a sensor of that kind is 0.43 nm, for mask alignment on a deep-ultraviolet machine."),
+        ("the pair at that figure", "At 0.43 nm the pair of layers is %.3f-%.3f nm along the scan and does not keep its fifth; if that figure is what averaging ten wafers leaves, layers alike are outside 1.4 nm." % tuple(_r295["along_D"])),
+        ("what the pair needs", "The pair keeps its fifth only if one reading repeats to %.3f nm, so the %.3f nm carried was tighter than the claim needs; the gap to the one published figure is then %.1f times, not ten." % (_rd95["largest_for_the_pair_nm"], _rd95["design"][0], _rd95["reported"] / _rd95["largest_for_the_pair_nm"])),
+        ("light at end of life", "over %d reflections that leaves %.3f W of the %.3f W ceiling, %+.1f%% to %+.1f%% in the worst listed case." % (_lg95["reflections"], _lg95["ceiling_at_end"], _lg95["ceiling_fresh"], *_lg95["worst_at_end"])),
+        ("the ruling", "**Ruling (G30, the drafter's under the author's delegation; he may overrule it): the source requirement is %d W (it was 370 W)**, %.1f kW of drive laser at the 2019 efficiency" % (_lg95["source_new"], _lg95["laser_kW"])),
+        ("no pellicle", "The machine is one without a pellicle: a film passing 83%% would leave %.3f W, below the need." % _lg95["pellicle"]["83%"]["ceiling"]),
+        ("dose", "the budget can take %.2f%% (3 sigma) from it over the %.1f ms a point spends in the strip, and its maker reports 0.2%% to 0.5%% over die exposures of 2 seconds. OPEN." % (_ds95["source_may_be"], _ds95["slit_ms"])),
+        ("dose is not averaging", "**Dose is not closed, and averaging raw pulses is not a design.**"),
+        ("the writer", "With a writer placing to 0.99 nm at the mask the pair is %.3f-%.3f nm; with the writer of the 7 nm node's own time, %.3f-%.3f nm, which is not a fifth." % (*w1["along_D"], *w2["along_D"])),
+        ("isolation", "the carriers must be resonant at %d Hz or above, not %d Hz. There is still no frame or carrier layout." % (_i95["carriers_now"]["Q 10"], _i95["carriers_was"]["Q 10"])),
+        ("the illuminator", "the design fills %.1f%% of the pupil where 20%% is the smallest fill reported as free of loss. It is still an allocation with no ray-traced design." % (100 * il["fill_two"])),
+        ("two first designs", "the fine stage's actuators (%.0f ppm of the 100 allowed, on thin sourcing) and the cooling under the first mirror (%d channels, %.1f l/min, Reynolds number %d)" % (fs["total_ppm"], c["channels"], c["flow_l_min"], c["reynolds"]["16 channels"])),
+        ("two open packages", "**Two packages have no design and no figure**: the mirror heaters (%.1f mW a zone) and the knowledge of each mask's light (%.2f%%)." % (h["zone_mW"], h["known_percent"])),
+        ("the claim", "a reading at every wafer that repeats to %.3f nm, which nothing read shows a sensor to reach" % _rd95["largest_for_the_pair_nm"]), ("the count", "The count of things without a design is not lower than the referee's"),
+        ("a restated requirement", "A requirement restated is not counted as a design."), ("not reviewed", "No referee has read this section.")]
+    out += ["packages: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in flat]
+    hw = [("the counts", "%d now have a first design by hand, %d a sourced figure, %d reported practice with no figure, %d is an open range" % (_c95["first_design"], _c95["sourced"], _c95["practice"], _c95["open_requirement"])),
+          ("the wall", "**one is a wall with a measured gap: the reading through the optics at every wafer, where the one figure found is 0.43 nm and the pair of layers keeps its fifth only below %.3f nm**" % _rd95["largest_for_the_pair_nm"]),
+          ("the source", "**the source requirement is now %d W**, so that the %.3f W ceiling holds until every mirror has lost its 1%%" % (_lg95["source_new"], _lg95["ceiling_fresh"])),
+          ("what is still open", "The mirror heaters and the knowledge of each mask's light still have no design and no figure")]
+    return out + ["status: %s does not match packages17.results.json ('%s')" % (n, t) for n, t in hw if t not in head]
+_p95 = chk_packages(S95_RAW, HEAD10)
+for pr in _p95: need(False, pr)
+need(not _p95, "the table is packages17.py's own; eighteen statements of the section and four of the status are the results' own")
+need(sum(_c95[k] for k in ("first_design", "sourced", "practice", "wall", "open_requirement")) == _c95["packages"] == 12 and not _r295["keeps_along_D"] and not _r295["keeps_along_E"] and _r395["outside_alike"] and _rd95["largest_for_the_pair_nm"] < _rd95["reported"] and _rd95["largest_for_the_pair_nm"] > _rd95["design"][0]
+     and max(_lg95["worst_at_end"]) < 20 and _lg95["source_new"] >= _lg95["source_exact"] and _lg95["source_new"] - _lg95["source_exact"] < 5 and _lg95["laser_kW"] <= 40.0 and all(max(v["worst"]) < 20 for v in _lg95["pellicle"].values())
+     and _ds95["spares"][0] >= 20 > _ds95["spares"][1] and _ds95["open_loop_3sigma"] > _ds95["allowed"] and _w95["a writer of 2025"]["keeps_along_D"] and not _w95["the second-generation multi-beam writer"]["keeps_along_D"] and L95["fine_stage"]["total_ppm"] <= L95["fine_stage"]["allowed_ppm"]
+     and max(L95["cooling"]["reynolds"].values()) > 2300 > L95["cooling"]["reynolds"]["16 channels"] and _i95["need_now"] < _i95["need_was"] and L95["illuminator"]["inferred_old"][0] < L95["illuminator"]["floor"] < L95["illuminator"]["inferred_new"][1],
+     "packages17: twelve packages add up; at the one reading figure found the pair keeps no fifth and at ten times it layers alike are outside; light at end of life keeps no fifth without the larger source, whose laser is inside 40 kW; no pellicle case keeps a fifth; dose keeps a fifth at 0.2% and not at 0.5%; only a current writer keeps the pair's fifth; the fine stage is inside its allowance; sixteen channels are laminar and eight are not; the older illuminator is below the floor")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E55", "G30")) and all(LED["U%d" % i][4] == "REPORTED" for i in range(23, 32)) and "he may overrule any of it" in LED["G30"][1] and "A WALL WITH A MEASURED GAP" in LED["G30"][1] and "STILL OPEN, no design and no figure" in LED["G30"][1] and "has no design" in LED["G30"][1] and "an inference by the drafter, not a reported figure" in LED["U24"][1] and "AMENDED 2026-12-11" in LED["G28"][1] and "no fifth" in LED["E55"][1],
+     "ledger: E55 and G30 are unverified and U23 to U31 reported; G30 says who ruled, names the wall and what is still open; U24 says the 66% is an inference; G28 is marked amended")
+need(B.index("## Since the tenth review: the tables, the missing rows") < B.index("## Since the tenth review: the things the claim rests on") < B.index("## The requirement: what a useful 17 nm machine must do"), "the new section stands after run 4's and before the requirement")
+for name, probs_ in (("a figure of the table changed by hand", chk_packages(S95_RAW.replace("%.3f W at end of life" % _lg95["ceiling_at_end"], "1.823 W at end of life", 1), HEAD10)),
+                     ("the pair made to keep its fifth at the figure found", chk_packages(S95_RAW.replace("along the scan and does not keep its fifth;", "along the scan and keeps its fifth;", 1), HEAD10)),
+                     ("the source put back to 370 W", chk_packages(S95_RAW.replace("the source requirement is %d W (it was 370 W)**" % _lg95["source_new"], "the source requirement is 370 W**", 1), HEAD10)),
+                     ("dose called closed", chk_packages(S95_RAW.replace("over die exposures of 2 seconds. OPEN.", "over die exposures of 2 seconds. Closed.", 1), HEAD10)),
+                     ("the older writer made to do", chk_packages(S95_RAW.replace("nm, which is not a fifth.", "nm, which is a fifth.", 1), HEAD10)),
+                     ("the open packages hidden", chk_packages(S95_RAW.replace("**Two packages have no design and no figure**", "**No package lacks a design**", 1), HEAD10)),
+                     ("the status's wall removed", chk_packages(S95_RAW, HEAD10.replace("one is a wall with a measured gap", "none is a wall", 1))),
+                     ("the status's source changed", chk_packages(S95_RAW, HEAD10.replace("the source requirement is now %d W" % _lg95["source_new"], "the source requirement is now 370 W", 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

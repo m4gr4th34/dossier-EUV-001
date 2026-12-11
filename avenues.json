@@ -5103,6 +5103,90 @@
     "hi": 14.5
    },
    {
+    "label": "First rung: eleven mirrors each one percent down pass 89.5 percent of the light",
+    "expr": "100 * 0.99 ** 11",
+    "lo": 89.4,
+    "hi": 89.6
+   },
+   {
+    "label": "First rung: which leaves 1.72 W of the 1.924 W ceiling",
+    "expr": "1.924 * 0.99 ** 11",
+    "lo": 1.72,
+    "hi": 1.73
+   },
+   {
+    "label": "First rung: and 11 percent to spare in the worst case counted",
+    "expr": "100 * (1.924 * 0.99 ** 11 - 1.534) / (1.924 * 0.99 ** 11)",
+    "lo": 10.8,
+    "hi": 11.1
+   },
+   {
+    "label": "First rung: a fifth to the end of life asks the source for 413 W",
+    "expr": "370 / 0.99 ** 11",
+    "lo": 413.0,
+    "hi": 413.6
+   },
+   {
+    "label": "First rung: a 415 W source needs a 36 kW laser at the 2019 efficiency",
+    "expr": "21.5 * 415 / 250",
+    "lo": 35.6,
+    "hi": 35.8
+   },
+   {
+    "label": "First rung: a membrane passing 83 percent, crossed twice, leaves 1.33 W",
+    "expr": "1.924 * 0.83 ** 2",
+    "lo": 1.32,
+    "hi": 1.33
+   },
+   {
+    "label": "First rung: filling 13.3 percent where 20 is free of loss keeps 67 percent",
+    "expr": "100 * 0.1334 / 0.20",
+    "lo": 66.6,
+    "hi": 66.8
+   },
+   {
+    "label": "First rung: a voice coil 0.1 mm off centre, followed to 8 micrometres, varies by 83 ppm",
+    "expr": "1e6 * (2 * 0.05 * 0.1 * 0.008 + 0.05 * 0.008 ** 2)",
+    "lo": 83.0,
+    "hi": 83.4
+   },
+   {
+    "label": "First rung: the dose budget can take 0.35 percent from the source",
+    "expr": "sqrt((0.8 * 0.5) ** 2 - 0.2 ** 2)",
+    "lo": 0.34,
+    "hi": 0.35
+   },
+   {
+    "label": "First rung: 135 raw pulses at 3 percent each average to 0.78 percent",
+    "expr": "3 * 3 / sqrt(135)",
+    "lo": 0.77,
+    "hi": 0.78
+   },
+   {
+    "label": "First rung: the published sensor figure is 2.6 times what the pair can take",
+    "expr": "0.43 / 0.167",
+    "lo": 2.5,
+    "hi": 2.6
+   },
+   {
+    "label": "First rung: and 9.6 times the reading the design carried",
+    "expr": "0.43 / sqrt(0.04 ** 2 + 0.02 ** 2)",
+    "lo": 9.5,
+    "hi": 9.7
+   },
+   {
+    "label": "First rung: 0.99 nm at the mask is a quarter of a nanometre at the wafer",
+    "expr": "0.99 / 4",
+    "lo": 0.24,
+    "hi": 0.25
+   },
+   {
+    "label": "First rung: sixteen channels of 5 mm at 5.8 litres a minute run at a Reynolds number near 1,500",
+    "expr": "(5.8e-3 / 60) / (16 * pi * 0.005 ** 2 / 4) * 0.005 / 1e-6",
+    "lo": 1500,
+    "hi": 1560
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

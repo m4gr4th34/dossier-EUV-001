@@ -1,0 +1,397 @@
+{
+ "cooling": {
+  "channel_mm": 5.0,
+  "channels": 16,
+  "depth_mm": 15,
+  "first_mirror_W": 10.8,
+  "flow_l_min": 5.8,
+  "flow_on_file": 3.7,
+  "reynolds": {
+   "16 channels": 1527,
+   "8 channels": 3053
+  },
+  "reynolds_on_file": 1963,
+  "rise_at_flow_on_file_mK": 42,
+  "rise_mK": 27,
+  "trim_mK": 54
+ },
+ "counts": {
+  "first_design": 2,
+  "open_requirement": 1,
+  "packages": 12,
+  "practice": 2,
+  "sourced": 6,
+  "wall": 1
+ },
+ "dose": {
+  "allowed": 0.5,
+  "assumed_sigma": 1.5,
+  "open_loop_3sigma": 0.775,
+  "open_loop_sigma": 3.0,
+  "pulses": 135,
+  "reported": [
+   0.2,
+   0.5
+  ],
+  "sensor": 0.2,
+  "slit_ms": 2.7,
+  "source_may_be": 0.346,
+  "spares": [
+   43.4,
+   -7.7
+  ],
+  "totals": [
+   0.283,
+   0.539
+  ]
+ },
+ "fine_stage": {
+  "allowed_ppm": 100.0,
+  "centre_mm": 0.1,
+  "drop_at_end": 0.05,
+  "follow_um": 8.0,
+  "follow_um_allowed": 10.0,
+  "gradient_percent_per_mm": 1.0,
+  "linear_ppm": 80.0,
+  "magnet_K_ndfeb": 0.083,
+  "magnet_K_smco": 0.286,
+  "quadratic_ppm": 3.2,
+  "stroke_mm": 1.0,
+  "total_ppm": 83.2
+ },
+ "heaters": {
+  "carried_W": 38.1,
+  "known_percent": 0.45,
+  "mean_zone_W": 0.91,
+  "zone_mW": 2.4,
+  "zone_percent": 0.08,
+  "zones": 42
+ },
+ "illuminator": {
+  "allocation": 0.66,
+  "fill_four": 0.1292,
+  "fill_two": 0.1334,
+  "floor": 0.526,
+  "free_new": 0.2,
+  "free_old": 0.4,
+  "inferred_new": [
+   0.667,
+   0.646
+  ],
+  "inferred_old": [
+   0.333,
+   0.323
+  ]
+ },
+ "isolation": {
+  "carriers_now": {
+   "Q 10": 947,
+   "Q 3": 634,
+   "Q 5": 723
+  },
+  "carriers_was": {
+   "Q 10": 1393,
+   "Q 3": 1092,
+   "Q 5": 1211
+  },
+  "corner_read": 0.5,
+  "corner_was": 1.5,
+  "gain": 4.51,
+  "need_now": 947,
+  "need_was": 1393
+ },
+ "light": {
+  "ceiling_at_end": 1.723,
+  "ceiling_fresh": 1.924,
+  "factor": 0.8953,
+  "fresh_with_new_source": 2.158,
+  "laser_kW": 35.7,
+  "loss_per_mirror": 0.01,
+  "pellicle": {
+   "83%": {
+    "ceiling": 1.325,
+    "double_pass": 0.689,
+    "well": [
+     -6.0,
+     -0.8
+    ],
+    "worst": [
+     -15.7,
+     -9.5
+    ]
+   },
+   "90%": {
+    "ceiling": 1.558,
+    "double_pass": 0.81,
+    "well": [
+     9.8,
+     14.3
+    ],
+    "worst": [
+     1.6,
+     6.8
+    ]
+   }
+  },
+  "reflections": 11,
+  "source_exact": 413.3,
+  "source_new": 415,
+  "source_was": 370.0,
+  "well_at_end": [
+   18.4,
+   22.4
+  ],
+  "worst_at_end": [
+   11.0,
+   15.7
+  ]
+ },
+ "reading": {
+  "cases": {
+   "as the design asks": {
+    "across_D": [
+     1.284,
+     1.418
+    ],
+    "along_D": [
+     1.449,
+     1.579
+    ],
+    "along_E": [
+     1.416,
+     1.518
+    ],
+    "keeps_along_D": true,
+    "keeps_along_E": true,
+    "keeps_like": true,
+    "like": [
+     0.917,
+     0.782
+    ],
+    "outside_alike": false,
+    "outside_pair": false,
+    "reading": [
+     0.045,
+     0.05
+    ],
+    "spare_along_D": [
+     21.1,
+     27.5
+    ],
+    "spare_along_E": [
+     24.1,
+     29.2
+    ],
+    "spare_like": [
+     34.5,
+     44.1
+    ],
+    "unlike": [
+     1.056,
+     0.89
+    ]
+   },
+   "the reported figure as it stands": {
+    "across_D": [
+     1.454,
+     1.584
+    ],
+    "along_D": [
+     1.599,
+     1.725
+    ],
+    "along_E": [
+     1.57,
+     1.671
+    ],
+    "keeps_along_D": false,
+    "keeps_along_E": false,
+    "keeps_like": true,
+    "like": [
+     1.098,
+     0.988
+    ],
+    "outside_alike": false,
+    "outside_pair": false,
+    "reading": [
+     0.43,
+     0.43
+    ],
+    "spare_along_D": [
+     13.7,
+     20.1
+    ],
+    "spare_along_E": [
+     16.4,
+     21.5
+    ],
+    "spare_like": [
+     21.5,
+     29.4
+    ],
+    "unlike": [
+     1.217,
+     1.076
+    ]
+   },
+   "the reported figure if it is what averaging ten wafers leaves (x 3.16 for one)": {
+    "across_D": [
+     2.459,
+     2.575
+    ],
+    "along_D": [
+     2.539,
+     2.655
+    ],
+    "along_E": [
+     2.523,
+     2.624
+    ],
+    "keeps_along_D": false,
+    "keeps_along_E": false,
+    "keeps_like": false,
+    "like": [
+     2.13,
+     2.075
+    ],
+    "outside_alike": true,
+    "outside_pair": true,
+    "reading": [
+     1.36,
+     1.36
+    ],
+    "spare_along_D": [
+     -32.7,
+     -27.0
+    ],
+    "spare_along_E": [
+     -31.2,
+     -26.2
+    ],
+    "spare_like": [
+     -52.1,
+     -48.2
+    ],
+    "unlike": [
+     2.193,
+     2.118
+    ]
+   },
+   "the reported figure scaled by wavelength over aperture": {
+    "across_D": [
+     1.308,
+     1.442
+    ],
+    "along_D": [
+     1.47,
+     1.599
+    ],
+    "along_E": [
+     1.438,
+     1.54
+    ],
+    "keeps_along_D": true,
+    "keeps_along_E": true,
+    "keeps_like": true,
+    "like": [
+     0.943,
+     0.812
+    ],
+    "outside_alike": false,
+    "outside_pair": false,
+    "reading": [
+     0.162,
+     0.162
+    ],
+    "spare_along_D": [
+     20.1,
+     26.5
+    ],
+    "spare_along_E": [
+     23.0,
+     28.1
+    ],
+    "spare_like": [
+     32.6,
+     42.0
+    ],
+    "unlike": [
+     1.079,
+     0.916
+    ]
+   }
+  },
+  "design": [
+   0.0447,
+   0.05
+  ],
+  "largest_for_alike_nm": 0.457,
+  "largest_for_the_pair_nm": 0.167,
+  "reported": 0.43,
+  "scale": 0.378,
+  "scaled": 0.162,
+  "times_the_need": 9.6
+ },
+ "script_sha256": "9ee2aaf3ef0009d6815babab9fdae4d07fc7b52ccc430398dae8714bdab4ae72",
+ "validation_ok": true,
+ "writer": {
+  "cases": {
+   "a writer of 2025": {
+    "across_D": [
+     1.282,
+     1.417
+    ],
+    "along_D": [
+     1.448,
+     1.578
+    ],
+    "along_E": [
+     1.415,
+     1.517
+    ],
+    "at_wafer": 0.247,
+    "both_masks": 0.35,
+    "keeps_along_D": true,
+    "keeps_along_E": true,
+    "spare_along_D": [
+     21.1,
+     27.6
+    ],
+    "spare_along_E": [
+     24.2,
+     29.2
+    ]
+   },
+   "the second-generation multi-beam writer": {
+    "across_D": [
+     1.36,
+     1.492
+    ],
+    "along_D": [
+     1.515,
+     1.643
+    ],
+    "along_E": [
+     1.484,
+     1.586
+    ],
+    "at_wafer": 0.375,
+    "both_masks": 0.53,
+    "keeps_along_D": false,
+    "keeps_along_E": true,
+    "spare_along_D": [
+     17.8,
+     24.3
+    ],
+    "spare_along_E": [
+     20.7,
+     25.8
+    ]
+   }
+  },
+  "largest_for_the_pair_nm_at_mask": 1.19,
+  "now_nm": 0.99,
+  "on_file_both_masks": 0.354,
+  "then_nm": 1.5
+ }
+}

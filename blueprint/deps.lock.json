@@ -168,6 +168,21 @@
   "on": "2026-12-10",
   "results": "e270b598b8079d1b4f04578da5189a86554bf0c413c04eb800f2b130e610404c"
  },
+ "budget/packages17.results.json": {
+  "deps": {
+   "budget/budget15.py": "0726ba2277fc1f3d35b6c390387f87fc9116e56d8feb155afee3ff678dcdcac3",
+   "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",
+   "budget/layer17.py": "acbe7a1994b1ab48d9ffcbfac2b4a87976e63027ef5beed4313be2943aed809c",
+   "budget/layer17.results.json": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704",
+   "budget/light17.results.json": "af857c312c000544e4bf4c6c41887073e0ebf6094e03197b50d9afe112009710",
+   "budget/placed17.results.json": "440bbbaaa60bcb8bc5640250e66ba55c703355bd0953b68f74adef44e10d63d8",
+   "budget/rows17.results.json": "91e4e3be78aaa6a97da8b2d7a49267313d919ea58d181a23a5d0aeb0aacf8a41",
+   "imaging/across17.results.json": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "260b81017f79209c4f198c65538ab193de2ef86671dde4081cae8ca8c056a7b0"
+ },
  "budget/placed17.results.json": {
   "deps": {
    "budget/budget15.results.json": "31d509186d052bbec1ff36454e98574df1e8d44e5213a9e812cae9854107e785",

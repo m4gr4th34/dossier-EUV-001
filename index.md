@@ -852,9 +852,23 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: the pair along the scan keeps 21 percent of 2.0 nm at its upper figure
 - [PASS] First rung: and across the scan 29 percent
 - [PASS] First rung: with the tables’ row doubled the best case along the scan keeps 14 percent
+- [PASS] First rung: eleven mirrors each one percent down pass 89.5 percent of the light
+- [PASS] First rung: which leaves 1.72 W of the 1.924 W ceiling
+- [PASS] First rung: and 11 percent to spare in the worst case counted
+- [PASS] First rung: a fifth to the end of life asks the source for 413 W
+- [PASS] First rung: a 415 W source needs a 36 kW laser at the 2019 efficiency
+- [PASS] First rung: a membrane passing 83 percent, crossed twice, leaves 1.33 W
+- [PASS] First rung: filling 13.3 percent where 20 is free of loss keeps 67 percent
+- [PASS] First rung: a voice coil 0.1 mm off centre, followed to 8 micrometres, varies by 83 ppm
+- [PASS] First rung: the dose budget can take 0.35 percent from the source
+- [PASS] First rung: 135 raw pulses at 3 percent each average to 0.78 percent
+- [PASS] First rung: the published sensor figure is 2.6 times what the pair can take
+- [PASS] First rung: and 9.6 times the reading the design carried
+- [PASS] First rung: 0.99 nm at the mask is a quarter of a nanometre at the wafer
+- [PASS] First rung: sixteen channels of 5 mm at 5.8 litres a minute run at a Reynolds number near 1,500
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 823 checks · 823 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 837 checks · 837 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
