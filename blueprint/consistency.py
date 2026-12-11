@@ -819,5 +819,39 @@ for name, probs_ in (("a rerun figure of the tenth findings table changed", chk_
                      ("P2 changed to MET in the tenth referee's column", chk_tenth_col(CUR.replace("| **NOT MET.** Light keeps", "| **MET.** Light keeps", 1))),
                      ("P6 changed to NOT MET in the tenth referee's column", chk_tenth_col(CUR.replace("| **MET.** Limits are stated. To add: like-on-like means", "| **NOT MET.** Limits are stated. To add: like-on-like means", 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 9 run 1: the requirement for a real pair of layers, and the pair as a machine places it
+print("\nCHAIN 9 RUN 1: the pair of layers as a machine places it, against placed17.results.json and follow17.results.json")
+import placed17 as PL17
+P91 = results('budget/placed17.results.json'); F91 = results('imaging/follow17.results.json'); S91_RAW = B[B.index("## Since the tenth review: the requirement for a real pair of layers"):B.index("## The requirement: what a useful 17 nm machine must do")]; S91 = " ".join(S91_RAW.split()); _c91 = {c["key"]: c for c in P91["cases"]}; _d91 = F91["designs"]
+need(P91["validation_ok"] is True and F91["validation_ok"] is True and P91["target"] == 2.0 and P91["next"] == 1.9 and P91["struck"] == 2.5 and P91["target"] == RQ17.REQUIREMENT_TWO, "placed17.py and follow17.py pass their own checks; the pair is scored against 2.0 nm with 1.9 nm beside it and the struck 2.5 nm shown")
+def chk_placed(text, head):
+    out = []
+    blk = text[text.index("<!-- PLACED17 BEGIN"):text.index("<!-- PLACED17 END -->")].split("\n", 1)[1].strip() if "<!-- PLACED17 BEGIN" in text else ""
+    if blk != PL17.table(P91).strip(): out.append("placed: the table of cases is not what placed17.py builds from its results")
+    dn = lambda n: "%.2f / %.2f" % tuple(_d91[n]["coarse_per_nm"]); flat = " ".join(text.split())
+    want = [("the marks' error", "plain marks sit %.2f-%.2f nm from the device" % tuple(P91["marks_get_wrong"])), ("the lines' own movement", "The lines move %.2f nm per nm of coma and %.2f per nm of trefoil" % tuple(F91["device_lines"])),
+        ("the five marks", "a plain slot %s; twenty fine lines in a dark surround %s; the same lines with the surround filled to their mean transmission %s; forty lines of swinging width %s; forty lines in two displaced halves %s" % (dn("plain"), dn("cut"), dn("grey"), dn("width"), dn("step"))),
+        ("the nearest mark", "still %.2f nm per nm of coma from the lines" % F91["least_coarse_minus_lines"][0]), ("the inputs", "errors %.3f nm (the unlike-layer figure of the budget of record, UNCHANGED here and still resting on its allowances), both masks %.3f nm" % (P91["changing"][0], P91["masks"])),
+        ("the room", "the fixed term may be at most %.3f nm" % P91["fixed_term_room_for_a_fifth"]), ("across the scan", "expected at %.3f-%.3f nm, outside at its upper end; the corrected cases are NOT computed" % tuple(P91["across"]["calibrated"])),
+        ("under 1.9 nm", "not, at its upper end, under 1.9 nm (%+.1f%%)" % _c91["D"]["spare_next"][0]), ("what was called uncorrected", "is exactly the pair this file had called \"nothing corrected\" (%.3f-%.3f nm)" % (_c91["B"]["pair"][0] - _c91["B"]["offset"][0], _c91["B"]["pair"][1] - _c91["B"]["offset"][1])),
+        ("the catch", "(%.1f%% of the sample here): the lines move %.2f / %.2f nm per nm of coma / trefoil, not %.2f / %.2f" % (F91["source_points_clipped_percent"], *F91["two_beam_inside_pupil_only"], *F91["two_beam"])),
+        ("the conclusion", "So the real pair is not yet shown to keep its fifth: not in both directions, and nowhere without conditions no one has reviewed."), ("the ruling", "U10 is struck."), ("who ruled", "made by the drafter under the author's delegation of 2026-12-11; he may overrule it"), ("not reviewed", "No referee has read this section.")]
+    out += ["placed: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in flat]
+    hw = [("the ruling", "**U10 is struck.**"), ("as the design stood", "the pair is expected at %.3f-%.3f nm: outside that requirement" % tuple(_c91["A"]["pair"])), ("with the conditions", "(%.3f-%.3f nm along the scan) only if what marks get wrong is measured once on device patterns and the profile along the arc is written into a mask" % tuple(_c91["D"]["pair"])), ("across", "across the scan that case is not yet computed")]
+    return out + ["status: %s does not match placed17.results.json ('%s')" % (n, t) for n, t in hw if t not in head]
+_p91 = chk_placed(S91_RAW, HEAD10)
+for pr in _p91: need(False, pr)
+need(not _p91, "the table of five cases is placed17.py's own; fourteen statements of the section and four of the status are the results' own")
+need(_c91["A"]["outside"] and not _c91["A"]["keeps"] and not _c91["B"]["keeps"] and not _c91["C"]["keeps"] and _c91["D"]["keeps"] and not _c91["D"]["keeps_next"] and _c91["E"]["keeps"] and _c91["E"]["keeps_next"] and P91["across"]["outside"] and P91["across"]["corrected_computed"] is False and F91["no_coarse_reading_follows"] and F91["fine_follows"],
+     "placed17: as the design stood the pair is outside 2.0 nm; only the cases with the profile written into a mask keep a fifth, and only the 17-place case under 1.9 nm; across the scan the corrected case is not computed; no coarse reading of the five marks follows the lines and every fine reading does")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("U13", "E50", "E51", "G26")) and "U10 IS STRUCK" in LED["U13"][1] and "TIGHTER than the ruling it replaces" in LED["U13"][1] and "he may overrule any part" in LED["U13"][1] and "STRUCK 2026-12-11" in LED["U10"][1] and "is NOT a proof" in LED["E50"][1] and "NOT COMPUTED" in LED["E51"][1] and "NOT SHOWN" in LED["G26"][1] and "U13" in BTM.EXEMPT,
+     "ledger: U13, E50, E51 and G26 are unverified; U13 says it tightens and that the author may overrule; U10 is marked struck; E50 says its general statement is not a proof; E51 and G26 say what is not computed and not shown")
+need("the claim, the budgets, the sheets and the tests are still v1.5 AS REFEREED" in HEAD10 and B.index("## What the tenth referee pass found") < B.index("## Since the tenth review: the requirement for a real pair of layers") < B.index("## The requirement: what a useful 17 nm machine must do"), "the new section stands between the tenth findings and the requirement, and the status says the rest is unchanged")
+for name, probs_ in (("a figure of the table of cases changed by hand", chk_placed(S91_RAW.replace("%.3f-%.3f" % tuple(_c91["D"]["pair"]), "1.305-1.436", 1), HEAD10)),
+                     ("case A made to keep a fifth", chk_placed(S91_RAW.replace("NO: outside 2.0 nm at the upper end", "expected, under the conditions below", 1), HEAD10)),
+                     ("the conclusion softened", chk_placed(S91_RAW.replace("the real pair is not yet shown to keep", "the real pair is shown to keep", 1), HEAD10)),
+                     ("the status made to say the pair meets the requirement", chk_placed(S91_RAW, HEAD10.replace("outside that requirement", "inside that requirement", 1))),
+                     ("a mark made to follow the lines", chk_placed(S91_RAW.replace("still %.2f nm per nm of coma from the lines" % F91["least_coarse_minus_lines"][0], "within 0.10 nm per nm of coma of the lines", 1), HEAD10))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

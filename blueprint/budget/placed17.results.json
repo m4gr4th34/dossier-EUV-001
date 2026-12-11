@@ -1,0 +1,230 @@
+{
+ "across": {
+  "calibrated": [
+   1.94,
+   2.182
+  ],
+  "contacts_alone_order8": [
+   0.098,
+   0.125
+  ],
+  "corrected_computed": false,
+  "fixed": [
+   1.357,
+   1.526
+  ],
+  "if_no_larger_than_along": [
+   1.263,
+   1.398
+  ],
+  "outside": true,
+  "spare": [
+   -9.1,
+   3.0
+  ],
+  "spare_if": [
+   30.1,
+   36.8
+  ]
+ },
+ "allowed": 1.6,
+ "cases": [
+  {
+   "fixed": [
+    1.692,
+    2.193
+   ],
+   "keeps": false,
+   "keeps_next": false,
+   "key": "A",
+   "name": "placed from plain marks, nothing calibrated (the design as it stood)",
+   "offset": [
+    0.0,
+    0.0
+   ],
+   "outside": true,
+   "pair": [
+    2.001,
+    2.44
+   ],
+   "spare": [
+    -22.0,
+    -0.1
+   ],
+   "spare_next": [
+    -28.4,
+    -5.3
+   ],
+   "spare_struck": [
+    2.4,
+    19.9
+   ]
+  },
+  {
+   "fixed": [
+    1.158,
+    1.365
+   ],
+   "keeps": false,
+   "keeps_next": false,
+   "key": "B",
+   "name": "+ what marks get wrong (offset, rotation) measured once on device patterns",
+   "offset": [
+    0.3,
+    0.4
+   ],
+   "outside": true,
+   "pair": [
+    1.876,
+    2.133
+   ],
+   "spare": [
+    -6.7,
+    6.2
+   ],
+   "spare_next": [
+    -12.3,
+    1.3
+   ],
+   "spare_struck": [
+    14.7,
+    25.0
+   ]
+  },
+  {
+   "fixed": [
+    0.9,
+    1.112
+   ],
+   "keeps": false,
+   "keeps_next": false,
+   "key": "C",
+   "name": "+ a bow by the mirror movements",
+   "offset": [
+    0.3,
+    0.4
+   ],
+   "outside": false,
+   "pair": [
+    1.697,
+    1.942
+   ],
+   "spare": [
+    2.9,
+    15.2
+   ],
+   "spare_next": [
+    -2.2,
+    10.7
+   ],
+   "spare_struck": [
+    22.3,
+    32.1
+   ]
+  },
+  {
+   "fixed": [
+    0.283,
+    0.386
+   ],
+   "keeps": true,
+   "keeps_next": false,
+   "key": "D",
+   "name": "+ the profile along the arc written into one mask, to a curve of order 8",
+   "offset": [
+    0.3,
+    0.4
+   ],
+   "outside": false,
+   "pair": [
+    1.405,
+    1.536
+   ],
+   "spare": [
+    23.2,
+    29.7
+   ],
+   "spare_next": [
+    19.2,
+    26.0
+   ],
+   "spare_struck": [
+    38.6,
+    43.8
+   ]
+  },
+  {
+   "fixed": [
+    0.074,
+    0.098
+   ],
+   "keeps": true,
+   "keeps_next": true,
+   "key": "E",
+   "name": "as the last, the profile taken as measured at 17 places",
+   "offset": [
+    0.3,
+    0.4
+   ],
+   "outside": false,
+   "pair": [
+    1.371,
+    1.473
+   ],
+   "spare": [
+    26.4,
+    31.5
+   ],
+   "spare_next": [
+    22.5,
+    27.8
+   ],
+   "spare_struck": [
+    41.1,
+    45.2
+   ]
+  }
+ ],
+ "changing": [
+  1.008,
+  0.85
+ ],
+ "fixed_term_room_for_a_fifth": 0.546,
+ "kept": [
+  "D",
+  "E"
+ ],
+ "kept_next": [
+  "E"
+ ],
+ "mark_test": {
+  "best": [
+   "grey",
+   "grey"
+  ],
+  "fine_follows": true,
+  "least_coarse_minus_lines": [
+   8.36,
+   2.8
+  ],
+  "lines": [
+   0.68,
+   6.48
+  ],
+  "none_follows": true
+ },
+ "marks_get_wrong": [
+  1.23,
+  1.5
+ ],
+ "masks": 0.354,
+ "next": 1.9,
+ "script_sha256": "3b122509b2a8990ff9079a64ce314c2095c96afd57e53106ce18fe2033ba1082",
+ "sem_as_offset": [
+  0.3,
+  0.4
+ ],
+ "struck": 2.5,
+ "target": 2.0,
+ "validation_ok": true
+}

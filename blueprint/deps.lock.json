@@ -139,6 +139,18 @@
   "on": "2026-12-10",
   "results": "e270b598b8079d1b4f04578da5189a86554bf0c413c04eb800f2b130e610404c"
  },
+ "budget/placed17.results.json": {
+  "deps": {
+   "budget/budget15.results.json": "31d509186d052bbec1ff36454e98574df1e8d44e5213a9e812cae9854107e785",
+   "budget/tenth17.results.json": "c51cd59028444b7d3242a8ff00c0ce00207b062ca61e9bdbd86edb6300b872e2",
+   "imaging/follow17.results.json": "1ef80ae8089e1064733834d2e2959ab3a96876d5e9e064826a397b042a61b0be",
+   "imaging/marks17.results.json": "13f44d71ad649939e4526930a33214877f0b7416e47f379e5e66e71eaa19d909",
+   "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "440bbbaaa60bcb8bc5640250e66ba55c703355bd0953b68f74adef44e10d63d8"
+ },
  "budget/point17.results.json": {
   "deps": {
    "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",
@@ -324,6 +336,16 @@
   "how": "re-run",
   "on": "2026-12-09",
   "results": "3df1720ad5d40f511575227b36b62b643c1474cd95c1264ce994d4a11671f10a"
+ },
+ "imaging/follow17.results.json": {
+  "deps": {
+   "imaging/contact17.py": "3802f4e9cc9dedf0600d50050186a8c0c81a79af3ae088ca3f45120d6370c136",
+   "imaging/direct17.py": "03afc2941236cdc6074fbd7c942dad4cb9764f9968a7c7e449300626c03e6075",
+   "imaging/marks17.results.json": "13f44d71ad649939e4526930a33214877f0b7416e47f379e5e66e71eaa19d909"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "1ef80ae8089e1064733834d2e2959ab3a96876d5e9e064826a397b042a61b0be"
  },
  "imaging/marks17.results.json": {
   "deps": {

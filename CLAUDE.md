@@ -1125,6 +1125,43 @@ verification script, and its claim ledger all live here.
   major findings can be answered only by data nobody publishes (how the mirrors are made and tested, a real
   machine's error budgets, the makers' instruments) and for which no design change, sourced figure or honest
   re-scoping of the claim is left to try. Say so plainly then; do not manufacture a pass.
+  Chain 9 run 1 - **THE RULINGS IN THE REPO; A MARK CANNOT BE MADE TO FOLLOW THE DEVICE; THE REAL PAIR, PLACED AS A
+  MACHINE PLACES IT, IS OUTSIDE 2.0 nm AS THE DESIGN STOOD.** `U13` (OPEN-UNVERIFIED ruling under the author's
+  delegation: U10 STRUCK; the pair a machine figure against 2.0 nm with 1.9 beside it; like-on-like necessary, not
+  sufficient; 130 wph a rating at 20 mJ/cm2; light keeps a fifth in one convention; an allowance is not a result),
+  `E50` (OPEN-UNVERIFIED, `imaging/follow17.py`, seconds, four checks), `E51` (OPEN-UNVERIFIED, `budget/placed17.py`,
+  four checks), `G26` (OPEN-UNVERIFIED design position; supersedes G23 in part). E50: five marks of 1360 nm period
+  imaged under the lines' two poles (thin mask; coma, trefoil) and read COARSE (the mark's own period: all an optical
+  sensor reads) and FINE (the 34 nm pitch). Lines 0.68 / 6.48 nm per nm; coarse readings: plain slot 10.51 / 9.64, 20 lines
+  in a dark surround 50.23 / 23.23 (marks17's 49.56 / 23.01), surround filled to the mean transmission 9.04 / 9.28, 40 lines
+  of swinging width 44.22 / 21.03, two displaced halves 69.48 / 29.72: NONE follows (nearest 8.36 / 2.80 away); every fine
+  reading does. The drafter's reading, NOT a proof: a coarse reading moves with the SLOPE of the wavefront at the beams
+  (group delay; slope figure 38.99 / 19.21), the lines with its DIFFERENCE between them. So the design assumes no
+  mark follows the device. CATCH (minor, open): the two-beam formula of marks17.py / pair17.py counts source points
+  whose first order misses the pupil (3.6% of the p12 sample, 0.9% of all points): lines 0.68 / 6.48, not 0.83 / 6.43; no
+  budget figure changed. E51, pair = sqrt(changing^2 + fixed^2 + masks^2) + offset, along the scan, changing 1.008
+  (E48's, UNCHANGED, still allowances): **A placed from plain marks (the design as it stood) 2.001-2.440 nm: OUTSIDE
+  2.0**; B + marks' offset / rotation error (1.23-1.50 nm) measured once on DEVICE patterns, 0.3-0.4 nm as an OFFSET:
+  1.876-2.133 (outside at the top); C + bow 1.697-1.942 (NOT a fifth); **D + the arc profile written into one mask to order
+  8: 1.405-1.536 nm, +23.2% to +29.7% under 2.0 (expected to keep a fifth), +19.2% at worst under 1.9 (not throughout)**;
+  E profile at 17 places 1.371-1.473 (a fifth under both). Fixed term may be at most 0.546 nm. ACROSS the scan: calibrated
+  only 1.940-2.182 (outside at the top); corrected NOT COMPUTED (line ends on file at nine places only) - **the real
+  pair is NOT yet shown to keep its fifth.** Case B less its offset = what E47 / E48 called 'nothing corrected'. G26:
+  layers placed from marks; lines-vs-contacts measured once per machine and pair of settings on device patterns after
+  etch (a fab's SEM overlay, REPORTED < 0.4 nm, U11) at >= 17 places, both directions - a REQUIREMENT and a stated
+  limit, no longer an option; offset / rotation to the machine, the profile WRITTEN INTO ONE MASK (masks of a critical
+  pair are made for the machine). NOT SHOWN: the across-scan corrected case; etch moving both patterns alike; a mask
+  writer placing the profile within its 0.25 nm; the SEM's accuracy on these patterns. Not adopted, for later: an
+  adjustable mirror surface; one pole setting (slow machine); bending the mask about the scan axis (plate theory:
+  pattern moves across the scan by half the thickness times the slope - UNTESTED, in no ledger row). BLUEPRINT.md:
+  a status paragraph ADDED and a new section '## Since the tenth review: the requirement for a real pair of layers
+  (chain 9, run 1)' between the tenth findings and the requirement, with a generated table (PLACED17 BEGIN / END);
+  everything else still v1.5 AS REFEREED. consistency.py: chk_placed (table, 14 + 4 statements, five tamper
+  self-tests). product17.py untouched (the record of U10). Build tests: 32, rows covered 72 (E50, E51, G26 on the
+  device-pattern test; U13 exempt). Audit: tenth finding 1 RESOLVED (ruling struck, tighter test); finding 2 noted,
+  open; U10's decision entry resolved by withdrawal; 'tested and rejected: a mark that follows the device' RESOLVED;
+  three new OPEN (the pair outside as the design stood; the remedy's four unshown conditions; the catch).
+  792 checks (789 numeric); 140 resolved / 143 open. NEXT: run 2, READ the allowances (QUEUE 11 rows 2-3).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1150,7 +1187,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 136 RESOLVED and 142 OPEN (including
+  `editions/dossier.source.html` publishes 140 RESOLVED and 143 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

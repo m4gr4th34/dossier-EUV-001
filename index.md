@@ -811,9 +811,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: a wavefront budget of 0.2364 nm is 0.0036 nm inside a fifth of 0.30 nm
 - [PASS] First rung: ten billionths of a radian of turn moves the end of a 26 mm strip by 0.13 nm
 - [PASS] First rung: one idle slot in a lot of 25 costs about 1.1 s a wafer
+- [PASS] First rung: with the marks' error measured once on circuit patterns the pair is expected at 1.9 nm at the least
+- [PASS] First rung: and 2.1 nm at the most, outside 2.0 nm
+- [PASS] First rung: with the profile written into a mask the pair is expected at 1.4 nm at the least
+- [PASS] First rung: and 1.5 nm at the most
+- [PASS] First rung: which leaves 23 percent to spare under 2.0 nm at the worst
+- [PASS] First rung: and 19 percent under 1.9 nm, short of a fifth
+- [PASS] First rung: for a fifth under 2.0 nm the fixed difference may be at most 0.55 nm
+- [PASS] First rung: across the scan the pair is expected at 1.9 nm at the least before the profile is corrected
+- [PASS] First rung: and 2.2 nm at the most
+- [PASS] First rung: the best of five marks is 8.4 nm per nanometre of coma from the lines
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 782 checks · 782 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 792 checks · 792 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

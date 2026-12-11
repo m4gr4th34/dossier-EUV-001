@@ -4857,6 +4857,66 @@
     "hi": 1.12
    },
    {
+    "label": "First rung: with the marks' error measured once on circuit patterns the pair is expected at 1.9 nm at the least",
+    "expr": "sqrt(1.008 ** 2 + 1.158 ** 2 + 0.354 ** 2) + 0.3",
+    "lo": 1.87,
+    "hi": 1.88
+   },
+   {
+    "label": "First rung: and 2.1 nm at the most, outside 2.0 nm",
+    "expr": "sqrt(1.008 ** 2 + 1.365 ** 2 + 0.354 ** 2) + 0.4",
+    "lo": 2.13,
+    "hi": 2.14
+   },
+   {
+    "label": "First rung: with the profile written into a mask the pair is expected at 1.4 nm at the least",
+    "expr": "sqrt(1.008 ** 2 + (3 * 0.0943) ** 2 + 0.354 ** 2) + 0.3",
+    "lo": 1.4,
+    "hi": 1.41
+   },
+   {
+    "label": "First rung: and 1.5 nm at the most",
+    "expr": "sqrt(1.008 ** 2 + (3 * 0.1286) ** 2 + 0.354 ** 2) + 0.4",
+    "lo": 1.53,
+    "hi": 1.54
+   },
+   {
+    "label": "First rung: which leaves 23 percent to spare under 2.0 nm at the worst",
+    "expr": "100 * (2.0 - 1.536) / 2.0",
+    "lo": 23.0,
+    "hi": 23.4
+   },
+   {
+    "label": "First rung: and 19 percent under 1.9 nm, short of a fifth",
+    "expr": "100 * (1.9 - 1.536) / 1.9",
+    "lo": 19.0,
+    "hi": 19.4
+   },
+   {
+    "label": "First rung: for a fifth under 2.0 nm the fixed difference may be at most 0.55 nm",
+    "expr": "sqrt((0.8 * 2.0 - 0.4) ** 2 - 1.008 ** 2 - 0.354 ** 2)",
+    "lo": 0.54,
+    "hi": 0.55
+   },
+   {
+    "label": "First rung: across the scan the pair is expected at 1.9 nm at the least before the profile is corrected",
+    "expr": "sqrt(0.850 ** 2 + 1.357 ** 2 + 0.354 ** 2) + 0.3",
+    "lo": 1.93,
+    "hi": 1.95
+   },
+   {
+    "label": "First rung: and 2.2 nm at the most",
+    "expr": "sqrt(0.850 ** 2 + 1.526 ** 2 + 0.354 ** 2) + 0.4",
+    "lo": 2.17,
+    "hi": 2.19
+   },
+   {
+    "label": "First rung: the best of five marks is 8.4 nm per nanometre of coma from the lines",
+    "expr": "9.04 - 0.68",
+    "lo": 8.3,
+    "hi": 8.4
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

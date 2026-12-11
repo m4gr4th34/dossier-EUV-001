@@ -1,0 +1,131 @@
+{
+ "best_design": [
+  "grey",
+  "grey"
+ ],
+ "designs": {
+  "cut": {
+   "coarse_minus_lines": [
+    49.55,
+    16.75
+   ],
+   "coarse_per_nm": [
+    50.23,
+    23.23
+   ],
+   "fine_per_nm": [
+    0.75,
+    6.5
+   ],
+   "printed_features": 20,
+   "strength": 1.0,
+   "tilt": [
+    -4.0,
+    -4.0
+   ]
+  },
+  "grey": {
+   "coarse_minus_lines": [
+    8.36,
+    2.8
+   ],
+   "coarse_per_nm": [
+    9.04,
+    9.28
+   ],
+   "fine_per_nm": [
+    0.73,
+    6.47
+   ],
+   "printed_features": 20,
+   "strength": 1.0,
+   "tilt": [
+    -4.0,
+    -4.0
+   ]
+  },
+  "plain": {
+   "coarse_minus_lines": [
+    9.83,
+    3.16
+   ],
+   "coarse_per_nm": [
+    10.51,
+    9.64
+   ],
+   "fine_per_nm": null,
+   "printed_features": 1,
+   "strength": 2.0,
+   "tilt": [
+    -4.0,
+    null
+   ]
+  },
+  "step": {
+   "coarse_minus_lines": [
+    68.8,
+    23.24
+   ],
+   "coarse_per_nm": [
+    69.48,
+    29.72
+   ],
+   "fine_per_nm": [
+    0.8,
+    6.49
+   ],
+   "printed_features": 40,
+   "strength": 0.0,
+   "tilt": [
+    -4.0,
+    -4.0
+   ]
+  },
+  "width": {
+   "coarse_minus_lines": [
+    43.54,
+    14.55
+   ],
+   "coarse_per_nm": [
+    44.22,
+    21.03
+   ],
+   "fine_per_nm": [
+    0.68,
+    6.48
+   ],
+   "printed_features": 40,
+   "strength": 0.3,
+   "tilt": [
+    -4.0,
+    -4.0
+   ]
+  }
+ },
+ "device_lines": [
+  0.68,
+  6.48
+ ],
+ "fine_follows": true,
+ "least_coarse_minus_lines": [
+  8.36,
+  2.8
+ ],
+ "no_coarse_reading_follows": true,
+ "script_sha256": "994495ff44ba647b21b757bc0731343e07c246b4c6799e4869d485301fab831d",
+ "segmented_no_better_than_plain": false,
+ "slope_model": [
+  38.99,
+  19.21
+ ],
+ "source_points_clipped_percent": 3.6,
+ "two_beam": [
+  0.83,
+  6.43
+ ],
+ "two_beam_inside_pupil_only": [
+  0.68,
+  6.48
+ ],
+ "validation_ok": true
+}

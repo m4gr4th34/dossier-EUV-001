@@ -533,8 +533,8 @@ Stop only when a fresh referee scores P1-P6 all MET, or at a genuine wall as CLA
 
 | Run | Rows of the table below | Status |
 |---|---|---|
-| 1 | The rulings in the repo (ledger U13, requirement section, audit); row 1: the pair as a machine places it | next |
-| 2 | Rows 2 and 3: READ the allowances, the image sensor, the maker's test | - |
+| 1 | The rulings in the repo (ledger U13, requirement section, audit); row 1: the pair as a machine places it | DONE 2026-12-11: U13; E50 (no mark of five designs follows the device: tested and rejected); E51 (placed from marks 2.00-2.44 nm, OUTSIDE 2.0; with a one-time calibration on device patterns AND the arc profile written into a mask 1.41-1.54, a fifth under 2.0, along the scan only); G26. LEFT for later runs: the corrected case ACROSS the scan (line ends at 33 places); the four unshown conditions of G26; the minor two-beam catch; mask bending as a cross-scan corrector (untested idea). |
+| 2 | Rows 2 and 3: READ the allowances, the image sensor, the maker's test | next |
 | 3 | Row 4: light in one convention, the ceiling re-sized, tables / heaters / cooling re-run there | - |
 | 4 | Row 5: the tables and the missing rows | - |
 | 5 | Designs, or sourced figures, for the things the claim rests on (row 6's work-package list first) | - |
