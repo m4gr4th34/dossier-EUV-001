@@ -1,0 +1,750 @@
+{
+ "all_of_360": {
+  "cases": {
+   "every reading, the calibration and the plate reading; lots falling well": {
+    "illuminator_floor_percent": 49.5,
+    "keeps": true,
+    "spare_percent": [
+     25.0,
+     28.6
+    ],
+    "watts": [
+     1.336,
+     1.405
+    ],
+    "wph_at_ceiling": [
+     147.4,
+     151.7
+    ],
+    "wph_at_design": [
+     125.2,
+     128.2
+    ]
+   },
+   "the same, and one table slot idling a lot (the worst listed case)": {
+    "illuminator_floor_percent": 54.1,
+    "keeps": false,
+    "spare_percent": [
+     18.0,
+     22.4
+    ],
+    "watts": [
+     1.452,
+     1.534
+    ],
+    "wph_at_ceiling": [
+     141.0,
+     144.9
+    ],
+    "wph_at_design": [
+     120.6,
+     123.4
+    ]
+   }
+  },
+  "ceiling_W": 1.872
+ },
+ "cost_s": {
+  "calibration": 0.2,
+  "idle_slot": 1.108,
+  "plate": 0.1,
+  "readings": [
+   0.16,
+   0.84
+  ]
+ },
+ "dose": {
+  "new": {
+   "at_point": 0.401,
+   "pulse_noise_for_a_fifth": 1.29,
+   "pulses": 135,
+   "rate_for_a_fifth_kHz": 67.2,
+   "spare_percent": 10.3,
+   "total": 0.449
+  },
+  "old": {
+   "at_point": 0.361,
+   "pulse_noise_for_a_fifth": 1.44,
+   "pulses": 167,
+   "rate_for_a_fifth_kHz": 54.4,
+   "spare_percent": 17.4,
+   "total": 0.413
+  },
+  "rated": {
+   "best": {
+    "at_point": 0.335,
+    "pulse_noise_for_a_fifth": 1.55,
+    "pulses": 195,
+    "rate_for_a_fifth_kHz": 46.6,
+    "spare_percent": 22.1,
+    "total": 0.39
+   },
+   "speed": [
+    0.257,
+    0.295
+   ],
+   "worst": {
+    "at_point": 0.359,
+    "pulse_noise_for_a_fifth": 1.45,
+    "pulses": 169,
+    "rate_for_a_fifth_kHz": 53.6,
+    "spare_percent": 17.9,
+    "total": 0.411
+   }
+  }
+ },
+ "linewidth": {
+  "allowed": 0.34,
+  "new": 0.155,
+  "old": 0.151,
+  "spare_new": 54.3
+ },
+ "marks": {
+  "all_s": 8.4,
+  "fits": true,
+  "hop_mm": 24.5,
+  "marks": 60,
+  "per_mark_s": 0.14,
+  "slot_s": 23.5
+ },
+ "mask": {
+  "correction_new_percent": 76.6,
+  "correction_old_percent": 71.1,
+  "front_K": [
+   3.0,
+   10.4
+  ],
+  "new_nm": [
+   0.244,
+   0.855
+  ],
+  "old_nm": [
+   0.198,
+   0.693
+  ]
+ },
+ "mirrors": {
+  "new": {
+   "binds": "lines",
+   "carried_W": 38.1,
+   "heater_may_move_um": [
+    23,
+    74
+   ],
+   "hottest_K": 31.9,
+   "know_linear_percent": 0.45,
+   "know_quadrature_percent": 0.74,
+   "knowledge_across": 0.0892,
+   "level_cross": 0.0889,
+   "level_lines": 0.0344,
+   "reference_cross": 0.0617,
+   "reference_lines": 0.0214,
+   "reference_wf": 0.0176,
+   "trim_mK": 54.0,
+   "wavefront": 0.2368,
+   "wavefront_spare": 21.1,
+   "zone_mW": 2.4,
+   "zone_percent": 0.08
+  },
+  "old": {
+   "binds": "lines",
+   "carried_W": 30.9,
+   "heater_may_move_um": [
+    35,
+    114
+   ],
+   "hottest_K": 25.8,
+   "know_linear_percent": 0.69,
+   "know_quadrature_percent": 1.12,
+   "knowledge_across": 0.0587,
+   "level_cross": 0.0585,
+   "level_lines": 0.0225,
+   "reference_cross": 0.0406,
+   "reference_lines": 0.0141,
+   "reference_wf": 0.0116,
+   "trim_mK": 66.0,
+   "wavefront": 0.2364,
+   "wavefront_spare": 21.2,
+   "zone_mW": 3.0,
+   "zone_percent": 0.12
+  },
+  "wavefront_room_nm": [
+   0.0036,
+   0.0032
+  ]
+ },
+ "new": {
+  "at_real_share": {
+   "ceiling_W": [
+    1.813,
+    2.368
+   ],
+   "share_percent": [
+    0.49,
+    0.64
+   ],
+   "spare_worst_percent": [
+    15.4,
+    35.2
+   ]
+  },
+  "cases": {
+   "every reading, the calibration and the plate reading; lots falling well": {
+    "illuminator_floor_percent": 48.2,
+    "keeps": true,
+    "spare_percent": [
+     27.0,
+     30.6
+    ],
+    "watts": [
+     1.336,
+     1.405
+    ],
+    "wph_at_ceiling": [
+     149.1,
+     153.4
+    ],
+    "wph_at_design": [
+     125.2,
+     128.2
+    ]
+   },
+   "the same, and one table slot idling a lot (the worst listed case)": {
+    "illuminator_floor_percent": 52.6,
+    "keeps": true,
+    "spare_percent": [
+     20.3,
+     24.5
+    ],
+    "watts": [
+     1.452,
+     1.534
+    ],
+    "wph_at_ceiling": [
+     142.5,
+     146.5
+    ],
+    "wph_at_design": [
+     120.6,
+     123.4
+    ]
+   }
+  },
+  "ceiling_W": 1.924,
+  "ceiling_exact_W": 1.918,
+  "laser_kW": 31.8,
+  "laser_kW_old": 31.0,
+  "level": 1.48,
+  "mask_speed": 1.48,
+  "per_field_ms": 198.0,
+  "per_field_ms_old": 221.3,
+  "share_percent": 0.52,
+  "source_W": 370.0,
+  "source_exact_W": 368.8,
+  "speed": 0.37
+ },
+ "old": {
+  "cases": {
+   "every reading, the calibration and the plate reading; lots falling well": {
+    "illuminator_floor_percent": 59.4,
+    "keeps": false,
+    "spare_percent": [
+     9.9,
+     14.4
+    ],
+    "watts": [
+     1.336,
+     1.405
+    ],
+    "wph_at_ceiling": [
+     136.4,
+     140.0
+    ],
+    "wph_at_design": [
+     125.2,
+     128.2
+    ]
+   },
+   "the same, and one table slot idling a lot (the worst listed case)": {
+    "illuminator_floor_percent": 64.9,
+    "keeps": false,
+    "spare_percent": [
+     1.6,
+     6.9
+    ],
+    "watts": [
+     1.452,
+     1.534
+    ],
+    "wph_at_ceiling": [
+     130.9,
+     134.3
+    ],
+    "wph_at_design": [
+     120.6,
+     123.4
+    ]
+   }
+  },
+  "ceiling_W": 1.56,
+  "source_W": 360.0,
+  "speed": 0.3,
+  "used_W": 300
+ },
+ "overlay": {
+  "new": {
+   "keeps": true,
+   "like": [
+    1.026,
+    0.83
+   ],
+   "like_once_a_lot": [
+    1.38,
+    1.191
+   ],
+   "pair": {
+    "A": {
+     "keeps": false,
+     "outside": true,
+     "pair": [
+      2.081,
+      2.506
+     ],
+     "spare": [
+      -25.3,
+      -4.1
+     ]
+    },
+    "B": {
+     "keeps": false,
+     "outside": true,
+     "pair": [
+      1.976,
+      2.225
+     ],
+     "spare": [
+      -11.3,
+      1.2
+     ]
+    },
+    "C": {
+     "keeps": false,
+     "outside": true,
+     "pair": [
+      1.81,
+      2.045
+     ],
+     "spare": [
+      -2.2,
+      9.5
+     ]
+    },
+    "D": {
+     "keeps": false,
+     "outside": false,
+     "pair": [
+      1.544,
+      1.672
+     ],
+     "spare": [
+      16.4,
+      22.8
+     ]
+    },
+    "E": {
+     "keeps": false,
+     "outside": false,
+     "pair": [
+      1.514,
+      1.616
+     ],
+     "spare": [
+      19.2,
+      24.3
+     ]
+    }
+   },
+   "pair_kept": [],
+   "spare_like": [
+    26.7,
+    40.7
+   ],
+   "spare_once_a_lot": [
+    1.4,
+    14.9
+   ],
+   "unlike": [
+    1.159,
+    0.933
+   ]
+  },
+  "old": {
+   "keeps": true,
+   "like": [
+    1.019,
+    0.824
+   ],
+   "like_once_a_lot": [
+    1.375,
+    1.186
+   ],
+   "pair": {
+    "A": {
+     "keeps": false,
+     "outside": true,
+     "pair": [
+      2.073,
+      2.499
+     ],
+     "spare": [
+      -24.9,
+      -3.6
+     ]
+    },
+    "B": {
+     "keeps": false,
+     "outside": true,
+     "pair": [
+      1.966,
+      2.216
+     ],
+     "spare": [
+      -10.8,
+      1.7
+     ]
+    },
+    "C": {
+     "keeps": false,
+     "outside": true,
+     "pair": [
+      1.798,
+      2.034
+     ],
+     "spare": [
+      -1.7,
+      10.1
+     ]
+    },
+    "D": {
+     "keeps": false,
+     "outside": false,
+     "pair": [
+      1.531,
+      1.658
+     ],
+     "spare": [
+      17.1,
+      23.5
+     ]
+    },
+    "E": {
+     "keeps": false,
+     "outside": false,
+     "pair": [
+      1.5,
+      1.602
+     ],
+     "spare": [
+      19.9,
+      25.0
+     ]
+    }
+   },
+   "pair_kept": [],
+   "spare_like": [
+    27.2,
+    41.1
+   ],
+   "spare_once_a_lot": [
+    1.8,
+    15.3
+   ],
+   "unlike": [
+    1.144,
+    0.923
+   ]
+  },
+  "requirement_one": 1.4,
+  "requirement_two": 2.0,
+  "rows_changed": [
+   {
+    "cause": "the scan",
+    "new": [
+     0.2752,
+     0.201
+    ],
+    "old": [
+     0.258,
+     0.201
+    ],
+    "row": "the two tables, gain re-identified before each lot, 100 ppm of drift inside it"
+   },
+   {
+    "cause": "light level",
+    "new": [
+     0.0043,
+     0.0043
+    ],
+    "old": [
+     0.0035,
+     0.0035
+    ],
+    "row": "mask: the same step on the mask's uncorrected heating"
+   },
+   {
+    "cause": "light level",
+    "new": [
+     0.0344,
+     0.0889
+    ],
+    "old": [
+     0.0225,
+     0.0585
+    ],
+    "row": "mirrors: the same step, not followed by the heaters"
+   },
+   {
+    "cause": "heater zones",
+    "new": [
+     0.0455,
+     0.0391
+    ],
+    "old": [
+     0.0445,
+     0.0391
+    ],
+    "row": "zone steadiness, each of the 42 zones at its own limit"
+   },
+   {
+    "cause": "scale between measurements",
+    "new": [
+     0.0,
+     0.1206
+    ],
+    "old": [
+     0.0,
+     0.1447
+    ],
+    "row": "scale across the scan between the per-wafer measurements"
+   },
+   {
+    "cause": "heater reference",
+    "new": [
+     0.0214,
+     0.0617
+    ],
+    "old": [
+     0.0141,
+     0.0406
+    ],
+    "row": "all heater powers wrong together by 0.5%"
+   },
+   {
+    "cause": "wafer pattern",
+    "new": [
+     0.1935,
+     0.071
+    ],
+    "old": [
+     0.1862,
+     0.0676
+    ],
+    "row": "the heating pattern left with the plates matched"
+   },
+   {
+    "cause": "mask's light known",
+    "new": [
+     0.1049,
+     0.0892
+    ],
+    "old": [
+     0.0687,
+     0.0587
+    ],
+    "row": "each mask's light known zone by zone to 0.69%"
+   }
+  ]
+ },
+ "requirements": [
+  {
+   "n": 2.4,
+   "new": "2.4 mW",
+   "o": 3.0,
+   "old": "3.0 mW",
+   "unit": "mW",
+   "what": "each heater zone steady to"
+  },
+  {
+   "n": 0.45,
+   "new": "0.45%",
+   "o": 0.69,
+   "old": "0.69%",
+   "unit": "%",
+   "what": "each mask's light known, zone by zone, to"
+  },
+  {
+   "n": 54.0,
+   "new": "54 mK",
+   "o": 66.0,
+   "old": "66 mK",
+   "unit": "mK",
+   "what": "zero-expansion temperature trimmed to"
+  },
+  {
+   "n": 23,
+   "new": "23 um",
+   "o": 35,
+   "old": "35 um",
+   "unit": "um",
+   "what": "heater pattern placed on the first mirror to"
+  },
+  {
+   "n": 0.0,
+   "new": "0.0%",
+   "o": 2.2,
+   "old": "2.2%",
+   "unit": "%",
+   "what": "heat removal by the cooling plates matched to"
+  },
+  {
+   "n": 76.6,
+   "new": "77%",
+   "o": 71.1,
+   "old": "71%",
+   "unit": "%",
+   "what": "share of the mask's heating its model must take out"
+  },
+  {
+   "n": 1.29,
+   "new": "1.29%",
+   "o": 1.44,
+   "old": "1.44%",
+   "unit": "%",
+   "what": "pulse-to-pulse noise of the source, for a fifth in the dose budget"
+  }
+ ],
+ "script_sha256": "cc981284aacbd4a620e2c71e1731486d04899890c81ee6d3c2795c2fc032a810",
+ "tables": {
+  "drift_ratio": 1.067,
+  "jitter_assumed": 0.2,
+  "new": {
+   "along": 0.229,
+   "along_drift": 0.27,
+   "field_ms": 99.9,
+   "mask": {
+    "accel_ms": 23.5,
+    "blur": 0.052,
+    "blur_median": 0.038,
+    "drift": 0.108,
+    "one": 0.052,
+    "pair": 0.073,
+    "scatter_ppm": 0.476
+   },
+   "wafer": {
+    "accel_ms": 23.5,
+    "blur": 0.122,
+    "blur_median": 0.082,
+    "drift": 0.162,
+    "one": 0.11,
+    "pair": 0.156,
+    "scatter_ppm": 1.074
+   }
+  },
+  "old": {
+   "along": 0.205,
+   "along_drift": 0.253,
+   "field_ms": 123.21,
+   "mask": {
+    "accel_ms": 20.0,
+    "blur": 0.081,
+    "blur_median": 0.067,
+    "drift": 0.103,
+    "one": 0.049,
+    "pair": 0.066,
+    "scatter_ppm": 0.426
+   },
+   "wafer": {
+    "accel_ms": 20.0,
+    "blur": 0.119,
+    "blur_median": 0.089,
+    "drift": 0.15,
+    "one": 0.099,
+    "pair": 0.139,
+    "scatter_ppm": 0.949
+   }
+  },
+  "on_file": {
+   "across": 0.201,
+   "along": 0.203,
+   "along_drift": 0.258
+  },
+  "row_new": 0.275
+ },
+ "validation_ok": true,
+ "wafer": {
+  "mismatch_carried": 2.1,
+  "new": {
+   "burl_shear_Pa": 341.179,
+   "flux_each": 14800.0,
+   "match_for_row_percent": 0.0,
+   "matched_largest": 0.202,
+   "plate_K": 16.577,
+   "plate_K_half": 33.285,
+   "short5_largest": 0.216
+  },
+  "new_rows": {
+   "light_direct": [
+    0.0045,
+    0.0033
+   ],
+   "matched": [
+    0.1935,
+    0.071
+   ],
+   "mismatch": [
+    0.0167,
+    0.0153
+   ],
+   "one_exposure": [
+    0.2025,
+    0.0605
+   ],
+   "per_percent": [
+    0.0079,
+    0.0073
+   ]
+  },
+  "old": {
+   "burl_shear_Pa": 335.403,
+   "flux_each": 12000.0,
+   "match_for_row_percent": 2.196,
+   "matched_largest": 0.194,
+   "plate_K": 13.44,
+   "plate_K_half": 26.988,
+   "short5_largest": 0.208
+  },
+  "old_rows": {
+   "light_direct": [
+    0.0044,
+    0.0033
+   ],
+   "matched": [
+    0.1862,
+    0.0676
+   ],
+   "mismatch": [
+    0.0165,
+    0.0153
+   ],
+   "one_exposure": [
+    0.195,
+    0.0577
+   ],
+   "per_percent": [
+    0.0079,
+    0.0073
+   ]
+  }
+ },
+ "wavefront_limit": null
+}

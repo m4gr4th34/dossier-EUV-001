@@ -831,9 +831,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: which leaves 17 percent under 2.0 nm, short of a fifth
 - [PASS] First rung: for a fifth the changing errors of unlike layers may be at most 1.08 nm in that case
 - [PASS] First rung: the mask-clamping figure of a 2011 tool is 6.6 times the 0.10 nm the budget carries
+- [PASS] First rung: with every per-wafer cost and slow readings, 130 wafers an hour needs 1.40 W at the wafer
+- [PASS] First rung: and 1.53 W if one table slot idles a lot
+- [PASS] First rung: of the 1.56 W ceiling as reviewed that leaves under 2 percent
+- [PASS] First rung: a fifth to spare in that case needs a ceiling of 1.92 W
+- [PASS] First rung: which is a source of 369 W
+- [PASS] First rung: a 370 W source gives 1.92 W at the wafer
+- [PASS] First rung: and leaves 20 percent in the worst case counted
+- [PASS] First rung: the wafer then moves at 0.37 m/s under the strip
+- [PASS] First rung: and 135 pulses land on each point where 167 did
+- [PASS] First rung: the drive laser for 370 W at the 2019 efficiency is 32 kW
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 802 checks · 802 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 812 checks · 812 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

@@ -111,6 +111,35 @@
   "on": "2026-12-10",
   "results": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704"
  },
+ "budget/light17.results.json": {
+  "deps": {
+   "budget/budget15.py": "0726ba2277fc1f3d35b6c390387f87fc9116e56d8feb155afee3ff678dcdcac3",
+   "budget/budget15.results.json": "31d509186d052bbec1ff36454e98574df1e8d44e5213a9e812cae9854107e785",
+   "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",
+   "budget/claim15.results.json": "a87b52acc07e2e2c5ea567878a4b03f2415ee76764fb620c05f61e8d981a4382",
+   "budget/placed17.results.json": "440bbbaaa60bcb8bc5640250e66ba55c703355bd0953b68f74adef44e10d63d8",
+   "budget/point17.results.json": "f90cbc4da1bf9ba50a8866785b000144f72d47cfe2895783008d0efbf6d48e56",
+   "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
+   "budget/sourced17.results.json": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444",
+   "budget/tables17.py": "fc467069a56cd2db9063f97b54bdc0d851d612b39f7dbc0740df370433a5eb97",
+   "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
+   "budget/tenth17.results.json": "c51cd59028444b7d3242a8ff00c0ce00207b062ca61e9bdbd86edb6300b872e2",
+   "heat/flood17.py": "a3c02796526d55f913355455217d1d967f9e10a9c6f79ccfca2098b5208de84b",
+   "heat/flood17.results.json": "5f9d6e706886ef087bed30f438c3a75edf81355671d9bd35933df7c90d49805f",
+   "heat/mask17.py": "f910c8887582a033d0e2a2cadb3ef07672b12b9c39912620e1aa4478757ad95f",
+   "heat/mirror.py": "6b894899a00e4ed5faa54ca8a106038585721a1ec8c89fdd190e7e34fb319ff9",
+   "heat/plates17.py": "843bb070a818dc246e58680164655a3ca357ccae1db3600a27c73f98c3522d54",
+   "heat/two17.py": "2e2a5df71a88a6ed48fafdbfc45e270e323ac97897a9d8f65768ee2f02ae34fc",
+   "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
+   "heat/wafer.py": "2c2c7ab7b80b35c18be4ed348da7e7a62d6873f81418c0e786a51d46f0226f77",
+   "light/budget.py": "eaf3edce609f98746ba0e97ac3cd46dd04600576592c098a6a2d4a57439fb433",
+   "stage/design17.py": "60509088901a4752ed67aeb657ce01777de6c2882f837e04d3f9add4d8854016",
+   "stage/flex.py": "d9237e313592fd81dbea6f45fbed8324965cdd5a8f00954e41caa34096485630"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "af857c312c000544e4bf4c6c41887073e0ebf6094e03197b50d9afe112009710"
+ },
  "budget/missing17.results.json": {
   "deps": {
    "budget/budgets17.py": "a60a664c896893ce0a13624f373d2358627a6e518bd03fcd30424f3bba2a8fe4",

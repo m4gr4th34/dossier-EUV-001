@@ -856,7 +856,7 @@ for name, probs_ in (("a figure of the table of cases changed by hand", chk_plac
 # chain 9 run 2: the allowances, read
 print("\nCHAIN 9 RUN 2: the allowances as read, against sourced17.results.json")
 import sourced17 as SO17
-S92 = results('budget/sourced17.results.json'); S92_RAW = B[B.index("## Since the tenth review: the allowances, read"):B.index("## The requirement: what a useful 17 nm machine must do")]; _l92 = S92["like"]; _c92 = {c["key"]: c for c in S92["pair"]["cases"]}; _t92 = S92["as_tested"]["read"]["per_wafer"]; _k92 = S92["counts"]
+S92 = results('budget/sourced17.results.json'); S92_RAW = B[B.index("## Since the tenth review: the allowances, read"):B.index("## Since the tenth review: light in one convention")]; _l92 = S92["like"]; _c92 = {c["key"]: c for c in S92["pair"]["cases"]}; _t92 = S92["as_tested"]["read"]["per_wafer"]; _k92 = S92["counts"]
 need(S92["validation_ok"] is True and S92["requirement"] == dict(one=RQ17.REQUIREMENT_ONE, two=RQ17.REQUIREMENT_TWO, next=1.9, rule=0.2), "sourced17.py passes its own seven checks and scores against the requirement's own figures (1.4 nm, 2.0 nm, 1.9 nm beside it, a fifth)")
 def chk_sourced(text, head):
     out = []
@@ -895,6 +895,51 @@ for name, probs_ in (("a figure of the tables changed by hand", chk_sourced(S92_
                      ("the budget called closed", chk_sourced(S92_RAW.replace("and is not called closed", "and is closed", 1), HEAD10)),
                      ("the status made to say the pair keeps its fifth", chk_sourced(S92_RAW, HEAD10.replace("keeps a fifth under 2.0 nm in no case computed", "keeps a fifth under 2.0 nm in the corrected cases", 1))),
                      ("the per-wafer reading's condition dropped from the status", chk_sourced(S92_RAW, HEAD10.replace("only if the image is re-zeroed at every wafer", "", 1)))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 9 run 3: light in one convention, the ceiling re-sized
+print("\nCHAIN 9 RUN 3: light in one convention, against light17.results.json")
+import light17 as LT17
+L93 = results('budget/light17.results.json'); S93_RAW = B[B.index("## Since the tenth review: light in one convention"):B.index("## The requirement: what a useful 17 nm machine must do")]; _n93 = L93["new"]; _k93 = list(_n93["cases"]); _c93 = [_n93["cases"][k] for k in _k93]; _m93 = (L93["mirrors"]["old"], L93["mirrors"]["new"]); _d93 = L93["dose"]; _v93 = L93["overlay"]["new"]
+need(L93["validation_ok"] is True and L93["overlay"]["requirement_one"] == RQ17.REQUIREMENT_ONE and L93["overlay"]["requirement_two"] == RQ17.REQUIREMENT_TWO and LT17.RATING == 130.0 and LT17.RULE == 0.20, "light17.py passes its own seven checks; the rating is the author's 130 wafers an hour and the rule a fifth")
+def chk_light(text, head):
+    out = []
+    blk = text[text.index("<!-- LIGHT17 BEGIN"):text.index("<!-- LIGHT17 END -->")].split("\n", 1)[1].strip() if "<!-- LIGHT17 BEGIN" in text else ""
+    if blk != LT17.table(L93).strip(): out.append("light: the tables are not what light17.py builds from its results")
+    flat = " ".join(text.split()); c0, c1 = _c93; m0, m1 = _m93; t0, t1 = L93["tables"]["old"], L93["tables"]["new"]; w0, w1 = L93["wafer"]["old"], L93["wafer"]["new"]
+    want = [("the ceiling needed", "A fifth in the worst listed case needs %.3f W at the wafer, which through the chain on file is a source of %.1f W." % (_n93["ceiling_exact_W"], _n93["source_exact_W"])),
+        ("the ruling", "**The source requirement is %d W in band at the doorway (it was 360 W), all of it usable; the ceiling is %.3f W.**" % (_n93["source_W"], _n93["ceiling_W"])), ("the laser", "the drive laser at the 2019 efficiency is %.1f kW" % _n93["laser_kW"]),
+        ("what it gives up", "with the illuminator at 55%% the worst case would now keep %+.1f%%" % (100 * (_n93["ceiling_W"] * 55 / 66 - c1["watts"][1]) / (_n93["ceiling_W"] * 55 / 66))),
+        ("the margin", "**Light keeps its fifth with a %d W source**: %+.1f%% to %+.1f%% in the worst listed case, %+.1f%% to %+.1f%% with lots falling well." % (_n93["source_W"], *c1["spare_percent"], *c0["spare_percent"])),
+        ("the low share", "the worst case keeps %+.1f%%." % _n93["at_real_share"]["spare_worst_percent"][0]),
+        ("the tables", "one exposure %.3f / %.3f nm (wafer / mask) where 0.30 m/s gave %.3f / %.3f; the overlay row for two tables between two layers moves from %.3f to %.3f nm" % (t1["wafer"]["one"], t1["mask"]["one"], t0["wafer"]["one"], t0["mask"]["one"], L93["tables"]["on_file"]["along_drift"], L93["tables"]["row_new"])),
+        ("the heater requirements", "each heater zone must be steady to %.1f mW (was %.1f), each mask's light known zone by zone to %.2f%% (%.2f%%), the zero-expansion temperature trimmed to %.0f mK (%.0f), the heater pattern placed to %d um (%d)" % (m1["zone_mW"], m0["zone_mW"], m1["know_linear_percent"], m0["know_linear_percent"], m1["trim_mK"], m0["trim_mK"], m1["heater_may_move_um"][0], m0["heater_may_move_um"][0])),
+        ("no design", "None of these has a design or a sourced figure, before or now."), ("the wavefront's hair", "The wavefront budget keeps its fifth by %.4f nm." % L93["mirrors"]["wavefront_room_nm"][1]),
+        ("the wafer", "to %.3f nm with the plates perfectly matched (%.3f), above the 0.20 nm one exposure was once allowed" % (w1["matched_largest"], w0["matched_largest"])),
+        ("dose", "**Dose does not keep a fifth**: %d pulses land on a point at the ceiling, and the dose budget keeps %+.1f%%; at the rated speed %+.1f%% to %+.1f%%. A fifth at the ceiling needs pulse-to-pulse noise of %.2f%% where 1.5%% is assumed, or a source firing at %.0f kHz." % (_d93["new"]["pulses"], _d93["new"]["spare_percent"], _d93["rated"]["worst"]["spare_percent"], _d93["rated"]["best"]["spare_percent"], _d93["new"]["pulse_noise_for_a_fifth"], _d93["new"]["rate_for_a_fifth_kHz"])),
+        ("dose not tightened", "the assumed value is NOT tightened to close this. OPEN."), ("overlay", "layers printed alike %.3f / %.3f nm (%+.1f%% / %+.1f%%) and the pair of layers a chip uses %.3f-%.3f nm in its best case (%+.1f%% to %+.1f%%) - as before, no case of the pair with a fifth." % (*_v93["like"], *_v93["spare_like"], *_v93["pair"]["E"]["pair"], *_v93["pair"]["E"]["spare"])),
+        ("who ruled", "made by the drafter under the author's delegation of 2026-12-11; he may overrule it"), ("a specification", "It is a specification, not a design."), ("not reviewed", "No referee has read this section.")]
+    out += ["light: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in flat]
+    hw = [("the need", "needs %.3f-%.3f W at the wafer, and %.3f-%.3f W if one table slot idles a lot" % (*c0["watts"], *c1["watts"])), ("the ruling", "**the source requirement is %d W, all of it usable, with no separate reserve; the ceiling at the wafer is %.3f W**" % (_n93["source_W"], _n93["ceiling_W"])),
+          ("the margin", "keeps %+.1f%% to %+.1f%% in the worst listed case" % tuple(c1["spare_percent"])), ("dose", "**the dose budget keeps %+.1f%%, not a fifth**" % _d93["new"]["spare_percent"]), ("the rest", "Wherever this file still says 360 W, 1.56 W or 0.30 m/s it is v1.5 AS REFEREED.")]
+    return out + ["status: %s does not match light17.results.json ('%s')" % (n, t) for n, t in hw if t not in head]
+_p93 = chk_light(S93_RAW, HEAD10)
+for pr in _p93: need(False, pr)
+need(not _p93, "the three tables are light17.py's own; seventeen statements of the section and five of the status are the results' own")
+need(all(c["keeps"] for c in _c93) and not any(c["keeps"] for c in L93["old"]["cases"].values()) and _n93["source_W"] >= _n93["source_exact_W"] and _n93["source_W"] - _n93["source_exact_W"] < 10 and abs(_n93["ceiling_W"] - _n93["source_W"] * 1.30 / 250.0) < 6e-4 and _n93["laser_kW"] <= 40.0
+     and _m93[1]["wavefront"] <= 0.24 and _m93[1]["zone_mW"] < _m93[0]["zone_mW"] and _m93[1]["know_linear_percent"] < _m93[0]["know_linear_percent"] and _d93["new"]["spare_percent"] < 20 and _d93["old"]["spare_percent"] < 20 and L93["tables"]["new"]["wafer"]["blur"] <= L93["tables"]["jitter_assumed"]
+     and _v93["like"][0] >= L93["overlay"]["old"]["like"][0] and _v93["pair_kept"] == [] and _v93["keeps"],
+     "light17: the old ceiling keeps a fifth in neither case and the new one in both; the source is the need rounded up to 10 W and its laser is inside 40 kW; the wavefront keeps its fifth; heater requirements tighten; dose keeps a fifth at neither ceiling; no case of the pair keeps a fifth")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E53", "G28", "H19")) and "he may overrule it" in LED["G28"][1] and "no separate reserve" in LED["G28"][1] and "NOT closed by tightening" in LED["G28"][1] and "gives up" in LED["G28"][1] and "SUPERSEDED 2026-12-11 by G28" in LED["G20"][1] and "NOT a fifth" in LED["E53"][1] and "None of this has a design" in LED["H19"][1],
+     "ledger: E53, G28 and H19 are unverified; G28 says who ruled, that there is no separate reserve, what it gives up and that dose is not closed by tightening; G20 is marked superseded; H19 says nothing has a design")
+need(B.index("## Since the tenth review: the allowances, read") < B.index("## Since the tenth review: light in one convention") < B.index("## The requirement: what a useful 17 nm machine must do"), "the new section stands after run 2's and before the requirement")
+for name, probs_ in (("a figure of the tables changed by hand", chk_light(S93_RAW.replace("%+.1f%% to %+.1f%% |" % tuple(_c93[1]["spare_percent"]), "+25.3% to +29.5% |", 1), HEAD10)),
+                     ("the source made smaller", chk_light(S93_RAW.replace("**The source requirement is %d W" % _n93["source_W"], "**The source requirement is 360 W", 1), HEAD10)),
+                     ("dose made to keep a fifth", chk_light(S93_RAW.replace("**Dose does not keep a fifth**", "**Dose keeps a fifth**", 1), HEAD10)),
+                     ("the dose noise quietly tightened", chk_light(S93_RAW.replace("tightened to close this. OPEN.", "tightened to 1.29% to close this.", 1), HEAD10)),
+                     ("a heater requirement loosened", chk_light(S93_RAW.replace("steady to %.1f mW (was" % _m93[1]["zone_mW"], "steady to 3.0 mW (was", 1), HEAD10)),
+                     ("the pair made to keep a fifth", chk_light(S93_RAW.replace("as before, no case of the pair", "and now every case of the pair", 1), HEAD10)),
+                     ("the status made to say dose keeps a fifth", chk_light(S93_RAW, HEAD10.replace("**, not a fifth**" if "**, not a fifth**" in HEAD10 else ", not a fifth**", ", a fifth**", 1))),
+                     ("the status's ruling changed", chk_light(S93_RAW, HEAD10.replace("with no separate reserve", "with a separate reserve", 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

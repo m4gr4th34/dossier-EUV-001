@@ -1198,6 +1198,36 @@ verification script, and its claim ledger all live here.
   'scope and four tightened allowances' RESOLVED as far as reading goes; 'recorded, not used: the maker's figure is
   mark to mark' RESOLVED; three new OPEN (16 rows still picked; the pair keeps a fifth in no case; like layers only
   with the per-wafer reading). 802 checks (799 numeric); 142 resolved / 145 open. NEXT: run 3, light in one convention.
+  Chain 9 run 3 - **LIGHT IN ONE CONVENTION: THE SOURCE REQUIREMENT IS NOW 370 W, ALL USABLE, NO SEPARATE RESERVE; CEILING
+  1.924 W AT THE WAFER (0.370 m/s); DOSE DOES NOT KEEP A FIFTH.** `E53` (OPEN-UNVERIFIED, `budget/light17.py` + results, seven
+  checks, ~4 min; edits no model: it calls tables17 / two17 / budget15 / sourced17 functions with speed and level patched
+  in, each first reproducing its figures on file), `G28` (OPEN-UNVERIFIED ruling + design position under the author's
+  delegation; SUPERSEDES G20's 360 W), `H19` (OPEN-UNVERIFIED heat at the new ceiling). NEEDED for 130 wph at 20 mJ/cm2
+  with every per-wafer cost (exchange 4 s, readings 0.16-0.84 s, plate 0.10 s, calibration 0.2 s): 1.336-1.405 W; with one
+  table slot idling a lot (the worst listed case) 1.452-1.534 W. As (ceiling - needed) / ceiling: 1.56 W keeps +9.9% to
+  +14.4% (worst +1.6% to +6.9%); all of 360 W at the wafer (1.872 W) +18.0% to +22.4% worst. A fifth in the worst case
+  needs 1.918 W = 368.8 W of source -> **370 W, ceiling 1.924 W: +20.3% to +24.5% worst, +27.0% to +30.6% lots falling well**;
+  laser 31.8 kW at the 2019 efficiency; illuminator floor 52.6%; at the low end of the maker's inferred share (0.49%) the
+  worst case keeps +15.4%. GIVEN UP: the reserve as a second cover (illuminator at 55% -> worst case ~+4%). 60 marks are
+  read on the idle table (~8.4 s of a 23.5 s slot). AT THE CEILING (level 1.48): tables one exposure 0.110 / 0.052 nm (0.30 m/s:
+  0.099 / 0.049), two layers with drift 0.270 (0.253; overlay row 0.258 -> 0.275), blur 0.122 nm (0.2 assumed): HOLD. Mirrors: 38.1 W
+  carried (30.9); REQUIREMENTS TIGHTEN to hold the rows - zone steadiness 2.4 mW (3.0), zone light known 0.45% (0.69%),
+  trim 54 mK (66), heater pattern 23 um (35); wavefront 0.2368 nm (fifth kept by 0.0032). Wafer: 14800 W/m2 a plate, 16.6 K
+  (33.3 K) below the wafer, pattern with matched plates 0.202 nm (0.194; above the old 0.20 one-exposure figure; budget15
+  carries the pattern itself). Mask: up to 0.85 nm raw, model must take out 77% (71%). **DOSE: 135 pulses, +10.3% at the
+  ceiling (+17.4% at 0.30 m/s; +17.9% to +22.1% at the rated speed): NO FIFTH; a fifth needs pulse noise 1.29% (1.5%
+  assumed) or 67 kHz - NOT closed by tightening the assumed noise (nothing read); OPEN.** Line width keeps its fifth.
+  OVERLAY as read at the ceiling, requirements as they stood: alike 1.026 / 0.830 nm (+26.7% / +40.7%), once a lot 1.380;
+  unlike 1.159 / 0.933; pair best case 1.514-1.616 (+19.2% to +24.3%): still no case with a fifth. NOT DONE: contact layer at
+  30-50 mJ/cm2 at the new ceiling; mirror-heat transient; sheets / build tests still say 360 W, 1.56 W, 0.30 m/s (run 6).
+  TRAPS: a results file must hold nothing that changes from run to run (a 'seconds' field made lock_deps report a
+  change); tamper self-test strings must sit on ONE line of BLUEPRINT.md. BLUEPRINT.md: third status paragraph ADDED,
+  section '## Since the tenth review: light in one convention (chain 9, run 3)' before the requirement, block LIGHT17
+  BEGIN / END (three tables). consistency.py: chk_light (tables, 17 + 5 statements, eight tamper self-tests); S92_RAW
+  ends at the new section. Build tests: 32, rows covered 81 (G28 on Source, E53 on Throughput, H19 on mirror heat).
+  Audit: tenth finding 4 (light) RESOLVED on paper; the 360 W catch RESOLVED by supersession; decision entry RESOLVED;
+  two new OPEN (dose keeps a tenth; the ceiling is paid in heater requirements without designs). 812 checks (809
+  numeric); 145 resolved / 145 open. NEXT: run 4, the tables and the missing rows, mask height mapped, pair across.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1223,7 +1253,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 142 RESOLVED and 145 OPEN (including
+  `editions/dossier.source.html` publishes 145 RESOLVED and 145 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

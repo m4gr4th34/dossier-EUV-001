@@ -4977,6 +4977,66 @@
     "hi": 6.7
    },
    {
+    "label": "First rung: with every per-wafer cost and slow readings, 130 wafers an hour needs 1.40 W at the wafer",
+    "expr": "0.03696 / ((3600 / 130 - 4 - 1.14) / 96 - 0.09811) * 200 * 0.026",
+    "lo": 1.4,
+    "hi": 1.41
+   },
+   {
+    "label": "First rung: and 1.53 W if one table slot idles a lot",
+    "expr": "0.03696 / ((3600 / 130 - 4 - 1.14 - 3600 / 130 / 25) / 96 - 0.09811) * 200 * 0.026",
+    "lo": 1.53,
+    "hi": 1.54
+   },
+   {
+    "label": "First rung: of the 1.56 W ceiling as reviewed that leaves under 2 percent",
+    "expr": "100 * (1.56 - 1.534) / 1.56",
+    "lo": 1.5,
+    "hi": 1.8
+   },
+   {
+    "label": "First rung: a fifth to spare in that case needs a ceiling of 1.92 W",
+    "expr": "1.534 / 0.8",
+    "lo": 1.91,
+    "hi": 1.92
+   },
+   {
+    "label": "First rung: which is a source of 369 W",
+    "expr": "250 * 1.534 / 0.8 / 1.30",
+    "lo": 368.5,
+    "hi": 369.0
+   },
+   {
+    "label": "First rung: a 370 W source gives 1.92 W at the wafer",
+    "expr": "370 * 1.30 / 250",
+    "lo": 1.92,
+    "hi": 1.93
+   },
+   {
+    "label": "First rung: and leaves 20 percent in the worst case counted",
+    "expr": "100 * (1.924 - 1.534) / 1.924",
+    "lo": 20.2,
+    "hi": 20.4
+   },
+   {
+    "label": "First rung: the wafer then moves at 0.37 m/s under the strip",
+    "expr": "1.924 / (200 * 0.026)",
+    "lo": 0.369,
+    "hi": 0.371
+   },
+   {
+    "label": "First rung: and 135 pulses land on each point where 167 did",
+    "expr": "0.001 / 0.37 * 50000",
+    "lo": 135.0,
+    "hi": 135.2
+   },
+   {
+    "label": "First rung: the drive laser for 370 W at the 2019 efficiency is 32 kW",
+    "expr": "21.5 * 370 / 250",
+    "lo": 31.8,
+    "hi": 31.9
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
