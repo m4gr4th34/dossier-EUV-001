@@ -963,6 +963,48 @@ verification script, and its claim ledger all live here.
   jo2023, inoue2019, seong1998). Ninth-pass finding 3 RESOLVED on paper; the ruling itself published as an OPEN
   entry; the common-setting option recorded as tested and rejected. 747 checks (744 numeric); 128 resolved /
   127 open.
+  Chain 8 run 4 - **THE REST OF THE BUDGET, TYPED ROW BY ROW; A DESIGN CHANGE (the image re-zeroed at every wafer);
+  IDENTICAL LAYERS NOW EXPECTED TO KEEP A FIFTH - ON AN UNREVIEWED BUDGET.** `E48` (OPEN-UNVERIFIED,
+  `budget/budget15.py` + results: THE BUDGET OF RECORD FOR v1.5), `H18` (OPEN-UNVERIFIED: mirror heat for seven zones
+  at 15 mm), `G24` (OPEN-UNVERIFIED design position). EVERY ROW IS ASKED what it adds to the DIFFERENCE between two
+  layers printed alike (one machine, one table): noise x 1.41; a slow state inside a BOUND, unrelated in the two
+  layers, up to x 2 (ninth finding 8); a one-signed error x 1; a pattern that REPEATS under the rule 0 (counted
+  whole for unlike layers). Rows of one cause add; a part of a row repeats only where a model shows a fixed pattern.
+  THE TOTAL IS A MONTE CARLO FIGURE (what 99.73% of a million drawn differences stay inside; bounds drawn
+  uniform) - DRAFTING CATCH: quadrature with bounds at twice their size was 5.5% optimistic. WAFER HEAT: 0.186 /
+  0.068 nm (along / across) is a FIXED pattern with the plates matched; 1% of mismatch adds 0.0079 nm; a 0.5% light step
+  0.0044. THE THREE HEAT ROWS SHARE only the light level (0.0304 nm) and the coolant; they had been added whole (0.51;
+  0.721 between layers) and now come to 0.245 / 0.351 nm. MIRRORS (H18): zone steadiness leaves 0.044 (lines) / 0.039
+  (cross shape) / 0.140 (cross scale, settled) nm - the 0.21 / 0.09 on file were v1.2's heater; a shared heater
+  reference 0.5% moves lines 0.0141 nm; the heater PATTERN must hold to 35 um across / 114 um along on the first mirror;
+  the referee's 1.22 / 0.46 mW are not carried. MISSING ROWS: reaction forces (estimate 0.004 nm, allowance 0.03),
+  coolant flow (turbulent in one channel: RULE laminar, >= 8 channels; allowance 0.03), errors fixed to a table
+  (0.20 + 0.10 nm allowances; 0.316 nm between tables), the per-wafer reading (0.045 nm). ISOLATION restated: carriers
+  at 1393 Hz with a 1.5 Hz corner (was 926). **RESULT, identical layers: AS THE DESIGN STOOD (image re-zeroed once a
+  lot) 1.123 nm along (+19.8% under 1.4: NOT a fifth; +9.4% if the frame's temperature cycles; OUTSIDE at its
+  limits) - frame temperature carried it. G24: THE PER-WAFER IMAGE READING (already in the design and in the time
+  budget) BECOMES THE POSITION REFERENCE AT EVERY WAFER and the alignment sensor reads the same plate; the three
+  frame-temperature rows then count a FIFTH of their per-lot bound (an ALLOWANCE; 4% by time); cost 0.10 s a wafer
+  (assumed), 0.4% of wph. WITH IT: 0.870 nm along (+37.9%), 0.740 across (+47.1%); +21.6% with every slow state at a
+  limit; >= +21.1% under each single refused judgement; +10.2% (NOT a fifth) with the heat rows as before AND every
+  slow state at a limit.** Unlike layers 1.008 / 0.850 nm -> the pair on product 1.575-1.733 nm (+30.7 to +37.0% inside
+  2.5 nm); as a machine figure the pair is still OUTSIDE 1.4. Other table 0.926 (+53.7% under 2.0); two machines
+  1.490-1.498. 18 of 31 rows are ALLOWANCES; mask seating (0.52 nm between layers, no model) is now the largest cause.
+  WHAT IT RESTS ON (for the tenth referee): like-on-like = the same pattern printed twice; the wafer pattern
+  cancels (no slip in the model); heat rows share only what was tested; the mask's model error is one-signed (no
+  model); slow states spread evenly; the fifth-inside-a-wafer allowance; the image sensor (a wall). RULES added:
+  same mask or equal light and same dose for the like-on-like figure; mask-model constants unchanged within a
+  pair; laminar coolant; coolant the same to 10 mK. LABELS (finding 6): all 52 OPEN-CAVEATED rows of chapter 2
+  re-read; TEN LOWERED to OPEN-UNVERIFIED: `H7`, `H12`, `E18`, `E21`, `E27`, `E31`, `E32`, `E33`, `E34`, `E36`
+  (earlier paragraphs of this file still show their old labels: the ledger is right); E30 noted; 42 remain.
+  `budget/product17.py`: `cases(c_al, c_ax)` now takes the changing errors as arguments (defaults unchanged).
+  BLUEPRINT.md: section '## Since the ninth review: the rest of the budget, row by row (chain 8, run 4)' with two
+  generated blocks (BUDGET15 BEGIN / END, CASES15 BEGIN / END; chk_budget15: 22 statements + the status, five
+  tamper self-tests) and a status paragraph; the claim, budgets, sheets are STILL v1.4 AS REFEREED. Build tests:
+  32, rows covered 59, allowances 97 (eleven new, on existing tests). NOT done: finding 12 (marks with a
+  false-fail rate, BT-10 / BT-11), other line widths in one layer, the scale transient at 15 mm. Audit: ninth
+  findings 6, 8, 10, 11, 14 RESOLVED on paper; 13 noted; three OPEN entries (the design change, the judgements,
+  mask seating), two RESOLVED (the catch, the labels). 761 checks (758 numeric); 135 resolved / 125 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -988,7 +1030,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 128 RESOLVED and 127 OPEN (including
+  `editions/dossier.source.html` publishes 135 RESOLVED and 125 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

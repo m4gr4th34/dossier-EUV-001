@@ -4647,6 +4647,90 @@
     "hi": -9.5
    },
    {
+    "label": "First rung: a mismatch of 2.1 percent between the wafer's heat and its removal moves the pattern about 0.017 nm",
+    "expr": "2.1 * 0.0079",
+    "lo": 0.016,
+    "hi": 0.017
+   },
+   {
+    "label": "First rung: through the brightness of the light the three heat entries share about 0.03 nm",
+    "expr": "0.0044 + 0.0035 + 0.0225",
+    "lo": 0.03,
+    "hi": 0.031
+   },
+   {
+    "label": "First rung: added whole, the three heat entries were 0.72 nm between two layers",
+    "expr": "sqrt(2) * (0.20 + 0.11 + 0.20)",
+    "lo": 0.72,
+    "hi": 0.725
+   },
+   {
+    "label": "First rung: three entries that follow the frame's temperature can differ by 0.63 nm between two layers",
+    "expr": "2 * (0.20 / sqrt(3) + 0.10 + 0.10)",
+    "lo": 0.63,
+    "hi": 0.635
+   },
+   {
+    "label": "First rung: the old rule gave those three entries 0.57 nm",
+    "expr": "sqrt(2) * (0.20 + 0.10 + 0.10)",
+    "lo": 0.56,
+    "hi": 0.57
+   },
+   {
+    "label": "First rung: one wafer is 4 percent of a lot by time",
+    "expr": "100 * (3600 / 130) / (11.5 * 60)",
+    "lo": 3.9,
+    "hi": 4.1
+   },
+   {
+    "label": "First rung: as the design stood the rebuilt budget keeps 19.8 percent, not a fifth",
+    "expr": "100 * (1.4 - 1.123) / 1.4",
+    "lo": 19.5,
+    "hi": 19.9
+   },
+   {
+    "label": "First rung: with the image re-zeroed at every wafer it is expected to keep about 38 percent along the scan",
+    "expr": "100 * (1.4 - 0.870) / 1.4",
+    "lo": 37.5,
+    "hi": 38.2
+   },
+   {
+    "label": "First rung: and about 47 percent across it",
+    "expr": "100 * (1.4 - 0.740) / 1.4",
+    "lo": 46.8,
+    "hi": 47.5
+   },
+   {
+    "label": "First rung: with every slow state at its limit about 22 percent",
+    "expr": "100 * (1.4 - 1.098) / 1.4",
+    "lo": 21.2,
+    "hi": 22
+   },
+   {
+    "label": "First rung: with two judgements refused at once about 10 percent, not a fifth",
+    "expr": "100 * (1.4 - 1.257) / 1.4",
+    "lo": 10,
+    "hi": 10.5
+   },
+   {
+    "label": "First rung: the first tally of the rebuilt budget was about 5.5 percent optimistic",
+    "expr": "100 * (0.870 / 0.825 - 1)",
+    "lo": 5,
+    "hi": 6
+   },
+   {
+    "label": "First rung: water at 3.7 litres a minute in one 5 mm channel runs at a Reynolds number near 15,700",
+    "expr": "(3.7 / 60000) / (pi * 0.005 ** 2 / 4) * 0.005 / 0.000001",
+    "lo": 15000,
+    "hi": 16500
+   },
+   {
+    "label": "First rung: two wafer tables each calibrated to 0.20 and 0.10 nm differ by 0.32 nm",
+    "expr": "sqrt(2) * sqrt(0.20 ** 2 + 0.10 ** 2)",
+    "lo": 0.31,
+    "hi": 0.32
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 76 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>128 resolved · 127 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>135 resolved · 125 open</b></span>
   </div>
 
 <section>
@@ -1609,19 +1609,19 @@
     <div class="body">Four subsystems have requirements and no design, as the file says. The referee adds three: whatever keeps the tables’ force calibration steady between layers, the instrument that would measure device patterns to 0.3 nm, and a way to correct a mask more finely than masks are written. The drafter’s rerun: CONFIRMED; nothing to rerun.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Ninth referee pass (major): labels not true as a whole</summary>
-    <div class="body">Five ledger rows were labelled as results that hold within a stated scope. The referee showed that parts of each depend on facts nobody has established: assumed heat loads, an assumed floor and lever arm, assumed noise, assumed polishing of the mirrors. By this dossier’s own rule those are unverified. All five labels have been lowered. The drafter’s rerun: ACCEPTED. H16, E43, E37, E39 and E41 are lowered to OPEN-UNVERIFIED in the ledger (2026-12-10), each with a note saying which of its parts is a result within its stated scope.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Ninth referee pass (major): labels not true as a whole</summary>
+    <div class="body">Five ledger rows were labelled as results that hold within a stated scope. The referee showed that parts of each depend on facts nobody has established: assumed heat loads, an assumed floor and lever arm, assumed noise, assumed polishing of the mirrors. By this dossier’s own rule those are unverified. All five labels have been lowered. The drafter’s rerun: ACCEPTED. H16, E43, E37, E39 and E41 are lowered to OPEN-UNVERIFIED in the ledger (2026-12-10), each with a note saying which of its parts is a result within its stated scope. Resolved on paper, 11 December 2026: all 52 claims of the chapter labelled OPEN-CAVEATED were re-read against one test, whether a figure reported about the machine depends on a quantity of the outside world that nobody has measured for this design. Ten more were lowered to OPEN-UNVERIFIED (H7, H12, E18, E21, E27, E31, E32, E33, E34, E36), each with a note naming what still stands within its scope. The re-reading is the drafter’s and has not been reviewed.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the fifth exists only against the loosest sourced target</summary>
-    <div class="body">Three vendor figures for overlay are on file. The proposed target is the loosest. Against the next one, 1.4 nm, nothing keeps a fifth to spare. Two sentences in the generated text read as if the proposed target had been met and settled, which the author has not ruled. The drafter’s rerun: CONFIRMED (E44). Against the 1.4 nm also on file (U2): changing errors +19.9%, corrected pair +16.8% along and +17.9% across. After the review (10 December 2026) the requirement was set at 1.4 nm and 2.0 nm under the author’s delegation; no fifth is claimed against it. The wording of the build test and the generated table that this finding quotes is not yet changed.</div>
+    <div class="body">Three vendor figures for overlay are on file. The proposed target is the loosest. Against the next one, 1.4 nm, nothing keeps a fifth to spare. Two sentences in the generated text read as if the proposed target had been met and settled, which the author has not ruled. The drafter’s rerun: CONFIRMED (E44). Against the 1.4 nm also on file (U2): changing errors +19.9%, corrected pair +16.8% along and +17.9% across. After the review (10 December 2026) the requirement was set at 1.4 nm and 2.0 nm under the author’s delegation; no fifth is claimed against it. The wording of the build test and the generated table that this finding quotes is not yet changed. 11 December 2026: on the budget rebuilt row by row, and with the image re-zeroed at every wafer, two like layers are expected at 0.87 nm along the scan, 38 percent inside 1.4 nm. An expected figure on an unreviewed budget. Claims E48, G24.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): only the scan group is entered as a simulated two-layer difference</summary>
-    <div class="body">The budget looked closely at one group of errors, the tables, and that look lowered the total. Every other group was multiplied by the square root of two, which the same work had shown is not an upper limit. Tolerances that are bounds, such as a temperature held within so many thousandths of a degree, can differ between two layers by twice the bound. The drafter’s rerun: CONFIRMED as arithmetic (E44). Frame temperature and mask seating at twice their size: 1.322 nm (+11.9% under 1.5); with the wafer clamp too 1.352; with exposure heat too 1.532.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Ninth referee pass (moderate): only the scan group is entered as a simulated two-layer difference</summary>
+    <div class="body">The budget looked closely at one group of errors, the tables, and that look lowered the total. Every other group was multiplied by the square root of two, which the same work had shown is not an upper limit. Tolerances that are bounds, such as a temperature held within so many thousandths of a degree, can differ between two layers by twice the bound. The drafter’s rerun: CONFIRMED as arithmetic (E44). Frame temperature and mask seating at twice their size: 1.322 nm (+11.9% under 1.5); with the wafer clamp too 1.352; with exposure heat too 1.532. Resolved on paper, 11 December 2026: every row is now typed by how it behaves between two layers. Slow states held inside a bound are counted at up to twice their size, as the referee said; noise at 1.41 times; one-signed errors at once; fixed patterns not at all. The total is the size that 99.73 percent of a million drawn differences stay inside. Not reviewed. Claim E48.</div>
   </details>
 
   <details class="finding">
@@ -1629,14 +1629,14 @@
     <div class="body">The rewrite left more than twenty places where the current document or its build tests disagree with the claim: figures of earlier versions, a reserve still called a margin in three tests, a lot time for a slower machine, a test article with one illumination setting. None is repaired yet. The drafter’s rerun: CONFIRMED: 19 of the 19 strings searched for are present. NOT repaired in this run.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the cross-scan mirror-heat rows belong to an earlier heater</summary>
-    <div class="body">Two rows of the budget across the scan were computed for the heaters of an earlier version, in thicker glass. The present heaters respond about ten times faster and the rows were not recomputed. The drafter’s rerun: accepted; not rerun.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Ninth referee pass (moderate): the cross-scan mirror-heat rows belong to an earlier heater</summary>
+    <div class="body">Two rows of the budget across the scan were computed for the heaters of an earlier version, in thicker glass. The present heaters respond about ten times faster and the rows were not recomputed. The drafter’s rerun: accepted; not rerun. Resolved on paper, 11 December 2026: recomputed for seven zones a mirror with heat removed 15 mm down: 0.039 nm of shape across the scan and 0.140 nm of scale from zone steadiness, where 0.21 and 0.09 nm were on file. The transient was not rerun; the whole settled response is counted. Claim H18.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): 3.0 mW assumes 42 independent heater channels</summary>
-    <div class="body">The steadiness asked of each heater zone assumes that forty-two channels wander independently. If the six mirrors’ channels move together, as the file accepted for another quantity, the figure is 1.2 mW, and 0.46 mW if all move together. The drafter’s rerun: CONFIRMED as arithmetic (E44): 1.22 mW if the six mirrors add linearly, 0.46 mW if all 42 channels move together.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Ninth referee pass (moderate): 3.0 mW assumes 42 independent heater channels</summary>
+    <div class="body">The steadiness asked of each heater zone assumes that forty-two channels wander independently. If the six mirrors’ channels move together, as the file accepted for another quantity, the figure is 1.2 mW, and 0.46 mW if all move together. The drafter’s rerun: CONFIRMED as arithmetic (E44): 1.22 mW if the six mirrors add linearly, 0.46 mW if all 42 channels move together. Resolved on paper, 11 December 2026: two mechanisms that move many zones together were found and computed with their signs. All heater powers wrong together by 0.5 percent move fine lines 0.014 nm, little, because the two pole zones pull opposite ways. A shift of the heater pattern must stay within 35 micrometres across the scan and 114 along it on the first mirror. Each has a row. The unsigned sums the referee gave are bounds for errors with no mechanism named and are not carried. Claim H18.</div>
   </details>
 
   <details class="finding">
@@ -1646,12 +1646,12 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): rows missing from the overlay budget</summary>
-    <div class="body">Five sources of error have no row in the overlay budget: the reaction of the tables on the frame, the flow of coolant in the mirrors, differences between the two wafer tables, the change from one contact pitch to another, and the placement error of the corrected masks. The drafter’s rerun: accepted; not rerun.</div>
+    <div class="body">Five sources of error have no row in the overlay budget: the reaction of the tables on the frame, the flow of coolant in the mirrors, differences between the two wafer tables, the change from one contact pitch to another, and the placement error of the corrected masks. The drafter’s rerun: accepted; not rerun. 11 December 2026: reaction forces, coolant flow and errors fixed to a wafer table now have estimates or named allowances, the per-wafer reading has a row, and mask placement is charged to the pair of layers. Still without a row: other line widths printed in the same layer. Claim E48.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Ninth referee pass (moderate): the isolation figure is stated without its conditions</summary>
-    <div class="body">The claim gives one number for how stiff the mirror supports must be. It holds for one mirror and one set of assumptions; the referee’s variations run from about 1,000 to 1,450 Hz. The drafter’s rerun: accepted; the referee’s variations were not rerun.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Ninth referee pass (moderate): the isolation figure is stated without its conditions</summary>
+    <div class="body">The claim gives one number for how stiff the mirror supports must be. It holds for one mirror and one set of assumptions; the referee’s variations run from about 1,000 to 1,450 Hz. The drafter’s rerun: accepted; the referee’s variations were not rerun. Resolved as a statement, 11 December 2026: over isolator damping from Q 3 to Q 10 and with all six carriers bending the vibration row needs 1393 Hz with a 1.5 Hz corner, and that is the requirement now carried. There is still no isolation design. Claim E48.</div>
   </details>
 
   <details class="finding">
@@ -1696,7 +1696,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>With the tables reworked, the overlay budget along the scan still keeps less than a fifth</summary>
-    <div class="body">Measuring each table’s response before each lot removes the repeating part of the tables’ error. Counted at three standard deviations the two tables then differ by 0.203 nm between two layers, 0.258 nm with a drift allowed for, where the budget had 0.537 nm. But the tables were never the largest group in the budget. The errors that change between two identical layers are expected at 1.132 nm along the scan (19.1 percent inside 1.4 nm) and 1.112 nm across it (20.6 percent). Along the scan that is not a fifth. The groups that dominate are exposure heat, frame temperature and mask seating, which this run did not touch.</div>
+    <div class="body">Measuring each table’s response before each lot removes the repeating part of the tables’ error. Counted at three standard deviations the two tables then differ by 0.203 nm between two layers, 0.258 nm with a drift allowed for, where the budget had 0.537 nm. But the tables were never the largest group in the budget. The errors that change between two identical layers are expected at 1.132 nm along the scan (19.1 percent inside 1.4 nm) and 1.112 nm across it (20.6 percent). Along the scan that is not a fifth. The groups that dominate are exposure heat, frame temperature and mask seating, which this run did not touch. 11 December 2026: rebuilt row by row the budget as the design stood comes to 1.12 nm, 19.8 percent, again short. With the image re-zeroed at every wafer it is expected at 0.87 nm, 38 percent. This entry stays open until a referee has tested the rebuild. Claims E48, G24.</div>
   </details>
 
   <details class="finding">
@@ -1712,6 +1712,31 @@
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Option tested and rejected: one illumination setting for both layers</summary>
     <div class="body">A single setting for the fine lines and the contacts would remove the fixed difference between them. The image model finds exactly one family: four poles at 0.79 of the pupil’s radius along the scan and between 0.39 and 0.61 across it. Under it the lines are expected at a steepness of 2.31 and the contacts at 2.13 to 2.59 with every allowance on. But the poles can be no larger than 0.06 of the pupil’s radius, they fill 1.44 percent of the pupil, and for the plasma size assumed here about 45 percent of the source’s light fits through them. Rejected for a machine that must make 130 wafers an hour. Its fixed term on the mirrors was not computed. Thin-mask images only.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Design change (11 December 2026): the image is re-zeroed at every wafer, not once a lot</summary>
+    <div class="body">As the design stood, the position of the image was re-measured once per lot of 25 wafers, and three rows that follow the frame’s temperature could differ by 0.63 nm between two layers. They carried the overlay budget, which came to 1.12 nm along the scan, 19.8 percent inside 1.4 nm and not a fifth; with the frame’s temperature cycling between its limits 9.4 percent, and at its limits outside the requirement. The design already reads the image through the optics at every wafer. That reading is now the machine’s position reference, and the alignment sensor reads a mark on the same plate at every wafer. What is left of the three rows is what they move inside one wafer, carried at a fifth of the per-lot bound as an allowance; by time alone it would be 4 percent. Cost: about 0.4 percent of the wafers per hour, on an assumed tenth of a second per wafer. Expected with it: 0.87 nm along the scan and 0.74 nm across it. Open because nobody has reviewed it, because the fifth is an allowance, and because the image sensor it relies on is not shown to exist. Claim G24.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The rebuilt overlay budget rests on judgements nobody has reviewed</summary>
+    <div class="body">Five judgements carry the figure of 0.87 nm. (1) The machine’s like-on-like requirement is read as the same pattern printed twice at the same dose; for two different masks the figure is 1.01 nm. (2) The wafer’s heating pattern is fixed and cancels between like layers: shown by the model, which has no slip at the clamp. (3) The three heat rows share only the light level and the coolant: tested for the light, argued for the rest. (4) What the mask’s temperature model leaves has one sign for one mask: no model. (5) Slow states are spread evenly inside their bounds. With any one refused the budget is expected to keep at least 21.1 percent; with the heat rows added as before and every slow state at a limit, 10.2 percent, not a fifth. 18 of its 31 rows are allowances. Claim E48.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>How the mask seats on its clamp is now the largest entry of the overlay budget, and has no model</summary>
+    <div class="body">With heat and frame temperature reduced, mask height and mask clamping together can differ by 0.52 nm between two layers and carry about two fifths of the summed squares along the scan. Both are allowances: 11 nm of height at the mask and 0.4 nm of in-plane strain load to load. Nothing on file says how repeatably a mask seats. Claim E48.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch: bounds added in quadrature at twice their size made the first tally optimistic</summary>
+    <div class="body">The first tally of the rebuilt budget added the causes in quadrature with each bounded state at twice its size and gave 0.825 nm. A check written to confirm it, drawing every row from its own distribution for a million pairs of layers, gave 0.870 nm: the tally was 5.5 percent optimistic, because two states spread evenly inside a bound differ with a wider spread than a third of the bound. The drawn figure is the one published. Caught before publication. Claim E48.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Labels: ten more claims lowered to unverified after every caveated claim of the chapter was re-read</summary>
+    <div class="body">Lowered from OPEN-CAVEATED to OPEN-UNVERIFIED on 11 December 2026: H7 and H12 (mirror heat at absorbed powers nobody has verified), E21 (focus ranges on an assumed spread of lens errors and an assumed resist blur), E34 (placement between unlike patterns on assumed polishing spectra), E33 (measurement times that are allowances), E32 (a scoring of totals built on allowances), and the four records of the drafter’s reruns of earlier reviews, E18, E27, E31 and E36. Each carries a note naming what still stands within its scope. Forty-one others report properties of a stated model, prescription or arithmetic and keep their label; E30 carries a note for one item.</div>
   </details>
 </section>
 

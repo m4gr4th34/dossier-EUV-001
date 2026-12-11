@@ -1,4 +1,35 @@
 {
+ "budget/budget15.results.json": {
+  "deps": {
+   "budget/frame17.results.json": "ecc6610d6cc51192ac9ca233f8223598c0946329174a693672762ffd1df95b43",
+   "budget/grouping17.py": "ce7a887bd384d25c09d569a7b6900c9fbf0debfa2a55ba0331813aff12179fe5",
+   "budget/layer17.py": "acbe7a1994b1ab48d9ffcbfac2b4a87976e63027ef5beed4313be2943aed809c",
+   "budget/layer17.results.json": "7907ec9bc980dc08687f1050f856353641e3933ed0f2d2c54f2a55386e408704",
+   "budget/missing17.py": "8117fceb10c49f292cc93c14ea989ca40d7628b53c67ae1a8858b3679a6e0a94",
+   "budget/missing17.results.json": "3a8b519515bf36d12a4b8171f6865fa952f4d7f5378eccf7e67111ce2e9dde86",
+   "budget/ninth17.results.json": "e270b598b8079d1b4f04578da5189a86554bf0c413c04eb800f2b130e610404c",
+   "budget/overlay17.py": "a1d0590d0f5a01a94da92c62775606fa1b39eeec581aca6fa9431a007b6ddcf4",
+   "budget/point17.results.json": "f90cbc4da1bf9ba50a8866785b000144f72d47cfe2895783008d0efbf6d48e56",
+   "budget/product17.py": "ad6a374e1ce1f6737475f2be550999777bb0af476405eadbe420f92cf2285a46",
+   "budget/require17.py": "131f7b040641a508344a1186ef5dce5187c67101dc3d7ad76ad10d79ab63692c",
+   "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
+   "budget/usecase17.py": "016ded7702301d3668fb20a83e2d9fb684794457630f438f56b6285aa6ad8967",
+   "budget/usecase17.results.json": "5fc6107827ce9fc95943c4e808d987640156a8c800e9988829bbe6bdd037651e",
+   "heat/flood17.py": "a3c02796526d55f913355455217d1d967f9e10a9c6f79ccfca2098b5208de84b",
+   "heat/flood17.results.json": "5f9d6e706886ef087bed30f438c3a75edf81355671d9bd35933df7c90d49805f",
+   "heat/mask17.py": "f910c8887582a033d0e2a2cadb3ef07672b12b9c39912620e1aa4478757ad95f",
+   "heat/mirror.py": "6b894899a00e4ed5faa54ca8a106038585721a1ec8c89fdd190e7e34fb319ff9",
+   "heat/plates17.py": "843bb070a818dc246e58680164655a3ca357ccae1db3600a27c73f98c3522d54",
+   "heat/two17.py": "2e2a5df71a88a6ed48fafdbfc45e270e323ac97897a9d8f65768ee2f02ae34fc",
+   "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
+   "heat/wafer.py": "2c2c7ab7b80b35c18be4ed348da7e7a62d6873f81418c0e786a51d46f0226f77",
+   "imaging/contact17.results.json": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5",
+   "imaging/profile17.results.json": "4f343ab7854049a9112d607754855f44d16cd5c81846926576d9c14cc316526a"
+  },
+  "how": "re-run",
+  "on": "2026-12-10",
+  "results": "31d509186d052bbec1ff36454e98574df1e8d44e5213a9e812cae9854107e785"
+ },
  "budget/crossrows17.results.json": {
   "deps": {
    "budget/frame17.py": "3d82b1d7e6525f759565c372331d8763808db2a5b5c48745a5ed415c307d4fdd",
@@ -128,7 +159,7 @@
   },
   "how": "re-run",
   "on": "2026-12-10",
-  "results": "f2e701825b575d68cf58b53b36f2b1b89c87d0a8e21e1616e3a363d98c801a21"
+  "results": "9912405624be5af1ecf42465a71e71375f1afb7548bc813c0235cf7466c741e8"
  },
  "budget/require17.results.json": {
   "deps": {

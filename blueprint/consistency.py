@@ -632,5 +632,60 @@ need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("U10", "E47", "G23")) and all(
 for name, probs_ in (("a figure of the pair's generated table changed", chk_product(PSEC_RAW.replace("| keeps a fifth |", "| OUTSIDE |", 1), PSEC)), ("the ruling's share changed to 3.5 nm", chk_product(PSEC_RAW, PSEC.replace("The pair is scored against that 2.5 nm", "The pair is scored against that 3.5 nm", 1))),
                      ("'not a fifth' removed for the machine alone", chk_product(PSEC_RAW, PSEC.replace(": **not a fifth**", ": a fifth", 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# chain 8 run 4: the rest of the budget, typed row by row; the image re-zeroed at every wafer
+print("\nCHAIN 8 RUN 4: the section on the rest of the budget against budget15.results.json and the ledger")
+import budget15 as B15M
+B15 = results('budget/budget15.results.json'); BSEC_RAW = B[B.index("## Since the ninth review: the rest of the budget, row by row"):B.index("## What v1.4 claims")]; BSEC = " ".join(BSEC_RAW.split())
+def chk_budget15(raw, flat, head):
+    out = []; q = B15; w, m, rd_, rs_, rec = q["wafer"], q["mirrors"], q["readings"], q["readings_spare"], q["record"]; di_, ds_ = q["bound_states"], q["bound_states_spare"]
+    for tag, gen in (("BUDGET15", B15M.budget_table(q)), ("CASES15", B15M.cases_table(q))):
+        i, j = raw.find("<!-- %s BEGIN" % tag), raw.find("<!-- %s END -->" % tag)
+        if i < 0 or j < 0: out.append("the generated block %s is missing" % tag)
+        elif raw[raw.index("\n", i) + 1:j].strip() != gen.strip(): out.append("the generated block %s differs from what budget/budget15.py builds from the results" % tag)
+    row = lambda k: "%.3f | %.3f | %+.1f%% / %+.1f%%" % (*rd_[k], *rs_[k]); st_ = m["steady"]
+    want = [("the wafer's fixed pattern", "%.3f nm is left along the scan and %.3f nm across it" % tuple(w["matched"])),
+            ("the plates' mismatch", "so the %.1f%% allowed is %.3f / %.3f nm" % (q["allowances"]["mismatch_percent"], *w["mismatch"])),
+            ("zone steadiness", "| each of the 42 zones at its own steadiness limit (tightest %.1f mW) | %.3f | %.3f | %.3f | %.4f |" % (m["tightest"]["mW"], st_["lines"], st_["cross_shape"], st_["cross_scale"], st_["wf"])),
+            ("what the heat rows share", "%.4f nm along the scan and %.4f nm across it for 0.5%%, the three added" % tuple(q["heat"]["shared_light"])),
+            ("the heat causes now", "the heat causes come to %.3f nm along the scan and %.3f nm across it between two identical layers" % tuple(q["heat"]["two_layers_now"])),
+            ("isolation", "**%d Hz is the requirement now carried**" % q["isolation"]["requirement_Hz"]),
+            ("the drafting catch", "gives %.3f nm as the size that 99.73%% of the differences stay inside: the quadrature was %.1f%% optimistic" % (rec["along"], 100 * (rec["along"] / rec["quadrature"][0] - 1))),
+            ("the figure carried", "| **THE FIGURE CARRIED: image re-zeroed at every wafer, slow states spread evenly inside their bounds** | **%.3f** | **%.3f** | **%+.1f%% / %+.1f%%** |" % (rec["along"], rec["across"], rec["spare_along"], rec["spare_across"])),
+            ("slow states at their limits", "| the same, every slow state at one limit or the other | %.3f | %.3f | %+.1f%% / %+.1f%% |" % (*di_["two-point"], *ds_["two-point"])),
+            ("as the design stood", "| AS THE DESIGN STOOD: image re-zeroed once a lot, slow states spread evenly | %s |" % row("frame_once_a_lot")),
+            ("as the design stood, at limits", "| as the design stood, every slow state at a limit | %s |" % row("frame_once_a_lot_two_point")),
+            ("heat rows as before", "| judgement refused: the three heat rows whole and added, as before | %s |" % row("heat_rows_whole_and_added")),
+            ("the mask's model error", "| judgement refused: the mask's model error may change sign between the layers | %s |" % row("mask_model_error_two_sided")),
+            ("two refusals", "| two refusals at once: heat rows as before AND every slow state at a limit | %s |" % row("heat_as_booked_and_states_at_limits")),
+            ("the reading, as it stood", "**as the design stood the budget was expected at %.3f nm along the scan, %+.1f%% under 1.4 nm - again not a fifth**" % (rd_["frame_once_a_lot"][0], rs_["frame_once_a_lot"][0])),
+            ("the reading, with the change", "are expected at %.3f nm along the scan (%+.1f%%) and %.3f nm across it (%+.1f%%)**" % (rec["along"], rec["spare_along"], rec["across"], rec["spare_across"])),
+            ("single and double refusals", "(lowest %+.1f%%), though not under two at once (%+.1f%%)" % (rs_["heat_rows_whole_and_added"][0], rs_["heat_as_booked_and_states_at_limits"][0])),
+            ("unlike layers", "their changing errors are expected at %.3f nm along the scan and %.3f nm across it" % (q["unlike"]["along"], q["unlike"]["across"])),
+            ("allowances counted", "%d of the %d rows are allowances" % (q["kinds"]["ALLOWANCE"], sum(q["kinds"].values()))),
+            ("not reviewed", "**Not reviewed.**"), ("an expected figure", "This is an expected figure on an unreviewed budget, not a result."),
+            ("the labels", "E48 (OPEN-UNVERIFIED: the budget), H18 (OPEN-UNVERIFIED: mirror heat for the present heaters), G24 (OPEN-UNVERIFIED: a design position)")]
+    out += ["budget section: %s does not match budget15.results.json ('%s')" % (n, t) for n, t in want if t not in flat]
+    hs = "As the design stood the budget still fell just short (%.3f nm along the scan, %+.1f%% under 1.4 nm). With one change, the image re-zeroed at every wafer and not once a lot (G24), identical layers are expected at %.3f nm along the scan and %.3f nm across it." % (rd_["frame_once_a_lot"][0], rs_["frame_once_a_lot"][0], rec["along"], rec["across"])
+    if hs not in head or "version 1.5 has not been written" not in head: out.append("the status does not state the budget's two figures as budget15.results.json has them, or no longer says that version 1.5 is unwritten")
+    return out
+_HEAD = " ".join(B.split("## ")[0].split()); _pb = chk_budget15(BSEC_RAW, BSEC, _HEAD)
+for pr in _pb: need(False, pr)
+need(not _pb and B15["validation_ok"] is True and B15["requirement"] == dict(one=1.4, two=2.0) and B15["table_sha256"] == hashlib.sha256(B15M.budget_table(B15).encode()).hexdigest() and B15["cases_sha256"] == hashlib.sha256(B15M.cases_table(B15).encode()).hexdigest(),
+     "the section on the rest of the budget reads as budget15.results.json has it (22 statements, two generated blocks, the status); the model's eight checks passed")
+_rs = B15["readings_spare"]; _single = ("heat_rows_whole_and_added", "heat_rows_whole_independent", "wafer_pattern_not_cancelled", "mask_model_error_two_sided", "sensors_and_servo_as_bounds", "in_wafer_share_half")
+need(_rs["frame_once_a_lot"][0] < 20.0 and "again not a fifth" in BSEC and B15["record"]["spare_along"] >= 20.0 and B15["record"]["spare_across"] >= 20.0 and min(_rs[k][0] for k in _single) >= 20.0 and _rs["heat_as_booked_and_states_at_limits"][0] < 20.0 and B15["bound_states_spare"]["two-point"][0] >= 20.0,
+     "budget15: as the design stood less than a fifth; with the image re-zeroed at every wafer a fifth along and across, under each single refusal and with the slow states at their limits, and NOT under two refusals at once - and the text says each")
+need(B15["record"]["along"] > B15["record"]["quadrature"][0] and B15["record"]["across"] > B15["record"]["quadrature"][1], "budget15: the figure carried is the drawn one, which is larger than the quadrature of bounds at twice their size")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E48", "H18", "G24")) and "NOT reviewed" in LED["E48"][1] and "NOT a fifth" in LED["E48"][1] and "ALLOWANCE" in LED["G24"][1], "ledger: the budget, the mirror-heat rows and the design position are OPEN-UNVERIFIED; E48 says it is not reviewed and gives the figure without the change; G24 names its allowance")
+_low = ("H7", "H12", "E18", "E21", "E27", "E31", "E32", "E33", "E34", "E36")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" and "LABEL LOWERED to OPEN-UNVERIFIED on 2026-12-11" in LED[i][1] for i in _low) and all(i in BSEC for i in _low) and "Ten were lowered to OPEN-UNVERIFIED" in BSEC and sum(1 for r_ in LED.values() if r_[4] == "OPEN-CAVEATED" and re.match(r"^[B-JU]\d", r_[0])) == 42,
+     "labels: the ten rows lowered after the re-reading are OPEN-UNVERIFIED in the ledger with a note each, the section lists them, and 42 rows of this chapter keep OPEN-CAVEATED (the 41 re-read and kept, and E30 with its note)")
+_carried = "**%.3f** | **%.3f** |" % (B15["record"]["along"], B15["record"]["across"])
+for name, probs_ in (("the carried figure changed in the generated budget table", chk_budget15(BSEC_RAW.replace("THE FIGURE CARRIED** | | | | **%.3f /" % B15["record"]["along"], "THE FIGURE CARRIED** | | | | **0.700 /", 1), BSEC, _HEAD)),
+                     ("'again not a fifth' turned into a claim", chk_budget15(BSEC_RAW, BSEC.replace("- again not a fifth**", "- a fifth**", 1), _HEAD)),
+                     ("the two-refusal row improved", chk_budget15(BSEC_RAW, BSEC.replace("| two refusals at once: heat rows as before AND every slow state at a limit | %.3f |" % B15["readings"]["heat_as_booked_and_states_at_limits"][0], "| two refusals at once: heat rows as before AND every slow state at a limit | 1.050 |", 1), _HEAD)),
+                     ("a label raised in the section", chk_budget15(BSEC_RAW, BSEC.replace("E48 (OPEN-UNVERIFIED: the budget)", "E48 (OPEN-CAVEATED: the budget)", 1), _HEAD)),
+                     ("the status claims the budget met as it stood", chk_budget15(BSEC_RAW, BSEC, _HEAD.replace("still fell just short", "kept its fifth", 1)))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

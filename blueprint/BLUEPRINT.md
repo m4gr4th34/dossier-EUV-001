@@ -28,6 +28,13 @@ the contact image - and it agrees. What fails, again, is the reading. In short:
 one machine and the same wafer table, 2.0 nm when the table or the machine differs; source 360 W. See 'What a
 useful 17 nm machine must do'. The design as refereed does not meet it.**
 
+**Since the review (chain 8, runs 2 to 4; none of it reviewed)** the tables between two layers, the pair of layers
+a chip uses and the rest of the overlay budget have been reworked in the three sections headed 'Since the ninth
+review'. As the design stood the budget still fell just short (1.123 nm along the scan, +19.8% under 1.4 nm). With
+one change, the image re-zeroed at every wafer and not once a lot (G24), identical layers are expected at 0.870 nm
+along the scan and 0.740 nm across it. The claim below is still version 1.4 as the referee read it; version 1.5
+has not been written.
+
 The sections below are v1.4 AS REFEREED. They are kept as the record the findings refer to and
 have NOT been reworked; read "What the ninth referee pass found" first. Everything before the
 section "History" is that refereed text; "History" holds v1.3's status and claim as the eighth
@@ -365,6 +372,225 @@ that correction. No design is given for the measurement or the mask correction.
 **What this does not settle.** The 3.5 and 2.5 nm rest on one trade report relaying the maker. Nothing here
 models etching, films or wafer distortion between two layers. The images are thin-mask images. And the machine's
 own like-on-like budget is still short of its fifth.
+
+## Since the ninth review: the rest of the budget, row by row (chain 8, run 4)
+
+**Not reviewed.** This section answers six findings of the ninth referee: that rows which are tolerances can
+differ between two layers by twice their size (8); that the cross-scan mirror-heat rows belonged to an older
+heater (10); that the heater zones were assumed to be unrelated (11); that rows were missing (13); that the
+isolation figure was for one mirror at one damping (14); and that labels had to be re-read (6). Ledger: E48
+(OPEN-UNVERIFIED: the budget), H18 (OPEN-UNVERIFIED: mirror heat for the present heaters), G24 (OPEN-UNVERIFIED:
+a design position). Script: `budget/budget15.py`. `budget/overlay17.py` stays as version 1.4's record.
+
+**The question put to every row.** Until now each row was the largest error of one exposure, and two layers
+were taken to differ by 1.41 times the total. That is right only for noise. Each row is now asked what it adds
+to the DIFFERENCE between two layers printed alike on one machine and one wafer table, days apart.
+
+| Kind of row | What it is | Two layers differ by |
+|---|---|---|
+| noise | a new value at every exposure; the row is three standard deviations | 1.41 times the row |
+| bound | a slow state held inside plus or minus the row, unrelated in the two layers | up to twice the row |
+| one-sided | an error of one sign that grows from nothing to the row as a state builds up | up to the row |
+| repeats | the same in both layers under the rule (same table, field layout, mask, dose) | nothing; counted whole when the layers are unlike |
+
+Rows that share a cause are added. A part of a row is taken to repeat only where a model on file shows a fixed
+pattern; allowances with no model stay whole.
+
+**Wafer heat** (`heat/wafer.py`, 20 mJ/cm2 at 0.30 m/s; the field after its per-field correction). With the
+cooling plates matched to the heat, 0.186 nm is left along the scan and 0.068 nm across it. That is a fixed
+pattern: every field exposed the same way carries it, so it is absent from the difference between two layers
+printed alike, and counted whole between unlike layers, whose doses differ. What changes is small: each 1% of
+mismatch between heat and its removal adds 0.0079 / 0.0073 nm, so the 2.1% allowed is 0.017 / 0.015 nm; a 0.5% step
+of light 0.0044 / 0.0033 nm; a clamp holding a fifth harder 0.0013 nm. Checked two ways: a run 10% short of heat
+removal equals the matched run plus a tenth of the difference to the uncooled one, point by point, to 0.0005 nm;
+and a direct run with 0.5% more light agrees with 0.5% of the uncooled field.
+
+**Mirror heat, for the heaters the design now has** (H18: seven driven zones a mirror, heat removed 15 mm down).
+
+| Cause | Fine lines along the scan, nm | Shape across the scan, nm | Scale across the scan, nm | Wavefront, nm |
+|---|---|---|---|---|
+| each of the 42 zones at its own steadiness limit (tightest 3.0 mW) | 0.044 | 0.039 | 0.140 | 0.0135 |
+| a 0.5% step of light that the heaters do not follow | 0.0225 | 0.0585 | 0.185 | 0.0121 |
+| all heater powers wrong together by 0.5% (a shared reference) | 0.0141 | 0.0406 | 0.150 | 0.0116 |
+| the cooled plane 10 mK off | 0.0032 | 0.0065 | 0.0956 | 0.0065 |
+
+On file until now were 0.11, 0.21 and 0.09 nm, computed for version 1.2's heater in 50 mm of glass. The scale
+across the scan is measured at every wafer, so only what changes between two measurements counts; the whole
+settled response to zone steadiness is counted, because the transient was not rerun. The heaters' pattern must
+also stay where it is: for 0.03 nm it may move 114 micrometres along the scan and 35 micrometres across it on the
+first mirror, more on the others. On finding 11: 3.0 mW a zone is right for zones whose errors are unrelated. Two
+mechanisms that move many zones together were found and computed with their signs, the shared reference and the
+pattern's position, and each has a row. The referee's unsigned sums (1.22 and 0.46 mW) are bounds for errors
+with no mechanism named and are not carried.
+
+**What the three heat rows share.** One light heats wafer, mask and mirrors, so its level moves all three
+together: 0.0304 nm along the scan and 0.0653 nm across it for 0.5%, the three added. One coolant supply 10 mK off:
+0.0044 / 0.0077 nm. Everything else in those rows is each correction's own: the plates' conductance, the heater
+zones, the mask's temperature model. The three rows had been added whole, 0.51 nm in one exposure and 0.721 nm
+between two layers. Typed row by row, the heat causes come to 0.245 nm along the scan and 0.351 nm across it
+between two identical layers.
+
+**The slow states, and a change to the design (G24).** Three rows follow the frame's temperature: mirror mounts
+moving on the frame, frame drift, and the hand-over from the alignment sensor to the image. As the design stood
+the image position was re-measured once a lot (G8); the three are then bounds, 0.315 nm together, and two layers
+can differ by 0.631 nm from them alone. That one cause carried the budget, and with it the budget did not keep
+a fifth (table below). But the design already reads the image through the optics at every wafer, at three places
+of the arc, for the fine lines' offset and the scale across the scan, and the time is counted. **G24: that
+reading becomes the machine's position reference at every wafer** - offset, rotation and bow along the scan,
+scale across it - and the alignment sensor reads a mark on the same plate at every wafer. What is left of the
+three rows is what they move inside one wafer. By time alone that is 4% of the per-lot bound; a fifth is
+carried, an allowance, on the argument that a frame's temperatures settle over minutes and not seconds. Added
+with it: the plate reading (0.05 nm, an allowance) and the plate itself (0.004 nm). Cost: one more reading of the
+alignment sensor per wafer, taken as 0.10 s (assumed), 0.4% of the wafers per hour: 125.2-128.2 at the design
+level and 136.5-140.1 at the ceiling with run 2's rule and calibration at their best. The image sensor it rests
+on is a metrology wall (BT-26, BT-28).
+
+**Rules written with it.** The machine's like-on-like figure is for two layers printed through the same mask, or
+masks of equal light, at the same dose, on the same wafer table with the same field layout. The constants of the
+mask's temperature model are not changed between the layers of a pair. Coolant flow in every mirror is laminar.
+One coolant supply is the same to 10 mK between layers. None of these has a design.
+
+**Rows that were missing** (finding 13). Table reaction forces: 0.0014-0.0040 nm at the image, an order of
+magnitude with 1% of the force unbalanced on a 5,000 kg base (assumed); allowance 0.03 nm. Coolant in the first
+mirror: at 3.7 l/min one 5 mm channel runs turbulent (Reynolds number 15703) and shakes the mirror by about 37 mN,
+0.015 nm at the image through that mirror; from 8 parallel channels the flow is laminar, which is made a rule;
+allowance 0.03 nm for what the pump adds. Errors fixed to one wafer table matter only when the table differs:
+each table's clamp pattern calibrated to 0.20 nm and its mirror map to 0.10 nm (allowances), 0.316 nm between
+two tables. The per-wafer reading is applied as a correction, so its error is a row: 0.045 nm. Still without a
+row: other line widths printed in the same layer (E11 puts their slide with focus at 0.09-0.28 nm).
+
+**Isolation** (finding 14). With the isolators' corner at 1.5 Hz the 0.08 nm vibration row needs:
+
+| Case | Isolator Q 3 | Q 5 | Q 10 | Damped against inertial space |
+|---|---|---|---|---|
+| the sixth mirror's carrier alone | 926 Hz | 1026 Hz | 1181 Hz | 882 Hz |
+| six carriers bending independently | 1092 Hz | 1211 Hz | 1393 Hz | 1041 Hz |
+
+**1393 Hz is the requirement now carried** (it was 926 Hz, one mirror at Q 3). No isolation design exists.
+
+**A drafting catch.** The first tally added the causes in quadrature with each bound at twice its size and gave
+0.825 nm along the scan. Drawing every row from its own distribution for a million pairs of layers gives 0.870 nm
+as the size that 99.73% of the differences stay inside: the quadrature was 5.5% optimistic, because two states
+spread evenly inside a bound differ with a wider spread than a third of the bound. The drawn figure is the one
+carried. (With every row drawn as plain noise the drawing reproduces quadrature to 1%.)
+
+**The budget, row by row** (identical layers, one machine, one wafer table; generated by `budget/budget15.py`).
+
+<!-- BUDGET15 BEGIN (generated by budget/budget15.py; do not edit) -->
+| Cause | Row | Basis | One exposure, nm (along / across) | Between two identical layers | nm (along / across) | Ledger |
+|---|---|---|---|---|---|---|
+| the scan | the two tables, gain re-identified before each lot, 100 ppm of drift inside it | SIMULATED | 0.258 / 0.201 | simulated as the difference between two layers | 0.258 / 0.201 | E46 |
+| light level | wafer: a 0.5% step of light with the plates left as they were | COMPUTED | 0.004 / 0.003 | new at every exposure: x 1.41 | 0.006 / 0.005 | E48 |
+| light level | mask: the same step on the mask's uncorrected heating | COMPUTED | 0.004 / 0.004 | new at every exposure: x 1.41 | 0.005 / 0.005 | H15, E48 |
+| light level | mirrors: the same step, not followed by the heaters | COMPUTED | 0.022 / 0.059 | new at every exposure: x 1.41 | 0.032 / 0.083 | H18 |
+| light level | **the cause, its rows added** | | | | **0.043 / 0.092** | |
+| cooling plates | heat removal by the plates off by up to 2.1% | COMPUTED | 0.017 / 0.015 | a state held inside a bound, unrelated in the two layers: x 2 | 0.033 / 0.030 | E33, E48 |
+| heater zones | zone steadiness, each of the 42 zones at its own limit | COMPUTED | 0.044 / 0.039 | new at every exposure: x 1.41 | 0.063 / 0.055 | H17, H18 |
+| scale between measurements | scale across the scan between the per-wafer measurements (sensor 0.035 nm; the whole settled response to zone steadiness) | COMPUTED | 0.000 / 0.145 | new at every exposure: x 1.41 | 0.000 / 0.205 | H18 |
+| heater reference | all heater powers wrong together by 0.5% (a shared reference) | COMPUTED | 0.014 / 0.041 | a state held inside a bound, unrelated in the two layers: x 2 | 0.028 / 0.081 | H18 |
+| heater position | the heater pattern displaced on the mirrors | ALLOWANCE | 0.030 / 0.030 | a state held inside a bound, unrelated in the two layers: x 2 | 0.060 / 0.060 | H18 |
+| per-wafer reading | the per-wafer reading of the image through the optics, applied as a correction | ALLOWANCE | 0.045 / 0.050 | new at every exposure: x 1.41 | 0.063 / 0.071 | H17, E43 |
+| focus | focus error sliding 17 nm lines | COMPUTED | 0.030 / 0.000 | new at every exposure: x 1.41 | 0.042 / 0.000 | E13, E14 |
+| focus | unequal poles times focus error | COMPUTED | 0.054 / 0.000 | new at every exposure: x 1.41 | 0.076 / 0.000 | E22 |
+| focus | **the cause, its rows added** | | | | **0.119 / 0.000** | |
+| frame temperature | mirror mounts moving on the frame (a third of the mirror-drift row), inside one wafer: a fifth of the bound it has over a lot | ALLOWANCE | 0.023 / 0.021 | a state held inside a bound, unrelated in the two layers: x 2 | 0.046 / 0.042 | D8, G8, G24 |
+| frame temperature | frame drift, inside one wafer: a fifth of the bound it has over a lot | ALLOWANCE | 0.020 / 0.020 | a state held inside a bound, unrelated in the two layers: x 2 | 0.040 / 0.040 | B3, G6, G24 |
+| frame temperature | alignment sensor to image (hand-over), inside one wafer: a fifth of the bound it has over a lot | ALLOWANCE | 0.020 / 0.020 | a state held inside a bound, unrelated in the two layers: x 2 | 0.040 / 0.040 | E35, E40, G24 |
+| frame temperature | **the cause, its rows added** | | | | **0.126 / 0.122** | |
+| mirror sensors | the mirrors' position sensors (a third of the mirror-drift row) | ALLOWANCE | 0.116 / 0.104 | new at every exposure: x 1.41 | 0.163 / 0.147 | D8, G8 |
+| mirror servo | what the mirrors' servo leaves (a third of the mirror-drift row) | ALLOWANCE | 0.116 / 0.104 | new at every exposure: x 1.41 | 0.163 / 0.147 | D8, G8 |
+| mask seating | mask height, 11 nm at the mask | ALLOWANCE | 0.190 / 0.080 | a state held inside a bound, unrelated in the two layers: x 2 | 0.380 / 0.160 | G2, E29 |
+| mask seating | mask clamping, load to load | ALLOWANCE | 0.100 / 0.100 | new at every exposure: x 1.41 | 0.141 / 0.141 | E35 |
+| mask seating | **the cause, its rows added** | | | | **0.521 / 0.301** | |
+| wafer alignment | alignment sensor and mark quality | ALLOWANCE | 0.200 / 0.200 | new at every exposure: x 1.41 | 0.283 / 0.283 | G2 |
+| wafer clamp | what does not repeat of the wafer's seating on its burls | ALLOWANCE | 0.200 / 0.200 | new at every exposure: x 1.41 | 0.283 / 0.283 | E9 |
+| mask alignment | the mask alignment sensor | ALLOWANCE | 0.100 / 0.100 | new at every exposure: x 1.41 | 0.141 / 0.141 | E9 |
+| floor | floor vibration reaching the mirrors and frame | ALLOWANCE | 0.080 / 0.080 | new at every exposure: x 1.41 | 0.113 / 0.113 | G10, G17 |
+| table forces | the tables' reaction forces reaching the mirror carriers | ALLOWANCE | 0.030 / 0.030 | new at every exposure: x 1.41 | 0.042 / 0.042 | E48 |
+| coolant flow | water flow shaking the mirrors | ALLOWANCE | 0.030 / 0.030 | new at every exposure: x 1.41 | 0.042 / 0.042 | E48 |
+| plate reading | the alignment sensor reading the plate's own mark at every wafer | ALLOWANCE | 0.050 / 0.050 | new at every exposure: x 1.41 | 0.071 / 0.071 | G24 |
+| plate | the plate between its image gratings and its mark (20 mm at 20 ppb/K, 10 mK) | COMPUTED | 0.004 / 0.004 | a state held inside a bound, unrelated in the two layers: x 2 | 0.008 / 0.008 | G24 |
+| wafer pattern | the heating pattern left with the plates matched | SIMULATED | 0.186 / 0.068 | the same in both layers under the rule: 0 | 0.000 / 0.000 | E5, E20, E48 |
+| wafer pattern | what does not repeat of that pattern (the wafer's hold on the burls) | ALLOWANCE | 0.030 / 0.030 | new at every exposure: x 1.41 | 0.042 / 0.042 | E48 |
+| wafer pattern | **the cause, its rows added** | | | | **0.042 / 0.042** | |
+| mask's light known | each mask's light known zone by zone to 0.69% | COMPUTED | 0.069 / 0.059 | the same in both layers under the rule: 0 | 0.000 / 0.000 | H17 |
+| mask model | what the mask's temperature model leaves (71% of its heating taken out) | ALLOWANCE | 0.200 / 0.200 | one sign, grows with the mask's warmth: x 1 | 0.200 / 0.200 | H6, H15 |
+| | all causes in quadrature, each bound at twice its size (optimistic: see the drafting catch) | | | | 0.825 / 0.709 | |
+| | **what 99.73% of drawn differences between two layers stay inside: THE FIGURE CARRIED** | | | | **0.870 / 0.740** | |
+<!-- BUDGET15 END -->
+
+**Where it lands, and what moves it.** To spare under the requirement of 1.4 nm, along / across the scan.
+
+| Reading | Along, nm | Across, nm | To spare |
+|---|---|---|---|
+| **THE FIGURE CARRIED: image re-zeroed at every wafer, slow states spread evenly inside their bounds** | **0.870** | **0.740** | **+37.9% / +47.1%** |
+| the same, slow states cycling between their limits | 0.943 | 0.786 | +32.6% / +43.9% |
+| the same, every slow state at one limit or the other | 1.098 | 0.894 | +21.6% / +36.1% |
+| AS THE DESIGN STOOD: image re-zeroed once a lot, slow states spread evenly | 1.123 | 0.996 | +19.8% / +28.9% |
+| as the design stood, slow states cycling between their limits | 1.268 | 1.110 | +9.4% / +20.7% |
+| as the design stood, every slow state at a limit | 1.561 | 1.343 | -11.5% / +4.1% |
+| judgement refused: the three heat rows whole and added, as before | 1.105 | 1.036 | +21.1% / +26.0% |
+| judgement refused: the heat rows whole but independent | 0.935 | 0.786 | +33.2% / +43.9% |
+| judgement refused: the wafer's fixed heating pattern does not cancel | 0.909 | 0.745 | +35.1% / +46.8% |
+| judgement refused: the mask's model error may change sign between the layers | 0.964 | 0.842 | +31.1% / +39.9% |
+| judgement refused: mirror sensors and servo are bounds, not noise | 0.928 | 0.795 | +33.7% / +43.2% |
+| judgement refused: a slow state covers half its per-lot bound inside one wafer, not a fifth | 0.938 | 0.810 | +33.0% / +42.1% |
+| two refusals at once: heat rows as before AND every slow state at a limit | 1.257 | 1.095 | +10.2% / +21.8% |
+| the earlier convention (E46: every row whole, heat rows added, 1.41) | 1.132 | 1.112 | +19.1% / +20.6% |
+
+Read: **as the design stood the budget was expected at 1.123 nm along the scan, +19.8% under 1.4 nm - again not
+a fifth**, and far less if the frame's temperature cycles. The heat had been counted too heavily and the slow
+states too lightly; the two errors nearly cancelled. **With the image re-zeroed at every wafer identical layers
+are expected at 0.870 nm along the scan (+37.9%) and 0.740 nm across it (+47.1%)**, and to keep a fifth under each
+single refusal tried (lowest +21.1%), though not under two at once (+10.2%). This is an expected figure on an
+unreviewed budget, not a result.
+
+**Every case of this budget** (generated). Unlike layers, two masks at two doses, share nothing that repeats:
+their changing errors are expected at 1.008 nm along the scan and 0.850 nm across it, the basis of the pair below.
+
+<!-- CASES15 BEGIN (generated by budget/budget15.py; do not edit) -->
+**The machine, layers printed alike** (U9: 1.4 nm on one machine and one wafer table, 2.0 nm when the table or the machine differs)
+
+| Case (expected figures) | Along the scan, nm | Across, nm | Against | To spare | Reading |
+|---|---|---|---|---|---|
+| identical layers, one machine, the same wafer table: what changes between two exposures (E48) | 0.870 | 0.740 | 1.4 nm | +37.9%; across +47.1% | keeps a fifth |
+| the same on the earlier convention (every row whole, heat rows added, x 1.41), for comparison (E46) | 1.132 | 1.112 | 1.4 nm | +19.1%; across +20.6% | inside, less than a fifth |
+| identical layers, the other wafer table, with the errors fixed to a table (E48) | 0.926 | 0.804 | 2.0 nm | +53.7%; across +59.8% | keeps a fifth |
+| two machines, identical layers, offset and rotation corrected per layer (E27, E35, E48) | 1.490-1.498 | - | 2.0 nm | +25.1% to +25.5% | keeps a fifth |
+| two machines, identical layers, a bow corrected as well (its cost across the scan is not budgeted) | 1.230-1.272 | - | 2.0 nm | +36.4% to +38.5% | keeps a fifth |
+
+**Scored as a machine figure: 1.4 nm, one machine and one wafer table, like-on-like** (U9)
+
+| Case (expected figures; ledger rows) | Along the scan, nm | Across, nm | To spare | Left of 3.5 nm for process and the rest | Reading |
+|---|---|---|---|---|---|
+| lines over contacts, nothing corrected, mask placement not counted (scored as a machine figure) (E38, E48) | 1.535-1.697 | - | -21.2% to -9.7% | - | OUTSIDE |
+| lines over contacts, the difference corrected in the mask, device measurement counted as an offset (scored as a machine figure) (E48, E47) | 1.311-1.413 | - | -0.9% to +6.4% | - | OUTSIDE |
+
+**Scored as the pair on the finished wafer: the machine's 2.5 nm of the 3.5 nm a chip of this generation needs** (U8, U10)
+
+| Case (expected figures; ledger rows) | Along the scan, nm | Across, nm | To spare | Left of 3.5 nm for process and the rest | Reading |
+|---|---|---|---|---|---|
+| lines over contacts, nothing corrected (E38, E39, E47) | 1.575-1.733 | 1.639-1.783 | +30.7% to +37.0%; across +28.7% | 3.01 nm | keeps a fifth |
+| lines over contacts, offset, rotation and a bow corrected per layer through the mirrors (E38, E47) | 1.397-1.542 | - | +38.3% to +44.1% | 3.14 nm | keeps a fifth |
+| lines over contacts, the difference measured on device patterns and written into the mask (E40, E47) | 1.371-1.473 | - | +41.1% to +45.2% | 3.18 nm | keeps a fifth |
+<!-- CASES15 END -->
+
+**What this rests on.** (1) The like-on-like figure is read as the maker's own test is understood to be made: the
+same pattern printed twice. If the requirement were read as two different masks at different doses, the figure
+for unlike layers applies (1.008 nm, +28.0%). (2) The three heat rows share only the light level and the coolant;
+this is argued from the mechanisms and tested for the light, not for anything unnamed. (3) What the mask's
+temperature model leaves is an allowance with no model behind it, taken as one-signed for one mask. (4) A slow
+state covers a fifth of its per-lot bound inside one wafer: an allowance. (5) Slow states are spread evenly
+inside their bounds. (6) 18 of the 31 rows are allowances. Mask seating is now the largest cause, 0.52 nm between
+two layers, and has no model. (7) The per-wafer reading needs an image sensor that nothing on file shows to
+exist. The tenth referee should attack each of these.
+
+**Labels re-read** (finding 6). All 52 rows of this chapter that the ledger labelled OPEN-CAVEATED were re-read
+against one test: does a figure the row reports about the machine depend on a quantity of the outside world
+that nobody has measured for this design (the mirrors' polishing spectrum, the absorbed powers of H5, a resist's
+blur, the spread of lens errors)? Ten were lowered to OPEN-UNVERIFIED, each with a note naming what still stands
+within its scope: H7, H12, E18, E21, E27, E31, E32, E33, E34 and E36. E30 carries a note for one item. The other
+41 report properties of a stated model, prescription or arithmetic and keep their label.
 
 ## What v1.4 claims, and where the claim stops
 
@@ -1714,7 +1940,7 @@ Those are the remaining runs of chain 6.
 
 ### Mirror heat rethought (chain 6, run 2): one constant heat state, tested
 
-**Status of this section: a model result (H12, OPEN-CAVEATED) and a design position taken from it (H13,
+**Status of this section: a model result (H12, OPEN-CAVEATED then; lowered to OPEN-UNVERIFIED on 2026-12-11) and a design position taken from it (H13,
 OPEN-UNVERIFIED), both the drafter's and unreviewed. The tables, sheets and build tests below are still v1.2 AS
 REFEREED; BT-03 is not yet rewritten for it.**
 
@@ -1794,7 +2020,7 @@ radiatively cooled mirror, as the patents describe, was not modelled.
 
 ### One design point at the source's reserve (chain 6, run 3)
 
-**Status of this section: a model result (E33, OPEN-CAVEATED) and a design position taken from it (G13,
+**Status of this section: a model result (E33, OPEN-CAVEATED then; lowered to OPEN-UNVERIFIED on 2026-12-11) and a design position taken from it (G13,
 OPEN-UNVERIFIED), both the drafter's and unreviewed. The tables, sheets and build tests below are still v1.2 AS
 REFEREED.**
 
@@ -1862,7 +2088,7 @@ checked any of this.
 
 ### The layer pair a device uses (chain 6, run 4)
 
-**Status of this section: a model result (E34, OPEN-CAVEATED) and a proposed budget with a design position (E35,
+**Status of this section: a model result (E34, OPEN-CAVEATED then; lowered to OPEN-UNVERIFIED on 2026-12-11) and a proposed budget with a design position (E35,
 OPEN-UNVERIFIED), both the drafter's and unreviewed. It supersedes the unlike-layer figures in the sections above
 and below it. The strict targets (1.046 nm on one machine, 1.177 nm between two) stay the recorded ones; the
 proposed useful ones (1.5 and 2.5 nm) are the author's to rule on, and nothing is called closed on them alone.**

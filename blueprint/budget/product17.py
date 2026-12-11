@@ -48,9 +48,10 @@ def lines(x, y, allow=False):
 def contacts(x, y, allow=False):
     _pat(CONTACT_PITCH, CONTACT_CD); return [float(v) for v in CT.nils(CT.harmonics(x, y, dz=70.0 if allow else 0.0), 3.0 if allow else 0.0, 0.05 if allow else 0.0)]
 def fill(n, R): return 100.0 * n * R * R
-def cases():
+def cases(c_al=None, c_ax=None):
+    """c_al, c_ax: the changing errors between two unlike layers along and across the scan; by default those of tables17.py (run 3's basis). budget15.py passes its own."""
     TB, CN, PF, N = _r("budget/tables17.results.json"), _r("imaging/contact17.results.json"), _r("imaging/profile17.results.json"), _r("budget/ninth17.results.json")
-    c_al, c_ax = TB["changing"]["along_drift"], TB["changing"]["across"]; h = math.hypot
+    c_al = TB["changing"]["along_drift"] if c_al is None else c_al; c_ax = TB["changing"]["across"] if c_ax is None else c_ax; h = math.hypot
     lin, bow = CN["fixed"]["lin"], CN["fixed"]["bow"]; s17 = sorted(3 * PF[k]["sampled"]["17"] for k in ("f2", "f3"))
     xfix = sorted(3 * PF[k]["across"]["contacts_minus_line_end"] for k in ("f2", "f3"))
     mask2 = math.sqrt(2) * MASK_PLACEMENT_AT_MASK / 4.0          # two masks, each placed to 1 nm at the mask, at wafer scale

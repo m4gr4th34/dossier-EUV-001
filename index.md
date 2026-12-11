@@ -776,9 +776,23 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: that leaves about 2.9 nm of the 3.5 nm for what is not modelled
 - [PASS] First rung: corrected in the mask with the measurement as an offset the pair is at most about 1.59 nm
 - [PASS] First rung: scored as a machine figure the corrected pair is still about 10 percent outside 1.4 nm
+- [PASS] First rung: a mismatch of 2.1 percent between the wafer's heat and its removal moves the pattern about 0.017 nm
+- [PASS] First rung: through the brightness of the light the three heat entries share about 0.03 nm
+- [PASS] First rung: added whole, the three heat entries were 0.72 nm between two layers
+- [PASS] First rung: three entries that follow the frame's temperature can differ by 0.63 nm between two layers
+- [PASS] First rung: the old rule gave those three entries 0.57 nm
+- [PASS] First rung: one wafer is 4 percent of a lot by time
+- [PASS] First rung: as the design stood the rebuilt budget keeps 19.8 percent, not a fifth
+- [PASS] First rung: with the image re-zeroed at every wafer it is expected to keep about 38 percent along the scan
+- [PASS] First rung: and about 47 percent across it
+- [PASS] First rung: with every slow state at its limit about 22 percent
+- [PASS] First rung: with two judgements refused at once about 10 percent, not a fifth
+- [PASS] First rung: the first tally of the rebuilt budget was about 5.5 percent optimistic
+- [PASS] First rung: water at 3.7 litres a minute in one 5 mm channel runs at a Reynolds number near 15,700
+- [PASS] First rung: two wafer tables each calibrated to 0.20 and 0.10 nm differ by 0.32 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 747 checks · 747 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 761 checks · 761 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
