@@ -617,7 +617,7 @@ publishes (or on the author's ruling whether they should ask for less); P2's ove
 error budget and a source figure nobody publishes, and its pair of layers on the author's ruling; P5 follows them; P3 alone could be
 changed by work within reach, and that would not change the verdict. The drafter accepts the judgement (ledger G39).
 
-**No chain is running and none is scheduled. There is no QUEUE 13.** Nothing is to be started until the author rules.
+**No chain is running and none is scheduled. There is no QUEUE 13.** Nothing is to be started until the author rules. [2026-12-12 14:52 PT: the author ruled on (d) - Chapter 3, the 13 nm machine; see the end of this file.]
 
 For the author:
 - (a) whether P1 and P4 are re-scoped, or the deliverable stays what version 1.7 calls itself (a requirement, an allocation and twelve open work packages);
@@ -631,3 +631,39 @@ the first wafer, or lots of one mask back to back; today 1.437 / 1.701 nm over a
 (counted once or twice); the mask-alignment row at the reading the design actually uses; the twelve contradictions; the three old-pole
 rows; the unlike total by the printed rule. It would not make this a blueprint.
 
+## THE AUTHOR'S ANSWER TO THE STOP (2026-12-12 14:52 PT): CHAPTER 3, THE 13 nm MACHINE
+
+"sure, let's do the 13nm chapter.. on the same principles as this one, and hopefully with what you've learned with this chapter,
+the 13nm chapter will be much quicker to compile to the same point". Decision (d) above is answered. (a), (b), (c) and the older
+ones are NOT. Chapter 2 stays version 1.7 as refereed; the housekeeping run was not asked for.
+
+'The same point' = one document for a 13 nm machine (a requirement, an allocation against it, its open work packages, its tests
+classed), generated from results, read once by a fresh hostile referee, every finding published. Not a blueprint: the same wall is
+expected. The proposal test P1-P6 is unchanged.
+
+## QUEUE 13 = CHAIN 11 (Chapter 3; RUNNING since 2026-12-12)
+
+STOP RULE: after the referee pass of row 6, publish every finding, record, tell the author in at most six short sentences, schedule
+NOTHING. No rework cycle. A run that meets a decision the author has not made decides it by research and best judgement under the
+standing delegation, records it as the drafter's, and goes on; it never stops to ask.
+
+STANDING RULES: the nine of CLAUDE.md ('CHAPTER 3'S STANDING RULES'). Files in `blueprint13/`; ledger prefix `Y`; page
+`chapter-3.html`.
+
+WHAT IS IN HAND (do not redo): the six-mirror NA 0.30 design of US 7,375,798 recovered and traced (D3, D4: 0.21-0.25 nm, unobscured,
+mask lit at 9.3 degrees; `optics/trace_table14.py`, `table14_tolerance.py`); the rigorous mask solver and image model (`imaging/rcwa.py`,
+`system.py`, `margin17.py`); E12 (13 nm lines 1.2-1.9 in steepness at NA 0.30 unless the poles are matched to the pattern); the pole
+study (`poles20.py`: a leaf filling a fifth of the pupil); the stage model with its fast path (`stage/fast17.py`); the heat models
+(`heat/flood17.py`, `two17.py`, `leaf20.py`, `mask17.py`, `wafer.py`); the light chain (`light/budget.py`, with its 0.90 hold-back now
+to be LISTED); the overlay machinery (`budget/eleventh17.py` rows and drawing, `pair20.py` joint budget, `fixed20.py` per-machine
+profiles); the reading on sensors, masks, tables, source, contamination (ledger U14-U35); no public unobscured NA 0.33 prescription
+(L1); `optics/design033.py` (an earlier attempt to open the NA 0.25 design to 0.33).
+
+| # | Work | Status |
+|---|---|---|
+| 1 | THE REQUIREMENT, THEN THE FIRST GATE. READ what the maker publishes for its 13 nm machines (NXE:3400C, 3600D, 3800E: resolution, overlay on one table and matched, throughput and the dose it is rated at) and what pair of layers a chip of that generation prints with them (pitches). FIX the requirement once (overlay under both scorings, throughput rating and dose, a fifth to spare), as ledger rows, before any budget. THEN the gate: can 13 nm lines and the contact layer be printed with what is in hand - the NA 0.30 design at 9.3 degrees with poles matched to the pattern and every allowance on, or the design opened toward NA 0.33 - or is this honestly a 14.4 nm machine? Decide by calculation, record the decision and what it costs. Set up `blueprint13/`. | next |
+| 2 | OPTICS AND IMAGE AT THE CHOSEN POINT: footprints and mirror sensitivities of the design, the wavefront rows (design residual, figure, coatings, heat, zero-expansion), focus and line width worked for THIS machine (not carried), pattern movement per kind of lens error for both pole settings, the fixed difference between the settings per machine (fixed20's method), mask height at the steeper angle. | - |
+| 3 | LIGHT, SPEED, HEAT, as one design point: the chain from source to wafer with EVERY factor listed and counted once; watts needed for the rating with every per-wafer and per-lot cost (the start of a lot included); the source asked for; dose; the tables at that speed on many seeds; mirror heater zones, wafer and mask heat at that level and at the end of mirror life. | - |
+| 4 | THE OVERLAY ALLOCATION: every row typed (model, sourced, picked); layers alike and the real pair, along and across the scan, for the 90th-percentile machine, from the first wafer of a lot and from the tenth, under both scorings; what each case needs to have a fifth; the cases that are outside stated first. | - |
+| 5 | THE DOCUMENT AND THE PAGE: `blueprint13/` document generated from results and named for what it is; work packages with the number each must meet (none called a design); build tests each classed (runnable / at a wall) with marks set on simulated tests; what nobody publishes; the drafter's reading of P1-P6; a checker that compares it whole and a measured tamper count; `chapter-3.html` as a living page with its own citation cards; lineage; README. | - |
+| 6 | THE REFEREE PASS (fresh, hostile, read-only, own code): publish every finding; the drafter's reruns; labels lowered where shown untrue; then STOP and report. | - |

@@ -1784,6 +1784,34 @@ verification script, and its claim ledger all live here.
   unlike layers is scored (U13); (c) whether 130 wph is a rating at 20 mJ/cm2 or binds every layer; (d) whether to go on to the 13 nm
   chapter on the same terms, bring in people or data, run the one housekeeping run on P3, or stop; plus the older ones ('release
   chapter 1' + F1-F5; the REPORTED doctrine question).** 937 checks (934 numeric); 174 resolved / 194 open.
+  **AUTHOR, 2026-12-12 14:52 PT, on the stop: "ok. good job. this leaves a way for someone to get started on actual hardware work, and
+  hopefully publishing hardware data, why not right? sure, let's do the 13nm chapter.. on the same principles as this one, and hopefully
+  with what you've learned with this chapter, the 13nm chapter will be much quicker to compile to the same point". RULINGS READ FROM IT:
+  (1) the stop at the wall is ACCEPTED; Chapter 2 stays version 1.7 AS REFEREED (the housekeeping run was not asked for: do not start it);
+  (2) **CHAPTER 3 = THE 13 nm MACHINE, on the same principles**: public sources only, the doctrine, a fifth to spare on every budget, the
+  proposal test P1-P6 UNCHANGED, a fresh hostile referee, every finding published, the document named for what it is; (3) the aim is
+  'THE SAME POINT', not a blueprint: ONE document for a 13 nm machine - a requirement, an allocation against it and its open work
+  packages - that has had ONE hostile referee pass with its findings published. The same wall is expected (designs, instruments and a
+  machine's error budget nobody publishes); say 'I think I have a blueprint' only if a fresh referee scores P1-P6 all MET; (4) 'much
+  quicker' = a SHORT chain with no cycle of rework: **CHAIN 11 (QUEUE 13 in the plan, six runs, the last a referee pass) is running;
+  after its referee pass: publish, report, STOP, schedule nothing.** He did NOT rule on: re-scoping P1 / P4; how unlike layers are scored
+  (U13); whether a throughput rating binds every layer; 'release chapter 1' + F1-F5; the REPORTED doctrine question. Chapter 3 carries
+  those the way version 1.7 does (both scorings printed, nothing about the pair counted; the rating dose stated). The 13 nm machine's
+  requirement (overlay, throughput, dose) is the drafter's to fix from research under the standing delegation of 2026-12-10 - ONCE, in
+  run 1, BEFORE any budget is computed, and never changed after a result is seen.
+  CHAPTER 3'S STANDING RULES (the eight lessons of Chapter 2, applied from the first line): (i) the requirement first, sourced, both
+  scorings, never moved afterwards; (ii) every budget row TYPED when it is written - computed by a model, sourced, or PICKED - and a
+  budget with picked rows is an ALLOCATION, never 'closed'; (iii) every figure says FROM WHEN it holds (start of a lot, first wafers
+  after a mask load, end of mirror life) and its conditions, in the same sentence; (iv) every factor of a chain is listed in words, in
+  the text and in the script alike, and counted once; (v) a new model is checked against an independent answer before any figure of
+  it is written down; (vi) statistics are mean + 3 sd on many seeds (`stage/fast17.py`), marks set and checked on fresh simulated
+  tests; (vii) what has no design is called a work package with the number it must meet, at once - never 'a first design'; a test that
+  waits on an instrument nobody publishes is classed at a wall, at once; (viii) the document is GENERATED from results files from its
+  first version and compared whole by a checker; (ix) nothing already at Chapter 2's wall is re-derived to look for a way round it -
+  state it, cite what was read, move on. FILES: Chapter 3's scripts, results and document live in `blueprint13/` (importing the models
+  of `blueprint/`, which are NOT edited); its ledger rows take the prefix `Y` (free; the `^[B-JU]` count of Chapter 2's OPEN-CAVEATED
+  rows is not disturbed); its page is `chapter-3.html` from `editions/chapter-3.source.html` (a new marker pair in the scaffold, one
+  more line in `EDITIONS`, one more `<li>` in the lineage; its own full citation cards; no pointer into another chapter).**
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
