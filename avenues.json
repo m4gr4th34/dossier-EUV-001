@@ -5547,6 +5547,66 @@
     "hi": 180
    },
    {
+    "label": "First rung: changing errors of 1.393 nm and two masks at 0.354 nm add in quadrature to 1.437 nm",
+    "expr": "sqrt(1.393 ** 2 + 0.354 ** 2)",
+    "lo": 1.436,
+    "hi": 1.439
+   },
+   {
+    "label": "First rung: with the device measurement's 0.3 nm as an offset that is about 1.74 nm, with no fixed difference at all",
+    "expr": "sqrt(1.393 ** 2 + 0.354 ** 2) + 0.3",
+    "lo": 1.73,
+    "hi": 1.745
+   },
+   {
+    "label": "First rung: a whole pair of 1.844 nm is inside 2.0 nm by 7.8 percent",
+    "expr": "100 * (2.0 - 1.844) / 2.0",
+    "lo": 7.7,
+    "hi": 7.9
+   },
+   {
+    "label": "First rung: a whole pair of 1.742 nm is inside 2.0 nm by 12.9 percent",
+    "expr": "100 * (2.0 - 1.742) / 2.0",
+    "lo": 12.8,
+    "hi": 13.0
+   },
+   {
+    "label": "First rung: a mask writer at 1.19 nm at the mask puts two masks at 0.42 nm at the wafer",
+    "expr": "sqrt(2) * 1.19 / 4",
+    "lo": 0.415,
+    "hi": 0.425
+   },
+   {
+    "label": "First rung: a fifth to spare under 2.0 nm means 1.6 nm",
+    "expr": "2.0 * 0.8",
+    "lo": 1.599,
+    "hi": 1.601
+   },
+   {
+    "label": "First rung: changing errors of 1.139 nm in place of 1.393 nm are 0.82 of them",
+    "expr": "1.139 / 1.393",
+    "lo": 0.81,
+    "hi": 0.825
+   },
+   {
+    "label": "First rung: a machine at the 90th percentile with 0.38 nm against a population figure of 0.24 nm is about one and a half times it",
+    "expr": "0.38 / 0.24",
+    "lo": 1.4,
+    "hi": 1.7
+   },
+   {
+    "label": "First rung: by the old formula 1.393 nm and a fixed term of 0.08 nm give 1.395 nm",
+    "expr": "sqrt(1.393 ** 2 + 0.08 ** 2)",
+    "lo": 1.394,
+    "hi": 1.396
+   },
+   {
+    "label": "First rung: a joint-case pair of 1.984 nm is inside 2.0 nm by 0.8 percent",
+    "expr": "100 * (2.0 - 1.984) / 2.0",
+    "lo": 0.7,
+    "hi": 0.9
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

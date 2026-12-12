@@ -213,7 +213,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25, E52, E54, E51, U9, U13, G31, E57, E61; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
+- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25, E52, E54, E51, U9, U13, G31, E57, E61, E64, G35; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
 - **Test article:** One machine against itself over days, with reference wafers carrying 17 nm lines and coarse marks. A second machine only to report the two-machine figure, which is a stated limit of this design and not a pass mark.
 - **Measure:** Overlay of a second layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 nm lines, and 17 nm lines over a coarse feature. Then the same with the second layer given half the dose, so that the heat in wafer and mask differs between the layers while the heaters hold the mirrors' heat as it was, and the overlay averaged over the wafers to leave the part that repeats. Then, at full dose, with every heater zone of every mirror stepped by its steadiness figure between the layers.
 - **Pass:** Mean plus three standard deviations, one machine, both layers on the same wafer table with the same field layout. LAYERS PRINTED ALIKE (the same mask or masks of equal light, the same dose): the requirement is 1.4 nm; with its fifth to spare the mark is 1.12 nm or less along the scan and across it (the budget as read expects 0.917 and 0.782 nm; E54). THE PAIR OF LAYERS A CHIP USES (17 nm lines under two poles over contacts under four, each placed from its marks, the measured profile written into one mask), read on the device patterns: the requirement is 2.0 nm; with its fifth the mark is 1.6 nm or less in both directions (expected 1.449-1.579 nm along the scan and 1.284-1.418 nm across it). The other wafer table or a second machine: 2.0 nm (a stated limit; not claimed with a fifth).
@@ -294,7 +294,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-30  The difference between the two pole settings, measured on device patterns and written into the mask
 
-- **Settles:** ledger E34, E35, E38, E40, E42, E39, E41, E47, G23, E50, E51, G26, U27, E54, E55, G29, G30; budget rows: overlay - calibration on device patterns at 17 places, both directions; overlay - mask writer 1.0 nm at the mask; overlay - profile across the scan at 17 places
+- **Settles:** ledger E34, E35, E38, E40, E42, E39, E41, E47, G23, E50, E51, G26, U27, E54, E55, G29, G30, E63, E64, G35; budget rows: overlay - calibration on device patterns at 17 places, both directions; overlay - mask writer 1.0 nm at the mask; overlay - profile across the scan at 17 places
 - **Test article:** A pair of masks: 17 nm lines for the two-pole setting and contacts at 54 nm pitch for the four-pole setting, both carrying device patterns and plain overlay marks; test wafers; the same pair written again with the measured difference taken out.
 - **Measure:** The distance between the printed lines and the printed contacts themselves, not their marks, at 17 or more places along the arc, as an ABSOLUTE distance on the wafer, averaged over the fields of a test wafer; the same from the overlay marks, to show what marks miss; then again with the rewritten masks; then again a month later.
 - **Pass:** Each layer placed from its own marks. The difference between lines under two poles and contacts under four, measured once per machine and pair of settings ON DEVICE PATTERNS after etch, at 17 or more places of the arc, along the scan AND across it, to 0.4 nm or better. Before the profile is corrected (offset and rotation taken from the device patterns): 1.365 nm or less along the scan and 1.516 nm across it. Marks disagree with the device patterns by no more than 1.50 nm (the model's upper figure; it is why marks cannot supply the correction). With the profile written into one mask: no more than 0.386 nm left along the scan and 0.346 nm across it if a curve of order 8 is written, 0.098 nm if the 17 measured places are. Each mask placed by its writer to 1.0 nm (three standard deviations) at the mask or better (U27). The pair then meets BT-21's mark of 1.6 nm in both directions.
@@ -425,6 +425,8 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E60 | OPEN-UNVERIFIED | BT-01, BT-20 |
 | E61 | OPEN-UNVERIFIED | BT-21, BT-28 |
 | E62 | OPEN-UNVERIFIED | BT-10, BT-11, BT-31 |
+| E63 | OPEN-UNVERIFIED | BT-30 |
+| E64 | OPEN-UNVERIFIED | BT-21, BT-30 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G2 | OPEN-UNVERIFIED | BT-15 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
@@ -454,6 +456,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G32 | OPEN-UNVERIFIED | BT-01 |
 | G33 | OPEN-UNVERIFIED | BT-09, BT-28 |
 | G34 | OPEN-UNVERIFIED | BT-10, BT-11, BT-31 |
+| G35 | OPEN-UNVERIFIED | BT-21, BT-30 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |

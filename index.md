@@ -926,9 +926,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: 1.295 nm along the scan is inside it by 7.5 percent
 - [PASS] First rung: the adopted wafer-table mark of 0.149 nm is 16 percent above the model's 0.128 nm
 - [PASS] First rung: a run of 0.93 ms in place of 0.16 s is about 170 times faster
+- [PASS] First rung: changing errors of 1.393 nm and two masks at 0.354 nm add in quadrature to 1.437 nm
+- [PASS] First rung: with the device measurement's 0.3 nm as an offset that is about 1.74 nm, with no fixed difference at all
+- [PASS] First rung: a whole pair of 1.844 nm is inside 2.0 nm by 7.8 percent
+- [PASS] First rung: a whole pair of 1.742 nm is inside 2.0 nm by 12.9 percent
+- [PASS] First rung: a mask writer at 1.19 nm at the mask puts two masks at 0.42 nm at the wafer
+- [PASS] First rung: a fifth to spare under 2.0 nm means 1.6 nm
+- [PASS] First rung: changing errors of 1.139 nm in place of 1.393 nm are 0.82 of them
+- [PASS] First rung: a machine at the 90th percentile with 0.38 nm against a population figure of 0.24 nm is about one and a half times it
+- [PASS] First rung: by the old formula 1.393 nm and a fixed term of 0.08 nm give 1.395 nm
+- [PASS] First rung: a joint-case pair of 1.984 nm is inside 2.0 nm by 0.8 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 897 checks · 897 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 907 checks · 907 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

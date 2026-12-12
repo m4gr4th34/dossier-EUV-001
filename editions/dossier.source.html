@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 91 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>163 resolved · 175 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>164 resolved · 178 open</b></span>
   </div>
 
 <section>
@@ -1560,7 +1560,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (major): the pair of layers keeps its fifth by 0.021 nm, and not with its own conditions at their limits</summary>
-    <div class="body">Two of the seven conditions are stated as limits, and each limit had been computed with the other at its nominal value. With the mask writer at 1.19 nm and the reading at 0.167 nm together the pair is expected at 1.494 to 1.622 nm; with slow states that cycle, 1.528 to 1.656 nm; with half a lot’s drift left inside a wafer, 1.536 to 1.663 nm; with the fixed term counted as a bias, 1.697 to 1.900 nm. Confirmed by the drafter’s rerun but for one figure: the referee has the fifth lost when the picked rows are 1.2 percent larger, the drafter finds 1.044 times. The seven conditions were each necessary and were not shown sufficient together.</div>
+    <div class="body">SINCE (chain 10, run 4): answered by one joint budget on the new poles. With the 90th-percentile machine, the slow states cycling, the mask writer at its limit and the device measurement at 0.4 nm together, the whole pair is 1.982-1.984 nm against 2.0 nm and the machine’s part 1.523-1.525 nm against 1.4 nm; without the limits, 1.742-1.844 and 1.396-1.399 nm. No fifth is claimed in any case. Left open because the pair does not have its fifth and nobody has reviewed the new budget. As first written: Two of the seven conditions are stated as limits, and each limit had been computed with the other at its nominal value. With the mask writer at 1.19 nm and the reading at 0.167 nm together the pair is expected at 1.494 to 1.622 nm; with slow states that cycle, 1.528 to 1.656 nm; with half a lot’s drift left inside a wafer, 1.536 to 1.663 nm; with the fixed term counted as a bias, 1.697 to 1.900 nm. Confirmed by the drafter’s rerun but for one figure: the referee has the fifth lost when the picked rows are 1.2 percent larger, the drafter finds 1.044 times. The seven conditions were each necessary and were not shown sufficient together.</div>
   </details>
 
   <details class="finding">
@@ -1590,7 +1590,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (moderate): the fixed difference between the two illumination settings cannot carry the weight put on it</summary>
-    <div class="body">It comes from a simplified mask model on mirror maps drawn from assumed polishing spectra, at a mirror quality no test on file can verify. Its ‘3 sigma’ is pooled over 40 to 60 imagined machines and 33 places in the field, where the claim is for one machine. Nothing shows the profile holds over time. Accepted; not rerun. The statistic is to be restated for one machine.</div>
+    <div class="body">SINCE (chain 10, run 4): the difference is now given machine by machine and the budget is drawn for the 90th percentile of machines, each machine’s own profile added place by place to its changing errors. One machine in ten has about one and a half times the population figure (0.38-0.52 nm against 0.24-0.33 nm for a curve of order 8). Left open: the mirrors’ error spectra are assumed and the route of measuring and rewriting a mask is still not shown. As first written: It comes from a simplified mask model on mirror maps drawn from assumed polishing spectra, at a mirror quality no test on file can verify. Its ‘3 sigma’ is pooled over 40 to 60 imagined machines and 33 places in the field, where the claim is for one machine. Nothing shows the profile holds over time. Accepted; not rerun. The statistic is to be restated for one machine.</div>
   </details>
 
   <details class="finding">
@@ -1665,7 +1665,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Not worked out again for the new poles: the heater zones, and the fixed difference between the two pole settings</summary>
-    <div class="body">The heaters that hold each mirror’s heat steady were sized for round pole zones of the old size. With the contact layer’s four zones enlarged, nothing changes. The zones of the lines’ poles, which set the tightest requirement, were not re-derived, because the heat model draws round spots and the new poles are leaf-shaped. The fixed difference between where the two pole settings place a pattern, on which every figure for the pair of layers rests, was not recomputed either, and it will change: under the leaf, lines are expected to move 2.131 nm per nm of coma where they moved 0.793, and 5.016 nm per nm of trefoil where they moved 6.474. Until both are redone, the overlay and heater figures of version 1.6 describe poles the design no longer has. Ledger H20, E59.</div>
+    <div class="body">SINCE (chain 10, run 4): the fixed difference is recomputed for the new poles: 0.81-0.85 of the old figure along the scan once corrected, 0.65-0.78 across it. The heater zones for the leaf-shaped poles are still not re-derived. As first written: The heaters that hold each mirror’s heat steady were sized for round pole zones of the old size. With the contact layer’s four zones enlarged, nothing changes. The zones of the lines’ poles, which set the tightest requirement, were not re-derived, because the heat model draws round spots and the new poles are leaf-shaped. The fixed difference between where the two pole settings place a pattern, on which every figure for the pair of layers rests, was not recomputed either, and it will change: under the leaf, lines are expected to move 2.131 nm per nm of coma where they moved 0.793, and 5.016 nm per nm of trefoil where they moved 6.474. Until both are redone, the overlay and heater figures of version 1.6 describe poles the design no longer has. Ledger H20, E59.</div>
   </details>
 
   <details class="finding resolved">
@@ -1721,6 +1721,26 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Drafting catch: the first fresh simulation spaced the force’s phases evenly, and gave wrong failure rates</summary>
     <div class="body">The model ties the phase of the position-dependent force to the run’s seed. The first version of the fresh tests used consecutive seeds, which spaces forty phases almost evenly and gives the two exposures of a pair a fixed phase difference; the pair mark then appeared to fail 26 percent of tests. Caught because marks that should have passed their own check did not; seeds are now drawn at random, and the fresh pairs then reproduce the row from the thousand seeds (0.397 against 0.397 nm). Nothing from the first version was published.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The pair of layers on the new poles, counted for the 90th percentile of machines: at the limit, no fifth under either scoring</summary>
+    <div class="body">One budget in one place. Changing errors for unlike layers 1.393 nm along the scan and 1.411 nm across it; the fixed difference between the two pole settings from each simulated machine’s own profile, added place by place; the two masks 0.354 nm; the device measurement 0.3 to 0.4 nm as an offset. At the 90th percentile of machines, machine’s part against 1.4 nm and whole pair against 2.0 nm: placed from marks alone 2.238-2.473 and 2.571-2.903 nm; calibrated once on device patterns 1.833-1.944 and 2.170-2.380 nm; profile to a curve of order 8 1.444-1.483 and 1.787-1.925 nm; profile at 17 places 1.396-1.399 and 1.742-1.844 nm along the scan, 1.413-1.415 and 1.760-1.861 nm across it. Every condition at its limit together: 1.523-1.525 and 1.982-1.984 nm. No case has a fifth to spare. Which scoring applies is the author’s ruling on claim U13. Ledger E64, G35.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>What limits the pair is now the changing errors, not the fixed difference</summary>
+    <div class="body">With no fixed difference at all the pair would be 1.393 nm (machine’s part) and 1.739-1.839 nm (whole) along the scan, against 1.396-1.399 and 1.742-1.844 nm with it corrected at 17 places. So the correction has done what it can. For a fifth every changing row would have to shrink to 0.82 of its size (1.139 nm in place of 1.393 nm), and the largest part of the changing errors is the reading of the image at every wafer on the published sensor, which is a wall with a measured gap. 18 of the 34 changing rows are picked values.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Design consequence: the profile must be measured at 17 places or more; a smooth curve is not enough</summary>
+    <div class="body">Version 1.6 allowed the difference between the settings to be written into a mask as a smooth curve of order 8. At the 90th percentile of machines that leaves a difference of 0.38-0.52 nm (three times the machine’s own root mean square along the strip) and a machine’s part of 1.444-1.483 nm, outside 1.4 nm. Taken as measured at 17 places it leaves 0.09-0.11 nm. The requirement on the device-pattern measurement is restated accordingly; nothing read shows such a measurement at 0.3 to 0.4 nm on these patterns, or a mask writer placing the profile within its own error.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Recomputed: the fixed difference between the two pole settings, for the enlarged poles</summary>
+    <div class="body">Along the scan, three standard deviations over machines and places, old poles to new: offset and rotation calibrated 1.11-1.31 to 0.92-1.09 nm; curve of order 8 0.28-0.39 to 0.24-0.33 nm; at 17 places 0.07-0.10 to 0.06-0.08 nm. Across the scan 1.27-1.50 to 0.98-1.16, 0.25-0.35 to 0.17-0.23 and 0.07-0.10 to 0.05-0.07 nm. Checked first: with the old poles the calculation reproduces the figures on file. The reason offered for the fall, larger poles averaging more of each mirror, is a reading and not a proof. Ledger E63.</div>
   </details>
 </section>
 

@@ -1,0 +1,1822 @@
+{
+ "any_fifth": false,
+ "best": {
+  "across": {
+   "fifth": false,
+   "machine_part": [
+    1.413,
+    1.415
+   ],
+   "part_inside": false,
+   "part_spare": [
+    -1.1,
+    -0.9
+   ],
+   "whole": [
+    1.76,
+    1.861
+   ],
+   "whole_inside": true,
+   "whole_spare": [
+    7.0,
+    12.0
+   ],
+   "whole_spare_next": [
+    2.1,
+    7.4
+   ]
+  },
+  "along": {
+   "fifth": false,
+   "machine_part": [
+    1.396,
+    1.399
+   ],
+   "part_inside": true,
+   "part_spare": [
+    0.1,
+    0.3
+   ],
+   "whole": [
+    1.742,
+    1.844
+   ],
+   "whole_inside": true,
+   "whole_spare": [
+    7.8,
+    12.9
+   ],
+   "whole_spare_next": [
+    2.9,
+    8.3
+   ]
+  },
+  "joint_across": {
+   "fifth": false,
+   "machine_part": [
+    1.521,
+    1.522
+   ],
+   "part_inside": false,
+   "part_spare": [
+    -8.7,
+    -8.6
+   ],
+   "whole": [
+    1.983,
+    1.985
+   ],
+   "whole_inside": true,
+   "whole_spare": [
+    0.7,
+    0.8
+   ],
+   "whole_spare_next": [
+    -4.5,
+    -4.4
+   ]
+  },
+  "joint_along": {
+   "fifth": false,
+   "machine_part": [
+    1.523,
+    1.525
+   ],
+   "part_inside": false,
+   "part_spare": [
+    -8.9,
+    -8.8
+   ],
+   "whole": [
+    1.982,
+    1.984
+   ],
+   "whole_inside": true,
+   "whole_spare": [
+    0.8,
+    0.9
+   ],
+   "whole_spare_next": [
+    -4.4,
+    -4.3
+   ]
+  }
+ },
+ "cases": {
+  "across": {
+   "at17": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      1.477,
+      1.498
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -7.0,
+      -5.5
+     ],
+     "whole": [
+      1.824,
+      1.945
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      2.7,
+      8.8
+     ],
+     "whole_spare_next": [
+      -2.4,
+      4.0
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.521,
+      1.522
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -8.7,
+      -8.6
+     ],
+     "whole": [
+      1.983,
+      1.985
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      0.7,
+      0.8
+     ],
+     "whole_spare_next": [
+      -4.5,
+      -4.4
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.412,
+      1.413
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -0.9,
+      -0.9
+     ],
+     "whole": [
+      1.759,
+      1.859
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      7.1,
+      12.1
+     ],
+     "whole_spare_next": [
+      2.2,
+      7.4
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.412,
+      1.413
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -0.9,
+      -0.9
+     ],
+     "whole": [
+      1.756,
+      1.856
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      7.2,
+      12.2
+     ],
+     "whole_spare_next": [
+      2.3,
+      7.6
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.413,
+      1.415
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -1.1,
+      -0.9
+     ],
+     "whole": [
+      1.76,
+      1.861
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      7.0,
+      12.0
+     ],
+     "whole_spare_next": [
+      2.1,
+      7.4
+     ]
+    }
+   },
+   "calibrated": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      2.305,
+      2.419
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -72.8,
+      -64.6
+     ],
+     "whole": [
+      2.651,
+      2.866
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -43.3,
+      -32.5
+     ],
+     "whole_spare_next": [
+      -50.8,
+      -39.5
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.977,
+      2.111
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -50.8,
+      -41.2
+     ],
+     "whole": [
+      2.429,
+      2.561
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -28.0,
+      -21.4
+     ],
+     "whole_spare_next": [
+      -34.8,
+      -27.8
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.631,
+      1.691
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -20.8,
+      -16.5
+     ],
+     "whole": [
+      1.972,
+      2.13
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -6.5,
+      1.4
+     ],
+     "whole_spare_next": [
+      -12.1,
+      -3.8
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.721,
+      1.824
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -30.3,
+      -22.9
+     ],
+     "whole": [
+      2.057,
+      2.258
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -12.9,
+      -2.8
+     ],
+     "whole_spare_next": [
+      -18.8,
+      -8.3
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.88,
+      2.016
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -44.0,
+      -34.3
+     ],
+     "whole": [
+      2.219,
+      2.454
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -22.7,
+      -10.9
+     ],
+     "whole_spare_next": [
+      -29.2,
+      -16.8
+     ]
+    }
+   },
+   "order8": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      1.569,
+      1.622
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -15.9,
+      -12.1
+     ],
+     "whole": [
+      1.916,
+      2.068
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -3.4,
+      4.2
+     ],
+     "whole_spare_next": [
+      -8.8,
+      -0.8
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.542,
+      1.562
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -11.6,
+      -10.1
+     ],
+     "whole": [
+      2.003,
+      2.021
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -1.0,
+      -0.2
+     ],
+     "whole_spare_next": [
+      -6.4,
+      -5.4
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.417,
+      1.424
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -1.7,
+      -1.2
+     ],
+     "whole": [
+      1.763,
+      1.869
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      6.6,
+      11.9
+     ],
+     "whole_spare_next": [
+      1.6,
+      7.2
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.421,
+      1.429
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -2.1,
+      -1.5
+     ],
+     "whole": [
+      1.764,
+      1.872
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      6.4,
+      11.8
+     ],
+     "whole_spare_next": [
+      1.5,
+      7.2
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.436,
+      1.456
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -4.0,
+      -2.6
+     ],
+     "whole": [
+      1.781,
+      1.901
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      4.9,
+      11.0
+     ],
+     "whole_spare_next": [
+      -0.1,
+      6.3
+     ]
+    }
+   }
+  },
+  "along": {
+   "at17": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      1.47,
+      1.496
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -6.9,
+      -5.0
+     ],
+     "whole": [
+      1.816,
+      1.942
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      2.9,
+      9.2
+     ],
+     "whole_spare_next": [
+      -2.2,
+      4.4
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.523,
+      1.525
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -8.9,
+      -8.8
+     ],
+     "whole": [
+      1.982,
+      1.984
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      0.8,
+      0.9
+     ],
+     "whole_spare_next": [
+      -4.4,
+      -4.3
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.395,
+      1.396
+     ],
+     "part_inside": true,
+     "part_spare": [
+      0.3,
+      0.4
+     ],
+     "whole": [
+      1.74,
+      1.841
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      8.0,
+      13.0
+     ],
+     "whole_spare_next": [
+      3.1,
+      8.4
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.394,
+      1.395
+     ],
+     "part_inside": true,
+     "part_spare": [
+      0.4,
+      0.4
+     ],
+     "whole": [
+      1.739,
+      1.84
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      8.0,
+      13.0
+     ],
+     "whole_spare_next": [
+      3.2,
+      8.5
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.396,
+      1.399
+     ],
+     "part_inside": true,
+     "part_spare": [
+      0.1,
+      0.3
+     ],
+     "whole": [
+      1.742,
+      1.844
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      7.8,
+      12.9
+     ],
+     "whole_spare_next": [
+      2.9,
+      8.3
+     ]
+    }
+   },
+   "bow": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      2.105,
+      2.215
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -58.2,
+      -50.4
+     ],
+     "whole": [
+      2.451,
+      2.661
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -33.1,
+      -22.6
+     ],
+     "whole_spare_next": [
+      -40.1,
+      -29.0
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.774,
+      1.879
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -34.2,
+      -26.7
+     ],
+     "whole": [
+      2.226,
+      2.33
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -16.5,
+      -11.3
+     ],
+     "whole_spare_next": [
+      -22.6,
+      -17.2
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.518,
+      1.584
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -13.1,
+      -8.4
+     ],
+     "whole": [
+      1.858,
+      2.025
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -1.2,
+      7.1
+     ],
+     "whole_spare_next": [
+      -6.6,
+      2.2
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.554,
+      1.631
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -16.5,
+      -11.0
+     ],
+     "whole": [
+      1.894,
+      2.069
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -3.4,
+      5.3
+     ],
+     "whole_spare_next": [
+      -8.9,
+      0.3
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.657,
+      1.764
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -26.0,
+      -18.4
+     ],
+     "whole": [
+      1.996,
+      2.202
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -10.1,
+      0.2
+     ],
+     "whole_spare_next": [
+      -15.9,
+      -5.1
+     ]
+    }
+   },
+   "calibrated": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      2.24,
+      2.404
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -71.7,
+      -60.0
+     ],
+     "whole": [
+      2.586,
+      2.85
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -42.5,
+      -29.3
+     ],
+     "whole_spare_next": [
+      -50.0,
+      -36.1
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.947,
+      2.051
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -46.5,
+      -39.1
+     ],
+     "whole": [
+      2.396,
+      2.498
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -24.9,
+      -19.8
+     ],
+     "whole_spare_next": [
+      -31.5,
+      -26.1
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.595,
+      1.691
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -20.8,
+      -13.9
+     ],
+     "whole": [
+      1.935,
+      2.128
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -6.4,
+      3.2
+     ],
+     "whole_spare_next": [
+      -12.0,
+      -1.8
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.668,
+      1.77
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -26.4,
+      -19.1
+     ],
+     "whole": [
+      2.005,
+      2.205
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -10.3,
+      -0.2
+     ],
+     "whole_spare_next": [
+      -16.1,
+      -5.5
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.833,
+      1.944
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -38.9,
+      -30.9
+     ],
+     "whole": [
+      2.17,
+      2.38
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -19.0,
+      -8.5
+     ],
+     "whole_spare_next": [
+      -25.3,
+      -14.2
+     ]
+    }
+   },
+   "marks_ends": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      2.74,
+      2.987
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -113.4,
+      -95.7
+     ],
+     "whole": [
+      3.086,
+      3.433
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -71.6,
+      -54.3
+     ],
+     "whole_spare_next": [
+      -80.7,
+      -62.4
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      2.489,
+      2.702
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -93.0,
+      -77.8
+     ],
+     "whole": [
+      2.934,
+      3.144
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -57.2,
+      -46.7
+     ],
+     "whole_spare_next": [
+      -65.5,
+      -54.4
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.851,
+      2.002
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -43.0,
+      -32.2
+     ],
+     "whole": [
+      2.188,
+      2.438
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -21.9,
+      -9.4
+     ],
+     "whole_spare_next": [
+      -28.3,
+      -15.2
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      2.237,
+      2.475
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -76.8,
+      -59.8
+     ],
+     "whole": [
+      2.564,
+      2.9
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -45.0,
+      -28.2
+     ],
+     "whole_spare_next": [
+      -52.6,
+      -34.9
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      2.386,
+      2.599
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -85.6,
+      -70.4
+     ],
+     "whole": [
+      2.72,
+      3.031
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -51.6,
+      -36.0
+     ],
+     "whole_spare_next": [
+      -59.5,
+      -43.2
+     ]
+    }
+   },
+   "marks_nine": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      2.65,
+      2.936
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -109.7,
+      -89.3
+     ],
+     "whole": [
+      2.996,
+      3.382
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -69.1,
+      -49.8
+     ],
+     "whole_spare_next": [
+      -78.0,
+      -57.7
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      2.34,
+      2.567
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -83.4,
+      -67.1
+     ],
+     "whole": [
+      2.78,
+      3.005
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -50.2,
+      -39.0
+     ],
+     "whole_spare_next": [
+      -58.2,
+      -46.3
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.841,
+      1.958
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -39.9,
+      -31.5
+     ],
+     "whole": [
+      2.177,
+      2.392
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -19.6,
+      -8.9
+     ],
+     "whole_spare_next": [
+      -25.9,
+      -14.6
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      2.103,
+      2.333
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -66.6,
+      -50.2
+     ],
+     "whole": [
+      2.433,
+      2.76
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -38.0,
+      -21.6
+     ],
+     "whole_spare_next": [
+      -45.3,
+      -28.1
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      2.238,
+      2.473
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -76.6,
+      -59.9
+     ],
+     "whole": [
+      2.571,
+      2.903
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -45.1,
+      -28.6
+     ],
+     "whole_spare_next": [
+      -52.8,
+      -35.3
+     ]
+    }
+   },
+   "order8": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      1.623,
+      1.697
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -21.2,
+      -15.9
+     ],
+     "whole": [
+      1.969,
+      2.143
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -7.1,
+      1.5
+     ],
+     "whole_spare_next": [
+      -12.8,
+      -3.6
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.567,
+      1.604
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -14.6,
+      -11.9
+     ],
+     "whole": [
+      2.025,
+      2.061
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -3.0,
+      -1.2
+     ],
+     "whole_spare_next": [
+      -8.5,
+      -6.6
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.407,
+      1.417
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -1.2,
+      -0.5
+     ],
+     "whole": [
+      1.75,
+      1.86
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      7.0,
+      12.5
+     ],
+     "whole_spare_next": [
+      2.1,
+      7.9
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.413,
+      1.431
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -2.2,
+      -0.9
+     ],
+     "whole": [
+      1.757,
+      1.874
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      6.3,
+      12.2
+     ],
+     "whole_spare_next": [
+      1.4,
+      7.5
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.444,
+      1.483
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -5.9,
+      -3.1
+     ],
+     "whole": [
+      1.787,
+      1.925
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      3.7,
+      10.7
+     ],
+     "whole_spare_next": [
+      -1.3,
+      5.9
+     ]
+    }
+   }
+  }
+ },
+ "cases_old_poles": {
+  "across": {
+   "at17": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      1.51,
+      1.541
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -10.1,
+      -7.9
+     ],
+     "whole": [
+      1.857,
+      1.988
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      0.6,
+      7.2
+     ],
+     "whole_spare_next": [
+      -4.6,
+      2.3
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.522,
+      1.525
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -8.9,
+      -8.7
+     ],
+     "whole": [
+      1.985,
+      1.988
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      0.6,
+      0.7
+     ],
+     "whole_spare_next": [
+      -4.6,
+      -4.5
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.413,
+      1.414
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -1.0,
+      -0.9
+     ],
+     "whole": [
+      1.759,
+      1.861
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      7.0,
+      12.1
+     ],
+     "whole_spare_next": [
+      2.1,
+      7.4
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.413,
+      1.414
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -1.0,
+      -0.9
+     ],
+     "whole": [
+      1.757,
+      1.858
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      7.1,
+      12.2
+     ],
+     "whole_spare_next": [
+      2.2,
+      7.5
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.415,
+      1.418
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -1.3,
+      -1.1
+     ],
+     "whole": [
+      1.762,
+      1.865
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      6.8,
+      11.9
+     ],
+     "whole_spare_next": [
+      1.8,
+      7.3
+     ]
+    }
+   },
+   "order8": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      1.69,
+      1.787
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -27.6,
+      -20.7
+     ],
+     "whole": [
+      2.037,
+      2.234
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -11.7,
+      -1.8
+     ],
+     "whole_spare_next": [
+      -17.6,
+      -7.2
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.592,
+      1.628
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -16.3,
+      -13.7
+     ],
+     "whole": [
+      2.05,
+      2.085
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -4.2,
+      -2.5
+     ],
+     "whole_spare_next": [
+      -9.7,
+      -7.9
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.423,
+      1.438
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -2.7,
+      -1.6
+     ],
+     "whole": [
+      1.768,
+      1.883
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      5.8,
+      11.6
+     ],
+     "whole_spare_next": [
+      0.9,
+      6.9
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.433,
+      1.454
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -3.9,
+      -2.4
+     ],
+     "whole": [
+      1.776,
+      1.896
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      5.2,
+      11.2
+     ],
+     "whole_spare_next": [
+      0.2,
+      6.5
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.487,
+      1.525
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -8.9,
+      -6.2
+     ],
+     "whole": [
+      1.831,
+      1.968
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      1.6,
+      8.5
+     ],
+     "whole_spare_next": [
+      -3.6,
+      3.6
+     ]
+    }
+   }
+  },
+  "along": {
+   "at17": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      1.491,
+      1.521
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -8.6,
+      -6.5
+     ],
+     "whole": [
+      1.837,
+      1.967
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      1.6,
+      8.2
+     ],
+     "whole_spare_next": [
+      -3.5,
+      3.3
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.525,
+      1.527
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -9.1,
+      -8.9
+     ],
+     "whole": [
+      1.984,
+      1.986
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      0.7,
+      0.8
+     ],
+     "whole_spare_next": [
+      -4.5,
+      -4.4
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.395,
+      1.397
+     ],
+     "part_inside": true,
+     "part_spare": [
+      0.2,
+      0.4
+     ],
+     "whole": [
+      1.74,
+      1.841
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      8.0,
+      13.0
+     ],
+     "whole_spare_next": [
+      3.1,
+      8.4
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.395,
+      1.396
+     ],
+     "part_inside": true,
+     "part_spare": [
+      0.3,
+      0.4
+     ],
+     "whole": [
+      1.739,
+      1.841
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      8.0,
+      13.0
+     ],
+     "whole_spare_next": [
+      3.1,
+      8.5
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.398,
+      1.401
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -0.1,
+      0.1
+     ],
+     "whole": [
+      1.744,
+      1.846
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      7.7,
+      12.8
+     ],
+     "whole_spare_next": [
+      2.8,
+      8.2
+     ]
+    }
+   },
+   "order8": {
+    "bias": {
+     "fifth": false,
+     "machine_part": [
+      1.642,
+      1.732
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -23.7,
+      -17.3
+     ],
+     "whole": [
+      1.988,
+      2.178
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -8.9,
+      0.6
+     ],
+     "whole_spare_next": [
+      -14.6,
+      -4.6
+     ]
+    },
+    "joint": {
+     "fifth": false,
+     "machine_part": [
+      1.58,
+      1.61
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -15.0,
+      -12.9
+     ],
+     "whole": [
+      2.037,
+      2.065
+     ],
+     "whole_inside": false,
+     "whole_spare": [
+      -3.2,
+      -1.8
+     ],
+     "whole_spare_next": [
+      -8.7,
+      -7.2
+     ]
+    },
+    "median": {
+     "fifth": false,
+     "machine_part": [
+      1.412,
+      1.432
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -2.3,
+      -0.9
+     ],
+     "whole": [
+      1.756,
+      1.875
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      6.2,
+      12.2
+     ],
+     "whole_spare_next": [
+      1.3,
+      7.6
+     ]
+    },
+    "old_formula": {
+     "fifth": false,
+     "machine_part": [
+      1.421,
+      1.445
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -3.2,
+      -1.5
+     ],
+     "whole": [
+      1.765,
+      1.888
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      5.6,
+      11.8
+     ],
+     "whole_spare_next": [
+      0.6,
+      7.1
+     ]
+    },
+    "p90": {
+     "fifth": false,
+     "machine_part": [
+      1.457,
+      1.489
+     ],
+     "part_inside": false,
+     "part_spare": [
+      -6.4,
+      -4.1
+     ],
+     "whole": [
+      1.8,
+      1.93
+     ],
+     "whole_inside": true,
+     "whole_spare": [
+      3.5,
+      10.0
+     ],
+     "whole_spare_next": [
+      -1.6,
+      5.3
+     ]
+    }
+   }
+  }
+ },
+ "changing": {
+  "alike": [
+   1.295,
+   1.343
+  ],
+  "unlike": [
+   1.393,
+   1.411
+  ]
+ },
+ "for_a_fifth": {
+  "changing_now": 1.393,
+  "part_changing_nm": 1.113,
+  "part_factor": 0.8,
+  "whole_changing_nm": 1.139,
+  "whole_factor": 0.82
+ },
+ "masks": {
+  "at_writer_limit": 0.421,
+  "carried": 0.354,
+  "writer_limit_nm": 1.19
+ },
+ "no_fixed_term": {
+  "across": {
+   "cycling": 1.518,
+   "machine_part": 1.411,
+   "whole": [
+    1.758,
+    1.858
+   ],
+   "whole_spare": [
+    7.1,
+    12.1
+   ]
+  },
+  "along": {
+   "cycling": 1.521,
+   "machine_part": 1.393,
+   "whole": [
+    1.739,
+    1.839
+   ],
+   "whole_spare": [
+    8.1,
+    13.1
+   ]
+  }
+ },
+ "script_sha256": "9836105e0523f67db5aa4208ba58a731cb2d5dacaaaaeb4cc4ebc131ba23a2e1",
+ "sem": [
+  0.3,
+  0.4
+ ],
+ "validation_ok": true
+}

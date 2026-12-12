@@ -1331,7 +1331,7 @@ for name, probs_ in (("the position's figure changed in the status", chk_noread(
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\nCHAIN 10 RUN 3: the tables on a thousand seeds and the marks of their tests, against seeds17's results")
 import seeds17 as SDM
-SD = results('budget/seeds17.results.json'); S103_RAW = B[B.index("## Since the eleventh review: the tables on more seeds, and marks by resampling"):B.index("## The requirement\n")]; S103 = " ".join(S103_RAW.split())
+SD = results('budget/seeds17.results.json'); S103_RAW = B[B.index("## Since the eleventh review: the tables on more seeds, and marks by resampling"):B.index("## Since the eleventh review: one budget for the pair of layers, on the new poles")]; S103 = " ".join(S103_RAW.split())
 def chk_seeds(text, head, raw):
     FGs, Mk, Bg = SD["figures"], SD["marks"], SD["budget"]; n_, nf = SD["at"]["pool"], SD["at"]["fresh_tests"]; ks = ("wafer", "step", "mask", "standing", "pair_along", "pair_across")
     lo = lambda q: min(100 * Mk[k][q] for k in ks); hi = lambda q: max(100 * Mk[k][q] for k in ks); out = []
@@ -1371,6 +1371,52 @@ for name, probs_ in (("the wafer table's figure changed in the status", chk_seed
                      ("the assumption removed", chk_seeds(S103.replace("The tables' row is the arithmetic of an assumption.", "", 1), HEAD11, S103_RAW)),
                      ("a mark of the table changed", chk_seeds(S103, HEAD11, S103_RAW.replace("| %.3f | %.1f%% | %.1f%% |" % (_Mk["wafer"]["set_on_four_lots"], 100 * _Mk["wafer"]["its_rate_on_the_other_half"], 100 * _Mk["wafer"]["power_quarter_worse"]), "| 0.139 | %.1f%% | %.1f%% |" % (100 * _Mk["wafer"]["its_rate_on_the_other_half"], 100 * _Mk["wafer"]["power_quarter_worse"]), 1))),
                      ("overlay called closed", chk_seeds(S103.replace("Overlay is not closed for any case", "Overlay is closed for layers alike", 1), HEAD11, S103_RAW))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+print("\nCHAIN 10 RUN 4: the fixed difference on the new poles and one budget for the pair, against fixed20's and pair20's results")
+import fixed20 as FXM20, pair20 as PRM20
+FX20 = results('imaging/fixed20.results.json'); PR20 = results('budget/pair20.results.json'); S104_RAW = B[B.index("## Since the eleventh review: one budget for the pair of layers, on the new poles"):B.index("## The requirement\n")]; S104 = " ".join(S104_RAW.split())
+def chk_pair20(text, head, raw):
+    f3 = lambda v: "%.3f-%.3f" % tuple(v); sp = lambda v: "%+.1f%% to %+.1f%%" % tuple(v); Cs = PR20["cases"]; al, ac = Cs["along"], Cs["across"]; nf = PR20["no_fixed_term"]; ff = PR20["for_a_fifth"]; ra = FX20["ratio_new_to_old"]
+    ral = "%.2f-%.2f" % (min(min(ra["along"][k]) for k in ("calibrated", "bow", "order8", "at17")), max(max(ra["along"][k]) for k in ("calibrated", "bow", "order8", "at17"))); rax = "%.2f-%.2f" % (min(min(v) for v in ra["across"].values()), max(max(v) for v in ra["across"].values()))
+    out = []
+    if _block(raw, "FIXED20") != FXM20.table(FX20).strip(): out.append("chain 10 run 4: the table of the fixed difference is not what fixed20.py builds from its results")
+    if _block(raw, "PAIR20") != PRM20.table(PR20).strip(): out.append("chain 10 run 4: the tables of the pair are not what pair20.py builds from its results")
+    want = [("the contacts' radius", "four round poles of radius %s for the contacts" % FX20["radius_new"]), ("the reproduction", "(to %.0e nm for eleven of them per spectrum, and within %s%% for three" % (FX20["reproduction_worst_nm"], FX20["reproduction_marks_worst_percent"])),
+            ("the lines' sensitivities", "move the lines %.3f and %.3f nm per nanometre of coma and trefoil" % tuple(FX20["per_nm"]["new"]["lines"])), ("the ratio", "%s of what it was along the scan and %s across it" % (ral, rax)),
+            ("the machines", "The percentiles rest on %d simulated machines" % FX20["new"]["machines"]["f2"]), ("the changing errors", "%.3f nm along the scan and %.3f nm across it for unlike layers" % tuple(PR20["changing"]["unlike"])),
+            ("from marks", "the pair is outside both tests (%s nm and %s nm)" % (f3(al["marks_nine"]["p90"]["machine_part"]), f3(al["marks_nine"]["p90"]["whole"]))), ("calibrated", "it is still outside (%s nm and %s nm)" % (f3(al["calibrated"]["p90"]["machine_part"]), f3(al["calibrated"]["p90"]["whole"]))),
+            ("order 8", "the machine's part is %s nm against 1.4 nm" % f3(al["order8"]["p90"]["machine_part"])),
+            ("17 places, machine's part", "the machine's part is %s nm along the scan and %s nm across it: at the 1.4 nm requirement or just outside it" % (f3(al["at17"]["p90"]["machine_part"]), f3(ac["at17"]["p90"]["machine_part"]))),
+            ("17 places, whole pair", "The whole pair is %s nm and %s nm: inside 2.0 nm by %s and %s, inside 1.9 nm by %s along the scan" % (f3(al["at17"]["p90"]["whole"]), f3(ac["at17"]["p90"]["whole"]), sp(al["at17"]["p90"]["whole_spare"]), sp(ac["at17"]["p90"]["whole_spare"]), sp(al["at17"]["p90"]["whole_spare_next"]))),
+            ("the joint case", "%s nm for the machine's part and %s nm for the whole pair" % (f3(al["at17"]["joint"]["machine_part"]), f3(al["at17"]["joint"]["whole"]))), ("no fixed difference", "the figures would be %.3f nm and %s nm along the scan" % (nf["along"]["machine_part"], f3(nf["along"]["whole"]))),
+            ("for a fifth", "shrink to %s of its size for the whole pair (%s nm in place of %s nm) and to %s for the machine's part" % (ff["whole_factor"], ff["whole_changing_nm"], ff["changing_now"], ff["part_factor"])),
+            ("no fifth", "No case has a fifth to spare under either scoring."), ("the author's", "the choice between the two scorings is the author's (U13)"), ("a reading", "which is a reading and not a proof"), ("the masks' limit", "the mask writer at its limit of 1.19 nm at the mask"),
+            ("not enough", "A smooth curve of order 8 written into the mask is not enough at the 90th percentile of machines"), ("the labels", "Ledger E63, E64 and G35 (all OPEN-UNVERIFIED)")]
+    out += ["chain 10 run 4: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in text]
+    hw = [("the ratio", "(%s of it along the scan once corrected)" % ral), ("the machine's part", "is expected at %s nm along the scan and %s nm across it against 1.4 nm" % (f3(al["at17"]["p90"]["machine_part"]), f3(ac["at17"]["p90"]["machine_part"]))),
+          ("the whole pair", "the whole pair at %s nm and %s nm against 2.0 nm (%s and %s)" % (f3(al["at17"]["p90"]["whole"]), f3(ac["at17"]["p90"]["whole"]), sp(al["at17"]["p90"]["whole_spare"]), sp(ac["at17"]["p90"]["whole_spare"]))),
+          ("the joint case", "whole pair is %s nm" % f3(al["at17"]["joint"]["whole"])), ("no fixed difference", "the figures would be %.3f nm and %s nm" % (nf["along"]["machine_part"], f3(nf["along"]["whole"]))),
+          ("no fifth", "There is no fifth under either scoring in any case"), ("the ruling", "still waits for the author's ruling"), ("unreviewed", "This run's work is unreviewed.")]
+    return out + ["chain 10 run 4, status: %s does not match the results ('%s')" % (n, t) for n, t in hw if t not in head]
+_p104 = chk_pair20(S104, HEAD11, S104_RAW)
+for pr in _p104: need(False, pr)
+need(not _p104, "chain 10 run 4: the generated tables are the scripts' own; twenty statements of the section and eight of the status are fixed20 / pair20 results' own")
+_c20 = PR20["cases"]
+need(FX20["validation_ok"] and PR20["validation_ok"] and not PR20["any_fifth"] and FX20["reproduction_worst_nm"] < 2e-3 and FX20["new"]["machines"]["f2"] >= 100 and PR20["changing"]["alike"] == SD["budget"]["position_new"] and PR20["changing"]["unlike"] == SD["budget"]["position_unlike_new"]
+     and all(not _c20[g_][k_][q_]["fifth"] for g_ in _c20 for k_ in _c20[g_] for q_ in ("median", "p90", "joint", "bias", "old_formula")) and all(_c20[g_][k_]["joint"]["whole"][1] >= _c20[g_][k_]["p90"]["whole"][1] - 1e-9 for g_ in _c20 for k_ in _c20[g_])
+     and all(_c20[g_][k_]["p90"]["machine_part"][0] >= _c20[g_][k_]["median"]["machine_part"][0] for g_ in _c20 for k_ in _c20[g_]) and not _c20["along"]["marks_nine"]["p90"]["whole_inside"] and _c20["along"]["at17"]["p90"]["whole_inside"],
+     "fixed20 / pair20: their checks pass; the old poles' figures on file are reproduced; the changing errors are seeds17's; no case has a fifth under either scoring by any of the five ways of counting; the joint case is never better than the plain one and the 90th-percentile machine never better than the median; placed from marks the pair is outside 2.0 nm, with the profile at 17 places inside it")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E63", "E64", "G35")) and "NO CASE HAS A FIFTH" in LED["E64"][1] and "NO FIFTH" in LED["G35"][1] and "until the author rules on U13" in LED["G35"][1] and "not a proof" in LED["E63"][1] and all("CHAIN 10 RUN 4" in LED[i][1] for i in ("E39", "E54", "E51", "G26", "E59", "G33", "E58"))
+     and all(i in [r_ for t_ in BTm.BT for r_ in t_[1]] for i in ("E63", "E64", "G35")), "ledger: the fixed difference, the pair's budget and the position are OPEN-UNVERIFIED; E64 and G35 say there is no fifth and G35 that the scoring waits for the author; E63 marks its explanation as a reading; seven earlier rows carry notes; the new rows are on build tests")
+_a17 = _c20["along"]["at17"]
+for name, probs_ in (("the whole pair changed in the status", chk_pair20(S104, HEAD11.replace("the whole pair at %.3f-" % _a17["p90"]["whole"][0], "the whole pair at 1.542-", 1), S104_RAW)),
+                     ("the status made to claim a fifth", chk_pair20(S104, HEAD11.replace("There is no fifth under either scoring in any case", "There is a fifth under the second scoring", 1), S104_RAW)),
+                     ("the author's ruling dropped from the status", chk_pair20(S104, HEAD11.replace("still waits for the author's ruling", "is settled", 1), S104_RAW)),
+                     ("the joint case improved in the section", chk_pair20(S104.replace("and %.3f-%.3f nm for the whole pair" % tuple(_a17["joint"]["whole"]), "and 1.582-1.584 nm for the whole pair", 1), HEAD11, S104_RAW)),
+                     ("the section made to claim a fifth", chk_pair20(S104.replace("No case has a fifth to spare under either scoring.", "The best case has a fifth to spare.", 1), HEAD11, S104_RAW)),
+                     ("the explanation passed off as proven", chk_pair20(S104.replace("which is a reading and not a proof", "which is proven", 1), HEAD11, S104_RAW)),
+                     ("a figure of the pair's table changed", chk_pair20(S104, HEAD11, S104_RAW.replace("| %.3f-%.3f | %+.1f%% to %+.1f%% |" % (*_a17["p90"]["machine_part"], *_a17["p90"]["part_spare"]), "| 1.096-%.3f | %+.1f%% to %+.1f%% |" % (_a17["p90"]["machine_part"][1], *_a17["p90"]["part_spare"]), 1))),
+                     ("a figure of the fixed-difference table changed", chk_pair20(S104, HEAD11, S104_RAW.replace("| %.2f-%.2f | %.2f-%.2f |" % (*FX20["old"]["range"]["along"]["at17"]["population3"], *FX20["new"]["range"]["along"]["at17"]["population3"]), "| %.2f-%.2f | 0.01-0.02 |" % tuple(FX20["old"]["range"]["along"]["at17"]["population3"]), 1)))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

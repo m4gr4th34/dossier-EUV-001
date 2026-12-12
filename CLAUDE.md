@@ -1557,6 +1557,46 @@ verification script, and its claim ledger all live here.
   assumed noise + marks not yet in the tests; the step catch), two RESOLVED (resampling tested and rejected; the phase catch).
   897 checks (894 numeric); 163 resolved / 175 open. NEXT: run 4, one joint budget for the pair with the fixed term recomputed
   for the new poles (QUEUE 12 row 4).
+  Chain 10 run 4 - **ONE BUDGET FOR THE PAIR OF LAYERS, ON THE NEW POLES, PER MACHINE: AT THE LIMIT, NO FIFTH UNDER EITHER SCORING;
+  THE FIXED DIFFERENCE NO LONGER LIMITS THE PAIR - THE CHANGING ERRORS DO.** `E63` (OPEN-UNVERIFIED, `imaging/fixed20.py` + results,
+  three checks), `E64` (OPEN-UNVERIFIED, `budget/pair20.py` + results, four checks), `G35` (OPEN-UNVERIFIED design position; supersedes
+  the pair figures of G26 / G29 / G33). No web reading. **fixed20.py** runs profile17.py's set-up from its SOURCE TEXT with the source
+  points changed only (leaf for the lines: 170 sampled points; contacts radius 0.2236: 284 points; marks under those poles; the line
+  end's mark at all 33 places), draws the mirrors as profile17 does, and KEEPS EVERY MACHINE'S PROFILE (100 machines per spectrum new,
+  60 / 40 old; ~9 min per spectrum; `python3 fixed20.py new f2` etc. side by side). **The profiles are cached as
+  /tmp/fixed20_<which>_<key>_<hash>.npz (NOT in the repo; rebuilt by load() when missing - half an hour); pair20 reads them through
+  fixed20.load(). Copies are in /tmp/b/r18/.** Checks: old poles reproduce 11 figures of profile17 / across17 per spectrum to
+  4e-05 nm and marks17's three within 1.2%; new poles' sensitivities = poles20's (lines 2.121 / 5.030; contacts' coma
+  4.106, 3% high from the 0.045 grid). FIXED DIFFERENCE, 3 sigma over machines and places, old -> new poles, along: from plain marks
+  1.71-2.10 -> 1.58-1.87; calibrated on device patterns 1.11-1.31 -> 0.92-1.09; bow
+  0.83-1.03 -> 0.69-0.85; order 8 0.28-0.39 -> 0.24-0.33; 17 places 0.07-0.10 -> 0.06-0.08; across:
+  1.27-1.50 -> 0.98-1.16, 0.25-0.35 -> 0.17-0.23, 0.07-0.10 -> 0.05-0.07: 0.81-0.85 of the old
+  along, 0.65-0.78 across (reading, not proof: larger poles average more of each mirror). PER MACHINE (3 x own RMS along the arc, median /
+  90th percentile of machines): calibrated 0.79-0.97 / 1.30-1.53; order 8 0.18-0.25 / 0.38-0.52;
+  17 places 0.05-0.07 / 0.09-0.11 - one machine in ten ~1.5x the population figure. **pair20.py: THE BUDGET USES THE
+  90TH-PERCENTILE MACHINE, its own profile added PLACE BY PLACE to a million drawn changing errors (+ masks 0.354 nm drawn; device
+  measurement 0.3-0.4 nm as an offset); `joint(sorted_sample, profile)` solves the 99.73% point (checked against an exact answer,
+  plain drawing, no profile).** Changing errors: G33's position with run 3's row, unlike 1.393 / 1.411 (alike 1.295 / 1.343),
+  reproduced first. RESULT (machine's part vs 1.4 / whole pair vs 2.0 nm, 90th-percentile machine, along): from marks
+  2.238-2.473 / 2.571-2.903 OUTSIDE; calibrated 1.833-1.944 / 2.170-2.380 OUTSIDE;
+  order 8 1.444-1.483 / 1.787-1.925; **17 places 1.396-1.399 / 1.742-1.844 (+0.1% to +0.3%; +7.8% to +12.9%;
+  under 1.9: +2.9% to +8.3%); across 1.413-1.415 / 1.760-1.861 (-1.1% to -0.9%; +7.0% to +12.0%)**. JOINT CASE (p90
+  machine + slow states cycling + writer at 1.19 nm -> masks 0.421 + measurement 0.4): 17 places 1.523-1.525 /
+  1.982-1.984 (-8.9% to -8.8%; +0.8% to +0.9%). Fixed term as a pure bias (17 places): 1.470-1.496 /
+  1.816-1.942. **WITH NO FIXED DIFFERENCE AT ALL: 1.393 / 1.739-1.839 along, 1.411 / 1.758-1.858 across - so
+  the correction at 17 places has done what it can; for a fifth every changing row must fall to 0.82 (whole; 1.139 nm) / 0.8
+  (machine's part) of its size. NO CASE HAS A FIFTH UNDER EITHER SCORING; nothing counts toward P2; the scoring is the author's (U13).**
+  G35: budget for the 90th-percentile machine; the profile at >= 17 places in both directions written into one mask (order 8 is NOT
+  enough); marks alone or offset + rotation only leave the pair outside. NOT SHOWN: SEM overlay at 0.3-0.4 nm on these patterns; a
+  writer placing the profile; etch; thick masks; two machines not recomputed. BLUEPRINT.md: fifth hand-written status paragraph
+  ('Chain 10, run 4 ...', ending "This run's work is unreviewed.") and the section '## Since the eleventh review: one budget for the
+  pair of layers, on the new poles (chain 10, run 4)' after the run-3 section, blocks FIXED20 and PAIR20. consistency.py: chk_pair20
+  (two blocks, 20 + 8 statements, eight tamper self-tests); S103_RAW ends at the new section; deps.lock 44 files. Build tests 36, rows
+  covered 118 (E63, E64, G35 on BT-30; E64, G35 on BT-21; tests NOT regenerated). Audit: three notes (the eleventh pass's pair
+  finding and fixed-term finding; run 1's 'not worked out again'), three new OPEN (the pair at the limit; what limits it; 17 places),
+  one RESOLVED (the difference recomputed). TRAP: the cloud environment can restart and kill background jobs - split long jobs,
+  keep outputs on disk, poll. 907 checks (904 numeric); 164 resolved / 178 open. NEXT: run 5, heater zones for the leaf, the two
+  hand designs as first numbers, dose, knock-ons (QUEUE 12 row 5).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1582,7 +1622,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 163 RESOLVED and 175 OPEN (including
+  `editions/dossier.source.html` publishes 164 RESOLVED and 178 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

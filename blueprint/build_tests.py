@@ -418,6 +418,8 @@ _set(1, rows_add=["G32", "E60", "U32"]); _set(18, rows_add=["E59"]); _set(32, ro
 _set(28, rows_add=["G33", "E61", "U33"]); _set(9, rows_add=["G33"]); _set(21, rows_add=["E61"])
 # CHAIN 10 RUN 3 (2026-12-11): the tables on a thousand seeds and the marks set on fresh simulated tests (E62, G34); the marks themselves are written in when the tests are regenerated
 _set(10, rows_add=["E62", "G34"]); _set(11, rows_add=["E62", "G34"]); _set(31, rows_add=["E62", "G34"])
+# CHAIN 10 RUN 4 (2026-12-11): the fixed difference on the new poles, per machine, and one budget for the pair (E63, E64, G35)
+_set(30, rows_add=["E63", "E64", "G35"]); _set(21, rows_add=["E64", "G35"])
 def requirement_table():
     """The requirement as it stands (chain 9 run 6), from the constants the models use; BLUEPRINT.md carries it between REQ17 BEGIN / END."""
     import sys as _s
