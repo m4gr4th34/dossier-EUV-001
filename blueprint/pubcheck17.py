@@ -13,12 +13,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def _r(p): return json.load(open(HERE + '/' + p))
 def results():
     return dict(L20=_r('budget/light20.results.json'), P20=_r('imaging/poles20.results.json'), NR=_r('budget/noread17.results.json'), SD=_r('budget/seeds17.results.json'), FX=_r('imaging/fixed20.results.json'),
-                PR=_r('budget/pair20.results.json'), LF=_r('heat/leaf20.results.json'), HD=_r('budget/hand20.results.json'), DC=_r('budget/docs20.results.json'))
+                PR=_r('budget/pair20.results.json'), LF=_r('heat/leaf20.results.json'), HD=_r('budget/hand20.results.json'), DC=_r('budget/docs20.results.json'), C17=_r('budget/claim17.results.json'))
 f2 = lambda v: "%.2f" % v; f3 = lambda v: "%.3f" % v; r3 = lambda v: "%.3f-%.3f" % tuple(v); r2 = lambda v: "%.2f-%.2f" % tuple(v)
 def _ratio(R):
     ra = R["FX"]["ratio_new_to_old"]; return "%.2f-%.2f" % (min(min(ra["along"][k]) for k in ("calibrated", "bow", "order8", "at17")), max(max(ra["along"][k]) for k in ("calibrated", "bow", "order8", "at17")))
 _al = lambda R: R["PR"]["cases"]["along"]["at17"]; _ax = lambda R: R["PR"]["cases"]["across"]["at17"]; _mk = lambda R, k: R["SD"]["marks"][k]["set_on_four_lots"]
 CHAPTER = [
+ ("Where it stands now. The working document is at version 1.7", [("layers alike along the scan", lambda R: f3(R["SD"]["budget"]["position_new"][0])), ("layers alike across the scan", lambda R: f3(R["SD"]["budget"]["position_new"][1])), ("the picked rows", lambda R: "%d" % R["C17"]["counts"]["by_status"]["ALLOWANCE"]), ("the rows", lambda R: "%d" % R["C17"]["counts"]["rows"]),
+                                                                    ("the whole pair along the scan", lambda R: r3(R["PR"]["cases"]["along"]["at17"]["p90"]["whole"])), ("the illuminator's allotted share", lambda R: "%.0f" % R["L20"]["floor"]["allocation_percent"])]),
  ("Since that review: the light, counted once.", [("the need in the worst listed case, lower", lambda R: f2(R["L20"]["needed"]["worst"][0])), ("the need in the worst listed case, upper", lambda R: f2(R["L20"]["needed"]["worst"][1])), ("the old poles' ceiling", lambda R: f2(R["L20"]["cases"]["B1"]["end_W"][0]))]),
  ("Since that review: the reading at every wafer, used as published.", [("the published figure", lambda R: f2(R["NR"]["chosen"]["noise_nm"])), ("layers alike along the scan", lambda R: f2(R["NR"]["chosen"]["like"][0])), ("layers alike across the scan", lambda R: f2(R["NR"]["chosen"]["like"][1])),
                                                                          ("the reading a fifth would need", lambda R: f2(R["NR"]["for_a_fifth"]["one_reading_nm"])), ("the gap", lambda R: "%.1f" % R["NR"]["for_a_fifth"]["gap"])]),

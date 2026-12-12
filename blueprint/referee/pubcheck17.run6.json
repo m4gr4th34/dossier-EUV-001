@@ -1,0 +1,14 @@
+{
+ "chapter": [
+  34,
+  89
+ ],
+ "figures": 88,
+ "ledger": [
+  42,
+  731
+ ],
+ "note": "pubcheck17.check and pubcheck17.measure as run at the end of chain 10 run 6 (commit 4d8a49c), before version 1.7 was written; kept so that the record of that run is checked against the counts of its day",
+ "paragraphs": 6,
+ "rows": 14
+}

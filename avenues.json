@@ -5739,6 +5739,24 @@
     "hi": 20.1
    },
    {
+    "label": "First rung: 1.844 nm is 7.8 percent inside 2.0 nm",
+    "expr": "100 * (1 - 1.844 / 2.0)",
+    "lo": 7.7,
+    "hi": 7.9
+   },
+   {
+    "label": "First rung: 1.742 nm is 12.9 percent inside 2.0 nm",
+    "expr": "100 * (1 - 1.742 / 2.0)",
+    "lo": 12.8,
+    "hi": 13.0
+   },
+   {
+    "label": "First rung: 18 picked values among 34 rows is more than half",
+    "expr": "18 / 34",
+    "lo": 0.52,
+    "hi": 0.54
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

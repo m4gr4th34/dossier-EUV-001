@@ -1,0 +1,551 @@
+{
+ "counts": {
+  "by_status": {
+   "ALLOWANCE": 18,
+   "COMPUTED": 12,
+   "MODEL": 1,
+   "NOISE": 1,
+   "SIMULATED": 1,
+   "SOURCED": 1
+  },
+  "rows": 34
+ },
+ "not_claimed": 14,
+ "rows": [
+  {
+   "cause": "the scan",
+   "kind": "two",
+   "ledger": "E62, G34",
+   "one": [
+    0.397,
+    0.255
+   ],
+   "row": "the two tables between two layers: gain re-identified before each lot, 100 ppm of drift inside it, 100 ppm of force on the fine stage varying with position (a thousand simulated exposures)",
+   "status": "NOISE",
+   "two": [
+    0.397,
+    0.255
+   ]
+  },
+  {
+   "cause": "light level",
+   "kind": "noise",
+   "ledger": "E48",
+   "one": [
+    0.0045,
+    0.0033
+   ],
+   "row": "wafer: a 0.5% step of light with the plates left as they were",
+   "status": "COMPUTED",
+   "two": [
+    0.0063,
+    0.0047
+   ]
+  },
+  {
+   "cause": "light level",
+   "kind": "noise",
+   "ledger": "H15, E48",
+   "one": [
+    0.0043,
+    0.0043
+   ],
+   "row": "mask: the same step on the mask's uncorrected heating",
+   "status": "COMPUTED",
+   "two": [
+    0.006,
+    0.006
+   ]
+  },
+  {
+   "cause": "light level",
+   "kind": "noise",
+   "ledger": "H18",
+   "one": [
+    0.0344,
+    0.0889
+   ],
+   "row": "mirrors: the same step, not followed by the heaters",
+   "status": "COMPUTED",
+   "two": [
+    0.0487,
+    0.1257
+   ]
+  },
+  {
+   "cause": "cooling plates",
+   "kind": "bound",
+   "ledger": "E33, E48",
+   "one": [
+    0.0167,
+    0.0153
+   ],
+   "row": "heat removal by the plates off by up to 2.1%",
+   "status": "ALLOWANCE",
+   "two": [
+    0.0333,
+    0.0306
+   ]
+  },
+  {
+   "cause": "heater zones",
+   "kind": "noise",
+   "ledger": "H17, H18",
+   "one": [
+    0.0455,
+    0.0391
+   ],
+   "row": "zone steadiness, each of the 42 zones at its own limit",
+   "status": "COMPUTED",
+   "two": [
+    0.0644,
+    0.0553
+   ]
+  },
+  {
+   "cause": "scale between measurements",
+   "kind": "noise",
+   "ledger": "H18, E61",
+   "one": [
+    0.0,
+    0.4453
+   ],
+   "row": "scale across the scan: the settled response to zone steadiness, and the running average of the reading (0.43 nm)",
+   "status": "COMPUTED",
+   "two": [
+    0.0,
+    0.6297
+   ]
+  },
+  {
+   "cause": "heater reference",
+   "kind": "bound",
+   "ledger": "H18",
+   "one": [
+    0.0214,
+    0.0617
+   ],
+   "row": "all heater powers wrong together by 0.5% (a shared reference)",
+   "status": "COMPUTED",
+   "two": [
+    0.0428,
+    0.1233
+   ]
+  },
+  {
+   "cause": "heater position",
+   "kind": "bound",
+   "ledger": "H18",
+   "one": [
+    0.03,
+    0.03
+   ],
+   "row": "the heater pattern displaced on the mirrors",
+   "status": "ALLOWANCE",
+   "two": [
+    0.06,
+    0.06
+   ]
+  },
+  {
+   "cause": "per-wafer reading",
+   "kind": "noise",
+   "ledger": "E61, G33, U26",
+   "one": [
+    0.4301,
+    0.4301
+   ],
+   "row": "the image's position from a running average of the last 10 wafers' readings: the one published figure, 0.43 nm after 10 wafers are averaged (one reading about 1.36 nm)",
+   "status": "ALLOWANCE",
+   "two": [
+    0.6082,
+    0.6082
+   ]
+  },
+  {
+   "cause": "focus",
+   "kind": "noise",
+   "ledger": "E13, E14",
+   "one": [
+    0.03,
+    0.0
+   ],
+   "row": "focus error sliding 17 nm lines",
+   "status": "COMPUTED",
+   "two": [
+    0.0424,
+    0.0
+   ]
+  },
+  {
+   "cause": "focus",
+   "kind": "noise",
+   "ledger": "E22",
+   "one": [
+    0.054,
+    0.0
+   ],
+   "row": "unequal poles times focus error",
+   "status": "COMPUTED",
+   "two": [
+    0.0764,
+    0.0
+   ]
+  },
+  {
+   "cause": "frame temperature",
+   "kind": "bound",
+   "ledger": "D8, G8, G24, G33",
+   "one": [
+    0.0905,
+    0.0815
+   ],
+   "row": "mirror mounts moving on the frame (a third of the mirror-drift row), what a running average of 10 wafers cannot follow: 0.56 of the bound it has over a lot",
+   "status": "ALLOWANCE",
+   "two": [
+    0.1811,
+    0.163
+   ]
+  },
+  {
+   "cause": "frame temperature",
+   "kind": "bound",
+   "ledger": "B3, G6, G24, G33",
+   "one": [
+    0.084,
+    0.084
+   ],
+   "row": "frame drift, what a running average of 10 wafers cannot follow: 0.56 of the bound it has over a lot",
+   "status": "ALLOWANCE",
+   "two": [
+    0.168,
+    0.168
+   ]
+  },
+  {
+   "cause": "frame temperature",
+   "kind": "bound",
+   "ledger": "E35, E40, G24, G33",
+   "one": [
+    0.056,
+    0.056
+   ],
+   "row": "alignment sensor to image (hand-over), what a running average of 10 wafers cannot follow: 0.56 of the bound it has over a lot",
+   "status": "ALLOWANCE",
+   "two": [
+    0.112,
+    0.112
+   ]
+  },
+  {
+   "cause": "mirror sensors",
+   "kind": "noise",
+   "ledger": "D8, G8",
+   "one": [
+    0.1617,
+    0.1455
+   ],
+   "row": "the mirrors' position sensors (a third of the mirror-drift row)",
+   "status": "ALLOWANCE",
+   "two": [
+    0.2286,
+    0.2058
+   ]
+  },
+  {
+   "cause": "mirror servo",
+   "kind": "noise",
+   "ledger": "D8, G8",
+   "one": [
+    0.1617,
+    0.1455
+   ],
+   "row": "what the mirrors' servo leaves (a third of the mirror-drift row)",
+   "status": "ALLOWANCE",
+   "two": [
+    0.2286,
+    0.2058
+   ]
+  },
+  {
+   "cause": "mask seating",
+   "kind": "bound",
+   "ledger": "U21, E54",
+   "one": [
+    0.1395,
+    0.0587
+   ],
+   "row": "mask height: what each blank's flatness map, written out, leaves (8.1 nm at the mask; 15 nm unmapped)",
+   "status": "SOURCED",
+   "two": [
+    0.279,
+    0.1175
+   ]
+  },
+  {
+   "cause": "mask seating",
+   "kind": "noise",
+   "ledger": "E35",
+   "one": [
+    0.1,
+    0.1
+   ],
+   "row": "mask clamping, load to load",
+   "status": "ALLOWANCE",
+   "two": [
+    0.1414,
+    0.1414
+   ]
+  },
+  {
+   "cause": "wafer alignment",
+   "kind": "noise",
+   "ledger": "U15, E61",
+   "one": [
+    0.2887,
+    0.2887
+   ],
+   "row": "wafer alignment at the wafer's edge: 1 nm (3 sigma) a mark, 60 marks a wafer",
+   "status": "MODEL",
+   "two": [
+    0.4082,
+    0.4082
+   ]
+  },
+  {
+   "cause": "wafer clamp",
+   "kind": "noise",
+   "ledger": "E9",
+   "one": [
+    0.2,
+    0.2
+   ],
+   "row": "what does not repeat of the wafer's seating on its burls",
+   "status": "ALLOWANCE",
+   "two": [
+    0.2828,
+    0.2828
+   ]
+  },
+  {
+   "cause": "mask alignment",
+   "kind": "noise",
+   "ledger": "E9",
+   "one": [
+    0.1,
+    0.1
+   ],
+   "row": "the mask alignment sensor",
+   "status": "ALLOWANCE",
+   "two": [
+    0.1414,
+    0.1414
+   ]
+  },
+  {
+   "cause": "floor",
+   "kind": "noise",
+   "ledger": "G10, G17",
+   "one": [
+    0.08,
+    0.08
+   ],
+   "row": "floor vibration reaching the mirrors and frame",
+   "status": "ALLOWANCE",
+   "two": [
+    0.1131,
+    0.1131
+   ]
+  },
+  {
+   "cause": "table forces",
+   "kind": "noise",
+   "ledger": "E48",
+   "one": [
+    0.03,
+    0.03
+   ],
+   "row": "the tables' reaction forces reaching the mirror carriers",
+   "status": "ALLOWANCE",
+   "two": [
+    0.0424,
+    0.0424
+   ]
+  },
+  {
+   "cause": "coolant flow",
+   "kind": "noise",
+   "ledger": "E48",
+   "one": [
+    0.03,
+    0.03
+   ],
+   "row": "water flow shaking the mirrors",
+   "status": "ALLOWANCE",
+   "two": [
+    0.0424,
+    0.0424
+   ]
+  },
+  {
+   "cause": "plate reading",
+   "kind": "noise",
+   "ledger": "G24, E61",
+   "one": [
+    0.0791,
+    0.0791
+   ],
+   "row": "the alignment sensor reading the plate's own mark: 16 marks of 1.0 nm a wafer, averaged over 10 wafers",
+   "status": "ALLOWANCE",
+   "two": [
+    0.1118,
+    0.1118
+   ]
+  },
+  {
+   "cause": "plate",
+   "kind": "bound",
+   "ledger": "G24",
+   "one": [
+    0.004,
+    0.004
+   ],
+   "row": "the plate between its image gratings and its mark (20 mm at 20 ppb/K, 10 mK)",
+   "status": "COMPUTED",
+   "two": [
+    0.008,
+    0.008
+   ]
+  },
+  {
+   "cause": "wafer pattern",
+   "kind": "repeats",
+   "ledger": "E5, E20, E48",
+   "one": [
+    0.1935,
+    0.071
+   ],
+   "row": "the heating pattern left with the plates matched",
+   "status": "SIMULATED",
+   "two": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "cause": "wafer pattern",
+   "kind": "noise",
+   "ledger": "E48",
+   "one": [
+    0.03,
+    0.03
+   ],
+   "row": "what does not repeat of that pattern (the wafer's hold on the burls)",
+   "status": "ALLOWANCE",
+   "two": [
+    0.0424,
+    0.0424
+   ]
+  },
+  {
+   "cause": "mask's light known",
+   "kind": "repeats",
+   "ledger": "H17, H21",
+   "one": [
+    0.1049,
+    0.0892
+   ],
+   "row": "each mask's light known zone by zone, computed for 0.69% at an earlier load (the requirement is now 0.47%)",
+   "status": "COMPUTED",
+   "two": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "cause": "mask model",
+   "kind": "one-sided",
+   "ledger": "H6, H15, H21",
+   "one": [
+    0.2,
+    0.2
+   ],
+   "row": "what the mask's temperature model leaves (it must take out 78% of the heating at the end of the mirrors' life)",
+   "status": "ALLOWANCE",
+   "two": [
+    0.2,
+    0.2
+   ]
+  },
+  {
+   "cause": "table attitude",
+   "kind": "noise",
+   "ledger": "E54",
+   "one": [
+    0.0067,
+    0.0
+   ],
+   "row": "table yaw",
+   "status": "COMPUTED",
+   "two": [
+    0.0095,
+    0.0
+   ]
+  },
+  {
+   "cause": "table attitude",
+   "kind": "noise",
+   "ledger": "E54",
+   "one": [
+    0.0354,
+    0.0354
+   ],
+   "row": "table tilt (an Abbe arm of 0.5 mm, a requirement)",
+   "status": "ALLOWANCE",
+   "two": [
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "cause": "frame temperature",
+   "kind": "bound",
+   "ledger": "E54, E61",
+   "one": [
+    0.045,
+    0.045
+   ],
+   "row": "the frame's scale across the wafer between alignments",
+   "status": "COMPUTED",
+   "two": [
+    0.09,
+    0.09
+   ]
+  }
+ ],
+ "script_sha256": "8d8f1567636b7f5bf60036575438755aa6d2d03e929d230ce2db914b8f10bdad",
+ "statements": 15,
+ "totals": {
+  "like": [
+   1.295,
+   1.343
+  ],
+  "unlike": [
+   1.393,
+   1.411
+  ]
+ },
+ "v17_accept_sha256": "1e1028f0fbd9dd111f316bac2d7162e911cbd8c677b9a22e14bad1b3b03dcc5c",
+ "v17_budgets_sha256": "a9194952d4d43e14750586d8810054556f1d26d3ac62f6bcec2840e68d9447e0",
+ "v17_claim_sha256": "0a0a74f9863fc9778728da39730f8fa4af8f4ba2a692001d784225802c52e210",
+ "v17_design_sha256": "f9abb95416f195d71a93c8d54a075406082c903f1fc69a90fe3fd09b4c64bf09",
+ "v17_judge_sha256": "0682a755dfba9bfc6fd4f2ebe31b195591b7fdb22df4776326c7ca2e9caa9eaf",
+ "v17_maynot_sha256": "103588a7fd0d3ab33d68fd728c3085d59fae6cc3910e13e822d310f72ad4e88e",
+ "v17_overlay_sha256": "f0e60ff30df99211e3d2240a5616a981a07ac4a581004b0bae15aaae2cc36daf",
+ "v17_packages_sha256": "aa167eb16ec59adf0aaa51f83b40d9aa7c0c3eeba8422a013d90357b81c35cd3",
+ "v17_reqa_sha256": "435c6e7756eeb7abd12c4da6b94d825b80736104065fb0557240f3c707d1b9b9",
+ "v17_reqb_sha256": "0950bbda446cd6672b1e4b15fc0c46afc3e2d9c5f1698abb4241b1dd21718969",
+ "v17_status_sha256": "93f41222f46508960c03228e8927f35afe2dffb856aa2009e9a6df4c36871300",
+ "v17_unpublished_sha256": "51d37b37941218c6df554d156908d1202379ab6ed752269d6c7f2ad1c13d471c",
+ "validation_ok": true
+}

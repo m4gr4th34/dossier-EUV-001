@@ -517,6 +517,8 @@ _sheet3("Dose, image and overlay as a system", "%d pulses per point at %.3f m/s;
 INSTR_NOW = {**INSTR, **INSTR_NOW}; WALLS_NOW = {**WALLS, **WALLS_NOW}
 EXEMPT["G37"] = "the classing and wording of the build tests themselves, not a claim a test settles"
 EXEMPT["U10"] = "a ruling struck on 2026-12-11 and replaced by U13; kept in the ledger as the record; nothing is scored against it"
+# CHAIN 10 RUN 7 (2026-12-12): the claim of version 1.7 and what claim17.py computes are settled, if at all, by the test of overlay as a whole
+_set(21, rows_add=["G38", "E67"])
 def requirement_table():
     """The requirement as it stands (chain 9 run 6), from the constants the models use; BLUEPRINT.md carries it between REQ17 BEGIN / END."""
     import sys as _s

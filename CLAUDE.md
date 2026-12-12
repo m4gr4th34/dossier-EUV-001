@@ -1681,6 +1681,53 @@ verification script, and its claim ledger all live here.
   106. Audit: the eleventh pass's findings on the marks, the superseded row and the once-a-lot case RESOLVED; notes on four others; one
   new OPEN (the tests describe the present point and most cannot be run), one RESOLVED (the gas catch). 929 checks (926 numeric);
   170 resolved / 179 open. NEXT: run 7, v1.7 as ONE current document, named for what it is (QUEUE 12 row 7).
+  Chain 10 run 7 - **`blueprint/BLUEPRINT.md` is VERSION 1.7: ONE CURRENT DOCUMENT, NAMED FOR WHAT IT IS (a requirement, an allocation
+  and twelve open work packages) - NOT A BLUEPRINT, NOT A CANDIDATE, NOT REVIEWED (the twelfth pass = run 8). Never call it a blueprint
+  or a proposed blueprint.** `G38` (OPEN-UNVERIFIED) = the claim of v1.7 as a position (G31 superseded); `E67` (OPEN-UNVERIFIED) = what
+  `budget/claim17.py` computes itself. No web reading. `budget/claim17.py` (+results, ~1 min; edits no model; in deps17 with
+  build_tests.py as a dependency) assembles TWELVE BLOCKS tagged `<!-- V17 ... BEGIN / END -->` (the tag PACKAGES17 was taken by a
+  chain 9 block): V17 STATUS, REQA, REQB (either side of the unchanged REQ17 table), CLAIM (15 statements + 14 things NOT claimed),
+  JUDGE (ten judgements), MAYNOT (the eleventh referee's 13 items answered), ACCEPT (A1-A12 scored by the drafter: A3, A5, A7, A11 FAIL,
+  the rest PARTLY), DESIGN (16 rows, each 'changed' or 'as it was' against v1.6), BUDGETS (nine lines), OVERLAY (THE 34 ROWS OF THE
+  PRESENT POSITION, rebuilt by `pair20.rows_of_the_position()` and checked to total 1.295 / 1.343 nm alike and 1.393 / 1.411 nm unlike, the
+  figures on file; 18 picked values; then the cases), PACKAGES (hand20.table's twelve, 12 of 12 without a design), UNPUBLISHED (eight
+  things nobody publishes). `reading17()` = the drafter's column (P1 NOT MET, P2 NOT MET, P3 / P4 not claimed, P5 NOT YET RUN, P6
+  stated), now the FIRST column of the proposal table, before the eleventh referee's. `handwritten(cur)` -> copy in
+  `referee/v17.handwritten.md` (rewrite it after ANY hand-written change to the current part). LAYOUT (current, 487 lines): title
+  ('... v1.7 (not a blueprint)'); V17 STATUS; intro; '## The requirement, as it stands for version 1.7'; '## What v1.7 claims, and where
+  the claim stops' (the ONLY place the claim is stated); 'Two tests'; '## The acceptance test, scored for version 1.7'; '## The design
+  point of version 1.7'; '## The budgets of version 1.7' with '### The overlay rows of the present position'; '## The twelve work
+  packages, none with a design'; '## What nobody publishes'; sheets and walls (generated); walls; rung 2. **HISTORY gained, right
+  after its table: '### The status of v1.6-candidate as left by its eleventh referee pass and chain 10, runs 1 to 6 (the record)' -
+  v1.6's hand-written status paragraphs, the marker sentence, STATUS16 and its intro VERBATIM; then, each heading one level lower and
+  nothing else changed, the eleventh findings, the six 'Since the eleventh review' sections, v1.6's requirement and claim, the
+  paragraph that closed the proposal table then, its acceptance table, design point, budgets and work packages; then '### Figures
+  withdrawn in the work toward v1.7'.** WHAT v1.7 SAYS (every figure with its conditions; nothing called closed): alike 1.295 / 1.343 nm
+  of 1.4 nm (+7.5% / +4.1%; NO fifth; an allocation; on the running average of ten wafers at 0.43 nm and a frame slow over four lots); one
+  reading a wafer 2.194 / 2.874 OUTSIDE; the pair at the 90th-percentile machine 1.396-1.399 nm (machine's part vs 1.4) and 1.742-1.844 nm (whole vs
+  2.0) along the scan, 1.982-1.984 with every condition at its limit, from marks alone 2.571-2.903 OUTSIDE, NO fifth under either
+  scoring, counting toward nothing until the author rules on U13; light +20.3 to +24.5% in the worst listed case ONLY at the allotted
+  66%, +15.7 to +20.2% at the low end of the inferred share; 142.5-146.5 wph worst at the ceiling and the allotted share; wavefront
+  0.2367 / 0.2368 nm (room 0.0033 / 0.0032); tables 0.128 / 0.130 / 0.070 nm one exposure, rows 0.397 / 0.255; heaters 40.7 W, 3.7 mW;
+  dose OPEN; focus 46 of 70 nm and line width 0.155 of 0.34 nm CARRIED from v1.6, not worked again; 12 of 12 packages without a design;
+  36 tests, at least 26 at a wall. NOT recomputed: two machines, the other wafer table; the one-reading and frame cases are computed
+  with the earlier across-scan tables' row (said in the table). consistency.py: v1.6's checks read its record - `V16` (record +
+  proposal table), `HEAD11` (the record's status paragraphs), the as-refereed comparison with headings promoted back, chk_v16 without
+  its hand-written and title checks, chk_eleventh_col finding its column by header; run 6's measured counts are read from
+  `referee/pubcheck17.run6.json`; NEW chk_v17 (the 12 blocks and REQ17 whole; title; REFUSED17 strings outside the MAYNOT block and the
+  proposal rows; the drafter's column first and claiming nothing met; hand-written text against the kept copy; History order; 13
+  statements of the claim against results; 14 tamper self-tests), plus checks on claim17.results.json, the ledger and the measured
+  'minority'. **RULE for the next version: give the new current sections headings that differ from the old ones and keep the old
+  headings' text in History with one more '#', so `B.index("## X")` keeps finding the record.** `tamper17.py`: 14 surfaces of v1.7 and
+  the tests; 307 of 307 single changes caught (about 15 minutes). pubcheck17.py: a seventh paragraph (the chapter's new 'Where it
+  stands now'); 94 key figures; measure 40 of 104 on the page, 42 of 731 in the rows. In the current part never write: 'v1.6
+  AS REFEREED', 'v1.6-candidate', '0.917 / 0.782', '1.449-1.579', 'first design by hand', 'two and a half times', 'sourced by
+  inference', 'keeps a fifth', '24 of the 36', 'the model expects 0.111' (the MAYNOT block may quote the referee). `/tmp/b/r21/s2.py`
+  rebuilds BLUEPRINT.md from `/tmp/b/BLUEPRINT.pre107.md` (scratch). Chapter: a new opening paragraph 'Where it stands now' (v1.7 in
+  plain words), the old one renamed 'The eleventh review', and 'Since that review: one document, named for what it is'. Build tests 36,
+  rows covered 125 (G38, E67 on the overlay-as-a-whole test). Audit: the eleventh pass's contradictions and wording findings RESOLVED
+  as far as the current document goes; one new OPEN (v1.7 itself, unreviewed). 932 checks (929 numeric); 172 resolved / 178 open.
+  NEXT: run 8, the TWELFTH referee pass; then APPLY THE STOP RULE.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1706,7 +1753,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 170 RESOLVED and 179 OPEN (including
+  `editions/dossier.source.html` publishes 172 RESOLVED and 178 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

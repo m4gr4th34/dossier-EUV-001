@@ -958,9 +958,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: 42 of 731 numbers is about one in seventeen
 - [PASS] First rung: one reading good to 0.61 nm is 2.2 times finer than 1.36 nm
 - [PASS] First rung: a dose mark of 0.4 percent is a fifth inside 0.5 percent
+- [PASS] First rung: 1.844 nm is 7.8 percent inside 2.0 nm
+- [PASS] First rung: 1.742 nm is 12.9 percent inside 2.0 nm
+- [PASS] First rung: 18 picked values among 34 rows is more than half
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 929 checks · 929 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 932 checks · 932 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

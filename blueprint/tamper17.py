@@ -3,8 +3,8 @@
 Not the referee's: theirs are in referee/.
 
 It copies the repository to a throw-away folder, and there changes ONE number on ONE line at a time in the places a builder
-reads, and counts how often consistency.py notices. Since version 1.6 the surfaces are those of the CURRENT part of
-BLUEPRINT.md (everything before History) and of BUILD_TESTS.md:
+reads, and counts how often consistency.py notices. The surfaces are those of the CURRENT part of BLUEPRINT.md (everything
+before History; since chain 10 run 7 that is version 1.7, whose blocks are tagged 'V17 ...') and of BUILD_TESTS.md:
   (a) the prose of the section 'The requirement' of version 1.6 (it was the requirement section of version 1.5 in run 6;
       that run's counts are kept in referee/tamper17.run6.results.json);
   (b) the table of the requirement as it stands (between REQ17 BEGIN / END);
@@ -12,7 +12,8 @@ BLUEPRINT.md (everything before History) and of BUILD_TESTS.md:
   (d) the 'Pass' line of each build test in BUILD_TESTS.md - its first number, then its last;
   (e) the status; (f) the claim and its judgements; (g) the proposal table, the first number of each row (it lies in the
   newest referee's column since the eleventh review) and (m) the first number of the drafter's column for version 1.6; (h) the acceptance table; (i) the design point; (j) the budgets and the 34 overlay rows;
-  (k) the twelve work packages - for (e) to (k) the first number of each line;
+  (k) the twelve work packages - for (e) to (k) the first number of each line; (n) the eleventh referee's list as answered
+      and the list of what nobody publishes - the last number of each line;
   (l) every line written by hand (the introduction, the proposal test with the earlier referees' columns, section notes, the
       walls, the second rung) - its last number.
 The public chapter page and the ledger rows are NOT surfaces here: how much of them the checker guards is measured in
@@ -49,22 +50,23 @@ def main():
     cur = B[:B.index("## History")]
     def lines_between(text, a, b): i = text.index(a); return text[i:text.index(b, i)].split("\n")
     def block(tag): return [l for l in lines_between(cur, "<!-- %s BEGIN" % tag, "<!-- %s END -->" % tag)[1:] if l.strip()]
-    req = lines_between(cur, "## The requirement\n", "## What v1.6 claims"); tab = set(lines_between(cur, "<!-- REQ17 BEGIN", "<!-- REQ17 END -->"))
-    sys.path.insert(0, os.path.join(bp, "budget")); import claim16 as C16; hw = set(C16.handwritten(cur).split("\n")); prow = [l for l in cur.split("\n") if re.match(r"\| P[1-6] \|", l)]
-    hd = [l for l in cur.split("\n") if l.startswith("| # | Proposal condition |")][0].split("|"); k16 = [i for i, x in enumerate(hd) if x.strip().startswith("Drafter's reading of v1.6")][0]
+    req = lines_between(cur, "## The requirement, as it stands for version 1.7\n", "## What v1.7 claims"); tab = set(lines_between(cur, "<!-- REQ17 BEGIN", "<!-- REQ17 END -->"))
+    sys.path.insert(0, os.path.join(bp, "budget")); import claim17 as C17; hw = set(C17.handwritten(cur).split("\n")); prow = [l for l in cur.split("\n") if re.match(r"\| P[1-6] \|", l)]
+    hd = [l for l in cur.split("\n") if l.startswith("| # | Proposal condition |")][0].split("|"); k16 = [i for i, x in enumerate(hd) if x.strip().startswith(C17.COL17)][0]
     hand = [l for l in cur.split("\n") if l in hw and l.strip() and not l.startswith("<") and not l.startswith("|---")] + prow      # a proposal row's last number lies in an earlier column, kept as the record
     surfaces = [("a. the requirement's prose", F, B, [l for l in req if l.strip() and l not in tab and not l.startswith("<!--") and not l.startswith("## ")], ("first",)),
                 ("b. the requirement as it stands", F, B, [l for l in lines_between(cur, "<!-- REQ17 BEGIN", "<!-- REQ17 END -->")[1:] if l.startswith("| ") and not l.startswith("|---")], ("first",)),
                 ("c. the sheets' numbers", F, B, [l for l in lines_between(cur, "<!-- SPEC SHEETS BEGIN", "<!-- SPEC SHEETS END -->") if l.startswith("- **Numbers:**")], ("first", "last")),
                 ("d. the build tests' pass marks", G, T, [l for l in T.split("\n") if l.startswith("- **Pass:**")], ("first", "last")),
-                ("e. the status", F, B, block("STATUS16"), ("first",)),
-                ("f. the claim and its judgements", F, B, block("CLAIM16") + block("JUDGE16"), ("first",)),
-                ("g. the proposal table, the first number of each row (the newest referee's column)", F, B, prow, ("first",)),
-                ("m. the drafter's column of the proposal table for version 1.6", F, B, prow, ("cell16",)),
-                ("h. the acceptance table", F, B, [l for l in block("ACCEPT16") if l.startswith("| A")], ("first",)),
-                ("i. the design point", F, B, [l for l in block("DESIGN16") if not l.startswith("|---")][1:], ("first",)),
-                ("j. the budgets and the overlay rows", F, B, [l for l in block("BUDGETS16") + block("OVERLAY16") if l.startswith("| ") and not l.startswith("|---")], ("first",)),
-                ("k. the twelve work packages", F, B, [l for l in block("PACKAGES16") if not l.startswith("|---")][1:], ("first",)),
+                ("e. the status", F, B, block("V17 STATUS"), ("first",)),
+                ("f. the claim and its judgements", F, B, block("V17 CLAIM") + block("V17 JUDGE"), ("first",)),
+                ("g. the proposal table, the first number of each row", F, B, prow, ("first",)),
+                ("m. the drafter's column of the proposal table for version 1.7", F, B, prow, ("cell16",)),
+                ("h. the acceptance table", F, B, [l for l in block("V17 ACCEPT") if l.startswith("| A")], ("first",)),
+                ("i. the design point", F, B, [l for l in block("V17 DESIGN") if not l.startswith("|---")][1:], ("first",)),
+                ("j. the budgets and the overlay rows", F, B, [l for l in block("V17 BUDGETS") + block("V17 OVERLAY") if l.startswith("| ") and not l.startswith("|---")], ("first",)),
+                ("k. the twelve work packages", F, B, [l for l in block("V17 PACKAGES") if l.startswith("| ") and not l.startswith("|---")][1:], ("first",)),
+                ("n. the eleventh referee's list answered, and what nobody publishes", F, B, [l for l in block("V17 MAYNOT") if not l.startswith("|---")][1:] + block("V17 UNPUBLISHED"), ("last",)),
                 ("l. what is written by hand", F, B, hand, ("last",))]
     out = {}
     try:

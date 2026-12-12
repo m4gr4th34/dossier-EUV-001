@@ -1,8 +1,8 @@
 {
  "a. the requirement's prose": {
-  "caught": 4,
+  "caught": 3,
   "missed": [],
-  "tried": 4
+  "tried": 3
  },
  "b. the requirement as it stands": {
   "caught": 10,
@@ -20,16 +20,16 @@
   "tried": 72
  },
  "e. the status": {
-  "caught": 9,
+  "caught": 7,
   "missed": [],
-  "tried": 9
+  "tried": 7
  },
  "f. the claim and its judgements": {
-  "caught": 23,
+  "caught": 20,
   "missed": [],
-  "tried": 23
+  "tried": 20
  },
- "g. the proposal table, the first number of each row (the newest referee's column)": {
+ "g. the proposal table, the first number of each row": {
   "caught": 6,
   "missed": [],
   "tried": 6
@@ -40,29 +40,34 @@
   "tried": 12
  },
  "i. the design point": {
-  "caught": 19,
+  "caught": 16,
   "missed": [],
-  "tried": 19
+  "tried": 16
  },
  "j. the budgets and the overlay rows": {
-  "caught": 68,
+  "caught": 62,
   "missed": [],
-  "tried": 68
+  "tried": 62
  },
  "k. the twelve work packages": {
-  "caught": 11,
+  "caught": 12,
   "missed": [],
-  "tried": 11
+  "tried": 12
  },
  "l. what is written by hand": {
-  "caught": 475,
+  "caught": 44,
   "missed": [],
-  "tried": 475
+  "tried": 44
  },
- "m. the drafter's column of the proposal table for version 1.6": {
+ "m. the drafter's column of the proposal table for version 1.7": {
   "caught": 4,
   "missed": [],
   "tried": 4
  },
- "script_sha256": "287a690c8ce5d5c7bf6f5a8f603f61330e9f04215ec5886eec1c0997ec33e292"
+ "n. the eleventh referee's list answered, and what nobody publishes": {
+  "caught": 19,
+  "missed": [],
+  "tried": 19
+ },
+ "script_sha256": "99af9f61256a18382debd733c3840c616d85cd0dff80c2dd0589fa87a387169a"
 }

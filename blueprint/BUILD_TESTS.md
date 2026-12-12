@@ -213,7 +213,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-21  Overlay as a whole, and whether the rows are independent
 
-- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25, E52, E54, E51, U9, U13, G31, E57, E61, E64, G35, E62, G33; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
+- **Settles:** ledger E26, E29, E40, E42, G19, E45, E48, G25, E52, E54, E51, U9, U13, G31, E57, E61, E64, G35, E62, G33, G38, E67; budget rows: overlay - independence; cross - allowances shared with the scan direction; overlay - what changes between two layers, row by row
 - **Test article:** One machine against itself over days, with reference wafers carrying 17 nm lines and coarse marks. A second machine only to report the two-machine figure, which is a stated limit of this design and not a pass mark.
 - **Measure:** Overlay of a second layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 nm lines, and 17 nm lines over a coarse feature. Then the same with the second layer given half the dose, so that the heat in wafer and mask differs between the layers while the heaters hold the mirrors' heat as it was, and the overlay averaged over the wafers to leave the part that repeats. Then, at full dose, with every heater zone of every mirror stepped by its steadiness figure between the layers.
 - **Pass:** Mean plus three standard deviations, one machine, both layers on the same wafer table with the same field layout, the image position taken from a running average of the last 10 wafers' readings (G33). LAYERS PRINTED ALIKE (the same mask or masks of equal light, the same dose): the requirement is 1.4 nm; the budget as it stands expects 1.295 nm along the scan and 1.343 nm across it (+7.5% and +4.1%): inside the requirement and NOT a fifth inside it, so the mark of this test is the requirement itself, 1.4 nm, and the 1.12 nm that a fifth would ask is reported as not expected. THE PAIR OF LAYERS A CHIP USES (17 nm lines under the leaf-shaped dipole over contacts under four poles, each placed from its marks, the profile measured at 17 places in both directions and written into one mask), read on the device patterns, for a machine at the 90th percentile of fixed difference: the machine's part is expected at 1.396-1.399 nm along the scan and 1.413-1.415 nm across it against 1.4 nm, and the whole pair at 1.742-1.844 nm and 1.760-1.861 nm against 2.0 nm (1.982-1.984 nm with every stated condition at its limit together). Neither scoring has a fifth, and which scoring applies awaits the author's ruling (U13). The other wafer table or a second machine: 2.0 nm, a stated limit, not recomputed for the present poles.
@@ -430,6 +430,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E64 | OPEN-UNVERIFIED | BT-21, BT-30 |
 | E65 | OPEN-UNVERIFIED | BT-12, BT-34, BT-36 |
 | E66 | OPEN-UNVERIFIED | BT-12 |
+| E67 | OPEN-UNVERIFIED | BT-21 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G2 | OPEN-UNVERIFIED | BT-15 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
@@ -461,6 +462,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G34 | OPEN-UNVERIFIED | BT-10, BT-11, BT-31 |
 | G35 | OPEN-UNVERIFIED | BT-21, BT-30 |
 | G36 | OPEN-UNVERIFIED | BT-01, BT-03, BT-27, BT-34, BT-36 |
+| G38 | OPEN-UNVERIFIED | BT-21 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
