@@ -1728,6 +1728,62 @@ verification script, and its claim ledger all live here.
   rows covered 125 (G38, E67 on the overlay-as-a-whole test). Audit: the eleventh pass's contradictions and wording findings RESOLVED
   as far as the current document goes; one new OPEN (v1.7 itself, unreviewed). 932 checks (929 numeric); 172 resolved / 178 open.
   NEXT: run 8, the TWELFTH referee pass; then APPLY THE STOP RULE.
+  **Chain 10 run 8, TWELFTH REFEREE PASS (2026-12-12): v1.7 FAILED - 17 findings, 6 major (7 moderate, 4 minor); the referee scored
+  P1-P5 NOT MET, P6 MET, AND JUDGED THAT THE PROJECT HAS REACHED A GENUINE WALL FOR THE BAR IT WAS GIVEN. THE STOP RULE APPLIES: THE CYCLE
+  OF DRAFTING AND REVIEW HAS STOPPED. NO CHAIN IS RUNNING AND NONE IS SCHEDULED. It is NOT a blueprint, NOT a proposed blueprint, NOT a
+  candidate; never say otherwise, and never say 'I think I have a blueprint'.** Rebuilt independently and found to AGREE: all 34 overlay
+  rows and their totals (1.290 / 1.342 nm against 1.295 / 1.343), every case of the pair of layers, the scan length, every watt, share,
+  spare and wafers-per-hour figure, the laser, the wavefront sum, the dose line, the hand numbers. Not rebuilt: the tables' statistics,
+  heat, the image model, the ray trace, the fixed difference on the mirror maps. What failed is WHAT THE FIGURES LEAVE OUT; every major
+  that could be rerun is confirmed by the drafter (`E68`, OPEN-UNVERIFIED; `budget/twelfth17.py` + results, 15 of 15 figures within
+  tolerance of `referee/twelfth_figures.json`; the report, figures and 202 tamperings are kept whole in `blueprint/referee/twelfth_*`):
+  (1) 12 of 12 packages without a design; (2) at least 27 of 36 tests cannot be run (BT-33 needs BT-30's measurement), none names an
+  instrument on file, BT-21's mark (1.4 nm, the requirement itself) is failed about half the time by a machine behaving as the budget
+  (the referee's 44% / 52%; not rerun), BT-17 asks a fifth dose does not have; (3) overlay has no fifth anywhere and 'inside 1.4 nm' is
+  lost with the 18 picked rows a tenth larger (1.380 / 1.421 nm; x1.25 1.511 / 1.539); **(4, NEW) THE RUNNING AVERAGE HAS NO BEGINNING: after a
+  mask load there are not ten readings - with 1 / 2 / 3 / 5 readings alike layers are 2.194 / 2.879, 1.705 / 2.129, 1.514 / 1.818, 1.363 / 1.538 nm; over a whole lot
+  of 25 with the average started afresh 1.437 / 1.701 nm, OUTSIDE 1.4 (unlike 1.525 / 1.747); no row, rule or test covers it; 'inside 1.4 nm' may
+  be said ONLY 'from the tenth wafer after a mask is loaded'; and the mask-alignment row (0.10 nm), the mask sheet (0.4 nm at the mask)
+  and BT-15 ask 0.1 nm of the same kind of reading the design takes as 1.36 nm (row at 0.43 nm: 1.428 / 1.472 nm, outside)**; (5) the pair's
+  scoring (U13) and whether 130 wph is a rating wait on the author; **(6) THE LIGHT CHAIN HOLDS A FACTOR NO TEXT LISTS: BT-04's listed
+  factors give 0.873%, not 0.79%; `light/budget.py` has a further 0.90 'held back for dose control' (0.786%; x 66% = the 0.52% on
+  file), which the source sheet says is counted inside the 415 W - possibly counted twice (then 0.576% and an illuminator at 59.0%
+  for a fifth); NOT settled; judgement 9 ('66% covers every loss that is not a mirror's') WITHDRAWN**; dose at its own 0.35% + 0.2%
+  sensor = 0.403% of 0.5% (19.4% to spare, not a fifth), and published figures at >= 200 W are at the 0.5% level. Moderate: 0.43 nm
+  read as 3 sigma of position AND scale is in no source (as 1 sigma: 2.160 / 2.788 nm) - the drafter's inferences moved out of the REPORTED rows
+  U26 / U33 into **`U35` (OPEN-UNVERIFIED)**; the 52 mK trim against 0.14 K resolved / 1-2 K absolute / 1.6 K across a blank on the
+  walls list ('nothing read gives a figure' WITHDRAWN); mask clamping picked at 0.10 nm against measured 0.62 nm and up (U16): 1.688 / 1.662 nm,
+  outside; focus and line width carried, other table / two machines without a figure; twelve contradictions (listed in the report; NOT
+  repaired); the checker noticed 157 of 202 single changes (114 of 114 on the current document and the test list; 11 of 33 on the
+  public page; 3 of 22 in the ledger's claim text) and cannot tell whether a script computes the right thing; 'every stated condition
+  at its limit' is four conditions, not a bound. Minor: three old-pole overlay rows unmarked; **`B3` LOWERED to OPEN-UNVERIFIED** (23
+  rows of chapter 2 keep OPEN-CAVEATED; earlier paragraphs of this file still show old labels: the ledger is right); stale lines; the
+  unlike total not reproducible by the printed rule (1.404 / 1.420 against 1.393 / 1.411). **THE WALL JUDGEMENT (the referee's, accepted
+  by the drafter; `G39`, OPEN-UNVERIFIED): P1 and P4 rest on designs, craft and instruments nobody publishes (or on the author's ruling
+  whether they should ask for less); P2's overlay needs a reading 2.2x finer than the one published figure or a frame 3x steadier and
+  18 of its 34 rows are a real machine's unpublished budget, its pair waits on the author, its dose on the source maker; P5 follows;
+  P3 ALONE could be changed by work within reach (the start of a lot stated and budgeted; the light chain's factor settled; a traced
+  illuminator; the twelve contradictions) - 'worth one housekeeping run for the record's sake; not a reason to spin another cycle';
+  it would not change the verdict. A thirteenth pass would score P1, P2, P4, P5 as the tenth, eleventh and twelfth did.**
+  BLUEPRINT.md is v1.7 AS REFEREED (592 lines before History): a hand-written status paragraph above the V17 STATUS block, the section
+  '## What the twelfth referee pass found (2026-12-12)' above the requirement (verdict, the 17 findings, what is withdrawn, what may not
+  be said, the wall judgement, the drafter's decisions), the twelfth referee's score as the FIRST column of the proposal table, the
+  drafter's v1.7 column second ('before that review'); the V17 blocks, title and REQ17 are compared character for character with
+  `referee/BLUEPRINT.as_refereed_twelfth.md` (the tests as read: `referee/BUILD_TESTS.as_refereed_twelfth.md`); `referee/v17.handwritten.md`
+  rewritten. consistency.py: chk_twelfth / chk_twelfth_col (19 + 9 statements, findings numbered 1-17 with grades 6 / 7 / 4, nine tamper
+  self-tests); chk_v17 expects the drafter's column SECOND. pubcheck17.py: the chapter's new 'Where it stands now' paragraph (eight key
+  figures from twelfth17) and the v1.7 paragraph renamed 'Version 1.7, as written before its twelfth review'; measure 47 of 123 on
+  the page, 42 of 738 in the rows. tamper17.py: 361 of 361 single changes to the current document and the tests caught (about 20 minutes). Build tests 36 (as refereed), rows covered 127 (U35 on BT-28, B3 on BT-24; E68,
+  G39 exempt). LESSON (an eighth time, and the last of this cycle): the figures were right and the STATE they describe was never
+  asked about - a steady-state figure (an average of ten, a machine mid-lot) was quoted without asking how the machine gets there;
+  and a factor lived in a script and in no text. Before quoting a figure, say from when it holds and list every factor in words.
+  **WHAT THE DOCUMENT IS NOW: a requirement drawn from published machine figures, an allocation whose arithmetic three independent
+  referees have rebuilt, twelve open work packages each with the number it must meet, 36 tests of which at least 27 wait on instruments
+  nobody publishes, and twelve referee passes published in full. FOR THE AUTHOR (nothing else is to be done until he rules; do NOT
+  start a chain on your own): (a) whether P1 and P4 are re-scoped, or the deliverable stays what v1.7 calls itself; (b) how the pair of
+  unlike layers is scored (U13); (c) whether 130 wph is a rating at 20 mJ/cm2 or binds every layer; (d) whether to go on to the 13 nm
+  chapter on the same terms, bring in people or data, run the one housekeeping run on P3, or stop; plus the older ones ('release
+  chapter 1' + F1-F5; the REPORTED doctrine question).** 937 checks (934 numeric); 174 resolved / 194 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1753,7 +1809,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 172 RESOLVED and 178 OPEN (including
+  `editions/dossier.source.html` publishes 174 RESOLVED and 194 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

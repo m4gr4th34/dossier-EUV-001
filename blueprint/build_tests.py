@@ -519,6 +519,10 @@ EXEMPT["G37"] = "the classing and wording of the build tests themselves, not a c
 EXEMPT["U10"] = "a ruling struck on 2026-12-11 and replaced by U13; kept in the ledger as the record; nothing is scored against it"
 # CHAIN 10 RUN 7 (2026-12-12): the claim of version 1.7 and what claim17.py computes are settled, if at all, by the test of overlay as a whole
 _set(21, rows_add=["G38", "E67"])
+# CHAIN 10 RUN 8 (2026-12-12), the twelfth referee pass: the tests stay as refereed; only the coverage of the new ledger rows is added
+EXEMPT["E68"] = "the drafter's reruns of the twelfth referee pass: a record of what the present figures leave out, not a claim a test settles"
+EXEMPT["G39"] = "the position taken after the twelfth referee pass: a decision to stop, not a claim a test settles"
+_set(28, rows_add=["U35"]); _set(24, rows_add=["B3"])
 def requirement_table():
     """The requirement as it stands (chain 9 run 6), from the constants the models use; BLUEPRINT.md carries it between REQ17 BEGIN / END."""
     import sys as _s

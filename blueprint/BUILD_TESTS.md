@@ -240,7 +240,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-24  Vibration: the floor, the isolation and how far the image moves
 
-- **Settles:** ledger G10, G6, E7, G16, G17, E48, U23, G30, E55; budget rows: isolation - rows met on a VC-D floor; isolation - first resonance and corner restated; isolation - carriers at 950 Hz with a 0.5 Hz corner; overlay - table reaction forces 0.03; overlay - coolant flow 0.03, laminar
+- **Settles:** ledger G10, G6, E7, G16, G17, E48, U23, G30, E55, B3; budget rows: isolation - rows met on a VC-D floor; isolation - first resonance and corner restated; isolation - carriers at 950 Hz with a 0.5 Hz corner; overlay - table reaction forces 0.03; overlay - coolant flow 0.03, laminar
 - **Test article:** The assembled frame, tables and at least the last mirror on their isolators, on a floor that can be shaken.
 - **Measure:** Table error and mirror position against the frame, with both tables scanning at full acceleration, while the floor is driven to 6.25 micrometres per second in each third-octave band from 0.25 to 80 Hz (the level below 1 Hz is an assumption carried down from above it); the frame's own motion as a spectrum; the first resonance of the structure that sets each mirror's tilt against the others; and how far the image moves for a known bending of that structure, read through the optics.
 - **Pass:** Image motion from the floor no more than 0.08 nm (three standard deviations; the overlay row), using the MEASURED ratio of image motion to bending. By the model, with the air mounts' corner at 0.5 Hz - the figure the maker's engineers call typical (U23) - that asks every mirror carrier to be resonant at 947 Hz or above (634 Hz with a well-damped isolator); with a corner at 1.5 Hz it would ask 1393 Hz. Corner frequency measured: 0.5 Hz or below.
@@ -276,7 +276,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-28  Offset of fine lines through the optics, at every wafer
 
-- **Settles:** ledger H13, G13, G17, G24, U18, U26, E55, G30, G33, E61, U33; budget rows: overlay - a running average of the last ten wafers' readings, 0.43 nm; throughput - per-wafer measurement 0.16-0.84 s; overlay - image re-zeroed at every wafer; overlay - plate reading 0.05
+- **Settles:** ledger H13, G13, G17, G24, U18, U26, E55, G30, G33, E61, U33, U35; budget rows: overlay - a running average of the last ten wafers' readings, 0.43 nm; throughput - per-wafer measurement 0.16-0.84 s; overlay - image re-zeroed at every wafer; overlay - plate reading 0.05
 - **Test article:** A plate of three detector pairs on the wafer table, 20 mm off the path to the first field; marks at the product's pitch and coarse marks on the mask.
 - **Measure:** The position of the image of a mark of 34 nm pitch and of a coarse mark at three places across the arc, read inside each wafer exchange; the wafer table's own error during each reading, from sensors its loop does not use; the time the reading adds to each wafer.
 - **Pass:** The fine lines' offset and the scale across the scan, read through the optics at three places of the arc at every wafer and USED AS A RUNNING AVERAGE OF THE LAST 10 WAFERS (G33). Mark: the ten-wafer average repeats to 0.43 nm (three standard deviations), the one figure published for a scanner's image sensor (U26); one reading is then about 1.36 nm. WHAT A FIFTH WOULD NEED: one reading good to 0.61 nm, 2.2 times finer, or the frame's bounds at 0.35 of their size (E61). Of a reading, the wafer table's own motion takes no more than 0.02 nm: it starts 30 ms after the table's move ends and lasts 40 ms. No more than 0.84 s a wafer.
@@ -381,6 +381,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | Ledger row | Label | Build tests |
 |---|---|---|
 | B2 | OPEN-UNVERIFIED | BT-10 |
+| B3 | OPEN-UNVERIFIED | BT-24 |
 | B6 | OPEN-UNVERIFIED | BT-12 |
 | D8 | OPEN-UNVERIFIED | BT-08 |
 | E1 | OPEN-UNVERIFIED | BT-04, BT-25 |
@@ -505,6 +506,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | U32 | REPORTED | BT-01 |
 | U33 | REPORTED | BT-28 |
 | U34 | REPORTED | BT-05, BT-17 |
+| U35 | OPEN-UNVERIFIED | BT-28 |
 
 Unverified or reported rows that BLUEPRINT.md cites and no test settles, with the reason:
 
@@ -525,12 +527,14 @@ Unverified or reported rows that BLUEPRINT.md cites and no test settles, with th
 - E56: the record of what was regenerated here and of the checker's measured catch rates: not a property of the machine
 - E58: the drafter's reruns of the eleventh referee pass: a record of what the review found, not a property of the machine
 - E6: an early overlay roll-up, superseded by E9 and by the budgets since
+- E68: the drafter's reruns of the twelfth referee pass: a record of what the present figures leave out, not a claim a test settles
 - E8: superseded by the rigorous image calculation (E10, E13)
 - G12: a classing of the tests themselves against the measurements on file: settled by reading metrology sources, not by a build test
 - G14: what is public on the measurements the tests need: background to the walls, not a number this machine is tested against
 - G15: the classing of the build tests themselves: settled by running the tests, not by one of them
 - G21: reported precedent for the source's power: settled by reading, the source's own test is the Source test
 - G37: the classing and wording of the build tests themselves, not a claim a test settles
+- G39: the position taken after the twelfth referee pass: a decision to stop, not a claim a test settles
 - H14: patents on mirror heating: background, nothing this machine is tested against
 - H3: a risk ranking, the drafter's judgment: nothing to measure
 - J1: a maker's report on another optics set

@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 92 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>172 resolved · 178 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>174 resolved · 194 open</b></span>
   </div>
 
 <section>
@@ -1778,9 +1778,99 @@ active: dossier.html
     <div class="body">The hand number for the hydrogen leaving the gaps under the cooling plates took the plates as 10 mm long, the default of a model’s function; the design’s plates are 2.5 mm long. With the length set right the same formulas give 0.06 to 0.50 Pa m3/s (37 to 296 standard cm3 a minute), 12 to 100 l/s of pumping at 5 Pa and 0.05 N on the wafer, where the earlier figures were 0.02 to 0.18 Pa m3/s. Checked: with the old length the new script reproduces the old figures. Still a hand number with no gas feed designed. Ledger E66.</div>
   </details>
 
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Version 1.7 is one document named for what it is, and nobody has reviewed it</summary>
+    <div class="body">SINCE (chain 10, run 8): a twelfth referee has now read it and scored it P1 to P5 not met, P6 met; its 17 findings are the entries that follow. Resolved as far as the missing review goes. The working document no longer calls itself a blueprint or a candidate. It states a requirement, an allocation against it and twelve open work packages, each block written by a script from results and compared whole by the checker. Its own reading: no proposal condition but the statement of limits is met. Layers printed alike 1.295 / 1.343 nm of 1.4 nm (no fifth; 18 of 34 rows picked values); the pair of layers 1.742-1.844 nm of 2.0 nm along the scan (no fifth; the scoring is the author’s to rule on); light with a fifth only at an allotted share with no source; dose open; 12 of 12 work packages without a design; at least 26 of 36 tests cannot be run. The focus and line-width budgets are carried from version 1.6 and were not worked again; two machines and the other wafer table were not recomputed for the present position. A twelfth referee pass is the next step. Ledger G38, E67.</div>
+  </details>
+
   <details class="finding">
-    <summary><span class="tag open">OPEN</span>Version 1.7 is one document named for what it is, and nobody has reviewed it</summary>
-    <div class="body">The working document no longer calls itself a blueprint or a candidate. It states a requirement, an allocation against it and twelve open work packages, each block written by a script from results and compared whole by the checker. Its own reading: no proposal condition but the statement of limits is met. Layers printed alike 1.295 / 1.343 nm of 1.4 nm (no fifth; 18 of 34 rows picked values); the pair of layers 1.742-1.844 nm of 2.0 nm along the scan (no fifth; the scoring is the author’s to rule on); light with a fifth only at an allotted share with no source; dose open; 12 of 12 work packages without a design; at least 26 of 36 tests cannot be run. The focus and line-width budgets are carried from version 1.6 and were not worked again; two machines and the other wafer table were not recomputed for the present position. A twelfth referee pass is the next step. Ledger G38, E67.</div>
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (major 1): none of the twelve work packages has a design</summary>
+    <div class="body">The sheets’ design choices name an architecture and stop. For two packages, how each mask’s light per zone is known and how fine lines are measured on a real stack, nothing read gives even one figure. The reviewer’s judgement: paper designs within reach would give single packages a first design and would not change the score of the first condition; the rest is designs and craft nobody publishes, or a ruling on whether the condition should ask for less, which is the author’s. Not rerunnable. Ledger G39.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (major 2): at least 27 of the 36 build tests cannot be run, and two marks are defective</summary>
+    <div class="body">The document says at least 26; the flatness-map test is classed as ordinary although its text needs the measurement of another test that waits at a wall. None of the 36 names an instrument whose performance is on file. The test of overlay as a whole takes the requirement itself (1.4 nm) as its mark; by the reviewer’s own drawing a machine behaving exactly as the budget would fail it in about half of 20-wafer tests if errors are common to a wafer. The dose test asks a fifth that the dose budget does not have, against the header’s statement that no mark does. The false-fail rate was not rerun by the drafter. Version 1.7’s tests are kept as refereed.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (major 3): overlay has no fifth anywhere, and ‘inside 1.4 nm’ is a few percent deep on picked values</summary>
+    <div class="body">Confirmed by the drafter’s rerun: with the 18 picked rows a tenth larger, two layers printed alike are 1.380 / 1.421 nm (outside across the scan); a quarter larger, 1.511 / 1.539 nm. A fifth would need one reading 2.2 times finer than the one published figure or a frame three times steadier, and more than half the rows are a real machine’s error budget that nobody publishes. Ledger E68.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (major 4, new): the running average has no beginning</summary>
+    <div class="body">The image’s position is taken from the average of the last ten wafers’ readings. After a mask is loaded there are not ten, and no row, case, rule or test says what the machine does for the first wafers. Confirmed by the drafter’s rerun with the dossier’s own rows: with 1, 2, 3 and 5 readings in the average, two layers printed alike are 2.194 / 2.879, 1.705 / 2.129, 1.514 / 1.818 and 1.363 / 1.538 nm; over a whole lot of 25 wafers with the average started afresh, 1.437 / 1.701 nm, outside 1.4 nm; unlike layers 1.525 / 1.747 nm. So ‘inside 1.4 nm’ holds only from the tenth wafer after a mask load. Further, one row of the budget, one sheet and one test ask 0.1 nm of mask alignment, the same kind of reading the design takes as 1.36 nm; at the published 0.43 nm that row alone gives 1.428 / 1.472 nm, outside. Ways out (ten readings before the first wafer; lots of one mask run back to back) are not in the design. Not repaired: the cycle has stopped. Ledger E68.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (major 5): the pair of layers and the reading of 130 wafers an hour wait on the author</summary>
+    <div class="body">How a pair of unlike layers is scored (2.0 nm, adopted by the drafter after the pair failed two earlier tests) and whether 130 wafers an hour is a rating at 20 mJ/cm2 or binds every layer are rulings the drafter made under delegation and the reviewer will not count until the author makes them himself. A contact layer at 30 or 50 mJ/cm2 makes 124 to 127 or 93 to 95 wafers an hour at the ceiling. Nothing about the pair counts toward the second condition meanwhile.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (major 6): the light chain holds a factor no text lists, and dose has no fifth</summary>
+    <div class="body">Confirmed: the factors the source-to-wafer test lists multiply to 0.873 percent, not the 0.79 it states. The script holds one more factor, 0.90 held back for dose control, which gives 0.786 percent and, with the illuminator’s 66 percent, the share of 0.52 percent on file. The source sheet says the hold-back is counted inside the source requirement; if so it is counted twice, the share would be 0.576 percent and the illuminator would need 59.0 percent for a fifth. Which is right is not settled. The statement that the illuminator’s 66 percent covers every loss that is not a mirror’s reflectivity is withdrawn. Dose at the requirement’s own 0.35 percent with the sensor’s 0.2 percent is 0.403 of 0.5 percent, 19.4 percent to spare, and the published figures at 200 W and more are at the 0.5 percent level. Ledger E68.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (moderate 7): the one published sensor figure is read as three standard deviations, of position and of scale</summary>
+    <div class="body">The quotation behind the 0.43 nm states no statistic and no quantity, and that noise averages as the square root of the number of wafers is assumed. Read as one standard deviation, two layers printed alike come to 2.160 / 2.788 nm. The drafter’s inferences have been moved out of two REPORTED ledger rows into a row of their own, U35 (OPEN-UNVERIFIED). Neither the drafter nor the reviewer could read the abstract.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (moderate 8): the zero-expansion trim is asked 20 to 30 times finer than what the dossier read</summary>
+    <div class="body">The mirrors’ glass is to be trimmed to 52 mK of its zero-expansion temperature; the walls list of the same document reads 0.14 K resolved, 1 to 2 K absolute and 1.6 K across a good blank, and still states the older 1 K. The claim’s sentence that nothing read gives a figure is withdrawn. Not reworked.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (moderate 9): mask clamping is a picked 0.10 nm against measured figures six times larger</summary>
+    <div class="body">For the image sensor the one published figure was adopted; for mask clamping the only measured figures on file (0.62 nm and up, from tools of 2009 to 2011) are set aside, and the current text prints only ‘picked value’. Confirmed: at 0.62 nm two layers printed alike are 1.688 / 1.662 nm, outside. Ledger E68.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (moderate 10): focus and line width are carried, and two cases have no figure</summary>
+    <div class="body">Of the five budgets only wavefront was worked for the present design point. The focus and line-width budgets and the two focus rows of the overlay table were computed for the old poles; the other wafer table and two machines have no present figure. The document says so; nothing was recomputed.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (moderate 11): twelve contradictions inside version 1.7 and its tests</summary>
+    <div class="body">Among them: mask alignment 0.4 nm at the mask on a sheet against 1.36 nm for the same kind of reading; the light chain’s 0.79 against 0.873 percent; what the 66 percent covers; ‘nothing read’ against the walls list; the sheets’ header dated for an earlier design point; a dose mark of 0.4 percent against a requirement of 0.35; line width 0.155 against 0.15 nm; a cooled plane at 15 mm against about 14 mm; the best absolute mirror test 0.038 against 0.20 nm; and on this page a trim of 57 mK where the document says 52. All twelve are listed with both sides in the reviewer’s report, kept in the repository. Not repaired: version 1.7 is kept as refereed.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (moderate 12): the checker guards the working document and little else</summary>
+    <div class="body">Of 202 single changes the reviewer tried, the checker noticed 157: all 114 on the current part of the working document and the test list, 11 of 33 on this public page, 3 of 22 in the ledger’s claim text. It cannot notice whether a script computes the right thing, which is how the start of a lot and the unlisted light factor passed it.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (moderate 13): ‘every stated condition at its limit’ is four conditions, not a bound</summary>
+    <div class="body">The joint case of the pair of layers moves four conditions to their limits and leaves the picked rows, the tables’ assumed noise and the start of a lot where they are. The sentence stays in the claim as refereed and is withdrawn as a bound.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (minor 14): three overlay rows computed for the old poles are not marked</summary>
+    <div class="body">The two focus rows and the pole-balance row; one test and one sheet still quote the old poles’ 6.5 nm of movement per nm of trefoil.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Twelfth referee pass (minor 15): one label not true, and inferences inside two REPORTED rows</summary>
+    <div class="body">Done in the ledger: B3 (a first isolation estimate resting on an assumed floor and an ideal mount) lowered from OPEN-CAVEATED to OPEN-UNVERIFIED; the drafter’s inferences about what one alignment is taken out of U26 and U33 and stated in U35 (OPEN-UNVERIFIED). 23 rows of this chapter keep OPEN-CAVEATED.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (minor 16): stale lines in the sheets and tests</summary>
+    <div class="body">The sheets’ header, the work queue named in the walls section, and a pair figure of an earlier version in the flatness-map test. Not repaired.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Twelfth referee pass (minor 17): the unlike total cannot be rebuilt from the table by the printed rule</summary>
+    <div class="body">The reviewer gets 1.404 / 1.420 nm from the printed rows and rule where the document states 1.393 / 1.411; the mask-height row is carried at 0.140 nm against its own conversion of 0.136. Not rerun.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The cycle has stopped at a wall, and four decisions are the author’s</summary>
+    <div class="body">After the twelfth review the reviewer judged, and the drafter accepts, that the project has reached a genuine wall for the bar it was given: three reviews in a row leave not met what rests on designs, instruments and a machine’s error budget that nobody publishes, or on rulings that are the author’s. Work within reach could change the third condition alone and not the verdict. Nothing further is scheduled. For the author: whether the first and fourth conditions are re-scoped or the deliverable stays named for what it is; how the pair of unlike layers is scored; whether 130 wafers an hour binds every layer; and whether to go on to the 13 nm chapter on the same terms, bring in people or data, or stop. Ledger G39.</div>
   </details>
 </section>
 

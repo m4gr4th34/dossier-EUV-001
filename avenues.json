@@ -5757,6 +5757,36 @@
     "hi": 0.54
    },
    {
+    "label": "First rung: 6 major, 7 moderate and 4 minor findings are 17",
+    "expr": "6 + 7 + 4",
+    "lo": 16.9,
+    "hi": 17.1
+   },
+   {
+    "label": "First rung: 0.35 and 0.2 percent in quadrature are 0.403 percent",
+    "expr": "sqrt(0.35**2 + 0.2**2)",
+    "lo": 0.402,
+    "hi": 0.404
+   },
+   {
+    "label": "First rung: 0.403 of 0.5 percent leaves 19.4 percent to spare",
+    "expr": "100 * (1 - 0.403 / 0.5)",
+    "lo": 19.3,
+    "hi": 19.5
+   },
+   {
+    "label": "First rung: 0.873 percent times 0.90 is 0.786 percent",
+    "expr": "0.873 * 0.90",
+    "lo": 0.785,
+    "hi": 0.787
+   },
+   {
+    "label": "First rung: 0.786 percent times 66 percent is the share of 0.52 percent",
+    "expr": "0.786 * 0.66",
+    "lo": 0.515,
+    "hi": 0.525
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

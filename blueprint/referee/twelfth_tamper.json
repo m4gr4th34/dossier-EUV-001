@@ -1,0 +1,1618 @@
+[
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "16.1 -> 16.4",
+  "context": " loss of one percent of reflectivity is read as one point, +16.1% to +20.6%; with both, +11.0%",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 CLAIM of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "65.5 -> 65.7",
+  "context": ".6%; with both, +11.0% to +15.7%. The illuminator must pass 65.5% for a fifth and 52.4% for th",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 CLAIM of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "3.7 -> 3.8",
+  "context": "arried at the end of the mirrors' life, each zone steady to 3.7 mW (0.08% of its power), each",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 CLAIM of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.035 -> 0.036",
+  "context": "and 0.0032 nm. It rests on six mirror substrates figured to 0.035 nm each, which no published a",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 CLAIM of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "100 -> 102",
+  "context": "sor and force noise through a one-axis simulated loop, with 100 ppm of force varying with pos",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 CLAIM of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.385 -> 0.388",
+  "context": "arks of 0.149, 0.143, 0.084 and 0.056 nm (one exposure) and 0.385 / 0.255 nm (two tables, two l",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 DESIGN of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "20.0 -> 20.2",
+  "context": "| four round poles on the pupil's diagonals, radius 0.2236; 20.0% of the pupil | changed: the ",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 DESIGN of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.18 -> 0.19",
+  "context": "radius 0.2236; 20.0% of the pupil | changed: the radius was 0.18 | E59, G32 | | Illuminator | ",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 DESIGN of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1.4 -> 1.5",
+  "context": "ine's part, along / across | 1.396-1.399 / 1.413-1.415 nm | 1.4 nm | +0.1% to +0.3% / -1.1% t",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 BUDGETS of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1.6 -> 1.9",
+  "context": " E14, E22, E59 | | Line width, 5 rows (carried from version 1.6) | 0.155 nm | 0.34 nm | +54.4",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 BUDGETS of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.2367 -> 0.2360",
+  "context": "G35, U13 | | Wavefront, fresh mirrors / end of their life | 0.2367 / 0.2368 nm | 0.30 nm | +21.1",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 BUDGETS of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "17 -> 10",
+  "context": " 1.760-1.861 | +7.0% to +12.0% | +2.1% to +7.4% | | ACROSS, 17 places, every stated conditio",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 OVERLAY of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.031 -> 0.034",
+  "context": " inside a bound, unrelated in the two layers: x 2 | 0.033 / 0.031 | E33, E48 | | heater zones |",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 OVERLAY of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "2.0 -> 2.2",
+  "context": "'s part, nm | Against 1.4 nm | The whole pair, nm | Against 2.0 nm | Against 1.9 nm | |---|--",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 OVERLAY of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.000 -> 0.003",
+  "context": "der the rule: 0 (counted whole for unlike layers) | 0.000 / 0.000 | H17, H21 | | mask model | w",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 OVERLAY of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "16 -> 18",
+  "context": "eading | the alignment sensor reading the plate's own mark: 16 marks of 1.0 nm a wafer, aver",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 OVERLAY of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "634 -> 635",
+  "context": "e reported practice; the model then asks mirror carriers at 634 to 947 Hz | a frame layout an",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 PACKAGES of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "2015 -> 2017",
+  "context": "d back; how the error is defined is not stated (Gigaphoton, 2015) | the source maker's figure ",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 PACKAGES of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "30 -> 31",
+  "context": "3 sigma) at 49 to 87 W under closed-loop dose control, with 30 to 55% of the power held back",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 PACKAGES of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "2026 -> 2029",
+  "context": "(generated by budget/claim17.py; do not edit) --> **Status, 2026-12-12: version 1.7. It is not",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 STATUS of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1.4 -> 1.7",
+  "context": "s part is expected at 1.396-1.399 nm along the scan against 1.4 nm, and the whole pair at 1.7",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 STATUS of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "360 -> 362",
+  "context": "h a fresh machine uses 370 W | G30 (it was 370 W in G28 and 360 W in G20) | | Light at the wa",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the requirement table of the current part is not what build_tests.py writes from the models' constants"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1.924 -> 1.926",
+  "context": "G28 and 360 W in G20) | | Light at the wafer, the ceiling | 1.924 W at 0.370 m/s | G28 | | Dose",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the requirement table of the current part is not what build_tests.py writes from the models' constants"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.370 -> 0.371",
+  "context": " W in G20) | | Light at the wafer, the ceiling | 1.924 W at 0.370 m/s | G28 | | Dose at a point",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the requirement table of the current part is not what build_tests.py writes from the models' constants"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "20 -> 23",
+  "context": "y: every term modelled or sourced; total within target with 20% margin | FAIL - 18 of 34 row",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 ACCEPT of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (design/budgets/overlay rows/packages/acceptance)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "34 -> 37",
+  "context": "sourced; total within target with 20% margin | FAIL - 18 of 34 rows are picked values, and n",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 ACCEPT of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "24.5 -> 24.8",
+  "context": " Not said. Light is given at the allotted share (+20.3% to +24.5% in the worst listed case) an",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 MAYNOT of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "4.1 -> 4.2",
+  "context": " withdrawn. The present ones are 1.295 / 1.343 nm (+7.5% / +4.1%), on the published reading. ",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 MAYNOT of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.61 -> 0.62",
+  "context": "ng of the image through the optics would have to be good to 0.61 nm for a fifth to spare; the ",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 UNPUBLISHED of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "2.0 -> 2.3",
+  "context": "e machine's part against 1.4 nm, and the whole pair against 2.0 nm with 1.9 nm beside it - an",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 REQB of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: generated block (claim/status/requirement)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "2.0 -> 2.2",
+  "context": " nm, then to 2.5 nm of an on-product need (struck), then to 2.0 nm. The eleventh referee rule",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 REQB of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: specification sheets",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "52.4 -> 52.5",
+  "context": "(65.5% for a fifth of light at the design's allotted share, 52.4% bare need; E60); after a cha",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: specification sheets",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.30 -> 0.31",
+  "context": "at wavelength at nine points along the strip, kind by kind: 0.30 nm RMS or better. - **Build t",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: specification sheets",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "20.1 -> 20.4",
+  "context": "mm arc at the wafer; for lines a leaf-shaped dipole filling 20.1% of the pupil, for contacts f",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: specification sheets",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "20 -> 23",
+  "context": "ould need one reading good to 0.61 nm, a wall; level sensor 20 nm, best focus 15 nm (E14); w",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: specification sheets",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "415 -> 416",
+  "context": "sma, light collected over 5 sr to a doorway. - **Numbers:** 415 W in band at the doorway, of ",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: specification sheets",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "50 -> 52",
+  "context": "achine uses 370 W (G30, G28); ceiling 1.924 W at the wafer; 50 kHz; dose from the source's o",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: specification sheets",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "19 -> 11",
+  "context": "ar flow, the glass's temperature read in the glass to about 19 mK, the split of flow left to",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: specification sheets",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "3.7 -> 3.0",
+  "context": "MIRRORS' LIFE: 40.7 W in all at the ceiling, each steady to 3.7 mW, each mask's light in each",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: metrology walls list",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.5 -> 0.6",
+  "context": " nm rows it has to prove. On file: mask registration, about 0.5 nm at the wafer. Read since (",
+  "noticed": true,
+  "first_fail": "FAIL the metrology walls in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: metrology walls list",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.02 -> 0.03",
+  "context": "tre between methods. Nothing read comes within ten times of 0.02 nm. Tests: BT-07. - **Print.*",
+  "noticed": true,
+  "first_fail": "FAIL the metrology walls in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: metrology walls list",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1.36 -> 1.37",
+  "context": "p-ultraviolet machine (U26, G33); one reading is then about 1.36 nm. What stays behind the wal",
+  "noticed": true,
+  "first_fail": "FAIL the metrology walls in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: metrology walls list",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.14 -> 0.16",
+  "context": "expansion temperature of this glass is reported resolved to 0.14 K by an ultrasonic method, bu",
+  "noticed": true,
+  "first_fail": "FAIL the metrology walls in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "2026 -> 2029",
+  "context": "2.html`: open to amendment, no DOI. The author's direction (2026-12-09) is one chapter per mac",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "13 -> 16",
+  "context": "t that engineers can build against and report back on; then 13 nm; then 8 nm. This version i",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "17 -> 19",
+  "context": "uthor's direction (2026-12-09) is one chapter per machine - 17 nm lines first, kept open unt",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "17 -> 10",
+  "context": " is the bar for saying \"I have a proposed blueprint for the 17 nm machine\". A proposed bluep",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "130 -> 131",
+  "context": "on and not the drafter's: (1) the throughput requirement is 130 wafers/hour; (2) the overlay ",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "130 -> 131",
+  "context": "nd 12:58 PT), on the scope of a FIRST-ATTEMPT blueprint.** \"130 is acceptable, to get to a fi",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1.6 -> 1.9",
+  "context": "referee has read the scores.** No criterion passes. Version 1.6's scores are in History.  <!-",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1.7 -> 1.8",
+  "context": "iterion passes.  ## The acceptance test, scored for version 1.7  **Scored for version 1.7 by ",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1.7 -> 1.8",
+  "context": "ceptance test, scored for version 1.7  **Scored for version 1.7 by the drafter; no referee ha",
+  "noticed": true,
+  "first_fail": "FAIL v1.4 has no 'read with the claim section' notes left: the acceptance table of record (in History) says it was not re-scored, the current one says the draft"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "10 -> 11",
+  "context": "in 9), whose last run is the eleventh referee pass. Section 10 of the chapter, an older and ",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "9.3 -> 9.5",
+  "context": "mirror NA 0.30 design of US 7,375,798 (D3, D4). Mask lit at 9.3 degrees (production machines:",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: hand-written prose",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "798 -> 799",
+  "context": "optics: the recovered six-mirror NA 0.30 design of US 7,375,798 (D3, D4). Mask lit at 9.3 deg",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: proposal table (all columns)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "32 -> 33",
+  "context": "ls, so most hooks cannot yet be pulled | **NOT MET.** 24 of 32 hooks cannot be pulled; BT-21",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: proposal table (all columns)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "34.9 -> 34.0",
+  "context": " it as plainly met | **NOT MET.** Wavefront (22.2%), focus (34.9%), dose (22-24%) and line wid",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: proposal table (all columns)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "125.2 -> 125.3",
+  "context": " to: light (13.6-19.3% in watts, and the design level makes 125.2-128.2 wafers per hour against",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: proposal table (all columns)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.5 -> 0.8",
+  "context": "136.5; 131.2 with a slot idling); the plate reading and the 0.5% heater reference have no bui",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: proposal table (all columns)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.145 -> 0.147",
+  "context": "; BT-26's mark (0.09 nm) is failed by the budget's own row (0.145); BT-20's (138.0) by the clai",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: proposal table (all columns)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "34 -> 37",
+  "context": "ers a chip uses +21.1% to +27.5% along the scan, with 17 of 34 rows picked values and on con",
+  "noticed": true,
+  "first_fail": "FAIL the drafter's v1.6 reading of P2 is not what claim16.py writes from the results"
+ },
+ {
+  "kind": "BLUEPRINT History (the record)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.380 -> 0.383",
+  "context": "tables) | wafer table 0.19 / 0.19; mask table 0.19 / 0.04 | 0.380 / 0.230 | 0.214 / 0.183 | as ",
+  "noticed": true,
+  "first_fail": "FAIL the overlay budget by cause differs from what budget/present17.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT History (the record)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.069 -> 0.061",
+  "context": " each mask's light known zone by zone to 0.69% | COMPUTED | 0.069 / 0.059 | the same in both la",
+  "noticed": true,
+  "first_fail": "FAIL the overlay block BUDGET15 in the budgets of version 1.5 differs from what budget/budget15.py builds from the results"
+ },
+ {
+  "kind": "BLUEPRINT History (the record)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "2.130 -> 2.131",
+  "context": "if that figure is ten wafers' average (1.36 nm a reading) | 2.130 / 2.075 | -52.1% / -48.2% | -",
+  "noticed": true,
+  "first_fail": "FAIL the block OVERLAY16 of the current part differs from what budget/claim16.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT History (the record)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "0.96 -> 0.97",
+  "context": "sensor. Measured once   a lot the row is 0.44 nm, the total 0.96 nm, and only 8% is left. - Sh",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "BLUEPRINT History (the record)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1.449 -> 1.441",
+  "context": "ns** when the measured    profile is written into one mask: 1.449-1.579 nm along the scan (+21.",
+  "noticed": true,
+  "first_fail": "FAIL rows: the pair does not match the results ('profile is written into one mask: 1.449-1.579 nm along the scan (+21.1% to +27.5%) and 1.284-1.418 nm across it"
+ },
+ {
+  "kind": "BLUEPRINT History (the record)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "2.0 -> 2.1",
+  "context": "e best is 1.416-1.518 nm along the scan), and holding it to 2.0 nm instead is the drafter's r",
+  "noticed": true,
+  "first_fail": "FAIL the block REQB16 of the current part differs from what budget/claim16.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "(not a blueprint) -> (a blueprint)",
+  "context": "open work packages for a 17 nm EUV scanner \u2014 v1.7 (not a blueprint)  <!-- V17 STATUS BEGIN (gener",
+  "noticed": true,
+  "first_fail": "FAIL the title says v1.7 and 'not a blueprint', and the status says it has not been reviewed; v1.6's own status block (awaiting its eleventh pass) is in History"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "No budget is called closed. -> Every budget is called closed.",
+  "context": "models and picked values. None has been measured. No budget is called closed. 2. **The image.** 17 nm lines",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 CLAIM of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "That is NOT a fifth. -> That is a fifth.",
+  "context": "st 1.4 nm: inside, with +7.5% and +4.1% to spare. That is NOT a fifth. It is an ALLOCATION: 18 of th",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 CLAIM of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "G38 (OPEN-UNVERIFIED: the claim as a position) -> G38 (OPEN-CAVEATED: the claim as a position)",
+  "context": "is is the only place the claim is stated. Ledger: G38 (OPEN-UNVERIFIED: the claim as a position), built on E59 to E66, G32 to ",
+  "noticed": true,
+  "first_fail": "FAIL G38 is labelled OPEN-CAVEATED in the text; the ledger says OPEN-UNVERIFIED"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "**NOT MET, in the drafter's reading.** None of the 12 -> **MET, in the drafter's reading.** None of the 12",
+  "context": "eptance test with a pass mark a builder can run | **NOT MET, in the drafter's reading.** None of the 12 things the claim rests on has",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the drafter's reading of P1 is not what claim17.py writes from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "| **NOT MET.** None of the twelve things -> | **MET.** None of the twelve things",
+  "context": "tion cannot be met from public sources as written | **NOT MET.** None of the twelve things the claim rests on has a desi",
+  "noticed": true,
+  "first_fail": "FAIL claim: the mask angle is the design's, the section says it failed its review and is kept as refereed, and the proposal table carries the eighth referee's s"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "No A criterion passes. -> Every A criterion passes.",
+  "context": "y, but it is not the bar for the word \"proposed\". No A criterion passes.  ## The acceptance test, scor",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "| A5 | Overlay: every term modelled or sourced; total within target with 20% margin | FAIL -> | A5 | Overlay: every term modelled or sourced; total within target with 20% margin | PASS",
+  "context": "n the one machine it was tried on unfitted (G9) | | A5 | Overlay: every term modelled or sourced; total within target with 20% margin | FAIL - 18 of 34 rows are",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 ACCEPT of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "There is NO fifth under either scoring -> There is a fifth under both scorings",
+  "context": "are; +2.9% to +8.3% along the scan under 1.9 nm). There is NO fifth under either scoring, and the pair counts toward n",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 CLAIM of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "The author has not reviewed it. -> The author has reviewed it.",
+  "context": "tem from public sources and its own calculations. The author has not reviewed it. It is this dossier's own desi",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "| E62, G34 |\n| light level -> | E26, G34 |\n| light level",
+  "context": "the difference between two layers | 0.397 / 0.255 | E62, G34 | | light level | wafer: a 0.5% step of light",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 OVERLAY of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "12 of the 12 things the claim rests on have no design -> 2 of the 12 things the claim rests on have no design",
+  "context": "e called first designs by hand are first numbers. 12 of the 12 things the claim rests on have no design. - The specification sheets a",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 STATUS of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "U9 (OPEN-UNVERIFIED: the overlay requirement) -> U9 (REPORTED: the overlay requirement)",
+  "context": "ed by budget/claim17.py; do not edit) --> Ledger: U9 (OPEN-UNVERIFIED: the overlay requirement), U13 (OPEN-UNVERIFIED: the re",
+  "noticed": true,
+  "first_fail": "FAIL U9 is labelled REPORTED in the text; the ledger says OPEN-UNVERIFIED"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "OUTSIDE 1.4 nm. (Computed before -> INSIDE 1.4 nm. (Computed before",
+  "context": "aging,** as version 1.6 had it: 2.194 / 2.874 nm, OUTSIDE 1.4 nm. (Computed before the across-scan tables' row w",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 CLAIM of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "1. How mirrors of this accuracy are made and proven -> 1. How mirrors of this accuracy are made is now published",
+  "context": "ls that reading and calculation did not get past  1. How mirrors of this accuracy are made and proven: makers report results, not  ",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "QUEUE 11 (chain 9), whose last run is the eleventh referee pass -> QUEUE 13 (chain 11), whose last run is the thirteenth referee pass",
+  "context": "hed.  Work queue: `expedition/BLUEPRINT_PLAN.md`, QUEUE 11 (chain 9), whose last run is the eleventh referee pass. Section 10 of the chapter, a",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: a hand-written line of the current part (the introduction, the proposal test and its earlier columns, the section headings and notes, the wall"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "PICKED VALUE | 0.100 / 0.100 | new at every exposure: x 1.41 | 0.141 / 0.141 | E35 -> computed | 0.100 / 0.100 | new at every exposure: x 1.41 | 0.141 / 0.141 | E35",
+  "context": " | | mask seating | mask clamping, load to load | PICKED VALUE | 0.100 / 0.100 | new at every exposure: x 1.41 | 0.141 / 0.141 | E35 | | wafer alignment | wafer",
+  "noticed": true,
+  "first_fail": "FAIL version 1.7: the block V17 OVERLAY of the current part differs from what budget/claim17.py assembles from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "Fills a 26 x 1 mm arc at the wafer -> Fills a 26 x 2 mm arc at the wafer",
+  "context": "ings, the facets steered for each. - **Numbers:** Fills a 26 x 1 mm arc at the wafer; for lines a leaf-shaped dipo",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BLUEPRINT current: a phrase changed (meaning reversed or a label swapped)",
+  "file": "blueprint/BLUEPRINT.md",
+  "change": "- **Design choice:** Six mirrors, ring field -> - **Design choice:** Eight mirrors, ring field",
+  "context": "T-13, BT-15, BT-22, BT-33  ### Projection optics  - **Design choice:** Six mirrors, ring field, NA 0.25, fourfold reduction:",
+  "noticed": true,
+  "first_fail": "FAIL the specification sheets in BLUEPRINT.md are not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "20 -> 21",
+  "context": "le to that; flatness within the 26 x 1 mm strip 30 nm; over 20 loads the wafer's marks land ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.5 -> 0.7",
+  "context": "e laser. - **Pass:** Resist-active ultraviolet no more than 0.5% of the in-band dose; infrare",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.08 -> 0.01",
+  "context": "0 ppm of force varying with position. The magnets steady to 0.08 K inside a lot (neodymium), f",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.02 -> 0.04",
+  "context": "e finished, coated mirror: BT-23); the two methods agree to 0.02 nm. Mid-scale roughness 0.098",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.046 -> 0.047",
+  "context": "nt row): with the sensor at 0.02 nm, a measured residual of 0.046 nm or less shows the row is m",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.43 -> 0.46",
+  "context": "that the position at the arc's ends changes by no more than 0.43 nm (the published figure for ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "500 -> 502",
+  "context": "ys step (the model expects 0.130 nm). The marks were set on 500 simulated tests of a machine ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.5 -> 0.6",
+  "context": " steady against each other to 8 pm over one lot, which over 0.5 m at 20 ppb/K is a temperatur",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.289 -> 0.281",
+  "context": "e wafer's position is then known to 0.224 nm on average and 0.289 nm at its edge (E52); the 60 ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "400 -> 401",
+  "context": "s:** At the ceiling each plate removes 14800 W/m2 and, with 400 Pa in a 0.1 mm gap, sits 16.6",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "20 -> 21",
+  "context": "bility of the best-focus setting. - **Pass:** Height within 20 nm (3 sigma) of the independe",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: pass marks",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "130 -> 132",
+  "context": "ics, the plate reading and the tables' calibration counted: 130 wafers an hour with no more t",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.04 -> 0.07",
+  "context": "nm over a focus ladder. For 17 nm lines the whole effect is 0.04 nm, below anything on file: t",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.012 -> 0.014",
+  "context": "eeds an interferometric test with an ABSOLUTE accuracy near 0.012 nm, a third of the mark, on a",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.3 -> 0.5",
+  "context": "he device patterns for the pair. The best figure on file is 0.3 nm on dedicated marks (G14): ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "20 -> 23",
+  "context": " layer on a first, along and across the scan, over at least 20 wafers: 17 nm lines over 17 n",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.053 -> 0.054",
+  "context": " 0.04 nm of added figure per coating the finished mirror is 0.053 nm and the sharpness budget k",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.3 -> 0.5",
+  "context": "an overlay instrument is a total measurement uncertainty of 0.3 nm on DEDICATED MARKS (G14): ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "54 -> 55",
+  "context": "masks: 17 nm lines for the two-pole setting and contacts at 54 nm pitch for the four-pole se",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.201 -> 0.202",
+  "context": "e noise (U19). The row across the scan is 0.255 nm, not the 0.201 nm carried before: the force ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.136 -> 0.137",
+  "context": "nk's map the mask-height row is 0.253 nm at the wafer where 0.136 nm is carried (E54). The tabl",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: other fields of a test (measure, instrument, if it fails)",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "10 -> 12",
+  "context": " file. A force gauge and a current source good to 1 part in 10,000 over the stroke; a gap se",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: header prose",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "2026 -> 2029",
+  "context": "m and heater stray light (no test).  **Eighth referee pass, 2026-12-10 (the record): the list ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: header prose",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "30 -> 33",
+  "context": " and BT-28 are for seven zones and for a reading that waits 30 ms and lasts 40 ms; BT-30 is ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: header prose",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "415 -> 418",
+  "context": "nning average of the last ten wafers' readings; a source of 415 W and a ceiling of 1.924 W at",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: header prose",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "246 -> 247",
+  "context": "s; BT-05 200 pulses; BT-10, BT-12 and BT-20 at 0.25 m/s and 246 ms; BT-21's 1.05 nm mark is f",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: header prose",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "15 -> 17",
+  "context": "03 tests seven driven heater zones with the heat taken away 15 mm under the surface; BT-05, ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: coverage tables at the end",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "26 -> 29",
+  "context": "oughput - exchange 4 s | BT-20 | | throughput - 20 m/s2 and 26 ms | BT-10, BT-20 | | wavefro",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: coverage tables at the end",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "840 -> 842",
+  "context": "| BT-30 | | stage - stiffness between coarse and fine stage 840 N/m | BT-34 | | heat - heater",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: coverage tables at the end",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "67 -> 60",
+  "context": "| | light - mask 65% | BT-04 | | light - projection mirrors 67% | BT-04 | | light - colour 0",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: coverage tables at the end",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "0.05 -> 0.07",
+  "context": "e-zeroed at every wafer | BT-28 | | overlay - plate reading 0.05 | BT-28 | | overlay - errors ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: a phrase changed",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "- **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: figure). Needs an interferometric -> - **Instrument and reference:** Ordinary class, no figure on file. Needs an interferometric",
+  "context": "ts in the broadest ripples (imaging/direct17.py). - **Instrument and reference:** NOTHING ON FILE RESOLVES THIS (wall: figure). Needs an interferometric test wi",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: a phrase changed",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "These are REQUIREMENTS, not expectations -> These are expectations, not requirements",
+  "context": "ttled value (the model: 0 of 42 zones tightened). These are REQUIREMENTS, not expectations: no heater exists on paper, a",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "BUILD_TESTS: a phrase changed",
+  "file": "blueprint/BUILD_TESTS.md",
+  "change": "No mark asks for a fifth that the budgets do not have. -> Every mark asks for a fifth, which the budgets have.",
+  "context": "ts of four lots of ten and checked on 500 others. No mark asks for a fifth that the budgets do not have. NOT regenerated: the figures ",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "1.45 -> 1.46",
+  "context": "With the old poles the wafer would get 1.25 to 1.40 W where 1.45 to 1.53 W is needed. Two thin",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "16 -> 18",
+  "context": "ng <button class=\"cite\" data-c=\"zimmermann2016\">Zimmermann \u201916</button> <button class=\"cite\"",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "2.2 -> 2.3",
+  "context": " A fifth would need a single reading good to 0.61 nm, about 2.2 times better than the publish",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "19 -> 12",
+  "context": "ers are averaged <button class=\"cite\" data-c=\"pmj2019\">PMJ \u201919</button>. Reading the mask\u2019s ",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "1.4 -> 1.7",
+  "context": "s from 1.33 to 1.34 nm across the scan and stays inside the 1.4 nm required without the fifth",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "0.13 -> 0.15",
+  "context": "pened to give. After the sideways step between fields it is 0.13 nm, not 0.09 nm, because a fo",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "1.396 -> 1.398",
+  "context": "o masks, the machine\u2019s own part of the error is expected at 1.396-1.399 nm along the scan and 1",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "1.982 -> 1.985",
+  "context": "ry stated condition at its limit at once, the whole pair is 1.982-1.984 nm. No case has the fif",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "160 -> 162",
+  "context": "ated as numbers. The water under the first mirror would run 160 to 489 thousandths of a kelvi",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: the seven 'Since that review:' paragraphs of chain 10",
+  "file": "editions/chapter-2.source.html",
+  "change": "1.23 -> 1.24",
+  "context": "ation of the temperature under a leaf agrees with it within 1.23%. Two things the last review ",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: older 'Since that review:' paragraphs (chain 9)",
+  "file": "editions/chapter-2.source.html",
+  "change": "0.7 -> 0.0",
+  "context": " wavefront error called coma the lines are expected to move 0.7 nm for each nanometre of erro",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: older 'Since that review:' paragraphs (chain 9)",
+  "file": "editions/chapter-2.source.html",
+  "change": "30 -> 33",
+  "context": "e rows themselves: the industry standard for mask flatness, 30 nm from peak to valley in its",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: older 'Since that review:' paragraphs (chain 9)",
+  "file": "editions/chapter-2.source.html",
+  "change": "10 -> 11",
+  "context": "a little. And the budget for the evenness of the dose keeps 10 percent at the ceiling, where",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: older 'Since that review:' paragraphs (chain 9)",
+  "file": "editions/chapter-2.source.html",
+  "change": "0.035 -> 0.037",
+  "context": "esign here. A table\u2019s turning adds 0.007 nm and its tilting 0.035 nm, the second an allowance t",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: older 'Since that review:' paragraphs (chain 9)",
+  "file": "editions/chapter-2.source.html",
+  "change": "16 -> 18",
+  "context": "ng <button class=\"cite\" data-c=\"zimmermann2016\">Zimmermann \u201916</button>; that is the drafter",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: other paragraphs",
+  "file": "editions/chapter-2.source.html",
+  "change": "0.19 -> 0.10",
+  "context": "0.88 metres across. Each of the eight must hold its tilt to 0.19 billionths of a radian and it",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: other paragraphs",
+  "file": "editions/chapter-2.source.html",
+  "change": "2.11 -> 2.12",
+  "context": "e reaches the wafer. The image has a steepness of 2.46, and 2.11 after a 3 nm blur in the resi",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: other paragraphs",
+  "file": "editions/chapter-2.source.html",
+  "change": "2007 -> 2009",
+  "context": "on class=\"cite\" data-c=\"taylor1998\">Taylor \u201998</button>. In 2007 Zeiss showed one mirror at 0.",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: other paragraphs",
+  "file": "editions/chapter-2.source.html",
+  "change": "50 -> 52",
+  "context": "tre of glass moves the surface by 16 picometres, inside the 50 allowed. A Zeiss patent on mi",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: other paragraphs",
+  "file": "editions/chapter-2.source.html",
+  "change": "2.0 -> 2.2",
+  "context": "58 nm along the scan and 1.28 to 1.42 nm across it, against 2.0 nm, and only if seven conditi",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: a phrase changed",
+  "file": "editions/chapter-2.source.html",
+  "change": "it no longer calls itself a blueprint or a candidate for one -> it now calls itself a proposed blueprint",
+  "context": " at version 1.7, written on 12 December 2026, and it no longer calls itself a blueprint or a candidate for one. Its title says what it is: a",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: a phrase changed",
+  "file": "editions/chapter-2.source.html",
+  "change": "No reviewer has read it yet. -> A reviewer has read it and passed it.",
+  "context": "t, and twelve pieces of work that are still open. No reviewer has read it yet. In plain terms it says this. ",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: a phrase changed",
+  "file": "editions/chapter-2.source.html",
+  "change": "again with no fifth -> again with a fifth",
+  "context": "m along the scan against the 2.0 nm I hold it to, again with no fifth, and whether 2.0 nm is the ri",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "10 -> 11",
+  "context": "sign\",OPEN-UNVERIFIED G37,\"POSITION on the documents (chain 10 run 6; the drafter's, under t",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "1.6 -> 1.9",
+  "context": "a-lot case (G33), and the figures quoted from it in version 1.6 (1.300 nm, +7.1%) are 0.014 n",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "756 -> 757",
+  "context": "the dynamic pressure in a 10 mm header carrying the flow is 756 Pa, 10 times as much: the spl",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "2.53 -> 2.55",
+  "context": " (20.0% of the pupil) is expected to give 2.85 in focus and 2.53 with 5% flare, 3 nm of blur a",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "0.33 -> 0.34",
+  "context": " at a fill of 20%' is the makers' report for an aperture of 0.33 (U24, U32)\",OPEN-UNVERIFIED E",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "0.30 -> 0.32",
+  "context": "re inferred for the maker's machine; wavefront 0.2368 nm of 0.30 nm at the end of the mirrors'",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "170 -> 171",
+  "context": "ts changed and nothing else: the lines' leaf-shaped dipole (170 sampled source points), four ",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "0.35 -> 0.36",
+  "context": " times as version 1.6 used the reading), or frame bounds at 0.35 of those carried. NOT SHOWN: ",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "1.393 -> 1.394",
+  "context": "awing are 1.295 / 1.343 nm for two layers printed alike and 1.393 / 1.411 nm for two unlike lay",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "0.149 -> 0.141",
+  "context": " the ones E62 sets and checks for that way of running them: 0.149 nm (wafer table along the sca",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "65.5 -> 65.8",
+  "context": "a fill of 20% and passes 66% of what the reflections leave (65.5% is the least that leaves a f",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "ledger: claim text of the newest rows (E59-E67, G32-G38, H20, H21)",
+  "file": "claim_ledger.csv",
+  "change": "1.982 -> 1.983",
+  "context": "very stated condition at its limit together 1.523-1.525 and 1.982-1.984 nm. NO FIFTH under eith",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "2.5 -> 2.6",
+  "context": "a chip uses is expected to keep a fifth to spare under that 2.5 nm, with the difference betwe",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "08 -> 01",
+  "context": "9-0.64%. WITHDRAWN: that H4 supersedes K3, and that section 08 is high by a tenth Chain 5 ru",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "2026 -> 2027",
+  "context": "tioning (Donose, DSPE 2020)\",REPORTED,\"primary-source fetch 2026-12-08 (AI research pass, auto",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "2027 -> 2028",
+  "context": "s read from OCR-garbled text\",EXPLORATORY-CONJECTURE F1,\"By 2027-12-31, ASML states a fleet-av",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "30 -> 31",
+  "context": "e is fitted and lies between 2 and 5 s for settling between 30 and 3.8 ms LABEL LOWERED to O",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "0.53 -> 0.54",
+  "context": "nm; on the second mirror alone the fine lines move 0.12 and 0.53 nm before an offset is remove",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "20 -> 21",
+  "context": "1 nm requirement). The 5 kHz example conflicts with ASML's '20,000 times a second' (M2); kep",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "20 -> 23",
+  "context": "-machine overlay across the scan; 130 wafers per hour above 20 mJ/cm2; that the build tests ",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "46 -> 48",
+  "context": "row for the lower layer sliding with focus (0.14-0.73 nm at 46 nm for a pole imbalance of 8-",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: claim text of older rows",
+  "file": "claim_ledger.csv",
+  "change": "40 -> 41",
+  "context": " rms is the size the textbook rule gives for six mirrors at 40-50 pm figure (0.20-0.24 nm), ",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: a status label changed",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> VERIFIED",
+  "context": "E62 status OPEN-UNVERIFIED",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "ledger: a status label changed",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> OPEN-CAVEATED",
+  "context": "G38 status OPEN-UNVERIFIED",
+  "noticed": true,
+  "first_fail": "FAIL G38 is labelled OPEN-UNVERIFIED in the text; the ledger says OPEN-CAVEATED"
+ },
+ {
+  "kind": "ledger: a status label changed",
+  "file": "claim_ledger.csv",
+  "change": "REPORTED -> VERIFIED",
+  "context": "U26 status REPORTED",
+  "noticed": true,
+  "first_fail": "FAIL ledger: E55 and G30 are unverified and U23 to U31 reported; G30 says who ruled, names the wall and what is still open; U24 says the 66% is an inference; G2"
+ },
+ {
+  "kind": "ledger: a status label changed",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> OPEN-CAVEATED",
+  "context": "D8 status OPEN-UNVERIFIED",
+  "noticed": true,
+  "first_fail": "FAIL labels: the ten rows lowered after the re-reading are OPEN-UNVERIFIED in the ledger with a note each, the section lists them, and 24 rows of this chapter k"
+ },
+ {
+  "kind": "ledger: a status label changed",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> OPEN-CAVEATED",
+  "context": "E64 status OPEN-UNVERIFIED",
+  "noticed": true,
+  "first_fail": "FAIL labels: the ten rows lowered after the re-reading are OPEN-UNVERIFIED in the ledger with a note each, the section lists them, and 24 rows of this chapter k"
+ },
+ {
+  "kind": "ledger: a status label changed",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> REPORTED",
+  "context": "U9 status OPEN-UNVERIFIED",
+  "noticed": true,
+  "first_fail": "FAIL U9 is labelled OPEN-UNVERIFIED in the text; the ledger says REPORTED"
+ },
+ {
+  "kind": "ledger: a status label changed",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> OPEN-CAVEATED",
+  "context": "H21 status OPEN-UNVERIFIED",
+  "noticed": true,
+  "first_fail": "FAIL labels: the ten rows lowered after the re-reading are OPEN-UNVERIFIED in the ledger with a note each, the section lists them, and 24 rows of this chapter k"
+ },
+ {
+  "kind": "ledger: a status label changed",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> VERIFIED",
+  "context": "G33 status OPEN-UNVERIFIED",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "ledger: a row deleted",
+  "file": "claim_ledger.csv",
+  "change": "E67,\"What blueprint/budget/claim17.py computes itself (chain 10 run 7; five checks; no model edited). THE 34 OVERLAY ROWS OF THE PRESENT POSITION, rebuilt by pair20.rows_of_the_position(), which repeats the steps of noread17.py and seeds17.py: their totals by the same drawing are 1.295 / 1.343 nm for two layers printed alike and 1.393 / 1.411 nm for two unlike layers (along / across the scan), the figures on file in seeds17.results.json and pair20.results.json. Of the 34 rows 18 are picked values, 12 computed, 1 simulated, 1 a published figure, 1 a model on a published figure and 1 assumed noise through a simulated loop. Eleven rows are renamed for the figures they now carry. The mirror-heat rows are those computed for round heater zones at an earlier load; H21 found the leaf-shaped zones give rows no larger, and they were not put in again. Everything else the script prints is read from results files.\",DERIV,\"blueprint/budget/claim17.py: the rebuilt rows' totals equal the two results files' own; the count of picked values equals noread17.py's; the claim's spares recomputed from their figures. The rows inherit every assumption of E61, E62 and E54\",OPEN-UNVERIFIED\n -> ",
+  "context": "row E67 deleted",
+  "noticed": true,
+  "first_fail": "FAIL E67 is labelled OPEN-UNVERIFIED in the text and is not in the ledger"
+ },
+ {
+  "kind": "ledger: a row deleted",
+  "file": "claim_ledger.csv",
+  "change": "U34,\"What is published on the dose of a laser-plasma EUV source, read once more (2026-12-11; REPORTED; adds to U20 and U30; notes in expedition/research_notes/dose_read_again_2026-12-11.md). Abe, Kawasuji, Okamoto, Tanaka, Watanabe, Hori, Kodama, Shiraishi, Nakarai, Yamazaki, Okazaki, Saitou and Mizoguchi (Gigaphoton), 'Key components technology update of 100W EUV light source for HVM', poster P-PA-06, International Symposium on EUVL, Maastricht, 5 October 2015 (euvlsymposium.lbl.gov): a prototype at 35 kHz under closed-loop control, dose-controlled power 49 to 87 W over 1.8 billion pulses, 'Dose error 3 sigma: <0.2%', dose overhead 30 to 55% (target 20%); a second at 20 kHz, 10 W, under 0.2%, overhead 25%; how the dose error is defined (its window) is not stated, and no pulse-to-pulse figure is given. Fomenkov (ASML), Source Workshop, Amsterdam, 5 November 2019 (slides, euvlitho.com/2019/S1.pdf; read again): 250 W 'with 99.90% fields meeting dose spec', 'Dose Margin 10%' at 50 kHz, histograms of pulse energy at 450 and 500 W in burst with no figure; the VALUE of the dose specification, its window and any pulse-to-pulse figure are stated nowhere in the slides. Search excerpts only, not opened and not used: an author page quoting Gigaphoton abstracts (270 W under dose-controlled operation, no dose figure); a Komatsu technical report whose page was not found when fetched. USE HERE: the tightest published closed-loop figure is 0.2% at 40 to 87 W with a quarter to a half of the power held back; at 250 W the maker says fields meet a specification it does not state (its 2017 paper gives the target as under 0.5%, U20); nothing read puts a source of 250 W or more at the 0.35% over 2.7 ms this design's dose budget can take. Dose stays open (G36).\",REPORTED,\"A maker's conference poster and a maker's workshop slides, read by an automated reader on 2026-12-11; two search excerpts not opened; no independent measurement\",REPORTED\n -> ",
+  "context": "row U34 deleted",
+  "noticed": true,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "12 -> 15",
+  "context": "nds now. The working document is at version 1.7, written on 12 December 2026, and it no long",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "34 -> 35",
+  "context": " the fifth this dossier asks of every budget, and 18 of the 34 contributions to it are value",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "26 -> 29",
+  "context": "he 12 things the design rests on has a design, and at least 26 of the 36 tests wait on measu",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "130 -> 133",
+  "context": " test is the author\u2019s to rule on. There is enough light for 130 wafers an hour with a fifth t",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "66 -> 67",
+  "context": "fifth to spare only if the optics that shape the light pass 66 percent of it, a share I have",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "1.295 -> 1.297",
+  "context": "ted the same way on one machine are expected to land within 1.295 nm of each other along the sc",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "2.0 -> 2.2",
+  "context": "s, is expected at 1.742-1.844 nm along the scan against the 2.0 nm I hold it to, again with n",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "1.7 -> 1.8",
+  "context": " <p>Where it stands now. The working document is at version 1.7, written on 12 December 2026,",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 88 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "18 -> 10",
+  "context": "re and not the fifth this dossier asks of every budget, and 18 of the 34 contributions to it",
+  "noticed": true,
+  "first_fail": "FAIL the public chapter page and the newest ledger rows: 94 key figures of 7 paragraphs written since the eleventh review and of 14 ledger rows are what the res"
+ },
+ {
+  "kind": "chapter page: 'Where it stands now'",
+  "file": "editions/chapter-2.source.html",
+  "change": "2026 -> 2027",
+  "context": " working document is at version 1.7, written on 12 December 2026, and it no longer calls itsel",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: status of a row the current part does not cite (or cites without its label)",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> OPEN-CAVEATED",
+  "context": "K3 status OPEN-UNVERIFIED",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: status of a row the current part does not cite (or cites without its label)",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-CAVEATED -> VERIFIED",
+  "context": "C5 status OPEN-CAVEATED",
+  "noticed": true,
+  "first_fail": "FAIL labels: the ten rows lowered after the re-reading are OPEN-UNVERIFIED in the ledger with a note each, the section lists them, and 24 rows of this chapter k"
+ },
+ {
+  "kind": "ledger: status of a row the current part does not cite (or cites without its label)",
+  "file": "claim_ledger.csv",
+  "change": "REPORTED -> VERIFIED",
+  "context": "J3 status REPORTED",
+  "noticed": true,
+  "first_fail": "FAIL BUILD_TESTS.md is not what build_tests.py generates from the results"
+ },
+ {
+  "kind": "ledger: status of a row the current part does not cite (or cites without its label)",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> OPEN-CAVEATED",
+  "context": "E2 status OPEN-UNVERIFIED",
+  "noticed": true,
+  "first_fail": "FAIL labels: the ten rows lowered after the re-reading are OPEN-UNVERIFIED in the ledger with a note each, the section lists them, and 24 rows of this chapter k"
+ },
+ {
+  "kind": "ledger: status of a row the current part does not cite (or cites without its label)",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-CAVEATED -> VERIFIED",
+  "context": "B3 status OPEN-CAVEATED",
+  "noticed": true,
+  "first_fail": "FAIL labels: the ten rows lowered after the re-reading are OPEN-UNVERIFIED in the ledger with a note each, the section lists them, and 24 rows of this chapter k"
+ },
+ {
+  "kind": "ledger: status of a row the current part does not cite (or cites without its label)",
+  "file": "claim_ledger.csv",
+  "change": "OPEN-UNVERIFIED -> VERIFIED",
+  "context": "F1 status OPEN-UNVERIFIED",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "ledger: verifier text",
+  "file": "claim_ledger.csv",
+  "change": "nine checks -> ninety checks",
+  "context": "E62 verifier",
+  "noticed": false,
+  "first_fail": ""
+ },
+ {
+  "kind": "a results file changed alone (text left as it was)",
+  "file": "blueprint/budget/seeds17.results.json",
+  "change": "1.295 -> 1.195",
+  "context": "budget/seeds17.results.json 1.295",
+  "noticed": true,
+  "first_fail": "FAIL every one of the 48 results files, and each of the 372 scripts and results it was built on, is as last recorded"
+ },
+ {
+  "kind": "a results file changed alone (text left as it was)",
+  "file": "blueprint/budget/pair20.results.json",
+  "change": "1.396 -> 1.296",
+  "context": "budget/pair20.results.json 1.396",
+  "noticed": true,
+  "first_fail": "FAIL every one of the 48 results files, and each of the 372 scripts and results it was built on, is as last recorded"
+ },
+ {
+  "kind": "a results file changed alone (text left as it was)",
+  "file": "blueprint/budget/light20.results.json",
+  "change": "20.3 -> 25.3",
+  "context": "budget/light20.results.json 20.3",
+  "noticed": true,
+  "first_fail": "FAIL every one of the 48 results files, and each of the 372 scripts and results it was built on, is as last recorded"
+ },
+ {
+  "kind": "a results file changed alone (text left as it was)",
+  "file": "blueprint/heat/leaf20.results.json",
+  "change": "40.7 -> 30.7",
+  "context": "heat/leaf20.results.json 40.7",
+  "noticed": true,
+  "first_fail": "FAIL every one of the 48 results files, and each of the 372 scripts and results it was built on, is as last recorded"
+ },
+ {
+  "kind": "a results file changed alone (text left as it was)",
+  "file": "blueprint/budget/hand20.results.json",
+  "change": "840 -> 940",
+  "context": "budget/hand20.results.json 840",
+  "noticed": true,
+  "first_fail": "FAIL every one of the 48 results files, and each of the 372 scripts and results it was built on, is as last recorded"
+ },
+ {
+  "kind": "a results file changed alone (text left as it was)",
+  "file": "blueprint/imaging/poles20.results.json",
+  "change": "2.17 -> 2.47",
+  "context": "imaging/poles20.results.json 2.17",
+  "noticed": true,
+  "first_fail": "FAIL every one of the 48 results files, and each of the 372 scripts and results it was built on, is as last recorded"
+ },
+ {
+  "kind": "a model script changed and not re-run",
+  "file": "blueprint/budget/noread17.py",
+  "change": "PUBLISHED, WAFERS, MARK, MARKS, LOT, IN_WAFER = 0.43, 10 -> PUBLISHED, WAFERS, MARK, MARKS, LOT, IN_WAFER = 0.33, 10",
+  "context": "budget/noread17.py PUBLISHED, WAFERS, MARK, MARKS, LOT, IN_WAFER = 0.43, 10",
+  "noticed": true,
+  "first_fail": "FAIL budget/noread17.results.json was written by the present budget/noread17.py (re-run the script if this fails)"
+ },
+ {
+  "kind": "a model script changed and not re-run",
+  "file": "blueprint/budget/light20.py",
+  "change": "H4 = (0.0049, 0.0064) -> H4 = (0.0052, 0.0064)",
+  "context": "budget/light20.py H4 = (0.0049, 0.0064)",
+  "noticed": true,
+  "first_fail": "FAIL budget/light20.results.json was written by the present budget/light20.py (re-run the script if this fails)"
+ },
+ {
+  "kind": "a model script changed and not re-run",
+  "file": "blueprint/light/budget.py",
+  "change": "(\"held back for dose control\", 0.90, \"allowance\") -> (\"held back for dose control\", 1.00, \"allowance\")",
+  "context": "light/budget.py (\"held back for dose control\", 0.90, \"allowance\")",
+  "noticed": true,
+  "first_fail": "FAIL every one of the 48 results files, and each of the 372 scripts and results it was built on, is as last recorded"
+ },
+ {
+  "kind": "a model script changed and not re-run",
+  "file": "blueprint/stage/flex.py",
+  "change": "import numpy as np -> import numpy as np ",
+  "context": "stage/flex.py import numpy as np",
+  "noticed": true,
+  "first_fail": "FAIL every one of the 48 results files, and each of the 372 scripts and results it was built on, is as last recorded"
+ }
+]

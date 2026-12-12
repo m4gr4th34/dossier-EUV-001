@@ -961,9 +961,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: 1.844 nm is 7.8 percent inside 2.0 nm
 - [PASS] First rung: 1.742 nm is 12.9 percent inside 2.0 nm
 - [PASS] First rung: 18 picked values among 34 rows is more than half
+- [PASS] First rung: 6 major, 7 moderate and 4 minor findings are 17
+- [PASS] First rung: 0.35 and 0.2 percent in quadrature are 0.403 percent
+- [PASS] First rung: 0.403 of 0.5 percent leaves 19.4 percent to spare
+- [PASS] First rung: 0.873 percent times 0.90 is 0.786 percent
+- [PASS] First rung: 0.786 percent times 66 percent is the share of 0.52 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 932 checks · 932 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 937 checks · 937 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

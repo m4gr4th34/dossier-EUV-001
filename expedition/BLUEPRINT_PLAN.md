@@ -585,7 +585,7 @@ D6 12 of 12 packages without a design; 'first design' withdrawn. D7 at least 26 
 D8 D8, B2, B6, D4, E3, J2, G2 lowered to OPEN-UNVERIFIED; U26's note corrected.
 D9 chain 10 runs; P1 / P4 are not amended; STOP RULE below.
 
-## QUEUE 12 = CHAIN 10 (RUNNING since 2026-12-11, under the author's 'keep spinning the cycle')
+## QUEUE 12 = CHAIN 10 (ENDED 2026-12-12 at its twelfth referee pass; THE CYCLE STOPPED THERE - see 'STOPPED AT THE WALL' below)
 
 STOP RULE: if the TWELFTH referee pass leaves NOT MET only conditions that rest on data nobody publishes (P1's designs, P4's
 instruments, a real machine's error budget), that is the GENUINE WALL of the author's definition: stop, report plainly, do not
@@ -604,8 +604,30 @@ anything; more seeds before a mark; every condition of a claim at its limit TOGE
 | 5 | THE HEATER ZONES FOR LEAF-SHAPED POLES (a unit heat map and a reading of the lines' placement for a leaf, checked against the round-spot model on a round spot). THE TWO HAND DESIGNS AS HONEST FIRST NUMBERS (film drop, flow split, print-through; parasitic stiffness, cable forces) and the package table restated as 12 of 12 with what each would need; dose; the knock-ons not recomputed (mirror-heat transient, heat upstream at end of life, mask, plates' gas load). | 6, 13, 16 | DONE 2026-12-11: H21, E65, G36, U34. Leaf zones through the models on file (round spots reproduced first; a Green's-function check within 1.23%): 38.1 W, zones steady to 4.0 mW (round: 2.4), zone light 0.54% (0.45%), pattern 47 um (23), wavefront 0.2367 nm. In time: 0 of 42 zones tightened. End of mirror life (+8.4% on the first mirror): size the heaters for 40.7 W, 3.7 mW, 0.47%, 52 mK, 40 um. Hand numbers: film drop 160-489 mK vs a 57 mK trim (steady; a thermometer in the glass); header sets the flow split; Re 1611; 840 N/m left for cables; linear force law 400 ppm. Plates' gas 0.02-0.18 Pa m3/s (hand number). Mask scaled 0.26-0.91 nm. Dose read again: nothing at >= 250 W, OPEN at 0.35% over 2.7 ms. 12 of 12 packages without a design. NOT DONE: illuminator mirrors' heat (no model); cable force simulated; tests and sheets (run 6). |
 | 6 | THE DOCUMENTS: the 19 contradictions; the eleven tests with old text regenerated; classing 26+ of 36; wording above label; G12 -> G15; U10's coverage line; `once_a_lot`; the checker reading the chapter page's key figures and the ledger rows' numbers. | 7, 8, 15, 17, 18, 19 | DONE 2026-12-12: E66, G37. Tests and sheets regenerated from results for the present design point (25 tests, nine sheets; build_tests.py keeps v1.6's classing beside the present one). Marks: tables 0.149 / 0.143 / 0.084 / 0.056 / 0.385 / 0.255 nm (four lots of ten); like layers at the requirement 1.4 nm with 1.295 / 1.343 expected; the pair 1.396-1.399 / 1.742-1.844 nm under both scorings; heaters for end of life (40.7 W, 3.7 mW). The nineteen: 15 gone from tests and sheets, 2 wholly in v1.6's text, 2 ledger wordings noted. Classing: at least 26 of 36 at 11 walls (a floor). Wording: 5 of 7 fixed. Walls cite G37; nothing scored against U10. Once a lot corrected 1.286 / 1.158 nm. DRAFTING CATCH on run 5: plates are 2.5 mm, gas 0.06-0.50 Pa m3/s. Checker: pubcheck17.py reads 6 chapter paragraphs and 14 ledger rows (88 key figures; notices 34 of 89 and 42 of 731 single changes); tamper17 no longer needs a hand-written placeholder. NOT DONE: BT-06's figures (old poles), two machines, BT-07, BT-08's marks, BT-14 to 16, 19, 22 to 25; v1.6's own text (run 7). |
 | 7 | v1.7 AS ONE CURRENT DOCUMENT, named for what it is (a requirement and an allocation with open work packages), generated from results; drafter's column of the proposal table. | - | DONE 2026-12-12: G38, E67. `budget/claim17.py` writes twelve blocks of the current document from results (status, requirement, claim, judgements, the eleventh referee's list answered, acceptance scores, design point, nine budget lines, the 34 overlay rows of the present position, twelve packages, what nobody publishes); v1.6 and the six sections added after its review are in History, headings one level lower. Title: 'a requirement, an allocation and twelve open work packages ... v1.7 (not a blueprint)'. The drafter's column stands first and claims no condition met. Alike 1.295 / 1.343 nm of 1.4 (no fifth); the pair 1.396-1.399 / 1.742-1.844 nm (no fifth under either scoring; U13 with the author); light a fifth only at the allotted 66%; dose open; 12 of 12 without a design; at least 26 of 36 tests at a wall. NOT DONE: focus and line width not worked again; two machines and the other table not recomputed. |
-| 8 | TWELFTH hostile-referee pass; publish every finding; apply the STOP RULE. | - | next |
+| 8 | TWELFTH hostile-referee pass; publish every finding; apply the STOP RULE. | - | DONE 2026-12-12: v1.7 FAILED (P1-P5 NOT MET, P6 MET; 17 findings, 6 major). The arithmetic was rebuilt and agrees. New: the running average has no beginning (a whole lot started afresh: 1.437 / 1.701 nm, outside 1.4); the light chain holds an unlisted 0.90; 27 of 36 tests cannot be run. E68 (reruns, 15 of 15 agree), G39 (the stop), U35; B3 lowered. THE REFEREE JUDGED THIS A GENUINE WALL; THE STOP RULE APPLIED. |
 
 Carried over, not queued: the wavefront's hair (0.0032 nm inside its fifth); 17 picked rows; two machines; the measure-and-rewrite
 route's four unshown conditions; heaters and zone light (no figure to design to).
+
+## STOPPED AT THE WALL (2026-12-12, after the twelfth referee pass)
+
+The stop rule of queue 12 applied. The twelfth referee scored version 1.7 P1-P5 NOT MET, P6 MET and judged, condition by condition,
+that the project has reached a genuine wall for the bar it was given: P1 and P4 rest on designs, craft and instruments nobody
+publishes (or on the author's ruling whether they should ask for less); P2's overlay and dose rest on a reading, a frame, a machine's
+error budget and a source figure nobody publishes, and its pair of layers on the author's ruling; P5 follows them; P3 alone could be
+changed by work within reach, and that would not change the verdict. The drafter accepts the judgement (ledger G39).
+
+**No chain is running and none is scheduled. There is no QUEUE 13.** Nothing is to be started until the author rules.
+
+For the author:
+- (a) whether P1 and P4 are re-scoped, or the deliverable stays what version 1.7 calls itself (a requirement, an allocation and twelve open work packages);
+- (b) how the pair of unlike layers is scored (U13: 2.0 nm, the drafter's ruling, counted toward nothing);
+- (c) whether 130 wafers an hour is a rating at 20 mJ/cm2 or binds every layer of the pair;
+- (d) whether to go on to the 13 nm chapter on the same terms, bring in people or data, or stop;
+- the older ones: 'release chapter 1' with F1-F5; the REPORTED doctrine question.
+
+Available if he asks for it, and not started: ONE HOUSEKEEPING RUN on P3 - state and budget the start of a lot (ten readings before
+the first wafer, or lots of one mask back to back; today 1.437 / 1.701 nm over a lot started afresh); settle the light chain's unlisted 0.90
+(counted once or twice); the mask-alignment row at the reading the design actually uses; the twelve contradictions; the three old-pole
+rows; the unlike total by the printed rule. It would not make this a blueprint.
 
