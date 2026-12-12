@@ -414,8 +414,8 @@
   <div class="statusbar">
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
-    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 91 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>164 resolved · 178 open</b></span>
+    <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 92 reported</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>166 resolved · 181 open</b></span>
   </div>
 
 <section>
@@ -1886,7 +1886,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>The higher ceiling is paid for in heater requirements that have no design</summary>
-    <div class="body">To keep the same budget rows with a quarter more light on the mirrors, each heater zone must be steady to 2.4 mW where it was 3.0, each mask’s light must be known zone by zone to 0.45 percent where it was 0.69, the temperature at which each mirror’s glass stops expanding must be trimmed to 54 mK where it was 66, and the heater pattern must sit within 23 micrometres on the first mirror where it was 35. The mask’s temperature model must take out 77 percent of its heating where it was 71. None of these had a design or a sourced figure before, and none has now; the ceiling makes each harder. The wavefront budget keeps its fifth by 0.0032 nm. The wafer’s heating pattern grows from 0.194 to 0.202 nm and is carried in the overlay totals as it is. Ledger H19. 11 December 2026 (chain 9, run 5): nothing read gives a figure for the heaters; see the separate entry.</div>
+    <div class="body">SINCE (chain 10, run 5): with leaf-shaped zones the requirements are somewhat looser than stated below (4.0 mW a zone and 0.54% with fresh mirrors; 3.7 mW and 0.47% at the end of their life, where round spots asked 2.4 mW and 0.45%), and the wavefront total is 0.2368 nm. Still requirements without a heater. As first written: To keep the same budget rows with a quarter more light on the mirrors, each heater zone must be steady to 2.4 mW where it was 3.0, each mask’s light must be known zone by zone to 0.45 percent where it was 0.69, the temperature at which each mirror’s glass stops expanding must be trimmed to 54 mK where it was 66, and the heater pattern must sit within 23 micrometres on the first mirror where it was 35. The mask’s temperature model must take out 77 percent of its heating where it was 71. None of these had a design or a sourced figure before, and none has now; the ceiling makes each harder. The wavefront budget keeps its fifth by 0.0032 nm. The wafer’s heating pattern grows from 0.194 to 0.202 nm and is carried in the overlay totals as it is. Ledger H19. 11 December 2026 (chain 9, run 5): nothing read gives a figure for the heaters; see the separate entry.</div>
   </details>
 
   <details class="finding resolved">
@@ -1916,7 +1916,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Two things the claim rests on have neither a design nor a published figure to design to: the mirror heaters and the knowledge of each mask’s light</summary>
-    <div class="body">The heaters must hold 38.1 W over 42 zones with each zone steady to 2.4 mW, 0.08 percent of a zone at the tightest, and the light each mask sends to each zone must be known to 0.45 percent. Patents by the optics’ maker and by ASML describe the method: infrared heaters by sector, turned down as the exposure light comes up, and a model that predicts mirror heating from the mask’s diffraction pattern. No power, steadiness or accuracy was found in anything read. Holding each zone’s temperature by feedback, in place of knowing its light, is an alternative not yet studied. Ledger G30, U31.</div>
+    <div class="body">SINCE (chain 10, run 5): restated for leaf-shaped zones at the end of the mirrors’ life: 40.7 W carried, each zone steady to 3.7 mW (0.08% of its heat), each mask’s zone light known to 0.47%, the pattern placed to 40 um. Still no design and no published figure. As first written: The heaters must hold 38.1 W over 42 zones with each zone steady to 2.4 mW, 0.08 percent of a zone at the tightest, and the light each mask sends to each zone must be known to 0.45 percent. Patents by the optics’ maker and by ASML describe the method: infrared heaters by sector, turned down as the exposure light comes up, and a model that predicts mirror heating from the mask’s diffraction pattern. No power, steadiness or accuracy was found in anything read. Holding each zone’s temperature by feedback, in place of knowing its light, is an alternative not yet studied. Ledger G30, U31.</div>
   </details>
 
   <details class="finding resolved">
@@ -1981,7 +1981,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (major): none of the twelve things the claim rests on has a design</summary>
-    <div class="body">The two called first designs by hand are each one term of a tolerance calculation. The cooling leaves out the temperature drop from glass to water, which for channels taken as 0.2 m long is 411 to 489 mK, several times the 54 mK the design may trim; the fine stage leaves out any stiffness between the coarse and the fine stage, and 5000 N/m would use the whole allowance. The illuminator, the instrument for circuit patterns and contamination were overstated as sourced. The count is twelve of twelve. Accepted; ‘first design’ is withdrawn for both. This is the first of the six conditions, and it cannot be met from public sources as it is written.</div>
+    <div class="body">SINCE (chain 10, run 5): accepted in full; the count is 12 of 12. The two items once called first designs by hand are restated as the terms the referee named. Cooling: the water runs 160 to 489 mK colder than the glass against a 57 mK trim (steady, so it can be set out by a thermometer in the glass); along one channel the drop grows to 214 mK; one channel drops 75 Pa against 756 Pa of dynamic pressure in a 10 mm header, so the header would set the split of flow; Reynolds number 1611 at 22 C. Fine stage: 5000 N/m between coarse and fine stage uses the whole allowance and 840 N/m is left beside the motor’s term; a motor whose force falls linearly from centre gives 400 ppm. Each is stated as what it would take; none is a design. Left open. As first written: The two called first designs by hand are each one term of a tolerance calculation. The cooling leaves out the temperature drop from glass to water, which for channels taken as 0.2 m long is 411 to 489 mK, several times the 54 mK the design may trim; the fine stage leaves out any stiffness between the coarse and the fine stage, and 5000 N/m would use the whole allowance. The illuminator, the instrument for circuit patterns and contamination were overstated as sourced. The count is twelve of twelve. Accepted; ‘first design’ is withdrawn for both. This is the first of the six conditions, and it cannot be met from public sources as it is written.</div>
   </details>
 
   <details class="finding">
@@ -2016,7 +2016,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (moderate): the source requirement moves the difficulty onto a supplier</summary>
-    <div class="body">300, 360, 370 and 415 W in two days, each after a margin failed; 415 W is 1.66 times the source of the machine the requirement is modelled on, for the same rating. Not recomputed at the higher ceiling or at the end of the mirrors’ life: how the mirrors’ heat settles, the heat upstream of the wafer, the mask, and the gas load of the cooling plates. Accepted. The requirement is not raised again before the illuminator is traced.</div>
+    <div class="body">SINCE (chain 10, run 5): three of the knock-ons the referee listed are now worked out for the present poles. Mirror heat in time: sized on the largest response, 0 of 42 zones are tightened. Heat at the end of the mirrors’ life: the first projection mirror absorbs 8.4% more and the sixth 3.1% more; the heaters sized for that state carry 40.7 W with zones steady to 3.7 mW. The mask, scaled: 0.26 to 0.91 nm uncorrected, of which a model must remove 78%. The plates’ gas: a first hand number, 0.02 to 0.18 Pa m3/s. Not done: the illuminator’s mirrors (the first absorbs 14% more), which have no heat model. The requirement itself is unchanged at 415 W. Left open. As first written: 300, 360, 370 and 415 W in two days, each after a margin failed; 415 W is 1.66 times the source of the machine the requirement is modelled on, for the same rating. Not recomputed at the higher ceiling or at the end of the mirrors’ life: how the mirrors’ heat settles, the heat upstream of the wafer, the mask, and the gas load of the cooling plates. Accepted. The requirement is not raised again before the illuminator is traced.</div>
   </details>
 
   <details class="finding resolved">
@@ -2031,7 +2031,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (moderate): dose is open, and the second condition fails on it alone</summary>
-    <div class="body">The maker’s 0.2 percent is for exposures of two seconds at 40 W and says nothing of a window of 2.7 milliseconds. One test still passes dose at the full 0.5 percent where another puts its marks a fifth inside. Accepted.</div>
+    <div class="body">SINCE (chain 10, run 5): read once more. A second maker reports a dose error under 0.2% (three standard deviations) at 49 to 87 W under closed-loop control with 30 to 55% of the power held back, without saying over what window; the first maker’s 2019 slides say fields meet ‘dose spec’ at 250 W and state its value nowhere. Nothing read puts a source of 250 W or more at the 0.35% over 2.7 ms the budget can take. Still open. As first written: The maker’s 0.2 percent is for exposures of two seconds at 40 W and says nothing of a window of 2.7 milliseconds. One test still passes dose at the full 0.5 percent where another puts its marks a fifth inside. Accepted.</div>
   </details>
 
   <details class="finding">
@@ -2069,9 +2069,9 @@
     <div class="body">With poles filling a fifth the light budget is counted once. At the share of the doorway’s light this design allots to the wafer, 0.52 percent, the ceiling is expected to cover the need in the worst listed case with +20.3 to +24.5 percent to spare at the end of the mirrors’ life with the 415 W source. At the low end of the share inferred from one real machine’s published throughputs, 0.49 percent, it is +15.7 to +20.2 percent; if one percent of reflectivity a mirror means one point and not one part in a hundred, +16.1 to +20.6 percent; both together, +11.0 to +15.7 percent. The illuminator must pass 65.5 percent of what the reflections leave for a fifth to spare; the allocation is 66 percent, and the four factors behind it have no source. The budget is an allocation and is not called closed. The source requirement was not raised. Ledger E60.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Not worked out again for the new poles: the heater zones, and the fixed difference between the two pole settings</summary>
-    <div class="body">SINCE (chain 10, run 4): the fixed difference is recomputed for the new poles: 0.81-0.85 of the old figure along the scan once corrected, 0.65-0.78 across it. The heater zones for the leaf-shaped poles are still not re-derived. As first written: The heaters that hold each mirror’s heat steady were sized for round pole zones of the old size. With the contact layer’s four zones enlarged, nothing changes. The zones of the lines’ poles, which set the tightest requirement, were not re-derived, because the heat model draws round spots and the new poles are leaf-shaped. The fixed difference between where the two pole settings place a pattern, on which every figure for the pair of layers rests, was not recomputed either, and it will change: under the leaf, lines are expected to move 2.131 nm per nm of coma where they moved 0.793, and 5.016 nm per nm of trefoil where they moved 6.474. Until both are redone, the overlay and heater figures of version 1.6 describe poles the design no longer has. Ledger H20, E59.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Not worked out again for the new poles: the heater zones, and the fixed difference between the two pole settings</summary>
+    <div class="body">SINCE (chain 10, run 5): both are now worked out. The heater zones are redrawn as leaves: 38.1 W carried, each zone steady to 4.0 mW, zone light known to 0.54%, the pattern placed to 47 um, wavefront 0.2367 nm with fresh mirrors. Resolved as a piece of work that was missing; the heaters themselves still have no design, which is a separate open entry. SINCE (chain 10, run 4): the fixed difference is recomputed for the new poles: 0.81-0.85 of the old figure along the scan once corrected, 0.65-0.78 across it. The heater zones for the leaf-shaped poles are still not re-derived. As first written: The heaters that hold each mirror’s heat steady were sized for round pole zones of the old size. With the contact layer’s four zones enlarged, nothing changes. The zones of the lines’ poles, which set the tightest requirement, were not re-derived, because the heat model draws round spots and the new poles are leaf-shaped. The fixed difference between where the two pole settings place a pattern, on which every figure for the pair of layers rests, was not recomputed either, and it will change: under the leaf, lines are expected to move 2.131 nm per nm of coma where they moved 0.793, and 5.016 nm per nm of trefoil where they moved 6.474. Until both are redone, the overlay and heater figures of version 1.6 describe poles the design no longer has. Ledger H20, E59.</div>
   </details>
 
   <details class="finding resolved">
@@ -2147,6 +2147,31 @@
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Recomputed: the fixed difference between the two pole settings, for the enlarged poles</summary>
     <div class="body">Along the scan, three standard deviations over machines and places, old poles to new: offset and rotation calibrated 1.11-1.31 to 0.92-1.09 nm; curve of order 8 0.28-0.39 to 0.24-0.33 nm; at 17 places 0.07-0.10 to 0.06-0.08 nm. Across the scan 1.27-1.50 to 0.98-1.16, 0.25-0.35 to 0.17-0.23 and 0.07-0.10 to 0.05-0.07 nm. Checked first: with the old poles the calculation reproduces the figures on file. The reason offered for the fall, larger poles averaging more of each mirror, is a reading and not a proof. Ledger E63.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The mirror heaters redrawn for leaf-shaped poles: asked for somewhat less than round spots, and still not a heater</summary>
+    <div class="body">At the ceiling of 1.924 W at the wafer, heat removed 15 mm under the surface, fresh mirrors (round spots in brackets): 38.1 W carried (38.1); hottest surface 34.7 K above the cooled plane (31.9); each zone steady to 4.0 mW (2.4); each mask’s zone light known to 0.54% (0.45%); glass trimmed to 57 mK of its zero-expansion temperature (54); heater pattern placed to 47 um (23); wavefront total 0.2367 nm of 0.30, inside its fifth by 0.0033 nm. Checked: the same path with round spots reproduces the figures on file; the temperature under a leaf from a direct sum with a slab’s Green’s function agrees within 1.23%; the leaf built from 506 small discs agrees within 0.09% on the reading that binds. Open because no heater exists, the shares of light are those at the pole’s centre, the loads are the upper end of a fourfold bracket and nobody has reviewed it. Ledger H21, G36.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The heaters must be sized for the end of the mirrors’ life, and the illuminator’s mirrors have no heat model</summary>
+    <div class="body">With each reflection one part in a hundred weaker and the wafer still at its ceiling, the first projection mirror absorbs 8.4% more and the sixth 3.1% more (the lost reflectivity taken as absorbed). The heater state for that: 40.7 W carried, each zone steady to 3.7 mW, zone light known to 0.47%, trim 52 mK, pattern to 40 um, wavefront 0.2368 nm. The same 40 um is a requirement on the illuminator: after a change of pole setting the light must return to its heater zones within about a thousandth of the pupil’s radius. The first illuminator mirror sees 12% more light and absorbs 14% more at the end of life; nothing on file models its heat.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The two hand designs were single terms: what the cooling and the fine stage would each take</summary>
+    <div class="body">Cooling under the first mirror (10.8 W; 16 channels of 5 mm; 5.8 l/min; channel length 0.2 m assumed): the drop from glass to water is 160 mK on average while the thermal layer is still growing and 411 to 489 mK if developed, 2.8 to 8.6 times the 57 mK trim; left unset it would freeze in 0.06 to 0.17 nm of wavefront; it needs a thermometer in the glass good to about 19 mK. Along one channel it grows to 214 mK, a pattern the heat model does not hold. A 10 mm header would have 10 times a channel’s pressure drop in dynamic pressure, so it would set the split of flow; a bore of about 32 mm, restrictors or narrower channels would be needed. Reynolds number 1611. Discrete channels act like a plane 1.1 mm deeper. Fine stage: 840 N/m left for cables and hoses beside the motor’s term (2774 in quadrature); a linear force law needs following to 2.0 um; as a step the 0.04 N would be worth 0.56 to 1.82 nm before the loop removes it; not simulated. Hand formulas from textbook correlations that were not read for this dossier. Ledger E65.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>A first hand number, no model: the hydrogen leaving the gap under the cooling plates</summary>
+    <div class="body">Two plates of 26 by 10 mm at 400 Pa over a 0.1 mm gap, the chamber at 5 Pa: 0.02 Pa m3/s by viscous flow alone, 0.18 with molecular flow added (9 to 104 standard cm3 a minute), which 3 to 35 l/s of pumping at 5 Pa would carry away; the gas presses on the wafer with 0.21 N. The pressure cannot stay at 400 Pa out to the plates’ edges, so the plates would have to be colder than the figures on file; how the gas is fed is not designed.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Computed: mirror heat followed in time at the ceiling</summary>
+    <div class="body">The eleventh referee noted that steps of heat overshoot and that this had not been recomputed. For the present zones (leaf-shaped, seven a mirror, 15 mm of glass above the cooled plane) a step in each zone was followed from 2 s to 690 s. Sized on the largest response in time, 0 of 42 zones are tightened; some reading overshoots by up to 2.4 times its settled value, never the one that binds. The binding reading reaches 40% to 72% of its settled value after one wafer and 81% to 96% after two minutes. Checked: the replication used reproduces the settled figure of the model on file. Ledger H21.</div>
   </details>
 </section>
 
@@ -2497,6 +2522,11 @@ const cites = [
   "sluijk2001",
   "Sluijk, Castenmiller, du Croo de Jongh, Jasper, Modderman, Levasier, Loopstra, Savenije, Boonman and Cox (ASML, 2001) — Sluijk, B. G. et al., ‘Performance results of a new generation of 300-mm lithography systems’, Proc. SPIE 4346, Optical Microlithography XIV (2001), doi:10.1117/12.435752",
   "RS"
+ ],
+ [
+  "abe2015",
+  "Abe, Kawasuji, Okamoto, Tanaka, Watanabe, Hori, Kodama, Shiraishi, Nakarai, Yamazaki, Okazaki, Saitou and Mizoguchi (Gigaphoton, 2015) — Abe, T., Kawasuji, Y., Okamoto, T. et al., ‘Key components technology update of 100W EUV light source for HVM’, poster P-PA-06, International Symposium on EUVL, Maastricht, 5 October 2015 (euvlsymposium.lbl.gov/pdf/2015/Posters/P-PA-06_Abe.pdf)",
+  "R"
  ],
  [
   "meiling2003",

@@ -1,0 +1,387 @@
+{
+ "check_same_construction": {
+  "disc": 7.952936432319993e-16,
+  "reading": 0.0
+ },
+ "discs_check": {
+  "fill_percent": 20.1,
+  "hottest": [
+   7.28161,
+   7.27863
+  ],
+  "lines": [
+   161796000.0,
+   161657000.0
+  ],
+  "map_difference": 0.01598,
+  "points": 506,
+  "wf": [
+   11358100.0,
+   11354200.0
+  ]
+ },
+ "end_of_life": {
+  "first_illuminator_light_factor": 1.117,
+  "first_illuminator_mirror_factor": 1.14,
+  "load_factors": [
+   1.0837,
+   1.0729,
+   1.0622,
+   1.0515,
+   1.041,
+   1.0306
+  ],
+  "mask": {
+   "correction_percent": 78.0,
+   "fresh": {
+    "correction_new_percent": 76.6,
+    "correction_old_percent": 71.1,
+    "front_K": [
+     3.0,
+     10.4
+    ],
+    "new_nm": [
+     0.244,
+     0.855
+    ],
+    "old_nm": [
+     0.198,
+     0.693
+    ]
+   },
+   "raw_nm": [
+    0.259,
+    0.908
+   ]
+  },
+  "mask_factor": 1.0622,
+  "state": {
+   "binds": "lines",
+   "carried_W": 40.7,
+   "heater_may_move_um": [
+    40,
+    67
+   ],
+   "hottest_K": 37.6,
+   "know2": {
+    "contacts": 0.037,
+    "lines": 0.301,
+    "wavefront": 0.1058
+   },
+   "know_linear_percent": 0.47,
+   "know_quadrature_percent": 0.69,
+   "level_lines": 0.0289,
+   "position_wf": 0.0038,
+   "reference_lines": 0.014,
+   "reference_wf": 0.018,
+   "steady": {
+    "cross_shape": 0.0262,
+    "lines": 0.0433,
+    "wavefront": 0.0136
+   },
+   "tightest_mirror": "M1",
+   "tightest_zone": "y-",
+   "trim_mK": 52.0,
+   "wavefront": 0.2368,
+   "wavefront_room_nm": 0.0032,
+   "wavefront_spare": 21.1,
+   "zone_mW": 3.7,
+   "zone_percent": 0.08
+  }
+ },
+ "geometry": {
+  "corner_radius": 0.2236,
+  "depth_mm": 15.0,
+  "level": 1.48,
+  "order_separation": 1.5882,
+  "outer_cut": 0.98
+ },
+ "green_check": {
+  "pairs": [
+   [
+    7281.6055,
+    7193.3744
+   ],
+   [
+    5259.3985,
+    5201.5551
+   ],
+   [
+    3153.9584,
+    3149.6501
+   ]
+  ],
+  "worst_percent": 1.23
+ },
+ "in_time": {
+  "by_mirror": {
+   "M1": {
+    "binds": "lines",
+    "history": {
+     "10": 0.273,
+     "120": 0.864,
+     "2": 0.077,
+     "28": 0.505,
+     "300": 0.983,
+     "5": 0.164,
+     "60": 0.7,
+     "690": 1.0
+    },
+    "largest_mW": 4.03,
+    "percent": 0.092,
+    "ratio": 1.0,
+    "settled_mW": 4.03,
+    "zone": "y-"
+   },
+   "M2": {
+    "binds": "lines",
+    "history": {
+     "10": 0.2,
+     "120": 0.81,
+     "2": 0.053,
+     "28": 0.403,
+     "300": 0.973,
+     "5": 0.116,
+     "60": 0.611,
+     "690": 0.999
+    },
+    "largest_mW": 5.66,
+    "percent": 0.187,
+    "ratio": 1.0,
+    "settled_mW": 5.66,
+    "zone": "y+"
+   },
+   "M3": {
+    "binds": "lines",
+    "history": {
+     "10": 0.39,
+     "120": 0.928,
+     "2": 0.121,
+     "28": 0.649,
+     "300": 0.993,
+     "5": 0.246,
+     "60": 0.817,
+     "690": 1.0
+    },
+    "largest_mW": 7.71,
+    "percent": 0.359,
+    "ratio": 1.0,
+    "settled_mW": 7.71,
+    "zone": "y-"
+   },
+   "M4": {
+    "binds": "contacts",
+    "history": {
+     "10": 0.039,
+     "120": 0.581,
+     "2": 0.008,
+     "28": 0.13,
+     "300": 0.916,
+     "5": 0.018,
+     "60": 0.304,
+     "690": 0.998
+    },
+    "largest_mW": 182.89,
+    "percent": 12.357,
+    "ratio": 1.0,
+    "settled_mW": 182.89,
+    "zone": "y+"
+   },
+   "M5": {
+    "binds": "lines",
+    "history": {
+     "10": 0.453,
+     "120": 0.964,
+     "2": 0.149,
+     "28": 0.723,
+     "300": 0.999,
+     "5": 0.294,
+     "60": 0.879,
+     "690": 1.0
+    },
+    "largest_mW": 5.19,
+    "percent": 0.501,
+    "ratio": 1.0,
+    "settled_mW": 5.19,
+    "zone": "y-"
+   },
+   "M6": {
+    "binds": "contacts",
+    "history": {
+     "10": 0.015,
+     "120": 0.487,
+     "2": 0.001,
+     "28": 0.08,
+     "300": 0.871,
+     "5": 0.005,
+     "60": 0.233,
+     "690": 0.995
+    },
+    "largest_mW": 388.46,
+    "percent": 52.495,
+    "ratio": 1.0,
+    "settled_mW": 388.46,
+    "zone": "y+"
+   }
+  },
+  "largest": {
+   "binds": "lines",
+   "mW": 4.03,
+   "mirror": "M1",
+   "percent": 0.092,
+   "zone": "y-"
+  },
+  "largest_overshoot": 2.449,
+  "largest_tightening": 1.0,
+  "mode_check": 0.0,
+  "modes": 40,
+  "ratio": 1.0,
+  "reached": {
+   "120": [
+    0.81,
+    0.964
+   ],
+   "28": [
+    0.403,
+    0.723
+   ],
+   "300": [
+    0.973,
+    0.999
+   ]
+  },
+  "settled": {
+   "binds": "lines",
+   "mW": 4.03,
+   "mirror": "M1",
+   "percent": 0.092,
+   "zone": "y-"
+  },
+  "slowest_time_constant_s": 118,
+  "taus": [
+   2.0,
+   5.0,
+   10.0,
+   28.0,
+   60.0,
+   120.0,
+   300.0,
+   690.0
+  ],
+  "zones": 42,
+  "zones_tightened": 0
+ },
+ "leaf": {
+  "binds": "lines",
+  "carried_W": 38.1,
+  "heater_may_move_um": [
+   47,
+   79
+  ],
+  "hottest_K": 34.7,
+  "know2": {
+   "contacts": 0.032,
+   "lines": 0.26,
+   "wavefront": 0.0918
+  },
+  "know_linear_percent": 0.54,
+  "know_quadrature_percent": 0.81,
+  "level_lines": 0.025,
+  "position_wf": 0.0038,
+  "reference_lines": 0.0122,
+  "reference_wf": 0.0156,
+  "steady": {
+   "cross_shape": 0.0261,
+   "lines": 0.0441,
+   "wavefront": 0.0136
+  },
+  "tightest_mirror": "M1",
+  "tightest_zone": "y-",
+  "trim_mK": 57.0,
+  "wavefront": 0.2367,
+  "wavefront_room_nm": 0.0033,
+  "wavefront_spare": 21.1,
+  "zone_mW": 4.0,
+  "zone_percent": 0.09
+ },
+ "offset": {
+  "at_trim_mW": 4.0,
+  "static_nm_per_K": 0.353,
+  "trim_mK": 57.0,
+  "zone_mW": {
+   "+0.0": 4.0,
+   "+0.2": 4.1,
+   "+0.5": 4.4,
+   "-0.2": 3.9,
+   "-0.5": 3.7
+  }
+ },
+ "round_corners_enlarged": {
+  "binds": "lines",
+  "carried_W": 38.1,
+  "heater_may_move_um": [
+   24,
+   88
+  ],
+  "hottest_K": 31.8,
+  "know2": {
+   "contacts": 0.036,
+   "lines": 0.305,
+   "wavefront": 0.1088
+  },
+  "know_linear_percent": 0.45,
+  "know_quadrature_percent": 0.73,
+  "level_lines": 0.0336,
+  "position_wf": 0.0038,
+  "reference_lines": 0.0213,
+  "reference_wf": 0.0176,
+  "steady": {
+   "cross_shape": 0.0397,
+   "lines": 0.046,
+   "wavefront": 0.0129
+  },
+  "tightest_mirror": "M2",
+  "tightest_zone": "y+",
+  "trim_mK": 54.0,
+  "wavefront": 0.2368,
+  "wavefront_room_nm": 0.0032,
+  "wavefront_spare": 21.1,
+  "zone_mW": 2.4,
+  "zone_percent": 0.08
+ },
+ "round_v16": {
+  "binds": "lines",
+  "carried_W": 38.1,
+  "heater_may_move_um": [
+   23,
+   74
+  ],
+  "hottest_K": 31.9,
+  "know2": {
+   "contacts": 0.042,
+   "lines": 0.304,
+   "wavefront": 0.109
+  },
+  "know_linear_percent": 0.45,
+  "know_quadrature_percent": 0.74,
+  "level_lines": 0.0344,
+  "position_wf": 0.0033,
+  "reference_lines": 0.0214,
+  "reference_wf": 0.0176,
+  "steady": {
+   "cross_shape": 0.0391,
+   "lines": 0.0455,
+   "wavefront": 0.0126
+  },
+  "tightest_mirror": "M2",
+  "tightest_zone": "y+",
+  "trim_mK": 54.0,
+  "wavefront": 0.2368,
+  "wavefront_room_nm": 0.0032,
+  "wavefront_spare": 21.1,
+  "zone_mW": 2.4,
+  "zone_percent": 0.08
+ },
+ "script_sha256": "9ccabad713d4ab17f15fe8b573900493727619751a6865071c2344664cc21692",
+ "validation_ok": true
+}

@@ -1,0 +1,607 @@
+{
+ "cooling": {
+  "along_channel_times_trim": 3.8,
+  "channel_length_m": 0.2,
+  "channels_times_bore_for_Re_1000_mm": 129,
+  "first_mirror_W": 10.8,
+  "first_mirror_W_end_of_life": 11.7,
+  "flow_l_min": 5.8,
+  "header_10mm_Pa": 756,
+  "header_bore_for_a_tenth_mm": 32,
+  "header_over_channel": 10.1,
+  "mean_flux_W_m2": 818,
+  "on_file": {
+   "bore_mm": 5.0,
+   "channel_drop_Pa": 75.1,
+   "channels": 16,
+   "drop_at_end_mK": 214,
+   "drop_developed_mK": [
+    411,
+    489
+   ],
+   "drop_mean_mK": 160,
+   "extra_depth_mm": 1.1,
+   "nusselt_end": [
+    8.37,
+    8.17
+   ],
+   "per_percent_of_flow_mK": 0.53,
+   "pitch_mm": 10.0,
+   "reynolds": 1611,
+   "ripple_reaching_surface": 8.1e-05,
+   "rise_mK": 26.7,
+   "thermal_entry_m": 2.66,
+   "watts_per_channel": 0.675
+  },
+  "pressure_print_nm": {
+   "3 mm channels at 6 mm": {
+    "halfspace_nm": 8.8e-06,
+    "plate_nm": 0.0022
+   },
+   "5 mm channels at 10 mm": {
+    "halfspace_nm": 0.0049,
+    "plate_nm": 0.017
+   },
+   "8 mm channels at 16 mm": {
+    "halfspace_nm": 0.18,
+    "plate_nm": 0.11
+   }
+  },
+  "reynolds_22C": 1611,
+  "ripple_at_channels_K": [
+   0.69,
+   2.55
+  ],
+  "ripple_at_surface_mK": [
+   0.056,
+   0.207
+  ],
+  "sensor_mK": 19,
+  "static_if_not_set_out_nm": [
+   0.056,
+   0.173
+  ],
+  "static_nm_per_K": 0.353,
+  "times_the_trim": [
+   2.8,
+   8.6
+  ],
+  "trim_mK": 57.0,
+  "trim_mK_end_of_life": 52.0,
+  "variants": {
+   "16 x 5 mm (on file)": {
+    "bore_mm": 5.0,
+    "channel_drop_Pa": 75.1,
+    "channels": 16,
+    "drop_at_end_mK": 214,
+    "drop_developed_mK": [
+     411,
+     489
+    ],
+    "drop_mean_mK": 160,
+    "extra_depth_mm": 1.1,
+    "nusselt_end": [
+     8.37,
+     8.17
+    ],
+    "per_percent_of_flow_mK": 0.53,
+    "pitch_mm": 10.0,
+    "reynolds": 1611,
+    "ripple_reaching_surface": 8.1e-05,
+    "rise_mK": 26.7,
+    "thermal_entry_m": 2.66,
+    "watts_per_channel": 0.675
+   },
+   "26 x 5 mm": {
+    "bore_mm": 5.0,
+    "channel_drop_Pa": 46.2,
+    "channels": 26,
+    "drop_at_end_mK": 155,
+    "drop_developed_mK": [
+     253,
+     301
+    ],
+    "drop_mean_mK": 116,
+    "extra_depth_mm": 0.09,
+    "nusselt_end": [
+     7.12,
+     7.07
+    ],
+    "per_percent_of_flow_mK": 0.39,
+    "pitch_mm": 6.2,
+    "reynolds": 991,
+    "ripple_reaching_surface": 2.2e-07,
+    "rise_mK": 26.7,
+    "thermal_entry_m": 1.64,
+    "watts_per_channel": 0.415
+   },
+   "40 x 2 mm": {
+    "bore_mm": 2.0,
+    "channel_drop_Pa": 1173.1,
+    "channels": 40,
+    "drop_at_end_mK": 116,
+    "drop_developed_mK": [
+     164,
+     196
+    ],
+    "drop_mean_mK": 87,
+    "extra_depth_mm": 0.44,
+    "nusselt_end": [
+     6.17,
+     6.26
+    ],
+    "per_percent_of_flow_mK": 0.29,
+    "pitch_mm": 4.0,
+    "reynolds": 1611,
+    "ripple_reaching_surface": 5.9e-11,
+    "rise_mK": 26.7,
+    "thermal_entry_m": 1.06,
+    "watts_per_channel": 0.27
+   },
+   "64 x 2 mm": {
+    "bore_mm": 2.0,
+    "channel_drop_Pa": 733.2,
+    "channels": 64,
+    "drop_at_end_mK": 85,
+    "drop_developed_mK": [
+     103,
+     122
+    ],
+    "drop_mean_mK": 64,
+    "extra_depth_mm": 0.04,
+    "nusselt_end": [
+     5.27,
+     5.55
+    ],
+    "per_percent_of_flow_mK": 0.21,
+    "pitch_mm": 2.5,
+    "reynolds": 1007,
+    "ripple_reaching_surface": 4.2e-17,
+    "rise_mK": 26.7,
+    "thermal_entry_m": 0.66,
+    "watts_per_channel": 0.169
+   }
+  },
+  "zone_mW_at_trim": 4.0,
+  "zone_mW_off": {
+   "+0.0": 4.0,
+   "+0.2": 4.1,
+   "+0.5": 4.4,
+   "-0.2": 3.9,
+   "-0.5": 3.7
+  }
+ },
+ "counts": {
+  "packages": 12,
+  "with_a_design": 0,
+  "without_a_design": 12
+ },
+ "dose": {
+  "open": true,
+  "pulses": 135,
+  "read_this_run": "under 0.2% (3 sigma) at 49 to 87 W under closed-loop dose control, with 30 to 55% of the power held back; how the error is defined is not stated (Gigaphoton, 2015)",
+  "reported_percent": [
+   0.2,
+   0.5
+  ],
+  "source_may_be_percent": 0.346,
+  "window_ms": 2.7
+ },
+ "fine_stage": {
+  "allowed_N": 0.04,
+  "allowed_ppm": 99.99999999999999,
+  "as_a_step_nm": [
+   0.56,
+   1.82
+  ],
+  "follow_for_linear_law_um": 2.0,
+  "follow_um": 8.0,
+  "linear_law_ppm": 400,
+  "magnet_K": 0.083,
+  "quadratic_law_ppm": 83.2,
+  "scan_force_N": 400.0,
+  "stiffness_for_all_N_m": 5000,
+  "stiffness_left_linear_N_m": 840,
+  "stiffness_left_quadrature_N_m": 2774
+ },
+ "gas": {
+  "flux_W_m2": 14800.0,
+  "force_on_wafer_N": 0.21,
+  "gap_mm": 0.1,
+  "knudsen": 0.31,
+  "mean_free_path_um": [
+   27,
+   31
+  ],
+  "molecular_Pa_m3_s": 0.16,
+  "plate_K": [
+   16.577,
+   33.285
+  ],
+  "plate_mm": [
+   26.0,
+   10.0
+  ],
+  "plates": 2,
+  "pressures_Pa": [
+   400.0,
+   5.0
+  ],
+  "pumping_l_s_at_5Pa": [
+   3,
+   35
+  ],
+  "sccm": [
+   9,
+   104
+  ],
+  "total_Pa_m3_s": [
+   0.02,
+   0.18
+  ],
+  "viscous_Pa_m3_s": 0.016
+ },
+ "inputs": {
+  "changing_factor": 0.82,
+  "heaters": {
+   "end": {
+    "binds": "lines",
+    "carried_W": 40.7,
+    "heater_may_move_um": [
+     40,
+     67
+    ],
+    "hottest_K": 37.6,
+    "know2": {
+     "contacts": 0.037,
+     "lines": 0.301,
+     "wavefront": 0.1058
+    },
+    "know_linear_percent": 0.47,
+    "know_quadrature_percent": 0.69,
+    "level_lines": 0.0289,
+    "position_wf": 0.0038,
+    "reference_lines": 0.014,
+    "reference_wf": 0.018,
+    "steady": {
+     "cross_shape": 0.0262,
+     "lines": 0.0433,
+     "wavefront": 0.0136
+    },
+    "tightest_mirror": "M1",
+    "tightest_zone": "y-",
+    "trim_mK": 52.0,
+    "wavefront": 0.2368,
+    "wavefront_room_nm": 0.0032,
+    "wavefront_spare": 21.1,
+    "zone_mW": 3.7,
+    "zone_percent": 0.08
+   },
+   "end_factors": [
+    1.0837,
+    1.0729,
+    1.0622,
+    1.0515,
+    1.041,
+    1.0306
+   ],
+   "fresh": {
+    "binds": "lines",
+    "carried_W": 38.1,
+    "heater_may_move_um": [
+     47,
+     79
+    ],
+    "hottest_K": 34.7,
+    "know2": {
+     "contacts": 0.032,
+     "lines": 0.26,
+     "wavefront": 0.0918
+    },
+    "know_linear_percent": 0.54,
+    "know_quadrature_percent": 0.81,
+    "level_lines": 0.025,
+    "position_wf": 0.0038,
+    "reference_lines": 0.0122,
+    "reference_wf": 0.0156,
+    "steady": {
+     "cross_shape": 0.0261,
+     "lines": 0.0441,
+     "wavefront": 0.0136
+    },
+    "tightest_mirror": "M1",
+    "tightest_zone": "y-",
+    "trim_mK": 57.0,
+    "wavefront": 0.2367,
+    "wavefront_room_nm": 0.0033,
+    "wavefront_spare": 21.1,
+    "zone_mW": 4.0,
+    "zone_percent": 0.09
+   },
+   "illum": [
+    1.117,
+    1.14
+   ],
+   "in_time": {
+    "by_mirror": {
+     "M1": {
+      "binds": "lines",
+      "history": {
+       "10": 0.273,
+       "120": 0.864,
+       "2": 0.077,
+       "28": 0.505,
+       "300": 0.983,
+       "5": 0.164,
+       "60": 0.7,
+       "690": 1.0
+      },
+      "largest_mW": 4.03,
+      "percent": 0.092,
+      "ratio": 1.0,
+      "settled_mW": 4.03,
+      "zone": "y-"
+     },
+     "M2": {
+      "binds": "lines",
+      "history": {
+       "10": 0.2,
+       "120": 0.81,
+       "2": 0.053,
+       "28": 0.403,
+       "300": 0.973,
+       "5": 0.116,
+       "60": 0.611,
+       "690": 0.999
+      },
+      "largest_mW": 5.66,
+      "percent": 0.187,
+      "ratio": 1.0,
+      "settled_mW": 5.66,
+      "zone": "y+"
+     },
+     "M3": {
+      "binds": "lines",
+      "history": {
+       "10": 0.39,
+       "120": 0.928,
+       "2": 0.121,
+       "28": 0.649,
+       "300": 0.993,
+       "5": 0.246,
+       "60": 0.817,
+       "690": 1.0
+      },
+      "largest_mW": 7.71,
+      "percent": 0.359,
+      "ratio": 1.0,
+      "settled_mW": 7.71,
+      "zone": "y-"
+     },
+     "M4": {
+      "binds": "contacts",
+      "history": {
+       "10": 0.039,
+       "120": 0.581,
+       "2": 0.008,
+       "28": 0.13,
+       "300": 0.916,
+       "5": 0.018,
+       "60": 0.304,
+       "690": 0.998
+      },
+      "largest_mW": 182.89,
+      "percent": 12.357,
+      "ratio": 1.0,
+      "settled_mW": 182.89,
+      "zone": "y+"
+     },
+     "M5": {
+      "binds": "lines",
+      "history": {
+       "10": 0.453,
+       "120": 0.964,
+       "2": 0.149,
+       "28": 0.723,
+       "300": 0.999,
+       "5": 0.294,
+       "60": 0.879,
+       "690": 1.0
+      },
+      "largest_mW": 5.19,
+      "percent": 0.501,
+      "ratio": 1.0,
+      "settled_mW": 5.19,
+      "zone": "y-"
+     },
+     "M6": {
+      "binds": "contacts",
+      "history": {
+       "10": 0.015,
+       "120": 0.487,
+       "2": 0.001,
+       "28": 0.08,
+       "300": 0.871,
+       "5": 0.005,
+       "60": 0.233,
+       "690": 0.995
+      },
+      "largest_mW": 388.46,
+      "percent": 52.495,
+      "ratio": 1.0,
+      "settled_mW": 388.46,
+      "zone": "y+"
+     }
+    },
+    "largest": {
+     "binds": "lines",
+     "mW": 4.03,
+     "mirror": "M1",
+     "percent": 0.092,
+     "zone": "y-"
+    },
+    "largest_overshoot": 2.449,
+    "largest_tightening": 1.0,
+    "mode_check": 0.0,
+    "modes": 40,
+    "ratio": 1.0,
+    "reached": {
+     "120": [
+      0.81,
+      0.964
+     ],
+     "28": [
+      0.403,
+      0.723
+     ],
+     "300": [
+      0.973,
+      0.999
+     ]
+    },
+    "settled": {
+     "binds": "lines",
+     "mW": 4.03,
+     "mirror": "M1",
+     "percent": 0.092,
+     "zone": "y-"
+    },
+    "slowest_time_constant_s": 118,
+    "taus": [
+     2.0,
+     5.0,
+     10.0,
+     28.0,
+     60.0,
+     120.0,
+     300.0,
+     690.0
+    ],
+    "zones": 42,
+    "zones_tightened": 0
+   },
+   "mask": {
+    "correction_percent": 78.0,
+    "fresh": {
+     "correction_new_percent": 76.6,
+     "correction_old_percent": 71.1,
+     "front_K": [
+      3.0,
+      10.4
+     ],
+     "new_nm": [
+      0.244,
+      0.855
+     ],
+     "old_nm": [
+      0.198,
+      0.693
+     ]
+    },
+    "raw_nm": [
+     0.259,
+     0.908
+    ]
+   },
+   "round": {
+    "binds": "lines",
+    "carried_W": 38.1,
+    "heater_may_move_um": [
+     23,
+     74
+    ],
+    "hottest_K": 31.9,
+    "know2": {
+     "contacts": 0.042,
+     "lines": 0.304,
+     "wavefront": 0.109
+    },
+    "know_linear_percent": 0.45,
+    "know_quadrature_percent": 0.74,
+    "level_lines": 0.0344,
+    "position_wf": 0.0033,
+    "reference_lines": 0.0214,
+    "reference_wf": 0.0176,
+    "steady": {
+     "cross_shape": 0.0391,
+     "lines": 0.0455,
+     "wavefront": 0.0126
+    },
+    "tightest_mirror": "M2",
+    "tightest_zone": "y+",
+    "trim_mK": 54.0,
+    "wavefront": 0.2368,
+    "wavefront_room_nm": 0.0032,
+    "wavefront_spare": 21.1,
+    "zone_mW": 2.4,
+    "zone_percent": 0.08
+   },
+   "round_enlarged": {
+    "binds": "lines",
+    "carried_W": 38.1,
+    "heater_may_move_um": [
+     24,
+     88
+    ],
+    "hottest_K": 31.8,
+    "know2": {
+     "contacts": 0.036,
+     "lines": 0.305,
+     "wavefront": 0.1088
+    },
+    "know_linear_percent": 0.45,
+    "know_quadrature_percent": 0.73,
+    "level_lines": 0.0336,
+    "position_wf": 0.0038,
+    "reference_lines": 0.0213,
+    "reference_wf": 0.0176,
+    "steady": {
+     "cross_shape": 0.0397,
+     "lines": 0.046,
+     "wavefront": 0.0129
+    },
+    "tightest_mirror": "M2",
+    "tightest_zone": "y+",
+    "trim_mK": 54.0,
+    "wavefront": 0.2368,
+    "wavefront_room_nm": 0.0032,
+    "wavefront_spare": 21.1,
+    "zone_mW": 2.4,
+    "zone_percent": 0.08
+   }
+  },
+  "illuminator": {
+   "allocation_percent": 66.0,
+   "bare_need_percent": 52.4,
+   "for_a_fifth_percent": 65.5,
+   "four_factors_percent": 71.5,
+   "inferred_for_the_maker_percent": [
+    62.2,
+    81.2
+   ],
+   "share_for_a_fifth_percent": 0.516
+  },
+  "isolation": {
+   "Q 10": 947,
+   "Q 3": 634,
+   "Q 5": 723
+  },
+  "reading": {
+   "frame_factor": 0.35,
+   "gap": 2.2,
+   "one_reading_nm": 0.61,
+   "published_nm": 0.43,
+   "wafers": 10
+  },
+  "sem": [
+   0.3,
+   0.4
+  ],
+  "writer": {
+   "limit_nm": 1.19,
+   "on_file_nm": 0.99
+  }
+ },
+ "script_sha256": "ae8fb9690ba68c86f295454e390cec7bab25783f2f848e4c6327232ea0ed0216",
+ "validation_ok": true
+}

@@ -420,6 +420,8 @@ _set(28, rows_add=["G33", "E61", "U33"]); _set(9, rows_add=["G33"]); _set(21, ro
 _set(10, rows_add=["E62", "G34"]); _set(11, rows_add=["E62", "G34"]); _set(31, rows_add=["E62", "G34"])
 # CHAIN 10 RUN 4 (2026-12-11): the fixed difference on the new poles, per machine, and one budget for the pair (E63, E64, G35)
 _set(30, rows_add=["E63", "E64", "G35"]); _set(21, rows_add=["E64", "G35"])
+# CHAIN 10 RUN 5 (2026-12-11): heater zones for the leaf-shaped poles, the hand numbers, dose read again (H21, E65, G36, U34)
+_set(3, rows_add=["H21", "G36"]); _set(36, rows_add=["H21", "E65", "G36"]); _set(34, rows_add=["E65", "G36"]); _set(12, rows_add=["E65"]); _set(5, rows_add=["U34"])
 def requirement_table():
     """The requirement as it stands (chain 9 run 6), from the constants the models use; BLUEPRINT.md carries it between REQ17 BEGIN / END."""
     import sys as _s

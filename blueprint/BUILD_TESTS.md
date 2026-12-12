@@ -51,7 +51,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-03  Mirror heat: seven driven zones, a steady load and a hot figure
 
-- **Settles:** ledger H8, H11, H6, H5, H15, H13, H17, H16, H7, H18, H10, H19, U31, E55, H20; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - seven driven zones, two settings; heat - cooling 15 mm under the surface; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb; heat - heater pattern held in place on each mirror; heat - shared heater reference 0.5%
+- **Settles:** ledger H8, H11, H6, H5, H15, H13, H17, H16, H7, H18, H10, H19, U31, E55, H20, H21, G36; budget rows: wavefront - heat 0.035; focus - heat 15; heat - load steady per mirror; heat - hot figure; heat - seven driven zones, two settings; heat - cooling 15 mm under the surface; heat - zero-expansion temperature to 1 K; overlay - mirror heating 0.11; mirror - radius 0.3-5.4 ppb; heat - heater pattern held in place on each mirror; heat - shared heater reference 0.5%
 - **Test article:** Stage A, on a bench: a substrate of the mirror glass with its heat taken away 15 mm under the surface, in vacuum, carrying seven independently driven heater zones: the two pole spots and the centre for the setting that prints lines, and the four corners of the pupil for the setting that prints contacts. A second set of heaters stands in for the exposure light. Stage B, in the machine: the assembled optics with real light, both pole settings, and the image sensor on the wafer table.
 - **Measure:** Stage A: the surface by interferometry while one zone at a time is stepped and followed until it settles (the slowest shape takes about 118 s at this depth); each zone's absorbed power, from the heaters' meters and the coolant's heat balance; the glass's zero-expansion temperature, on witness pieces from the same blank and as the temperature at which the heated surface stops moving. Stage B: the position of 17 nm lines along the scan, the wavefront and best focus when the machine changes between the two pole settings with all seven zones held, and when the exposure light is replaced by the heaters at the same nominal absorbed power.
 - **Pass:** Stage A: at the ceiling of 1.924 W at the wafer the zones together carry 38.1 W over the six mirrors and the hottest surface sits 31.9 K above the cooled plane; each zone's absorbed power steady to 2.4 mW (0.08% of a zone at the tightest), the temperature at which the glass stops expanding trimmed to 54 mK, the heater pattern placed on the first mirror to 23 micrometres across and 74 along (budget/light17.py, by the models of heat/two17.py and budget/budget15.py). Stage B: with the heaters holding, a step of a fifth in one zone's light leaves the surface within the wavefront row of 0.035 nm for all six mirrors together. These are REQUIREMENTS, not expectations: no heater design exists, and nothing read gives a figure for such steadiness (G30).
@@ -69,7 +69,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-05  Source
 
-- **Settles:** ledger G1, G7, E15, G5, G20, G28, U20, U30, G30; budget rows: light - source 415 W, of which a fresh machine uses 370 W; light - dose margin 0.90; dose - the source's own loop, 0.35% over 2.7 ms
+- **Settles:** ledger G1, G7, E15, G5, G20, G28, U20, U30, G30, U34; budget rows: light - source 415 W, of which a fresh machine uses 370 W; light - dose margin 0.90; dose - the source's own loop, 0.35% over 2.7 ms
 - **Test article:** The source itself, at its maker's acceptance test.
 - **Measure:** In-band power at the doorway over an 8-hour run; repetition rate; the energy of every pulse, so that sums over any window can be formed afterwards, with the dose loop working; plasma size.
 - **Pass:** 415 W in band at the doorway for 8 hours, of which a fresh machine uses 370 W (the requirement since 2026-12-11, G30: the rest is for mirrors that have each lost 1% of their reflectivity); 50 kHz; DOSE FROM THE SOURCE'S OWN CLOSED LOOP: the energy delivered in any window of 2.7 ms (the 135 pulses that land on a point at 0.370 m/s), weighted as the strip weights them, within 0.35% of its set value at three standard deviations, with whatever power the loop holds back counted inside the 415 W; plasma no larger than 0.2 mm.
@@ -132,7 +132,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-12  Wafer heating and the cooling plates
 
-- **Settles:** ledger E5, E15, H6, E26, E48, E53, H19, B6, E3; budget rows: overlay - wafer heating, the part that does not repeat; wafer heating - removal matched to the dose within 2.1%; overlay - wafer heating pattern repeats, 0.03 left
+- **Settles:** ledger E5, E15, H6, E26, E48, E53, H19, B6, E3, E65; budget rows: overlay - wafer heating, the part that does not repeat; wafer heating - removal matched to the dose within 2.1%; overlay - wafer heating pattern repeats, 0.03 left
 - **Test article:** A wafer on the real table under a heat load equal to 20 mJ/cm2 at 0.30 m/s, with two cooled plates 2.5 mm long beside the strip.
 - **Measure:** The position of marks printed at the full heat load against a reference layer printed on the same wafer and machine through a nearly dark mask, which heats the wafer by a few percent as much; before and after the per-field correction. The heat the plates remove, from their coolant's heat balance.
 - **Pass:** At the ceiling each plate removes 14800 W/m2 and, with 400 Pa in a 0.1 mm gap, sits 16.6 to 33.3 K below the wafer, depending on how fully the gas takes up each wall's temperature, read by thermometers in the plates; the heat the plates remove equals the heat the dose puts in within 2.1%, from the coolant's heat balance. The pattern left with the plates matched (0.202 nm at its largest in the model at the ceiling) REPEATS: printed twice on one wafer at the same dose, through the same mask and with the same field layout, the two prints differ from this cause by no more than 0.03 nm at three standard deviations. The gas raises the pressure around the optics by no more than 0.5 Pa (a mark proposed here, not computed).
@@ -330,7 +330,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-34  The fine stage's force against position, and the Abbe arm
 
-- **Settles:** ledger G29, G30, E54, E55, U22, U25; budget rows: stage - fine-stage force varying with position, 100 ppm; stage - Abbe arm 0.5 mm
+- **Settles:** ledger G29, G30, E54, E55, U22, U25, E65, G36; budget rows: stage - fine-stage force varying with position, 100 ppm; stage - Abbe arm 0.5 mm
 - **Test article:** One fine-stage actuator on a bench, then the fine stage on its coarse stage; the wafer table with its position sensors.
 - **Measure:** The actuator's force per ampere against the coil's position relative to its magnets, over the working stroke; how far the fine stage moves relative to the coarse stage during a scan; the height of the table's measuring point above or below the wafer's surface.
 - **Pass:** The force per ampere changes by no more than 1.0% per mm at the working point (a coil centred to 0.1 mm in a 1 mm half-stroke whose force falls by 5% at its ends); the coarse stage follows the fine stage to 8 micrometres or better during a scan; together no more than 83 ppm of force varying with position, of the 100 ppm allowed. The magnets steady to 0.08 K inside a lot (neodymium), for a gain drift of 100 ppm. The measuring point within 0.5 mm of the wafer's surface.
@@ -348,7 +348,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-36  Cooling under the mirror surfaces: laminar flow
 
-- **Settles:** ledger H15, H19, E55, G30, U31; budget rows: heat - coolant laminar, rise 27 mK
+- **Settles:** ledger H15, H19, E55, G30, U31, H21, E65, G36; budget rows: heat - coolant laminar, rise 27 mK
 - **Test article:** The first mirror's substrate, or a full-size dummy of it, with its cooling channels 15 mm under the surface.
 - **Measure:** Flow and pressure drop in each channel; the coolant's temperature rise at the mirror's full load; the mirror's surface under flow against the surface with the flow stopped; vibration of the mirror with the flow on.
 - **Pass:** 16 channels of 5 mm; 5.8 l/min carries 10.8 W with a rise of 27 mK, half the 54 mK trim; Reynolds number 1527, below the 2,000 at which flow in a pipe may turn turbulent; the channels print through to the surface by no more than 0.02 nm (the estimate on file, H15); the flow moves the image by no more than 0.03 nm (the overlay row).
@@ -427,6 +427,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E62 | OPEN-UNVERIFIED | BT-10, BT-11, BT-31 |
 | E63 | OPEN-UNVERIFIED | BT-30 |
 | E64 | OPEN-UNVERIFIED | BT-21, BT-30 |
+| E65 | OPEN-UNVERIFIED | BT-12, BT-34, BT-36 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G2 | OPEN-UNVERIFIED | BT-15 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
@@ -457,6 +458,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G33 | OPEN-UNVERIFIED | BT-09, BT-28 |
 | G34 | OPEN-UNVERIFIED | BT-10, BT-11, BT-31 |
 | G35 | OPEN-UNVERIFIED | BT-21, BT-30 |
+| G36 | OPEN-UNVERIFIED | BT-03, BT-34, BT-36 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |
@@ -474,6 +476,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | H18 | OPEN-UNVERIFIED | BT-03, BT-26 |
 | H19 | OPEN-UNVERIFIED | BT-03, BT-12, BT-13, BT-27, BT-36 |
 | H20 | OPEN-UNVERIFIED | BT-03 |
+| H21 | OPEN-UNVERIFIED | BT-03, BT-36 |
 | J2 | OPEN-UNVERIFIED | BT-07 |
 | J3 | REPORTED | BT-02 |
 | J4 | REPORTED | BT-02 |
@@ -497,6 +500,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | U31 | REPORTED | BT-03, BT-27, BT-36 |
 | U32 | REPORTED | BT-01 |
 | U33 | REPORTED | BT-28 |
+| U34 | REPORTED | BT-05 |
 
 Unverified or reported rows that BLUEPRINT.md cites and no test settles, with the reason:
 

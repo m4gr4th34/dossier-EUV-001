@@ -936,9 +936,21 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: a machine at the 90th percentile with 0.38 nm against a population figure of 0.24 nm is about one and a half times it
 - [PASS] First rung: by the old formula 1.393 nm and a fixed term of 0.08 nm give 1.395 nm
 - [PASS] First rung: a joint-case pair of 1.984 nm is inside 2.0 nm by 0.8 percent
+- [PASS] First rung: 0.675 W into a 0.2 m channel at a Nusselt number of 4.36 drops 411 mK from glass to water
+- [PASS] First rung: a drop of 160 mK is about three times a 57 mK trim
+- [PASS] First rung: a drop of 489 mK is about nine times a 57 mK trim
+- [PASS] First rung: 5.8 litres a minute through 16 channels of 5 mm is a Reynolds number of about 1,600 at 22 C
+- [PASS] First rung: the same flow in a 10 mm header has about 760 Pa of dynamic pressure
+- [PASS] First rung: 100 ppm of 400 N over 8 micrometres is 5,000 N/m
+- [PASS] First rung: the 16.8 ppm left beside the motor's 83.2 is 840 N/m
+- [PASS] First rung: six reflections each a hundredth weaker, and a larger share absorbed, raise the first mirror's heat 8.4 percent
+- [PASS] First rung: eleven reflections each a hundredth weaker put about 12 percent more light on the first illuminator mirror
+- [PASS] First rung: 40 micrometres on a beam patch of 47 mm radius is about a thousandth of it
+- [PASS] First rung: a wavefront total of 0.2367 nm is inside a fifth of 0.30 nm by 0.0033 nm
+- [PASS] First rung: 0.353 nm per kelvin times a 160 mK drop is 0.06 nm
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 907 checks · 907 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 919 checks · 919 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

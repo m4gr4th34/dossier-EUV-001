@@ -1597,6 +1597,49 @@ verification script, and its claim ledger all live here.
   one RESOLVED (the difference recomputed). TRAP: the cloud environment can restart and kill background jobs - split long jobs,
   keep outputs on disk, poll. 907 checks (904 numeric); 164 resolved / 178 open. NEXT: run 5, heater zones for the leaf, the two
   hand designs as first numbers, dose, knock-ons (QUEUE 12 row 5).
+  Chain 10 run 5 - **THE MIRROR HEATERS REDRAWN FOR LEAF-SHAPED POLES (looser than round spots, still no heater); THE TWO HAND DESIGNS AS
+  FIRST NUMBERS; KNOCK-ONS COMPUTED; DOSE READ AGAIN (still open); 12 OF 12 PACKAGES WITHOUT A DESIGN.** `H21` (OPEN-UNVERIFIED,
+  `heat/leaf20.py` + results, five checks, ~3.5 min on two cores), `E65` (OPEN-UNVERIFIED, `budget/hand20.py` + results, four checks,
+  seconds; hand formulas, no model), `G36` (OPEN-UNVERIFIED design position; SUPERSEDES the heater figures of H19 / H20 / G30 and G30's
+  two 'first designs by hand'), `U34` (REPORTED; notes in `expedition/research_notes/dose_read_again_2026-12-11.md`). **leaf20.py**
+  edits no model: `unit()` draws a zone's heat map for any pupil shape by flood17.unit's construction (disc, leaf, leaf moved to
+  mid-pupil; a zone tuple's third entry is a radius or the word 'leaf'); mask17.measures is run from its SOURCE TEXT with one
+  expression changed (the two regions the fine lines' placement is read between); `shaped(leaf, rq, level, loads)` is the context that
+  swaps FL.unit, MK.measures, TW.Z3 / Z7 / DR / RES_LEVEL (and MH.MIRRORS' loads) in and back; `figures()` then calls
+  light17.mirrors_at and light17.wavefront. CHECKS: round spots through this path = the figures on file (38.1 W, 2.4 mW, 0.45%,
+  54 mK, 23 um, 0.2368 nm) and light20's with the corners enlarged; temperature under a leaf by a direct Green's-function
+  sum within 1.23% of the spectral solver; the leaf as 506 small discs through flood17.unit within 0.09% on the lines' reading.
+  LEAF ZONES AT THE CEILING, fresh mirrors (round in brackets): 38.1 W carried (38.1); hottest surface 34.7 K (31.9); each zone
+  steady to 4.0 mW (2.4), tightest now on the FIRST mirror; zone light known to 0.54% (0.45%); trim 57 mK (54);
+  heater pattern 47 / 79 um across / along (23 / 74); wavefront 0.2367 nm, inside the fifth by 0.0033 nm (0.0032).
+  Mirror rows of the overlay budget are no larger (0.044 vs 0.045 nm steadiness), so runs 2-4's overlay figures were NOT recomputed.
+  IN TIME (mask17.transient per zone, 2-690 s): 0 of 42 zones tightened; a reading overshoots up to 2.4x but never the binding
+  one; binding reading at 40% to 72% after one wafer. END OF MIRROR LIFE (each reflection x0.99, wafer still at the ceiling, lost
+  reflectivity absorbed): loads +8.4% (first) to +3.1% (sixth); **THE STATE TO SIZE THE HEATERS FOR: 40.7 W, 3.7 mW a zone
+  (0.08%), zone light 0.47%, trim 52 mK, pattern 40 um, wavefront 0.2368 nm (room 0.0032 nm)**; the same 40 um is a
+  requirement on the illuminator's pole-setting repeatability (~a thousandth of the pupil radius). Mask scaled: 0.26-0.91 nm, model
+  must remove 78%. Illuminator mirrors (+12% light, +14% absorbed on the first): NO heat model, open. Glass off its
+  zero-expansion temperature: 0.353 nm per K (six mirrors, fixed shape); +-0.5 K -> zones 3.7-4.4 mW. **hand20.py** (E65):
+  COOLING, first mirror 10.8 W, 16 x 5 mm, 5.8 l/min, channel length 0.2 m ASSUMED: film drop 160 mK mean / 214 mK at a
+  channel's end while developing (needs 2.66 m to develop), 411-489 mK developed (the referee's, reproduced) = 2.8-8.6x
+  the 57 mK trim; steady (1% of flow = 0.53 mK) -> set out by a thermometer in the glass (~19 mK); unset = 0.06-0.17 nm
+  frozen in; one channel drops 75 Pa vs 756 Pa dynamic pressure in a 10 mm header (header sets the split; ~32 mm bore or
+  restrictors); Re 1611 at 22 C (N x bore >= 129 mm for 1000); channels act like a plane 1.1 mm deeper. FINE STAGE: motor 83 ppm
+  (quadratic law) or 400 ppm (linear law -> follow to 2.0 um); 5000 N/m uses all 100 ppm, 840 N/m left for cables and hoses
+  (2774 in quadrature); as a step 0.04 N = 0.56-1.82 nm at B2's stiffness; NOT simulated (an added force is not the tables'
+  gain ripple). PLATES' GAS (hand number): 0.02-0.18 Pa m3/s (9-104 sccm), 3-35 l/s at 5 Pa; 400 Pa cannot hold to the
+  plates' edges. hand20.table() = the HEAT20 block: four tables (heater states; hand numbers; knock-ons; **the twelve packages, 12 of
+  12 without a design**, each with what the claim asks now and what a design would take). DOSE (U34): Gigaphoton 2015 poster <0.2%
+  (3 sigma) at 49-87 W closed loop, 30-55% held back, window not stated; Fomenkov 2019 slides state the dose spec's value nowhere;
+  nothing at >= 250 W: **OPEN at 0.35% over 2.7 ms**. Textbook correlations (Leveque, Shah-London, strip contact) are from memory,
+  NOT read. BLUEPRINT.md: sixth hand-written status paragraph ('Chain 10, run 5 ...', ending 'This run awaits its first review.') and
+  the section '## Since the eleventh review: the heaters for the new poles, the hand designs, dose and the knock-ons (chain 10, run
+  5)' after the run-4 section. consistency.py: chk_heat20 (block, 24 + 10 statements, eight tamper self-tests); S104_RAW ends at the
+  new section; deps.lock 46 files. Build tests 36, rows covered 122 (H21, G36 on BT-03 and BT-36; E65 on BT-12, BT-34, BT-36; U34 on
+  the source test; tests and sheets NOT regenerated: they still say round zones, 2.4 mW, 23 um, 'first design'). Cite card abe2015.
+  Audit: notes on the eleventh pass's packages, dose and source findings and two earlier heater entries; 'not worked out again for
+  the new poles' RESOLVED; four new OPEN, one RESOLVED. 919 checks (916 numeric); 166 resolved / 181 open. NEXT: run 6, the
+  documents (QUEUE 12 row 6).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1622,7 +1665,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 164 RESOLVED and 178 OPEN (including
+  `editions/dossier.source.html` publishes 166 RESOLVED and 181 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

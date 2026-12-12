@@ -5607,6 +5607,78 @@
     "hi": 0.9
    },
    {
+    "label": "First rung: 0.675 W into a 0.2 m channel at a Nusselt number of 4.36 drops 411 mK from glass to water",
+    "expr": "1000 * 0.675 / (4.36 * 0.6 * pi * 0.2)",
+    "lo": 410,
+    "hi": 412
+   },
+   {
+    "label": "First rung: a drop of 160 mK is about three times a 57 mK trim",
+    "expr": "160 / 57",
+    "lo": 2.7,
+    "hi": 2.9
+   },
+   {
+    "label": "First rung: a drop of 489 mK is about nine times a 57 mK trim",
+    "expr": "489 / 57",
+    "lo": 8.5,
+    "hi": 8.7
+   },
+   {
+    "label": "First rung: 5.8 litres a minute through 16 channels of 5 mm is a Reynolds number of about 1,600 at 22 C",
+    "expr": "4 * (5.8 / 60000 / 16) / (pi * 0.005 * 0.000000955)",
+    "lo": 1600,
+    "hi": 1620
+   },
+   {
+    "label": "First rung: the same flow in a 10 mm header has about 760 Pa of dynamic pressure",
+    "expr": "0.5 * 998 * (5.8 / 60000 / (pi * 0.010 ** 2 / 4)) ** 2",
+    "lo": 750,
+    "hi": 762
+   },
+   {
+    "label": "First rung: 100 ppm of 400 N over 8 micrometres is 5,000 N/m",
+    "expr": "0.0001 * 400 / 0.000008",
+    "lo": 4999,
+    "hi": 5001
+   },
+   {
+    "label": "First rung: the 16.8 ppm left beside the motor's 83.2 is 840 N/m",
+    "expr": "0.0000168 * 400 / 0.000008",
+    "lo": 839,
+    "hi": 841
+   },
+   {
+    "label": "First rung: six reflections each a hundredth weaker, and a larger share absorbed, raise the first mirror's heat 8.4 percent",
+    "expr": "100 * ((1 / 0.99) ** 6 * (1 - 0.67 * 0.99) / (1 - 0.67) - 1)",
+    "lo": 8.3,
+    "hi": 8.5
+   },
+   {
+    "label": "First rung: eleven reflections each a hundredth weaker put about 12 percent more light on the first illuminator mirror",
+    "expr": "100 * ((1 / 0.99) ** 11 - 1)",
+    "lo": 11.5,
+    "hi": 12.0
+   },
+   {
+    "label": "First rung: 40 micrometres on a beam patch of 47 mm radius is about a thousandth of it",
+    "expr": "1000 * 0.040 / 47",
+    "lo": 0.8,
+    "hi": 1.0
+   },
+   {
+    "label": "First rung: a wavefront total of 0.2367 nm is inside a fifth of 0.30 nm by 0.0033 nm",
+    "expr": "0.8 * 0.30 - 0.2367",
+    "lo": 0.0032,
+    "hi": 0.0034
+   },
+   {
+    "label": "First rung: 0.353 nm per kelvin times a 160 mK drop is 0.06 nm",
+    "expr": "0.353 * 0.160",
+    "lo": 0.055,
+    "hi": 0.058
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

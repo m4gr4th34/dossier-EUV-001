@@ -66,7 +66,7 @@
    "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
    "budget/sourced17.results.json": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444",
    "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
-   "build_tests.py": "7cf7f33057461df060481ebe2eea8fda67fe368f644bb130846e14106a8d8073",
+   "build_tests.py": "dd3435f7de6fb8d8c5c0a4bc07b6cfc28ea02b1e35d1cd05fbe79f33f5e8b204",
    "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
    "imaging/across17.results.json": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8",
    "imaging/contact17.results.json": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5"
@@ -117,7 +117,7 @@
    "budget/rows17.results.json": "91e4e3be78aaa6a97da8b2d7a49267313d919ea58d181a23a5d0aeb0aacf8a41",
    "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
    "budget/sourced17.results.json": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444",
-   "build_tests.py": "7cf7f33057461df060481ebe2eea8fda67fe368f644bb130846e14106a8d8073",
+   "build_tests.py": "dd3435f7de6fb8d8c5c0a4bc07b6cfc28ea02b1e35d1cd05fbe79f33f5e8b204",
    "imaging/across17.results.json": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8",
    "referee/BLUEPRINT.as_refereed_eleventh.md": "6f2b88e76f2b8473b631e5129e5f9c9c44f90c806ac66d62130da1656ce24f9d",
    "referee/BUILD_TESTS.as_refereed_eleventh.md": "3aa04b6b046a1c598c5a2b04a1bcf5b020939b0bdefb81a74c8823b602094edf",
@@ -142,6 +142,22 @@
   "how": "re-run",
   "on": "2026-12-10",
   "results": "bf69eaff1b7212ec4172441cb66294b4eebc5ec4d4e5f9cc318d919bd685c3e1"
+ },
+ "budget/hand20.results.json": {
+  "deps": {
+   "budget/light17.results.json": "af857c312c000544e4bf4c6c41887073e0ebf6094e03197b50d9afe112009710",
+   "budget/light20.results.json": "c7879e30aef00e1ffe447cbeb1f283d381a6c2abc4ae1ee59ef19e2a2df954a1",
+   "budget/missing17.results.json": "3a8b519515bf36d12a4b8171f6865fa952f4d7f5378eccf7e67111ce2e9dde86",
+   "budget/noread17.results.json": "c311cd2707673a4a6b47a3b579c5b5a4512fe5f6752b4a782c0bbf3d8de53381",
+   "budget/packages17.results.json": "260b81017f79209c4f198c65538ab193de2ef86671dde4081cae8ca8c056a7b0",
+   "budget/pair20.results.json": "f88ae380ddff2f16d9beb81f0d6cca2e02680b1b88dae899e079fc4a49e5877a",
+   "heat/flood17.results.json": "5f9d6e706886ef087bed30f438c3a75edf81355671d9bd35933df7c90d49805f",
+   "heat/leaf20.py": "9ccabad713d4ab17f15fe8b573900493727619751a6865071c2344664cc21692",
+   "heat/leaf20.results.json": "ed5c38fefc9187075e464287840a7b3fedb835b9e1f60ee3822c7937913c5ef3"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "f2c00179bddedb6ea31a2905610140a8e48e184f74dcd4f0922d71a940149e0c"
  },
  "budget/layer17.results.json": {
   "deps": {
@@ -481,6 +497,23 @@
   "how": "attested",
   "on": "2026-12-09",
   "results": "8e0c6eaa17de375a19dea62589d70091bbd37a3d856bc8e2477768609c98bf3f"
+ },
+ "heat/leaf20.results.json": {
+  "deps": {
+   "budget/budget15.py": "0726ba2277fc1f3d35b6c390387f87fc9116e56d8feb155afee3ff678dcdcac3",
+   "budget/light17.py": "cc981284aacbd4a620e2c71e1731486d04899890c81ee6d3c2795c2fc032a810",
+   "budget/light17.results.json": "af857c312c000544e4bf4c6c41887073e0ebf6094e03197b50d9afe112009710",
+   "budget/light20.results.json": "c7879e30aef00e1ffe447cbeb1f283d381a6c2abc4ae1ee59ef19e2a2df954a1",
+   "heat/flood17.py": "a3c02796526d55f913355455217d1d967f9e10a9c6f79ccfca2098b5208de84b",
+   "heat/flood17.results.json": "5f9d6e706886ef087bed30f438c3a75edf81355671d9bd35933df7c90d49805f",
+   "heat/mask17.py": "f910c8887582a033d0e2a2cadb3ef07672b12b9c39912620e1aa4478757ad95f",
+   "heat/mirror.py": "6b894899a00e4ed5faa54ca8a106038585721a1ec8c89fdd190e7e34fb319ff9",
+   "heat/two17.py": "2e2a5df71a88a6ed48fafdbfc45e270e323ac97897a9d8f65768ee2f02ae34fc",
+   "imaging/poles20.py": "2bb2bf7a79c94ab5e079499eca7cfedc07b32aa3e6b9804c4c233006e6a09439"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "ed5c38fefc9187075e464287840a7b3fedb835b9e1f60ee3822c7937913c5ef3"
  },
  "heat/mask17.results.json": {
   "deps": {
