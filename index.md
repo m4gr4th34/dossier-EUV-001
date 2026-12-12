@@ -917,9 +917,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: frame bounds at 0.35 of those carried ask sensors steady to 2.1 pm
 - [PASS] First rung: sixteen plate marks at 1.0 nm each average to 0.25 nm and take 2.24 s
 - [PASS] First rung: ten readings a wafer with a three-detector plate take 0.79 s
+- [PASS] First rung: a rate of one in twenty measured on 500 simulated tests has a standard error of about 1 percent
+- [PASS] First rung: the wafer table's figure on a thousand seeds, 0.128 nm, is 15 percent above the 0.111 nm of thirty seeds
+- [PASS] First rung: after the sideways step the figure rises from 0.094 to 0.130 nm, by 38 percent
+- [PASS] First rung: the tables' row across the scan rises from 0.201 to 0.255 nm, by 27 percent
+- [PASS] First rung: replacing a row of 0.201 nm by 0.255 nm in a total of 1.334 nm gives 1.343 nm
+- [PASS] First rung: 1.343 nm is inside the 1.4 nm requirement by 4.1 percent
+- [PASS] First rung: 1.295 nm along the scan is inside it by 7.5 percent
+- [PASS] First rung: the adopted wafer-table mark of 0.149 nm is 16 percent above the model's 0.128 nm
+- [PASS] First rung: a run of 0.93 ms in place of 0.16 s is about 170 times faster
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 888 checks · 888 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 897 checks · 897 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

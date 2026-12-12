@@ -114,7 +114,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-10  Wafer table
 
-- **Settles:** ledger E26, G3, G17, E43, E19, E4, E2, U19, U22, G29, U25, E53, E54, B2; budget rows: cross - two tables between two layers 0.201; overlay - two tables between two layers 0.397; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - marks a conforming machine fails one time in twenty
+- **Settles:** ledger E26, G3, G17, E43, E19, E4, E2, U19, U22, G29, U25, E53, E54, B2, E62, G34; budget rows: cross - two tables between two layers 0.201; overlay - two tables between two layers 0.397; focus - table 15; throughput - 20 m/s2 and 26 ms; image - jitter 0.2; stage - marks a conforming machine fails one time in twenty
 - **Test article:** The wafer stage with its real mass, motors and sensors, in six axes.
 - **Measure:** Position error against the frame from the moment exposure starts, during scans at 0.370 m/s with 20 m/s2 reversals and after the 26 mm sideways step, over at least forty exposures, read by the loop's own sensors and by a second set on the frame that the loop does not use.
 - **Pass:** The largest in-plane error of an exposure, for every point that enters the strip 16 ms or more after the end of acceleration, at 0.370 m/s, read on sensors the loop does not use. Over 40 exposures the mean plus three standard deviations is no more than 0.118 nm along the scan (the model expects 0.111 nm with the allowed 100 ppm of force varying with position) and 0.100 nm after the sideways step (the model expects 0.094 nm). Marks set this way are failed one time in twenty by a machine that behaves as the model does, and at least 99 times in a hundred by one whose errors are a quarter larger. Jitter 0.2 nm (the model expects 0.12 nm); 15 nm vertically; tilt no more than 70.7 nrad, with the measuring point within 0.5 mm of the wafer's surface (BT-34); resonances at 1 kHz or above, known to 1%. The feedforward's gain is re-identified before each lot (BT-31).
@@ -123,7 +123,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-11  Mask table and mask height
 
-- **Settles:** ledger E26, G17, E19, E4, U14, U21, E54; budget rows: overlay - mask table in one exposure 0.074; overlay - mask height 8.1 nm after the blank's map; focus - mask 1
+- **Settles:** ledger E26, G17, E19, E4, U14, U21, E54, E62, G34; budget rows: overlay - mask table in one exposure 0.074; overlay - mask height 8.1 nm after the blank's map; focus - mask 1
 - **Test article:** The mask stage at four times the wafer's speed, with a clamped mask.
 - **Measure:** Position error at wafer scale over at least forty exposures; height of the patterned surface over the lit strip.
 - **Pass:** Over 40 exposures the mean plus three standard deviations is no more than 0.079 nm at wafer scale along the scan (0.32 nm at the mask; the model expects 0.074 nm with the allowed 100 ppm) and 0.050 nm standing across it (the model expects 0.047 nm), on sensors the loop does not use; marks a machine behaving as the model fails one time in twenty. Height of the patterned surface over the lit strip, after the blank's flatness map has been written out (BT-33): within 8.1 nm; without the map, 15 nm.
@@ -303,7 +303,7 @@ for the per-wafer scale measurement. Three stale figures were corrected as plain
 
 ## BT-31  The tables between the two layers of a pair: same table, same scan direction, gain re-identified before each lot
 
-- **Settles:** ledger E42, G17, G18, E44, E46, G22, E54, G29, U19; budget rows: stage - gain re-identified before each lot, drift 100 ppm inside it; overlay - errors fixed to a wafer table 0.20 and 0.10
+- **Settles:** ledger E42, G17, G18, E44, E46, G22, E54, G29, U19, E62, G34; budget rows: stage - gain re-identified before each lot, drift 100 ppm inside it; overlay - errors fixed to a wafer table 0.20 and 0.10
 - **Test article:** Both wafer tables and the mask table, on the finished machine or on the stage test stand with the frame's sensors.
 - **Measure:** (a) Before a lot, the gain each table identifies from 4 ordinary moves per axis, repeated twenty times: its scatter. (b) The same identification at the start and at the end of a lot of 25 wafers: the drift. (c) The tables' error over the strip in pairs of exposures of the same field, the pair made on the same wafer table with the same field layout, days apart with a fresh calibration each time, over at least 120 pairs, along the scan and after the sideways step. (d) The same with the second exposure on the other wafer table, as the control.
 - **Pass:** RULE: both layers of a critical pair on the same wafer table, with the same field layout and starting corner. (a) With no more than 100 ppm of force varying with position on the fine stage (BT-34), the gain identified before each lot scatters by no more than 80 ppm at three standard deviations (a tenth above the 69 ppm the model expects on the wafer table with that force present; 43 ppm on the mask table; 1 ppm without the force; no false-fail rate is computed for this mark); (b) drift inside a lot no more than 100 ppm; (c) between the two exposures of a pair the two tables together differ, at the mean plus three standard deviations over 40 pairs, by no more than 0.423 nm along the scan and 0.214 nm across it (the model expects 0.397 and 0.201 nm); marks a machine behaving as the model fails one time in twenty; (d) the other wafer table, as a control, is reported and not held to (c).
@@ -424,6 +424,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | E59 | OPEN-UNVERIFIED | BT-18, BT-32 |
 | E60 | OPEN-UNVERIFIED | BT-01, BT-20 |
 | E61 | OPEN-UNVERIFIED | BT-21, BT-28 |
+| E62 | OPEN-UNVERIFIED | BT-10, BT-11, BT-31 |
 | G1 | OPEN-UNVERIFIED | BT-05 |
 | G2 | OPEN-UNVERIFIED | BT-15 |
 | G4 | OPEN-UNVERIFIED | BT-01 |
@@ -452,6 +453,7 @@ response to heat (BT-03 bounds it), and the 17 nm lines' slide with focus (0.04 
 | G31 | OPEN-UNVERIFIED | BT-21 |
 | G32 | OPEN-UNVERIFIED | BT-01 |
 | G33 | OPEN-UNVERIFIED | BT-09, BT-28 |
+| G34 | OPEN-UNVERIFIED | BT-10, BT-11, BT-31 |
 | H1 | OPEN-UNVERIFIED | BT-22 |
 | H2 | OPEN-UNVERIFIED | BT-20 |
 | H4 | OPEN-UNVERIFIED | BT-01, BT-04 |

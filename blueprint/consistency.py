@@ -1285,7 +1285,7 @@ for name, probs_ in (("the spare at the allocation changed in the status", chk_l
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\nCHAIN 10 RUN 2: an overlay budget without a fine reading at every wafer, against noread17's results")
 import noread17 as NRM
-NR = results('budget/noread17.results.json'); S102_RAW = B[B.index("## Since the eleventh review: an overlay budget without a fine reading at every wafer"):B.index("## The requirement\n")]; S102 = " ".join(S102_RAW.split())
+NR = results('budget/noread17.results.json'); S102_RAW = B[B.index("## Since the eleventh review: an overlay budget without a fine reading at every wafer"):B.index("## Since the eleventh review: the tables on more seeds, and marks by resampling")]; S102 = " ".join(S102_RAW.split())
 def chk_noread(text, head, raw):
     C, ch, FF, I, T = NR["cases"], NR["chosen"], NR["for_a_fifth"], NR["inputs"], NR["time"]; P = ch["pair"]; l = lambda k: tuple(C[k]["like"]); sp = lambda k: tuple(C[k]["spare"])
     out = []
@@ -1328,6 +1328,49 @@ for name, probs_ in (("the position's figure changed in the status", chk_noread(
                      ("the inference passed off as the source's", chk_noread(S102.replace("That is this dossier's inference", "That is the source's statement", 1), HEAD11, S102_RAW)),
                      ("a figure of the table changed", chk_noread(S102, HEAD11, S102_RAW.replace("| %.3f / %.3f | %+.1f%% / %+.1f%% |" % (*_C["R3"]["like"], *_C["R3"]["spare"]), "| 1.094 / %.3f | %+.1f%% / %+.1f%% |" % (_C["R3"]["like"][1], *_C["R3"]["spare"]), 1))),
                      ("the placeholder warning removed", chk_noread(S102.replace("so they are a placeholder until that term is recomputed", "so they stand", 1), HEAD11, S102_RAW))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+print("\nCHAIN 10 RUN 3: the tables on a thousand seeds and the marks of their tests, against seeds17's results")
+import seeds17 as SDM
+SD = results('budget/seeds17.results.json'); S103_RAW = B[B.index("## Since the eleventh review: the tables on more seeds, and marks by resampling"):B.index("## The requirement\n")]; S103 = " ".join(S103_RAW.split())
+def chk_seeds(text, head, raw):
+    FGs, Mk, Bg = SD["figures"], SD["marks"], SD["budget"]; n_, nf = SD["at"]["pool"], SD["at"]["fresh_tests"]; ks = ("wafer", "step", "mask", "standing", "pair_along", "pair_across")
+    lo = lambda q: min(100 * Mk[k][q] for k in ks); hi = lambda q: max(100 * Mk[k][q] for k in ks); out = []
+    if _block(raw, "SEEDS17") != SDM.table(SD).strip(): out.append("chain 10 run 3: the three tables are not what seeds17.py builds from its results")
+    want = [("the fast path", "to %.0e nm" % max(SD["fast_path"].values())), ("the ceiling", "at the ceiling of %.3f m/s" % SD["at"]["speed"]),
+            ("the wafer table", "settles at %.3f nm, with %.3f to %.3f nm as the 95%% interval" % (FGs["wafer"]["mean3"], *FGs["wafer"]["interval"])), ("after the step", "step the figure is %.3f nm where 0.094 nm was carried" % FGs["step"]["mean3"]),
+            ("the row along", "is %.3f nm on %d seeds as it was on 30" % (Bg["row_new"][0], n_)), ("the row across", "Across the scan it is %.3f nm, not %.3f nm" % (Bg["row_new"][1], Bg["row_was"][1])),
+            ("the fresh pairs", "%d tests of forty fresh pairs on other seeds give %.3f and %.3f nm" % (nf, SD["fresh_rows"]["along"], SD["fresh_rows"]["across"])),
+            ("the carried marks", "fail such a machine in %.0f%% of tests for the wafer table (the referee found 91%%), %.0f%% after the step and %.0f%% for the pair across the scan" % (100 * Mk["wafer"]["carried_fails"]["four"], 100 * Mk["step"]["carried_fails"]["four"], 100 * Mk["pair_across"]["carried_fails"]["four"])),
+            ("resampling's failure", "%.1f%% and %.1f%% of fresh tests fail them, not 5%%" % (100 * Mk["wafer"]["resampled_fails"]["each"], 100 * Mk["mask"]["resampled_fails"]["each"])), ("the pair mark over four lots", "the along-scan pair mark fails too (%.1f%%)" % (100 * Mk["pair_along"]["resampled_fails"]["four"])),
+            ("the adopted marks' rate", "They are failed by %.1f%% to %.1f%% of that second half, against 5%% intended and three standard errors of %.1f%%" % (lo("its_rate_on_the_other_half"), hi("its_rate_on_the_other_half"), 300 * Mk["wafer"]["its_rate_se"])),
+            ("the power", "fails them in %.0f%% (wafer table), %.0f%% (after the step), %.0f%% (mask table), %.0f%% (mask standing), %.0f%% and %.0f%% (the pair) of tests" % tuple(100 * Mk[k]["power_quarter_worse"] for k in ks)),
+            ("one lot", "fails the adopted marks in %.1f%% to %.1f%% of tests" % (lo("one_lot_rate_at_adopted"), hi("one_lot_rate_at_adopted"))), ("the pair mark and the row", "The pair mark along the scan (%.3f nm) is below the budget's row (%.3f nm)" % (Mk["pair_along"]["set_on_four_lots"], Bg["row_new"][0])),
+            ("the budget", "is expected at %.3f nm along the scan and %.3f nm across it, where %.3f and %.3f nm were printed. That is %+.1f%% and %+.1f%% under 1.4 nm" % (*Bg["position_new"], *Bg["position_was"], *Bg["spare_new"])),
+            ("an assumption", "The tables' row is the arithmetic of an assumption."), ("99 in 100 withdrawn", "Version 1.6's \"at least 99 times in a hundred\" is withdrawn."), ("four lots", "The tests are to be run as four lots of ten (G34)."),
+            ("not closed", "Overlay is not closed for any case"), ("not regenerated", "The marks are not yet in the build tests or the specification sheets"), ("the labels", "Ledger E62 and G34 (both OPEN-UNVERIFIED)")]
+    out += ["chain 10 run 3: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in text]
+    hw = [("the wafer table", "is expected at %.3f nm (%.3f to %.3f) where 0.111 nm was" % (FGs["wafer"]["mean3"], *FGs["wafer"]["interval"])), ("the row", "stands at %.3f nm along the scan and rises from %.3f to %.3f nm across it" % (Bg["row_new"][0], Bg["row_was"][1], Bg["row_new"][1])),
+          ("the budget", "becomes %.3f nm along the scan and %.3f nm across it (%+.1f%% and %+.1f%% under 1.4 nm)" % (*Bg["position_new"], *Bg["spare_new"])), ("the marks", "(%.1f%% to %.1f%% fail where 5%% is intended); a machine a quarter worse fails them in %.0f%% to %.0f%% of tests" % (lo("its_rate_on_the_other_half"), hi("its_rate_on_the_other_half"), lo("power_quarter_worse"), hi("power_quarter_worse"))),
+          ("an assumed noise", "The figures remain the arithmetic of an assumed noise, not a property anyone has measured."), ("unreviewed", "Nobody has reviewed the work of this run.")]
+    return out + ["chain 10 run 3, status: %s does not match the results ('%s')" % (n, t) for n, t in hw if t not in head]
+_p103 = chk_seeds(S103, HEAD11, S103_RAW)
+for pr in _p103: need(False, pr)
+need(not _p103, "chain 10 run 3: the generated tables are the script's own; twenty-one statements of the section and six of the status are seeds17 results' own")
+_Mk = SD["marks"]; _Bg = SD["budget"]
+need(SD["validation_ok"] and SD["adopted_rates_hold"] and max(SD["fast_path"].values()) < 1e-4 and SD["at"]["pool"] >= 200 and not SD["resampling_holds_for_its_own_assumption"] and all(m["carried_fails"]["four"] > 0.1 or m["carried_fails"]["four"] < 0.01 for m in _Mk.values())
+     and all(abs(m["its_rate_on_the_other_half"] - 0.05) <= 3 * m["its_rate_se"] for m in _Mk.values()) and _Bg["inside"] and not _Bg["fifth"] and _Bg["position_was"] == NR["cases"]["R3"]["like"] and all(abs(a_ - b_) < 0.01 for a_, b_ in zip(_Bg["position_new"], _Bg["position_new_quadrature"]))
+     and SD["figures"]["pair_along"]["interval"][0] <= _Bg["row_was"][0] <= SD["figures"]["pair_along"]["interval"][1] and _Bg["row_new"][1] > _Bg["row_was"][1],
+     "seeds17: its checks pass on 200 seeds or more; resampling does not hold for every statistic and no carried mark is failed at the intended rate; every adopted mark is failed within three standard errors of one test in twenty on tests it was not set on; the along-scan row carried lies inside the new interval and the across-scan row rises; the position of chain 10 run 2 is reproduced, stays inside 1.4 nm and has no fifth")
+need(all(LED[i][4] == "OPEN-UNVERIFIED" for i in ("E62", "G34")) and "none of it is a measured property" in LED["E62"][1] and "WITHDRAWN" in LED["G34"][1] and "NOT SHOWN" in LED["G34"][1] and all("CHAIN 10 RUN 3" in LED[i][1] for i in ("E58", "E56", "G22", "E54", "G33"))
+     and all(i in [r_ for t_ in BTm.BT for r_ in t_[1]] for i in ("E62", "G34")), "ledger: the figures and the position are OPEN-UNVERIFIED; E62 says none of it is a measured property; G34 withdraws the old sentences and says what is not shown; E58, E56, G22, E54 and G33 carry notes; both new rows are on build tests")
+for name, probs_ in (("the wafer table's figure changed in the status", chk_seeds(S103, HEAD11.replace("is expected at %.3f nm (" % SD["figures"]["wafer"]["mean3"], "is expected at 0.112 nm (", 1), S103_RAW)),
+                     ("the status made to say the figures are measured", chk_seeds(S103, HEAD11.replace("The figures remain the arithmetic of an assumed noise, not a property anyone has measured.", "The figures are a measured property.", 1), S103_RAW)),
+                     ("the across-scan row lowered in the status", chk_seeds(S103, HEAD11.replace("rises from %.3f to %.3f nm across it" % (_Bg["row_was"][1], _Bg["row_new"][1]), "rises from %.3f to 0.205 nm across it" % _Bg["row_was"][1], 1), S103_RAW)),
+                     ("the adopted marks' rate changed in the section", chk_seeds(S103.replace("They are failed by %.1f%%" % min(100 * m["its_rate_on_the_other_half"] for m in _Mk.values()), "They are failed by 5.0%", 1), HEAD11, S103_RAW)),
+                     ("the power raised in the section", chk_seeds(S103.replace("%.0f%% (mask table)" % (100 * _Mk["mask"]["power_quarter_worse"]), "99% (mask table)", 1), HEAD11, S103_RAW)),
+                     ("the assumption removed", chk_seeds(S103.replace("The tables' row is the arithmetic of an assumption.", "", 1), HEAD11, S103_RAW)),
+                     ("a mark of the table changed", chk_seeds(S103, HEAD11, S103_RAW.replace("| %.3f | %.1f%% | %.1f%% |" % (_Mk["wafer"]["set_on_four_lots"], 100 * _Mk["wafer"]["its_rate_on_the_other_half"], 100 * _Mk["wafer"]["power_quarter_worse"]), "| 0.139 | %.1f%% | %.1f%% |" % (100 * _Mk["wafer"]["its_rate_on_the_other_half"], 100 * _Mk["wafer"]["power_quarter_worse"]), 1))),
+                     ("overlay called closed", chk_seeds(S103.replace("Overlay is not closed for any case", "Overlay is closed for layers alike", 1), HEAD11, S103_RAW))):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 91 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>161 resolved · 173 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>163 resolved · 175 open</b></span>
   </div>
 
 <section>
@@ -1570,7 +1570,7 @@ active: dossier.html
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (major): the tables’ pass marks fail a machine that behaves as the model</summary>
-    <div class="body">The sentence that such a machine fails one time in twenty is false under the model itself. The 0.111 nm behind the wafer table’s mark of 0.118 nm is the mean plus three standard deviations of a skewed statistic from 30 runs; 60 and 120 runs give 0.127 and 0.135 nm. Confirmed by the drafter’s rerun. The referee’s own resampling has a conforming machine fail the mark in 91 percent of tests; that figure was not rerun. The figure for two tables between two layers stands. The ninth review found the same defect and chain 9 reported it repaired; it was not.</div>
+    <div class="body">SINCE (chain 10, run 3): confirmed and answered. On 1000 seeds the wafer table’s figure is 0.128 nm (0.125 to 0.132); the mark carried is failed in 88 percent of 1000 fresh simulated tests. New marks are set on fresh tests of four lots of ten and checked on others (4.4 to 5.6 percent fail where 5 is intended). Left open because nobody has reviewed it, the marks are not yet in the build tests, and the tables’ noise is still an assumption. As first written: The sentence that such a machine fails one time in twenty is false under the model itself. The 0.111 nm behind the wafer table’s mark of 0.118 nm is the mean plus three standard deviations of a skewed statistic from 30 runs; 60 and 120 runs give 0.127 and 0.135 nm. Confirmed by the drafter’s rerun. The referee’s own resampling has a conforming machine fail the mark in 91 percent of tests; that figure was not rerun. The figure for two tables between two layers stands. The ninth review found the same defect and chain 9 reported it repaired; it was not.</div>
   </details>
 
   <details class="finding">
@@ -1701,6 +1701,26 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Tested and rejected: one reading at every wafer on the published sensor, and a zero taken once a lot</summary>
     <div class="body">One reading at every wafer at 1.36 nm gives 2.194 / 2.874 nm, outside the requirement. No re-zero inside a lot, with a perfect zero at its start and the stale inputs corrected, gives 1.378 / 1.252 nm, inside by 1.6 and 10.6 percent; with that zero taken from 10 or 66 alignments of the published sensor, 1.525 / 1.547 and 1.405 / 1.309 nm, outside. Both rejected in favour of the running average. Ledger E61.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The tables’ figures are the arithmetic of an assumed noise, now exact; the tests’ marks are replaced, not yet written into the tests</summary>
+    <div class="body">On 1000 seeds, at the ceiling, with 100 ppm of force varying with position: wafer table over one exposure 0.128 nm (0.125 to 0.132), after the sideways step 0.130 nm, mask table 0.070 nm, mask standing 0.052 nm; the two tables between two layers 0.397 nm along the scan and 0.255 nm across it. Marks adopted for tests of four lots of ten exposures: 0.149, 0.143, 0.084 and 0.056 nm for the four one-exposure statistics, 0.385 and 0.255 nm for the pair. A machine behaving as the model fails them in 4.4 to 5.6 percent of 1000 fresh tests they were not set on; a machine a quarter worse in 63 to 100 percent. Open because the sensor noise, the force noise and the 100 ppm are choices of the model that nothing read anchors, because the tests need sensors nothing on file shows to exist, and because the build tests and sheets still carry the old marks. Ledger E62, G34.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Drafting catch: the force that varies with position had been put on the scan and never on the sideways step</summary>
+    <div class="body">The overlay budget’s row for the two tables across the scan, 0.201 nm, and the wafer table’s figure after the step, 0.094 nm, were computed without the 100 ppm of position-dependent force that the along-scan row has carried since chain 9. With it the figures are 0.255 and 0.130 nm. The like-on-like overlay figure of chain 10 run 2’s position moves from 1.294 / 1.334 to 1.295 / 1.343 nm along and across the scan: +7.5 and +4.1 percent under 1.4 nm. Open because version 1.6’s tables, sheets and tests still carry the old row.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Tested and rejected: pass marks made by resampling forty exposures from the model’s thousand runs</summary>
+    <div class="body">This is what the queue asked for, and it failed its own check. For the wafer and mask tables along the scan, 12.6 and 11.9 percent of fresh simulated tests fail marks made that way, not 5 percent, even when every exposure has its own calibration as resampling assumes; the statistic is driven by the largest of forty exposures and a thousand exposures hold too little of that tail. When the forty exposures share four calibrations the along-scan pair mark also fails (8.1 percent). The marks adopted are instead set on fresh simulated tests run the way the test will be run, and checked on tests they were not set on. Ledger E62.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch: the first fresh simulation spaced the force’s phases evenly, and gave wrong failure rates</summary>
+    <div class="body">The model ties the phase of the position-dependent force to the run’s seed. The first version of the fresh tests used consecutive seeds, which spaces forty phases almost evenly and gives the two exposures of a pair a fixed phase difference; the pair mark then appeared to fail 26 percent of tests. Caught because marks that should have passed their own check did not; seeds are now drawn at random, and the fresh pairs then reproduce the row from the thousand seeds (0.397 against 0.397 nm). Nothing from the first version was published.</div>
   </details>
 </section>
 

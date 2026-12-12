@@ -1514,6 +1514,49 @@ verification script, and its claim ledger all live here.
   finding noted (open); four new OPEN (the design change; no fifth on the published sensor; the slow-frame requirement; two
   unshown readings that would restore the fifth), one RESOLVED (one reading a wafer and the once-a-lot zero rejected). 888
   checks (885 numeric); 161 resolved / 173 open. NEXT: run 3, the tables on 200+ seeds and marks by resampling (QUEUE 12 row 3).
+  Chain 10 run 3 - **THE TABLES ON A THOUSAND SEEDS; MARKS BY RESAMPLING FAIL THEIR OWN CHECK FOR TWO OF SIX STATISTICS; MARKS SET
+  AND CHECKED ON FRESH SIMULATED TESTS ARE ADOPTED; THE ACROSS-SCAN TABLES' ROW RISES 0.201 -> 0.255 nm.** `E62`
+  (OPEN-UNVERIFIED, `budget/seeds17.py` + results, nine checks, ~10 min on two cores; no model edited) and `G34` (OPEN-UNVERIFIED
+  position on how the tables are tested + the corrected row). No web reading this run. **NEW MACHINERY: `stage/fast17.py` +
+  `stage/fastk.c`** - flex.run's set-up and read-out word for word (set-up cached), its sample loop in C on the same noise draws
+  (gcc, compiled to the temp folder at import; ~1 ms a run against 0.16 s); agrees with flex.run and with rows17's ripple
+  function at every sample to 4e-07 nm; `seeds17.at(v, r)` is the context that swaps it in (flex.run, T17.V1 / FIELD_S / NF,
+  FK.RIP). USE IT for any further stage statistics; flex.py stays the record. FIGURES at the ceiling (0.370 m/s, G22's
+  calibration, 100 ppm of position-dependent force), mean + 3 sd, 95% interval by resampling the 1000 seeds: wafer one
+  exposure 0.128 [0.125, 0.132] (0.111 carried; series 30 / 60 / 120 / 240 / 480 / 1000 seeds:
+  0.111 / 0.127 / 0.134 / 0.129 / 0.130 / 0.128); **after the step 0.130 (0.094 carried:
+  DRAFTING CATCH, the position-dependent force had never been put on the sideways step)**; mask 0.070, standing
+  0.052; TWO TABLES BETWEEN TWO LAYERS (the budget's row): along 0.397 [0.389, 0.406]
+  - STANDS; across 0.255 [0.251, 0.260] (was 0.201); fresh pairs on other seeds 0.397 /
+  0.255. MARKS (statistic = mean + 3 sd of forty exposures; 1000 fresh simulated tests per way: every exposure its own
+  calibration / four lots of ten / one lot): the marks carried in v1.6 fail a machine behaving as the model in 88%
+  (wafer; the referee's 91%), 100% (step), 14% (mask), 70% (standing), 0% and
+  96% (pair) of four-lot tests. BY RESAMPLING forty from the 1000: wafer 0.141 nm fails
+  12.6% / 15.4% / 16.3%, mask 0.078 fails 11.9% / 16.8% / 16.3%, pair
+  along 0.378 fails 3.7% / 8.1% / 11.2% - NOT 5% (the largest of forty
+  drives the statistic; 1000 exposures hold too little tail; shared calibrations add); the other three hold. **ADOPTED (G34): tests
+  run as FOUR LOTS OF TEN, marks set on the first 500 fresh four-lot tests and checked on the other 500: wafer 0.149,
+  step 0.143, mask 0.084, standing 0.056, pair 0.385 / 0.255 nm; failed by
+  4.4-5.6% (3 se = 3.0%); a machine a quarter worse fails 86 / 96 / 63 /
+  100 / 83 / 100%; all forty in one lot: 4.6-8.6%.** 'Fails one time in
+  twenty' and 'at least 99 in 100' of v1.6 are WITHDRAWN. The pair mark along (0.385) is below the row
+  (0.397): the test sums the two tables' differences per exposure, the row adds two 3-sigma figures. BUDGET: v1.6's
+  figure 0.918 / 0.798 (printed 0.917 / 0.782); **the position of chain 10 run 2 (G33) is now 1.295 / 1.343 nm
+  (+7.5% / +4.1% under 1.4; was 1.294 / 1.334) - USE THESE; unlike layers 1.393 / 1.411**; checked: rows rebuilt
+  reproduce both figures on file first; the new one = the old with one row replaced in quadrature. STILL TRUE: the tables' row is
+  ASSUMED sensor (60 pm) and force noise through a one-axis, one-mode simulated loop (U19) + a 100 ppm ALLOWANCE with phase
+  unrelated between layers - not a measured property. DRAFTING CATCH (resolved, not published as a result): fresh tests on
+  CONSECUTIVE seeds space the force's phases evenly (phase = seed x 0.618 mod 1) and gave wrong rates - draw seeds at random.
+  seeds17 reads the carried marks from `referee/BUILD_TESTS.as_refereed_eleventh.md` (NOT from build_tests.py, so changing
+  build_tests.py does not re-run it). BLUEPRINT.md: fourth hand-written status paragraph ('Chain 10, run 3 ...', ending 'Nobody
+  has reviewed the work of this run.') and the section '## Since the eleventh review: the tables on more seeds, and marks by
+  resampling (chain 10, run 3)' after the run-2 section, block SEEDS17 BEGIN / END (three tables). consistency.py: chk_seeds
+  (tables, 21 + 6 statements, eight tamper self-tests); S102_RAW ends at the new section; deps.lock 42 files. Build tests 36,
+  rows covered 115 (E62, G34 on BT-10, BT-11, BT-31; tests and sheets NOT regenerated: BUILD_TESTS.md still carries 0.118 /
+  0.100 / 0.079 / 0.423 / 0.214 - run 6). Audit: the eleventh pass's marks finding noted (open); two new OPEN (figures are an
+  assumed noise + marks not yet in the tests; the step catch), two RESOLVED (resampling tested and rejected; the phase catch).
+  897 checks (894 numeric); 163 resolved / 175 open. NEXT: run 4, one joint budget for the pair with the fixed term recomputed
+  for the new poles (QUEUE 12 row 4).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1539,7 +1582,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 161 RESOLVED and 173 OPEN (including
+  `editions/dossier.source.html` publishes 163 RESOLVED and 175 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

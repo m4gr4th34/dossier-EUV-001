@@ -416,6 +416,8 @@ _set(8, rows_add=["D8"]); _set(12, rows_add=["B6", "E3"]); _set(15, rows_add=["G
 _set(1, rows_add=["G32", "E60", "U32"]); _set(18, rows_add=["E59"]); _set(32, rows_add=["E59"]); _set(20, rows_add=["E60"]); _set(3, rows_add=["H20"])
 # CHAIN 10 RUN 2 (2026-12-11): the image re-zeroed from a running average of ten wafers' readings (G33, E61, U33)
 _set(28, rows_add=["G33", "E61", "U33"]); _set(9, rows_add=["G33"]); _set(21, rows_add=["E61"])
+# CHAIN 10 RUN 3 (2026-12-11): the tables on a thousand seeds and the marks set on fresh simulated tests (E62, G34); the marks themselves are written in when the tests are regenerated
+_set(10, rows_add=["E62", "G34"]); _set(11, rows_add=["E62", "G34"]); _set(31, rows_add=["E62", "G34"])
 def requirement_table():
     """The requirement as it stands (chain 9 run 6), from the constants the models use; BLUEPRINT.md carries it between REQ17 BEGIN / END."""
     import sys as _s

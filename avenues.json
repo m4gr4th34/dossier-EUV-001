@@ -5493,6 +5493,60 @@
     "hi": 0.795
    },
    {
+    "label": "First rung: a rate of one in twenty measured on 500 simulated tests has a standard error of about 1 percent",
+    "expr": "100 * sqrt(0.05 * 0.95 / 500)",
+    "lo": 0.95,
+    "hi": 1.0
+   },
+   {
+    "label": "First rung: the wafer table's figure on a thousand seeds, 0.128 nm, is 15 percent above the 0.111 nm of thirty seeds",
+    "expr": "100 * (0.128 / 0.111 - 1)",
+    "lo": 14.5,
+    "hi": 16.0
+   },
+   {
+    "label": "First rung: after the sideways step the figure rises from 0.094 to 0.130 nm, by 38 percent",
+    "expr": "100 * (0.130 / 0.094 - 1)",
+    "lo": 37.5,
+    "hi": 39.0
+   },
+   {
+    "label": "First rung: the tables' row across the scan rises from 0.201 to 0.255 nm, by 27 percent",
+    "expr": "100 * (0.255 / 0.201 - 1)",
+    "lo": 26.5,
+    "hi": 27.5
+   },
+   {
+    "label": "First rung: replacing a row of 0.201 nm by 0.255 nm in a total of 1.334 nm gives 1.343 nm",
+    "expr": "sqrt(1.334 ** 2 - 0.201 ** 2 + 0.255 ** 2)",
+    "lo": 1.342,
+    "hi": 1.344
+   },
+   {
+    "label": "First rung: 1.343 nm is inside the 1.4 nm requirement by 4.1 percent",
+    "expr": "100 * (1.4 - 1.343) / 1.4",
+    "lo": 4.0,
+    "hi": 4.2
+   },
+   {
+    "label": "First rung: 1.295 nm along the scan is inside it by 7.5 percent",
+    "expr": "100 * (1.4 - 1.295) / 1.4",
+    "lo": 7.4,
+    "hi": 7.6
+   },
+   {
+    "label": "First rung: the adopted wafer-table mark of 0.149 nm is 16 percent above the model's 0.128 nm",
+    "expr": "100 * (0.149 / 0.128 - 1)",
+    "lo": 16.0,
+    "hi": 17.0
+   },
+   {
+    "label": "First rung: a run of 0.93 ms in place of 0.16 s is about 170 times faster",
+    "expr": "0.16 / 0.00093",
+    "lo": 165,
+    "hi": 180
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
