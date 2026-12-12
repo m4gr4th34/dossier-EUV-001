@@ -1640,6 +1640,47 @@ verification script, and its claim ledger all live here.
   Audit: notes on the eleventh pass's packages, dose and source findings and two earlier heater entries; 'not worked out again for
   the new poles' RESOLVED; four new OPEN, one RESOLVED. 919 checks (916 numeric); 166 resolved / 181 open. NEXT: run 6, the
   documents (QUEUE 12 row 6).
+  Chain 10 run 6 - **THE DOCUMENTS: SHEETS AND BUILD TESTS REGENERATED FOR THE PRESENT DESIGN POINT; THE NINETEEN CONTRADICTIONS ONE BY
+  ONE; AT LEAST 26 OF 36 TESTS AT A WALL; THE CHECKER READS THE CHAPTER PAGE AND THE NEWEST LEDGER ROWS.** `E66` (OPEN-UNVERIFIED,
+  `budget/docs20.py` + results, two checks, ~1.5 min; no model edited) and `G37` (OPEN-UNVERIFIED position on the documents; SUPERSEDES
+  G15's counts and E56's marks). No web reading. `build_tests.py` gained a block 'CHAIN 10 RUN 6' before `requirement_table()` (which is
+  NOT changed): it loads poles20 / light20 / noread17 / seeds17 / fixed20 / pair20 / leaf20 / hand20 / docs20 results, renames seven
+  allowances, adds two, and replaces fields of 25 tests and nine sheets (`_set`, `_sheet3`). **CLASSING IS KEPT TWO WAYS: the module's
+  `INSTR` / `WALLS` stay version 1.6's (24 tests at 10 walls - `claim16.py` counts them and v1.6's blocks must stay as refereed);
+  `INSTR_NOW` / `WALLS_NOW` hold the present classing (BT-35 reflectivity over life and BT-36 cooling are walls: at least 26 of 36 at
+  11 walls, A FLOOR) and `main()` writes from those.** WHAT THE TESTS NOW SAY: leaf dipole + four round poles; the reading as a
+  running average of ten wafers at 0.43 nm (a fifth would need 0.61 nm, 2.2x finer); tables as four lots of ten with marks
+  0.149 / 0.143 / 0.084 / 0.056 / 0.385 / 0.255 nm (failed 4.4-5.6% by a machine behaving as the model; 63-100% a quarter
+  worse); overlay for like layers marked at the REQUIREMENT 1.4 nm with 1.295 / 1.343 nm expected (no fifth; no mark asks for a fifth the
+  budgets lack); the pair at the 90th-percentile machine 1.396-1.399 / 1.742-1.844 nm under both scorings (the author's ruling on U13 pending);
+  heaters for the end of mirror life (40.7 W, 3.7 mW, 0.47%, 52 mK, 40 um); cooling and the fine stage as requirements
+  (840 N/m left); dose mark 0.4% with the source's loop open. THE NINETEEN (finding 8): 15 gone from tests and sheets (1, 2, 5-15,
+  18, 19; of these 5, 6, 14 still have one side in v1.6's text), 2 wholly in v1.6's text kept as refereed (3, 4), 2 ledger wordings
+  noted (16 in D8, 17 in G16) - the table is in BLUEPRINT.md. Finding 15: five of seven sentences reworded, two wait for v1.7. Finding
+  18: walls cite G37; the coverage line says nothing is scored against U10. **DRAFTING CATCH on run 5 (published, RESOLVED): hand20.py
+  took the cooling plates as 10 mm long (wafer.py's default); the design's are 2.5 mm - the gas is 0.06-0.50 Pa m3/s (37-296 sccm,
+  12-100 l/s at 5 Pa, 0.05 N on the wafer), not 0.02-0.18; hand20.py keeps its figure on file, docs20.py holds the corrected
+  one.** Finding 19 confirmed: once a lot with the frame-scale row left out of the multiplication is 1.286 / 1.158 nm (1.300 / 1.172 on
+  file; nothing present uses the case). **NEW: `blueprint/pubcheck17.py`** - lists 88 KEY figures, each formed again from a results
+  file, in 6 paragraphs of `editions/chapter-2.source.html` (those beginning 'Since that review:') and 14 ledger rows (E60-E66,
+  G32-G36, H20, H21); `check()` looks for them, `measure()` changes every number in those places in turn: it notices 34 of 89 on the
+  page and 42 of 731 in the rows - MOST NUMBERS THERE ARE NOT GUARDED; say so. consistency.py: chk_docs20 (17 + 7 statements, the
+  table's rows and counts, ledger conditions) and the pubcheck call, fifteen tamper self-tests; tamper17 re-measured (about 20 minutes): 733 of 733 single
+  changes to the current document and the tests caught; S105_RAW ends at the new section;
+  deps.lock 47 files. `tamper17.py` now copies the chapter source into its throw-away folder (consistency.py reads it) and does NOT
+  count the checker's complaint that tamper17's own results file is stale - **so no placeholder results file is ever written by hand
+  (the earlier 'placeholder with the real script hash' trap is WITHDRAWN: an automatic permission check refused it as undermining
+  oversight, rightly).** `referee/SHEETS.as_refereed_eleventh.md` keeps the sheets and walls as the eleventh referee read them (the
+  tests as read are `referee/BUILD_TESTS.as_refereed_eleventh.md`). TRAPS: after changing a chapter paragraph or one of those ledger
+  rows, re-run pubcheck17.py and correct the measured counts quoted in BLUEPRINT.md (status + section) and rewrite
+  `referee/v16.handwritten.md`; `dict(a, **b)` fails on integer keys. BLUEPRINT.md: seventh hand-written status paragraph ('Chain 10,
+  run 6 ...', ending 'Nothing in this run has been read by a referee.') and the section '## Since the eleventh review: sheets, tests and
+  the documents (chain 10, run 6)' after the run-5 section. NOT DONE: the figures of BT-06 (placement of the finest lines: old poles), two
+  machines, and BT-07, BT-08's marks, BT-14 to BT-16, BT-19, BT-22 to BT-25 not regenerated; v1.6's claim, design point, budgets and packages
+  (v1.7, run 7); the chapter page's older paragraphs and older ledger rows are unguarded. Build tests 36, rows covered 123, allowances
+  106. Audit: the eleventh pass's findings on the marks, the superseded row and the once-a-lot case RESOLVED; notes on four others; one
+  new OPEN (the tests describe the present point and most cannot be run), one RESOLVED (the gas catch). 929 checks (926 numeric);
+  170 resolved / 179 open. NEXT: run 7, v1.7 as ONE current document, named for what it is (QUEUE 12 row 7).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1665,7 +1706,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 166 RESOLVED and 181 OPEN (including
+  `editions/dossier.source.html` publishes 170 RESOLVED and 179 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

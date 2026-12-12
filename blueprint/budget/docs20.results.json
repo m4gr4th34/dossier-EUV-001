@@ -1,0 +1,79 @@
+{
+ "gas": {
+  "flux_W_m2": 14800.0,
+  "force_on_wafer_N": 0.05,
+  "gap_mm": 0.1,
+  "knudsen": 0.31,
+  "mean_free_path_um": [
+   27,
+   31
+  ],
+  "molecular_Pa_m3_s": 0.438,
+  "plate_K": [
+   16.577,
+   33.285
+  ],
+  "plate_mm": [
+   26.0,
+   2.5
+  ],
+  "plates": 2,
+  "pressures_Pa": [
+   400.0,
+   5.0
+  ],
+  "pumping_l_s_at_5Pa": [
+   12,
+   100
+  ],
+  "sccm": [
+   37,
+   296
+  ],
+  "total_Pa_m3_s": [
+   0.06,
+   0.5
+  ],
+  "viscous_Pa_m3_s": 0.062
+ },
+ "gas_on_file": {
+  "force_on_wafer_N": 0.21,
+  "plate_mm": [
+   26.0,
+   10.0
+  ],
+  "pumping_l_s_at_5Pa": [
+   3,
+   35
+  ],
+  "sccm": [
+   9,
+   104
+  ],
+  "total_Pa_m3_s": [
+   0.02,
+   0.18
+  ]
+ },
+ "once_a_lot": {
+  "as_on_file": [
+   1.3,
+   1.172
+  ],
+  "corrected": [
+   1.286,
+   1.158
+  ],
+  "difference": [
+   0.014,
+   0.014
+  ],
+  "referee": [
+   1.296,
+   1.285
+  ],
+  "row": "the frame's scale across the wafer between alignments"
+ },
+ "script_sha256": "15e613afe41cf2a63c8edf782fccc3ca095c2d0eff4fa1d3267b5be5b4125598",
+ "validation_ok": true
+}

@@ -66,7 +66,7 @@
    "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
    "budget/sourced17.results.json": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444",
    "budget/tables17.results.json": "4d208152de9f7c5d912918acf91a87a233f4b1e9219c208ade19ad8687998363",
-   "build_tests.py": "dd3435f7de6fb8d8c5c0a4bc07b6cfc28ea02b1e35d1cd05fbe79f33f5e8b204",
+   "build_tests.py": "03d820acec2e858a5b494bb13efe1dfe2a45e9a5f2c6748b05c07590f681f229",
    "heat/two17.results.json": "74c3f4172a829ef6797152991ba8e2fa205e7f5359dc235b19991a6a9b79d6fc",
    "imaging/across17.results.json": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8",
    "imaging/contact17.results.json": "67f853ab9186f18cefa93aa669d702b056d230970c1256da445905a29f99cad5"
@@ -89,6 +89,19 @@
   "how": "re-run",
   "on": "2026-12-09",
   "results": "3b8af97c34d52647d3ba7fa0d3f297d83936c13ab40b70e3a0e8f8b5a5333901"
+ },
+ "budget/docs20.results.json": {
+  "deps": {
+   "budget/eleventh17.py": "ef3a7714872922cd21ed7d71c29e29b858794966aadfc1724758249fe674475c",
+   "budget/eleventh17.results.json": "30ef32f98abb25cd5063ba5a3699cf6b219eea9e5ceb9bb7a5e6dc4ce2c298d4",
+   "budget/hand20.py": "ae8fb9690ba68c86f295454e390cec7bab25783f2f848e4c6327232ea0ed0216",
+   "budget/hand20.results.json": "f2c00179bddedb6ea31a2905610140a8e48e184f74dcd4f0922d71a940149e0c",
+   "budget/rows17.results.json": "91e4e3be78aaa6a97da8b2d7a49267313d919ea58d181a23a5d0aeb0aacf8a41",
+   "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75"
+  },
+  "how": "re-run",
+  "on": "2026-12-11",
+  "results": "39df18dba772fb3061b1ee571c37cffa92ad2bc740de3d468271f54d474b946a"
  },
  "budget/eighth17.results.json": {
   "deps": {
@@ -117,7 +130,7 @@
    "budget/rows17.results.json": "91e4e3be78aaa6a97da8b2d7a49267313d919ea58d181a23a5d0aeb0aacf8a41",
    "budget/sourced17.py": "b6aa3dd47828d65947e60095f71bb44af2233823c8494bbce12fae7b0cceee75",
    "budget/sourced17.results.json": "122d95fc7fa351bbf7938e3732ccb591980fc902a180c7b966af5ac0e8bdd444",
-   "build_tests.py": "dd3435f7de6fb8d8c5c0a4bc07b6cfc28ea02b1e35d1cd05fbe79f33f5e8b204",
+   "build_tests.py": "03d820acec2e858a5b494bb13efe1dfe2a45e9a5f2c6748b05c07590f681f229",
    "imaging/across17.results.json": "2c5f916b940e1b085e1d691f3d7d875d54805a4e4bf4069d81797bd684e9a2a8",
    "referee/BLUEPRINT.as_refereed_eleventh.md": "6f2b88e76f2b8473b631e5129e5f9c9c44f90c806ac66d62130da1656ce24f9d",
    "referee/BUILD_TESTS.as_refereed_eleventh.md": "3aa04b6b046a1c598c5a2b04a1bcf5b020939b0bdefb81a74c8823b602094edf",

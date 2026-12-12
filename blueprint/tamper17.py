@@ -15,6 +15,8 @@ BLUEPRINT.md (everything before History) and of BUILD_TESTS.md:
   (k) the twelve work packages - for (e) to (k) the first number of each line;
   (l) every line written by hand (the introduction, the proposal test with the earlier referees' columns, section notes, the
       walls, the second rung) - its last number.
+The public chapter page and the ledger rows are NOT surfaces here: how much of them the checker guards is measured in
+process by pubcheck17.measure (chain 10 run 6), and it is a minority of their numbers.
 Numbers inside dates and ledger ids are left alone; a line with no other number is skipped. Nothing in the repository is
 edited. Writes tamper17.results.json beside this script. Run: python3 tamper17.py (about six minutes)."""
 import os, re, sys, json, shutil, subprocess, tempfile, hashlib
@@ -31,12 +33,17 @@ def cell_variant(line, k):
     c = line.split("|"); v = variants(c[k], "first") if k < len(c) else None
     if v is None: return None
     c[k] = v; return "|".join(c)
+SELF = "tamper17.results.json was written by the present tamper17.py"
 def run(bp):
+    """True if consistency.py notices something. Its complaint that THIS script's results file is stale (true whenever this script has
+    just been changed, until this run has rewritten the file) is not counted: the results file is never written by hand to quiet it."""
     p = subprocess.run([sys.executable, "consistency.py"], cwd=bp, capture_output=True, text=True, timeout=300)
-    return p.returncode != 0 or any(l.startswith("FAIL") for l in p.stdout.split("\n"))
+    fails = [l for l in p.stdout.split("\n") if l.startswith("FAIL")]
+    return any(SELF not in l for l in fails) or (p.returncode != 0 and not fails)
 def main():
     tmp = tempfile.mkdtemp(prefix="tamper17_"); dst = os.path.join(tmp, "repo")
     shutil.copytree(ROOT, dst, ignore=shutil.ignore_patterns(".git", "node_modules", "katex", "__pycache__", "*.html", "figures", "chapters", "live", "timestamps"))
+    os.makedirs(os.path.join(dst, "editions"), exist_ok=True); shutil.copy(os.path.join(ROOT, "editions", "chapter-2.source.html"), os.path.join(dst, "editions"))      # consistency.py reads the chapter page since chain 10 run 6
     bp = os.path.join(dst, "blueprint"); F, G = os.path.join(bp, "BLUEPRINT.md"), os.path.join(bp, "BUILD_TESTS.md"); B, T = open(F, encoding="utf-8").read(), open(G, encoding="utf-8").read()
     assert not run(bp), "the copy does not pass before any change"
     cur = B[:B.index("## History")]

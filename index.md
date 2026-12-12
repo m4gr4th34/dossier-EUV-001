@@ -948,9 +948,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: 40 micrometres on a beam patch of 47 mm radius is about a thousandth of it
 - [PASS] First rung: a wavefront total of 0.2367 nm is inside a fifth of 0.30 nm by 0.0033 nm
 - [PASS] First rung: 0.353 nm per kelvin times a 160 mK drop is 0.06 nm
+- [PASS] First rung: failure rates of 4.4 to 5.6 percent are about one test in twenty
+- [PASS] First rung: 1.295 nm is 7.5 percent inside a requirement of 1.4 nm
+- [PASS] First rung: 1.343 nm is 4.1 percent inside a requirement of 1.4 nm
+- [PASS] First rung: fifteen contradictions gone, two in the reviewed text and two ledger wordings make nineteen
+- [PASS] First rung: 26 of 36 tests at a wall leave ten on ordinary instruments
+- [PASS] First rung: 0.50 Pa m3/s is about three times 0.18
+- [PASS] First rung: 34 of 89 numbers is fewer than two in five
+- [PASS] First rung: 42 of 731 numbers is about one in seventeen
+- [PASS] First rung: one reading good to 0.61 nm is 2.2 times finer than 1.36 nm
+- [PASS] First rung: a dose mark of 0.4 percent is a fifth inside 0.5 percent
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 919 checks · 919 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 929 checks · 929 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

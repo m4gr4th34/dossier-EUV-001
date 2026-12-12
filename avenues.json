@@ -5679,6 +5679,66 @@
     "hi": 0.058
    },
    {
+    "label": "First rung: failure rates of 4.4 to 5.6 percent are about one test in twenty",
+    "expr": "(4.4 + 5.6) / 2",
+    "lo": 4.9,
+    "hi": 5.1
+   },
+   {
+    "label": "First rung: 1.295 nm is 7.5 percent inside a requirement of 1.4 nm",
+    "expr": "100 * (1 - 1.295 / 1.4)",
+    "lo": 7.4,
+    "hi": 7.6
+   },
+   {
+    "label": "First rung: 1.343 nm is 4.1 percent inside a requirement of 1.4 nm",
+    "expr": "100 * (1 - 1.343 / 1.4)",
+    "lo": 4.0,
+    "hi": 4.2
+   },
+   {
+    "label": "First rung: fifteen contradictions gone, two in the reviewed text and two ledger wordings make nineteen",
+    "expr": "15 + 2 + 2",
+    "lo": 19,
+    "hi": 19
+   },
+   {
+    "label": "First rung: 26 of 36 tests at a wall leave ten on ordinary instruments",
+    "expr": "36 - 26",
+    "lo": 10,
+    "hi": 10
+   },
+   {
+    "label": "First rung: 0.50 Pa m3/s is about three times 0.18",
+    "expr": "0.50 / 0.18",
+    "lo": 2.6,
+    "hi": 3.0
+   },
+   {
+    "label": "First rung: 34 of 89 numbers is fewer than two in five",
+    "expr": "34 / 89",
+    "lo": 0.37,
+    "hi": 0.4
+   },
+   {
+    "label": "First rung: 42 of 731 numbers is about one in seventeen",
+    "expr": "731 / 42",
+    "lo": 17,
+    "hi": 18
+   },
+   {
+    "label": "First rung: one reading good to 0.61 nm is 2.2 times finer than 1.36 nm",
+    "expr": "1.36 / 0.61",
+    "lo": 2.2,
+    "hi": 2.3
+   },
+   {
+    "label": "First rung: a dose mark of 0.4 percent is a fifth inside 0.5 percent",
+    "expr": "100 * (1 - 0.4 / 0.5)",
+    "lo": 19.9,
+    "hi": 20.1
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

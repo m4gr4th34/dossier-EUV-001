@@ -55,14 +55,14 @@
   "tried": 11
  },
  "l. what is written by hand": {
-  "caught": 421,
+  "caught": 475,
   "missed": [],
-  "tried": 421
+  "tried": 475
  },
  "m. the drafter's column of the proposal table for version 1.6": {
   "caught": 4,
   "missed": [],
   "tried": 4
  },
- "script_sha256": "8e99c826007ceb1648a3ebfcc92ad3ba2eb7659dfecadd0371c5db00cac15b87"
+ "script_sha256": "287a690c8ce5d5c7bf6f5a8f603f61330e9f04215ec5886eec1c0997ec33e292"
 }

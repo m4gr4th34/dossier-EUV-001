@@ -1082,7 +1082,7 @@ need(all(T96[k]["caught"] == T96[k]["tried"] and T96[k]["tried"] > 0 for k in ("
 need(LED["E56"][4] == "OPEN-UNVERIFIED" and "WHAT IT STILL CANNOT CATCH" in LED["E56"][1] and "No referee has read" in LED["E56"][1], "ledger: E56 is unverified and says what the checker still cannot catch")
 need(B.index("## Since the tenth review: the things the claim rests on") < B.index("## Since the tenth review: sheets, tests and the checker") < B.index("## The requirement: what a useful 17 nm machine must do"), "the new section stands after run 5's and before the requirement")
 _sh96 = B[B.index("<!-- SPEC SHEETS BEGIN"):B.index("<!-- SPEC SHEETS END -->")]
-for name, probs_ in (("a pass mark changed in BUILD_TESTS.md", chk_generated(BTLIVE.replace("is no more than %.3f nm along the scan" % BTM.MARKS9["wafer"], "is no more than 0.318 nm along the scan", 1), B)),
+for name, probs_ in (("a pass mark changed in BUILD_TESTS.md", chk_generated(BTLIVE.replace("Marks: %.3f nm along the scan" % BTM.SD20["marks"]["wafer"]["set_on_four_lots"], "Marks: 0.318 nm along the scan", 1), B)),
                      ("a sheet's source changed", chk_generated(BTLIVE, B.replace("- **Numbers:** %d W in band at the doorway" % BTM._LG["source_new"], "- **Numbers:** 315 W in band at the doorway", 1))),
                      ("the count of walls changed in the walls block", chk_generated(BTLIVE, B.replace("of the 36 build tests stop at one of these", "of the 46 build tests stop at one of these", 1))),
                      ("the requirement as refereed changed", chk_requirement(B.replace("the same wafer table (U9) | 1.4 nm |", "the same wafer table (U9) | 1.6 nm |", 1), S96_RAW, HEAD10)),
@@ -1420,7 +1420,7 @@ for name, probs_ in (("the whole pair changed in the status", chk_pair20(S104, H
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\nCHAIN 10 RUN 5: the heaters for leaf-shaped poles, the hand numbers, dose and the knock-ons, against leaf20's and hand20's results")
 import hand20 as HDM20
-LF20 = results('heat/leaf20.results.json'); HD20 = results('budget/hand20.results.json'); S105_RAW = B[B.index("## Since the eleventh review: the heaters for the new poles, the hand designs, dose and the knock-ons"):B.index("## The requirement\n")]; S105 = " ".join(S105_RAW.split())
+LF20 = results('heat/leaf20.results.json'); HD20 = results('budget/hand20.results.json'); S105_RAW = B[B.index("## Since the eleventh review: the heaters for the new poles, the hand designs, dose and the knock-ons"):B.index("## Since the eleventh review: sheets, tests and the documents")]; S105 = " ".join(S105_RAW.split())
 def chk_heat20(text, head, raw):
     r_, l_, e_ = LF20["round_v16"], LF20["leaf"], LF20["end_of_life"]["state"]; it = LF20["in_time"]; ef = LF20["end_of_life"]["load_factors"]; c = HD20["cooling"]; A = c["on_file"]; f = HD20["fine_stage"]; g = HD20["gas"]; d = HD20["dose"]; gc = LF20["green_check"]; dc = LF20["discs_check"]
     out = []
@@ -1466,6 +1466,67 @@ for name, probs_ in (("the leaf's steadiness changed in the status", chk_heat20(
                      ("the film drop shrunk in the section", chk_heat20(S105.replace("and %d to %d mK if developed" % tuple(HD20["cooling"]["on_file"]["drop_developed_mK"]), "and 41 to 49 mK if developed", 1), HEAD11, S105_RAW)),
                      ("a figure of the heater table changed", chk_heat20(S105, HEAD11, S105_RAW.replace("| %.1f | %.1f | %.1f (%.2f%%; first mirror) | %.2f%% |" % (_e20["carried_W"], _e20["hottest_K"], _e20["zone_mW"], _e20["zone_percent"], _e20["know_linear_percent"]), "| %.1f | %.1f | 7.7 (%.2f%%; first mirror) | %.2f%% |" % (_e20["carried_W"], _e20["hottest_K"], _e20["zone_percent"], _e20["know_linear_percent"]), 1))),
                      ("the package table made to hold a design", chk_heat20(S105, HEAD11, S105_RAW.replace("**The twelve work packages as they stand: 12 of 12 without a design.**", "**The twelve work packages as they stand: 10 of 12 without a design.**", 1)))):
+    need(len(probs_) >= 1, "self-test: %s is caught" % name)
+# ---- chain 10 run 6: the documents (ledger E66, G37) and the public page and ledger rows read by pubcheck17.py ----
+import pubcheck17 as PC17
+DC20 = results('budget/docs20.results.json'); S106_RAW = B[B.index("## Since the eleventh review: sheets, tests and the documents"):B.index("## The requirement\n")]; S106 = " ".join(S106_RAW.split())
+CH2 = open(HERE + '/../editions/chapter-2.source.html', encoding='utf-8').read(); LEDTXT = {k: v[1] for k, v in LED.items() if len(v) > 1}
+_M17 = PC17.measure(CH2, LEDTXT)      # measured once: every number of the guarded paragraphs and rows changed in turn
+def chk_docs20(text, head, raw):
+    mk = SD["marks"]; bd = SD["budget"]; g = DC20["gas"]; gf = DC20["gas_on_file"]; o = DC20["once_a_lot"]; e_ = LF20["end_of_life"]["state"]; a17 = PR20["cases"]["along"]["at17"]["p90"]; nr = NR["for_a_fifth"]
+    st = lambda k: mk[k]["set_on_four_lots"]; rates = [mk[k]["its_rate_on_the_other_half"] for k in mk]; pw = [mk[k]["power_quarter_worse"] for k in mk]
+    nwall = sum(1 for v in BTM.INSTR_NOW.values() if v[0] == "WALL"); ntest = len(BTM.BT); nfig = sum(len(f) for _, f in PC17.CHAPTER) + sum(len(f) for _, f in PC17.LEDGER); m = _M17
+    out = []; rows = [l for l in raw.split("\n") if re.match(r"\| \d+ \|", l)]
+    if [int(l.split("|")[1]) for l in rows] != list(range(1, 20)): out.append("chain 10 run 6: the table of contradictions does not have rows 1 to 19")
+    gone = sum(1 for l in rows if l.split("|")[3].strip().startswith("Gone")); kept = sum(1 for l in rows if l.split("|")[3].strip().startswith("Sits in version 1.6's text"))
+    if (gone, kept) != (15, 2): out.append("chain 10 run 6: the table counts %d contradictions gone and %d wholly in version 1.6's text; the text says 15 and 2" % (gone, kept))
+    want = [("the reading for a fifth", "A fifth to spare would need one reading good to %.2f nm, %.1f times finer." % (nr["one_reading_nm"], nr["gap"])),
+            ("the tables' marks", "marks %.3f nm (wafer table along the scan), %.3f nm (after the sideways step), %.3f nm and %.3f nm (mask table), %.3f nm and %.3f nm (the two tables between two layers)" % (st("wafer"), st("step"), st("mask"), st("standing"), st("pair_along"), st("pair_across"))),
+            ("the marks' rates", "fails them in %.1f%% to %.1f%% of simulated tests, and one a quarter worse in %d%% to %d%%" % (100 * min(rates), 100 * max(rates), round(100 * min(pw)), round(100 * max(pw)))),
+            ("layers alike", "the budget expects %.3f nm and %.3f nm, inside it with no fifth" % tuple(bd["position_new"])),
+            ("the pair", "the machine's part is expected at %.3f-%.3f nm and the whole pair at %.3f-%.3f nm along the scan; neither scoring has a fifth, and the scoring is the author's to rule on (U13)" % (*a17["machine_part"], *a17["whole"])),
+            ("the heaters", "%.1f W, each zone steady to %.1f mW, zone light known to %.2f%%, trim %d mK, pattern placed to %d um" % (e_["carried_W"], e_["zone_mW"], e_["know_linear_percent"], e_["trim_mK"], e_["heater_may_move_um"][0])),
+            ("the stiffness left", "%d N/m is what is left" % HD20["fine_stage"]["stiffness_left_linear_N_m"]),
+            ("the gas", "Corrected: %.2f to %.2f Pa m3/s (%d to %d standard cm3 a minute), which %d to %d l/s of pumping at 5 Pa would carry away; run 5 gave %.2f to %.2f" % (*g["total_Pa_m3_s"], *g["sccm"], *g["pumping_l_s_at_5Pa"], *gf["total_Pa_m3_s"])),
+            ("once a lot", "is %.3f nm along the scan where version 1.6 printed %.3f nm" % (o["corrected"][0], o["as_on_file"][0])),
+            ("what the checker reads", "where %d paragraphs written since the eleventh review are checked for their key figures, and %d of the newest ledger rows. That is %d figures" % (len(PC17.CHAPTER), len(PC17.LEDGER), nfig)),
+            ("how much of it is guarded", "the check notices %d of %d on the page and %d of %d in the ledger rows" % (*m["chapter"], *m["ledger"])),
+            ("the count of tests at a wall", "At least %d of the %d wait on an instrument nothing read shows to exist" % (nwall, ntest)), ("no test made runnable", "It does not make any test runnable."),
+            ("the conditions stay not met", "the proposal conditions on designs and on runnable tests stay NOT MET"), ("the old poles' test", "The placement test of the finest lines still carries figures for the old poles; two machines are not recomputed."),
+            ("the labels", "Ledger E66 and G37 (both OPEN-UNVERIFIED)"), ("what the checker cannot do", "The checker still cannot tell whether a script is right about the world.")]
+    out += ["chain 10 run 6: %s does not match the results ('%s')" % (n, t) for n, t in want if t not in text]
+    hw = [("the tables' marks", "table marks of %.3f nm and %.3f nm set on fresh simulated tests (G37)" % (st("wafer"), st("step"))), ("layers alike", "where the budget expects %.3f nm and %.3f nm" % tuple(bd["position_new"])),
+          ("the nineteen", "fifteen are gone from the tests and sheets, two sit wholly in version 1.6's text"), ("the count of tests at a wall", "At least %d of the %d tests cannot be run on any instrument found; that is a floor, not a full count." % (nwall, ntest)),
+          ("the gas", "is %.2f to %.2f Pa m3/s by the same hand formulas (E66)" % tuple(g["total_Pa_m3_s"])), ("what the checker reads", "%d key figures; with every number there changed in turn it notices %d of %d on the page and %d of %d in the rows" % (nfig, *m["chapter"], *m["ledger"])),
+          ("unreviewed", "Nothing in this run has been read by a referee.")]
+    return out + ["chain 10 run 6, status: %s does not match the results ('%s')" % (n, t) for n, t in hw if t not in head]
+_p106 = chk_docs20(S106, HEAD11, S106_RAW)
+need(not _p106, "chain 10 run 6: the section on the documents and its status paragraph agree with the results (the tables' marks and their rates, layers alike, the pair, the heaters, the corrected gas figure and once-a-lot case, the counts of the nineteen contradictions, 26 of 36 tests at a wall, what the checker reads and how much of it is guarded)" + ("".join("\n      " + x for x in _p106)))
+need(DC20["validation_ok"] is True and DC20["gas"]["total_Pa_m3_s"][1] > DC20["gas_on_file"]["total_Pa_m3_s"][1] and DC20["once_a_lot"]["corrected"][0] < DC20["once_a_lot"]["as_on_file"][0],
+     "docs20.py: both checks pass; the corrected gas figure is larger than the one on file and the corrected once-a-lot case smaller")
+need(all(LED[k][4] == "OPEN-UNVERIFIED" for k in ("E66", "G37")) and "DRAFTING CATCH on E65" in LED["E66"][1] and "a floor, not a full count" in LED["G37"][1] and "SUPERSEDES G15's counts" in LED["G37"][1]
+     and all("CHAIN 10 RUN 6 (2026-12-12)" in LED[k][1] for k in ("E65", "D8", "G15", "G12", "U10", "G16", "E56", "E48", "E58")) and sum(1 for v in BTM.INSTR.values() if v[0] == "WALL") == 24 and len(BTM.WALLS) == 10 and len(BTM.WALLS_NOW) == 11,
+     "ledger: E66 and G37 are OPEN-UNVERIFIED; E66 names its drafting catch, G37 calls its count a floor and supersedes G15's; nine earlier rows carry notes; build_tests.py keeps version 1.6's classing (24 at 10 walls) beside the present one (11 walls)")
+_n17, _pc17 = PC17.check(CH2, LEDTXT)
+need(not _pc17, "the public chapter page and the newest ledger rows: %d key figures of %d paragraphs written since the eleventh review and of %d ledger rows are what the results files give" % (_n17, len(PC17.CHAPTER), len(PC17.LEDGER)) + ("".join("\n      " + x for x in _pc17)))
+def _chp(start, old, new):
+    p_ = PC17.paragraph(CH2, start); assert p_ is not None and old in p_, (start, old); return CH2.replace(p_, p_.replace(old, new, 1), 1)
+_mk17 = SD["marks"]; _g17 = DC20["gas"]
+for name, probs_ in (("the wafer table's mark changed in the status", chk_docs20(S106, HEAD11.replace("table marks of %.3f nm" % _mk17["wafer"]["set_on_four_lots"], "table marks of 0.179 nm", 1), S106_RAW)),
+                     ("the status made to say the tests can be run", chk_docs20(S106, HEAD11.replace("that is a floor, not a full count.", "that is the full count.", 1), S106_RAW)),
+                     ("the gas figure changed in the status", chk_docs20(S106, HEAD11.replace("is %.2f to %.2f Pa m3/s by the same hand formulas" % tuple(_g17["total_Pa_m3_s"]), "is 0.02 to 0.18 Pa m3/s by the same hand formulas", 1), S106_RAW)),
+                     ("a contradiction's outcome changed to gone", chk_docs20(S106, HEAD11, S106_RAW.replace("| Sits in version 1.6's text, kept as refereed. The tests give the present figure", "| Gone. The tests give the present figure", 1))),
+                     ("a row of the contradictions dropped", chk_docs20(S106, HEAD11, "\n".join(l for l in S106_RAW.split("\n") if not l.startswith("| 12 |")))),
+                     ("the pair made to keep a fifth in the section", chk_docs20(S106.replace("neither scoring has a fifth, and the scoring is the author's to rule on (U13)", "the second scoring has a fifth", 1), HEAD11, S106_RAW)),
+                     ("the guarded share raised in the section", chk_docs20(S106.replace("the check notices %d of" % _M17["chapter"][0], "the check notices 88 of", 1), HEAD11, S106_RAW)),
+                     ("the section made to say tests are runnable", chk_docs20(S106.replace("It does not make any test runnable.", "It makes ten tests runnable.", 1), HEAD11, S106_RAW)),
+                     ("the chapter page: the reading a fifth would need changed", PC17.check(_chp("Since that review: the reading at every wafer, used as published.", "%.2f" % NR["for_a_fifth"]["one_reading_nm"], "0.31"), LEDTXT)[1]),
+                     ("the chapter page: the whole pair changed", PC17.check(_chp("Since that review: the real pair of layers, counted in one place.", "%.3f-%.3f" % tuple(PR20["cases"]["along"]["at17"]["p90"]["whole"]), "1.542-1.644"), LEDTXT)[1]),
+                     ("the chapter page: the wafer table's mark changed", PC17.check(_chp("Since that review: what a builder would now read.", "%.3f" % _mk17["wafer"]["set_on_four_lots"], "0.119"), LEDTXT)[1]),
+                     ("the chapter page: a checked paragraph removed", PC17.check(CH2.replace("<p>Since that review: the light, counted once.", "<p>Since then: the light, counted once.", 1), LEDTXT)[1]),
+                     ("a ledger row: layers alike changed in E62", PC17.check(CH2, {**LEDTXT, "E62": LEDTXT["E62"].replace("%.3f" % SD["budget"]["position_new"][0], "1.195")})[1]),
+                     ("a ledger row: the heat carried changed in H21", PC17.check(CH2, {**LEDTXT, "H21": LEDTXT["H21"].replace("%.1f" % LF20["end_of_life"]["state"]["carried_W"], "30.7")})[1]),
+                     ("a ledger row: the corrected gas figure changed in E66", PC17.check(CH2, {**LEDTXT, "E66": LEDTXT["E66"].replace("%.2f" % _g17["total_Pa_m3_s"][1], "0.18", 1).replace("and 0.50 with", "and 0.18 with")})[1])):
     need(len(probs_) >= 1, "self-test: %s is caught" % name)
 print("\n%s" % ("ALL CONSISTENT" if not bad else "%d DISAGREEMENT(S)" % len(bad)))
 sys.exit(1 if bad else 0)

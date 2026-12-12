@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 92 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>166 resolved · 181 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>170 resolved · 179 open</b></span>
   </div>
 
 <section>
@@ -1974,9 +1974,9 @@
     <div class="body">The pair was first scored against 1.4 nm and failed, then against 2.5 nm, which the tenth review struck, and then against 2.0 nm. The 2.0 nm is the maker’s figure for two machines, and by what was read of the maker’s test it is measured from mark to mark, with no term for two masks, two illumination settings or the distance from a mark to the circuit. So it is sourced as a number and not as a scope. The referee did not call the ruling dishonest: it is tighter than what it replaced, and the document says all of this. But a ruling on the requirement made by the party under test cannot count toward the second condition until the author rules. Accepted. Until he rules the pair is scored two ways, as the referee proposed: the machine’s own part against 1.4 nm (1.093 to 1.124 nm with the profile fitted, 1.059 to 1.061 nm with it measured at 17 places), and the whole pair against 2.0 nm with 1.9 nm beside it.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Eleventh referee pass (major): the tables’ pass marks fail a machine that behaves as the model</summary>
-    <div class="body">SINCE (chain 10, run 3): confirmed and answered. On 1000 seeds the wafer table’s figure is 0.128 nm (0.125 to 0.132); the mark carried is failed in 88 percent of 1000 fresh simulated tests. New marks are set on fresh tests of four lots of ten and checked on others (4.4 to 5.6 percent fail where 5 is intended). Left open because nobody has reviewed it, the marks are not yet in the build tests, and the tables’ noise is still an assumption. As first written: The sentence that such a machine fails one time in twenty is false under the model itself. The 0.111 nm behind the wafer table’s mark of 0.118 nm is the mean plus three standard deviations of a skewed statistic from 30 runs; 60 and 120 runs give 0.127 and 0.135 nm. Confirmed by the drafter’s rerun. The referee’s own resampling has a conforming machine fail the mark in 91 percent of tests; that figure was not rerun. The figure for two tables between two layers stands. The ninth review found the same defect and chain 9 reported it repaired; it was not.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Eleventh referee pass (major): the tables’ pass marks fail a machine that behaves as the model</summary>
+    <div class="body">SINCE (chain 10, run 6): the marks worked out in run 3 are now the marks in the tests: forty exposures in four lots of ten, 0.149 nm (wafer table), 0.143 nm (after the step), 0.084 and 0.056 nm (mask table), 0.385 and 0.255 nm (the two tables between two layers), failed by a machine behaving as the model in 4.4% to 5.6% of fresh simulated tests. Resolved as a fault of the marks; that the figures are an assumed noise through a simulated loop is a separate open entry. As first written: SINCE (chain 10, run 3): confirmed and answered. On 1000 seeds the wafer table’s figure is 0.128 nm (0.125 to 0.132); the mark carried is failed in 88 percent of 1000 fresh simulated tests. New marks are set on fresh tests of four lots of ten and checked on others (4.4 to 5.6 percent fail where 5 is intended). Left open because nobody has reviewed it, the marks are not yet in the build tests, and the tables’ noise is still an assumption. As first written: The sentence that such a machine fails one time in twenty is false under the model itself. The 0.111 nm behind the wafer table’s mark of 0.118 nm is the mean plus three standard deviations of a skewed statistic from 30 runs; 60 and 120 runs give 0.127 and 0.135 nm. Confirmed by the drafter’s rerun. The referee’s own resampling has a conforming machine fail the mark in 91 percent of tests; that figure was not rerun. The figure for two tables between two layers stands. The ninth review found the same defect and chain 9 reported it repaired; it was not.</div>
   </details>
 
   <details class="finding">
@@ -1986,12 +1986,12 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (major): at least 26 of the 36 build tests cannot be run</summary>
-    <div class="body">The document counted 24. One test’s pass mark is half the accuracy of the instrument it names, one classed as ordinary has two marks that need measurements nothing on file can make, one says the pair ‘then meets’ a mark its own conditions do not deliver, and the marks for overlay as a whole need overlay read three times finer than the best figure on file. Accepted. This is the fourth of the six conditions, and it too cannot be met from public sources as it is written.</div>
+    <div class="body">SINCE (chain 10, run 6): accepted and written into the tests. The reflectivity-over-life test and the cooling test are no longer classed as runnable; the count is at least 26 of 36 at one of 11 walls, stated as a floor. The reflectivity test’s pass mark is restated as the summed loss over eleven reflections, which the machine’s own sensors might show; each witness mirror is reported and not passed or failed. Left open: the tests still cannot be run. As first written: The document counted 24. One test’s pass mark is half the accuracy of the instrument it names, one classed as ordinary has two marks that need measurements nothing on file can make, one says the pair ‘then meets’ a mark its own conditions do not deliver, and the marks for overlay as a whole need overlay read three times finer than the best figure on file. Accepted. This is the fourth of the six conditions, and it too cannot be met from public sources as it is written.</div>
   </details>
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (moderate): nineteen contradictions between the claim, the sheets, the tests and the ledger</summary>
-    <div class="body">Among them: a source acceptance run at 360 W beside a requirement of 415 W; the mask writer at 1.0 nm on one page and 1.19 nm on another; five different figures for one sensor; zone light at 0.45 and 0.7 percent; two tests that still call a reserve ‘the only margin’ where the claim says there is no reserve; and eleven tests that carry text of earlier versions. The full table is in the working document. Confirmed by search; not repaired in this run.</div>
+    <div class="body">SINCE (chain 10, run 6): the tests and sheets are regenerated for the present design point. Fifteen of the nineteen are gone from them (three of those still have a counterpart in version 1.6’s text); two sit wholly in version 1.6’s claim and work packages, which are kept as refereed until version 1.7 is written; two are ledger wordings, now noted in rows D8 and G16. The table of all nineteen with its outcome is in blueprint/BLUEPRINT.md. Left open until version 1.7 removes the rest. As first written: Among them: a source acceptance run at 360 W beside a requirement of 415 W; the mask writer at 1.0 nm on one page and 1.19 nm on another; five different figures for one sensor; zone light at 0.45 and 0.7 percent; two tests that still call a reserve ‘the only margin’ where the claim says there is no reserve; and eleven tests that carry text of earlier versions. The full table is in the working document. Confirmed by search; not repaired in this run.</div>
   </details>
 
   <details class="finding">
@@ -2026,7 +2026,7 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (moderate): wording above the label in seven places</summary>
-    <div class="body">Sheets and tests that say a pattern ‘repeats’, that a source ‘covers’ a load, that a budget ‘no longer closes’ or that the pair ‘then meets’ a mark, and the claim’s sentence on the other wafer table. Confirmed by search. Left as refereed.</div>
+    <div class="body">SINCE (chain 10, run 6): five of the seven are rewritten in the sheets and tests (the heating pattern ‘is expected to repeat’; the source requirement ‘is sized for’ the mirrors’ loss; the tables’ marks carry measured failure rates; the pair ‘is then expected at’ its figures; the focus allowance ‘is exceeded’). Two sit in version 1.6’s design point and claim, kept as refereed. As first written: Sheets and tests that say a pattern ‘repeats’, that a source ‘covers’ a load, that a budget ‘no longer closes’ or that the pair ‘then meets’ a mark, and the claim’s sentence on the other wafer table. Confirmed by search. Left as refereed.</div>
   </details>
 
   <details class="finding">
@@ -2036,17 +2036,17 @@
 
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Eleventh referee pass (moderate): the checker guards the text against the scripts, not the scripts against the world</summary>
-    <div class="body">It caught every single change the referee made to the working document and the build tests (77 of 77 and 16 of 16, re-run by the drafter) and 15 of 19 others. It missed a referee’s wording changed in the document and its kept copy together, a number in a ledger row’s prose, a figure in the history and a figure in a research note, and it does not read this public page. The four major findings on figures all pass it.</div>
+    <div class="body">SINCE (chain 10, run 6): the checker now reads the public chapter page (6 paragraphs written since the review) and 14 of the newest ledger rows, 88 key figures in all, each formed again from a results file. The larger point stands: it cannot tell whether a script is right about the world, and a figure not on its list is not guarded. Left open. As first written: It caught every single change the referee made to the working document and the build tests (77 of 77 and 16 of 16, re-run by the drafter) and 15 of 19 others. It missed a referee’s wording changed in the document and its kept copy together, a number in a ledger row’s prose, a figure in the history and a figure in a research note, and it does not read this public page. The four major findings on figures all pass it.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Eleventh referee pass (minor): a superseded ledger row is cited, and a struck ruling is still listed as scored against</summary>
-    <div class="body">The block on measurements cites the older count of tests that cannot be run, and the list of covered rows still says tests are scored against the ruling struck after the tenth review. Left as refereed.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Eleventh referee pass (minor): a superseded ledger row is cited, and a struck ruling is still listed as scored against</summary>
+    <div class="body">SINCE (chain 10, run 6): repaired in the generated text. The walls cite the present classing (ledger G37) and the coverage list says nothing is scored against the struck ruling. Version 1.6’s claim, kept as refereed, still cites G15. As first written: The block on measurements cites the older count of tests that cannot be run, and the list of covered rows still says tests are scored against the ruling struck after the tenth review. Left as refereed.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Eleventh referee pass (minor): the once-a-lot case multiplies one row too many</summary>
-    <div class="body">The case in which the image is re-zeroed once a lot multiplies every frame-temperature row by five, the new frame-scale row included: 1.296 against 1.285 nm. Nothing turns on it. Not rerun.</div>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Eleventh referee pass (minor): the once-a-lot case multiplies one row too many</summary>
+    <div class="body">SINCE (chain 10, run 6): confirmed and corrected in a new small script. With the frame’s scale row left out of the multiplication the case is 1.286 nm along the scan and 1.158 nm across it, where the function gives 1.300 and 1.172 (the referee: 1.285 against 1.296). The record script keeps its function; nothing in the present design uses the case. Ledger E66. As first written: The case in which the image is re-zeroed once a lot multiplies every frame-temperature row by five, the new frame-scale row included: 1.296 against 1.285 nm. Nothing turns on it. Not rerun.</div>
   </details>
 
   <details class="finding resolved">
@@ -2172,6 +2172,16 @@
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Computed: mirror heat followed in time at the ceiling</summary>
     <div class="body">The eleventh referee noted that steps of heat overshoot and that this had not been recomputed. For the present zones (leaf-shaped, seven a mirror, 15 mm of glass above the cooled plane) a step in each zone was followed from 2 s to 690 s. Sized on the largest response in time, 0 of 42 zones are tightened; some reading overshoots by up to 2.4 times its settled value, never the one that binds. The binding reading reaches 40% to 72% of its settled value after one wafer and 81% to 96% after two minutes. Checked: the replication used reproduces the settled figure of the model on file. Ledger H21.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>The tests and sheets now describe the present design point, and most still cannot be run</summary>
+    <div class="body">Regenerated from results: the leaf-shaped dipole and four round poles; a running average of ten wafers’ readings at 0.43 nm; the tables’ marks set on fresh simulated tests; the pair of layers at the 90th percentile of machines (1.396-1.399 nm for the machine’s part and 1.742-1.844 nm for the whole pair along the scan, no fifth under either scoring); heater zones sized for the end of the mirrors’ life (40.7 W, 3.7 mW a zone); cooling and the fine stage as requirements. No mark asks for a fifth the budgets lack: for layers printed alike the mark is 1.4 nm against an expected 1.295 and 1.343 nm. Not regenerated: the placement test of the finest lines (old poles), two machines, and seven tests the design changes did not touch. At least 26 of 36 tests wait on instruments nothing read shows to exist. Ledger G37.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Drafting catch: the previous step’s gas figure used cooling plates four times too long</summary>
+    <div class="body">The hand number for the hydrogen leaving the gaps under the cooling plates took the plates as 10 mm long, the default of a model’s function; the design’s plates are 2.5 mm long. With the length set right the same formulas give 0.06 to 0.50 Pa m3/s (37 to 296 standard cm3 a minute), 12 to 100 l/s of pumping at 5 Pa and 0.05 N on the wafer, where the earlier figures were 0.02 to 0.18 Pa m3/s. Checked: with the old length the new script reproduces the old figures. Still a hand number with no gas feed designed. Ledger E66.</div>
   </details>
 </section>
 
