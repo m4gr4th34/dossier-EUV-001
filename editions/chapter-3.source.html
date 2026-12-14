@@ -5,7 +5,7 @@ byline: Irfan Ali-Khan — Independent Researcher
 active: lineage.html
 -->
 <!--slot:body-->
-<p class="abstract"><b>Chapter 3 — what a 13-nanometre machine would have to be. Working draft, produced by an AI system and not yet reviewed by the author or by a referee.</b> The question of this chapter: if someone set out to build an EUV scanner that prints lines 13 nanometres wide, the finest the maker states for its machines of aperture 0.33 <button class="cite" data-c="asml3400c">ASML NXE:3400C</button>, what would each part have to reach? The answer here is not a design. The first test of the optics in hand failed, so the chapter works top-down: a requirement fixed before any calculation, an allocation of every error against it, and 16 work packages, each with the number it must meet and none with a design. Every vendor figure is the maker's own statement, not a measurement this dossier can check. Nothing here is ASML's design or budget.</p>
+<p class="abstract"><b>Chapter 3 — what a 13-nanometre machine would have to be. Working draft, produced by an AI system and not yet reviewed by the author. It failed its first hostile review (section 19).</b> The question of this chapter: if someone set out to build an EUV scanner that prints lines 13 nanometres wide, the finest the maker states for its machines of aperture 0.33 <button class="cite" data-c="asml3400c">ASML NXE:3400C</button>, what would each part have to reach? The answer here is not a design. The first test of the optics in hand failed, so the chapter works top-down: a requirement fixed before any calculation, an allocation of every error against it, and 16 work packages, each with the number it must meet and none with a design. Every vendor figure is the maker's own statement, not a measurement this dossier can check. Nothing here is ASML's design or budget.</p>
 
 <div class="kicker teal">CHAPTER 3 · WHAT A 13 nm MACHINE WOULD HAVE TO BE</div>
 
@@ -31,7 +31,11 @@ active: lineage.html
 
 <h2><span class="num">18</span>WHERE THIS CHAPTER STANDS</h2>
 
-<p>What this chapter is: a requirement drawn from the maker's published figures, an allocation against it, and 16 work packages, each with the number it must meet. What it is not: a blueprint, a design, or anything that closes. None of the packages has a design. Of the 15 build tests, 11 need a measurement no instrument read shows can be made. The overlay figures are the 17 nm machine's, scaled; the heat figures are scaled; the illuminator's share is an allocation; focus, line width and how far patterns move per lens error at the new aperture were not worked out. Against the dossier's proposal test this version meets no condition but the last, that its limits are stated. The next step is a fresh hostile referee, whose findings will be published here in full. The working document, with its tables, is <a href="https://github.com/m4gr4th34/dossier-EUV-001/blob/main/blueprint13/SPEC13.md">blueprint13/SPEC13.md</a> in the repository.</p>
+<p>What this chapter is: a requirement drawn from the maker's published figures, an allocation against it, and 16 work packages, each with the number it must meet. What it is not: a blueprint, a design, or anything that closes. None of the packages has a design. Of the 15 build tests, 11 need a measurement no instrument read shows can be made. The overlay figures are the 17 nm machine's, scaled; the heat figures are scaled; the illuminator's share is an allocation; focus, line width and how far patterns move per lens error at the new aperture were not worked out. Against the dossier's proposal test this version meets no condition but the last, that its limits are stated. Its first hostile review is below. The working document, with its tables, is <a href="https://github.com/m4gr4th34/dossier-EUV-001/blob/main/blueprint13/SPEC13.md">blueprint13/SPEC13.md</a> in the repository.</p>
+
+<h2><span class="num">19</span>THE FIRST REVIEW</h2>
+
+<p>A fresh AI session read version 0.1 as a hostile referee, with its own code and no stake in the result. It rebuilt every figure it checked and found them right, and failed the version anyway: of the six conditions a proposed blueprint must meet it found five not met, and only the last, that the limits are stated, met. It made 15 findings, 6 of them major. The worst: the overlay allocation borrows the 17 nm machine's errors at the 17 nm machine's light, though this machine runs half again hotter, and with the heat counted the errors that were computed rather than picked already use up the whole allowance across the scan; the mask's height matters more at the steeper angle; the image bar's focus range was scaled to the stand-in optics, not the target aperture, and at the target's range 13 nm lines would pass with a 1.5 nm resist blur; the readings that re-zero the image were not counted against the light; and one paragraph mixed two scan speeds. The drafter reproduced 14 of the referee's 14 figures with his own code. Two findings are questions for the author, not the drafter: which focus range the image bar should use, and whether the overlay requirement should be 1.0 nm rather than 1.1. The referee judged that the chapter has not hit a genuine wall as a whole, since much of it can be repaired with models in hand, but that the parts no repair reaches, designs and instruments nobody publishes, are the same ones that stopped the 17 nm chapter. This version is kept as refereed. Every finding is in the working document and on the <a href="dossier.html">audit trail</a>.</p>
 <!--/slot:body-->
 <!--slot:cites-->
 <!-- cite fields. who / what / src. Re-stated in full in this chapter; never a back-reference. GENERATED by blueprint13/doc13.py. -->
@@ -49,7 +53,7 @@ active: lineage.html
  },
  "bilski2019": {
   "who": "Bilski, Zimmermann, Roesch, Liddle, van Setten, Bottiglieri & van Schoot (Zeiss and ASML, 2019)",
-  "what": "The makers' own paper on imaging at high aperture. It says the lowest pupil fill at which their illuminator loses no light is about 20 percent and calls a fixed dipole at 14 percent lossy, without giving a figure. It is why the poles of this chapter fill a fifth of the pupil, and why the illuminator's 66 percent stays an allocation.",
+  "what": "The makers' own paper on imaging at the high aperture of 0.55, not 0.33. It says the lowest pupil fill at which that illuminator loses no light is about 20 percent and calls a fixed dipole at 14 percent lossy, without giving a figure. This chapter applies that fill, as its own assumption, to an illuminator for aperture 0.33; it is also why the illuminator's 66 percent stays an allocation.",
   "src": "Bilski, B. et al., ‘High-NA EUV imaging: challenges and outlook’, Proc. SPIE 11177, 35th European Mask and Lithography Conference (2019), doi:10.1117/12.2536329"
  },
  "erdmann2020": {
@@ -74,7 +78,7 @@ active: lineage.html
  },
  "pmj2019": {
   "who": "Authors not shown in what was read (Photomask Japan, 2019)",
-  "what": "An abstract that splits a 0.58 nm mismatch between mask and scanner into the reproducibility of the scanner's mask alignment, about 0.43 nm after averaging ten wafers, and a sampling difference. It is the one published figure for the kind of reading a machine uses to re-zero its image, so one reading is about 1.36 nm. Only the abstract was read.",
+  "what": "An abstract that splits a 0.58 nm mismatch between mask and scanner into the reproducibility of the scanner's mask alignment, about 0.43 nm after averaging ten wafers, and a sampling difference. It is the one published repeatability figure read for an image-type alignment reading, and it is for mask alignment on a deep-ultraviolet machine, not an EUV machine re-zeroing its image. That one reading is about 1.36 nm (0.43 times the square root of ten) is this dossier's inference, not the source's statement. Only the abstract was read.",
   "src": "‘The impact of the reticle and wafer alignment mark placement accuracy on the intra-field mask-to-mask overlay’, Photomask Japan 2019, Proc. SPIE 11178, 111780R, doi:10.1117/12.2535900"
  },
  "smeets2022": {
@@ -84,7 +88,7 @@ active: lineage.html
  },
  "vankampen2016": {
   "who": "van Kampen (ASML Research, 2016)",
-  "what": "Workshop slides on the lifetime of EUV optics: one percent of reflectivity lost per mirror costs about ten percent of the machine's productivity. This chapter takes one part in a hundred per reflection, over eleven reflections, as what the mirrors may lose by the end of their life, and sizes the source for it.",
+  "what": "Workshop slides on the lifetime of EUV optics: one percent of reflectivity lost per mirror costs about ten percent of the machine's productivity. That each of the chapter's eleven reflections may lose one part in a hundred by the end of the mirrors' life, and that the source is sized for it, is this dossier's reading of those slides, not their statement.",
   "src": "‘EUV optics lifetime’, PXRNMS Workshop, University of Twente, 10 Nov 2016, https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/oral-presentations/van-kampen-pxrnms-2016-optics-lifetime.pdf"
  }
 }

@@ -1891,6 +1891,24 @@ verification script, and its claim ledger all live here.
   bilski2019, fomenkov2019, vankampen2016, pmj2019, lee2011 (copied from recorded sources only). Known gaps: no markdown twin; its
   checks are not in avenues.json beyond the 'Second rung' entries. 960 checks (957 numeric); 176 resolved / 203 open. NEXT: run 6, the
   fresh hostile referee pass; publish every finding; then STOP and report (QUEUE 13 row 6).
+  **Chain 11 run 6, FIRST REFEREE PASS ON CHAPTER 3 (2026-12-13): version 0.1 FAILED - 15 findings (6 major, 7 moderate, 2 minor); P1-P5
+  NOT MET, P6 MET. Every printed figure the referee rebuilt agrees; the parts contradict each other. It is NOT a blueprint; never say
+  otherwise.** `Y15` (OPEN-UNVERIFIED; `blueprint13/review13.py` + results: 14 of 14 of the referee's figures reproduced) and `Y16`
+  (OPEN-UNVERIFIED: one reading 1.36 nm is the dossier's inference, x sqrt 10). Report, figures, scripts kept in `blueprint13/referee/`
+  (`first_report.md`, `first_findings.json` - doc13 reads it - `first_figures.json`, `first_*.py`). Majors: (1) overlay rows at Chapter 2's
+  light, heat is x1.483 here - the 16 non-picked rows alone 0.891 nm across, over 0.88; (2) rows that do not shrink (mask height x1.56 at
+  6 deg; 17 nm-named rows; the pair's fixed term from Ch2's optics); (3) image focus range scaled to 0.30 (100 nm) not 0.33 (80 nm), where
+  13 nm lines pass at 1.5 nm blur at every flare; (4) re-zeroing package: steady state uncovered, 24 readings not counted in light
+  (18.2% spare), scale row 0.847 nm, 1.36 an inference; (5) build tests: marks not simulated, untestable mark, 18 picked rows untested,
+  CT-03 reading debt, no instruments named; (6) two operating points (dose window 2.73 ms / 137 pulses at the fresh speed). Moderate:
+  1.1 nm the loosest reading (~1.0 nm); heat scaled from a superseded state (2.5-2.7 mW, not 1.62); dose, seeds, force allowance;
+  low-end share 16.4%; bias case 0.977 / 0.971 nm; cards and Chapter 2 ids (three cards CORRECTED); checker true by construction (it
+  now also checks review13's hash; 952 of 952 by construction). SPEC13.md and the page are v0.1 AS REFEREED: section 0 (findings), the
+  referee's column first in the P-table, page section 19. WALL JUDGEMENT (accepted): not a genuine wall as a whole; P1 / P4 rest on
+  what nobody publishes, as in Chapter 2. **CHAIN 11 ENDED. THE CYCLE HAS STOPPED, AS THE AUTHOR ASKED: NO CHAIN IS RUNNING AND NONE IS
+  SCHEDULED.** For the AUTHOR: the image bar's focus range (100 nm, or 80 nm at 0.33); the overlay requirement (1.1 or ~1.0 nm); whether
+  to repair version 0.1 (findings 1-4, 6, 8-15 are work in reach), go on to 8 nm, or stop; plus the older ones (U13, P1 / P4 scope,
+  'release chapter 1' + F1-F5, the REPORTED doctrine question). 960 checks (957 numeric); 177 resolved / 212 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1916,7 +1934,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 176 RESOLVED and 203 OPEN (including
+  `editions/dossier.source.html` publishes 177 RESOLVED and 212 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

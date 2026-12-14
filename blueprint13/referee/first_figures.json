@@ -1,0 +1,391 @@
+{
+ "share_percent": [
+  0.5188396469959574,
+  0.5188
+ ],
+ "scan_mm": [
+  37.4833395016046,
+  37.483
+ ],
+ "need_well_W": [
+  [
+   1.7479558823274075,
+   1.8581191642595198
+  ],
+  [
+   1.748,
+   1.858
+  ]
+ ],
+ "need_worst_W": [
+  [
+   1.88913504628331,
+   2.018470708945855
+  ],
+  [
+   1.889,
+   2.018
+  ]
+ ],
+ "ceiling_W": [
+  2.5230883861823186,
+  2.523
+ ],
+ "eol": [
+  0.8953382542587164,
+  0.8953
+ ],
+ "source_fresh_W": [
+  486.29444584484065,
+  486.3
+ ],
+ "source_eol_W": [
+  543.14047627448,
+  543.1
+ ],
+ "ceil_eol_550": [
+  2.5549534107986305,
+  2.555
+ ],
+ "ceil_fresh_550": [
+  2.8536180584777657,
+  2.854
+ ],
+ "spare_worst_pct": [
+  [
+   26.059902372434966,
+   20.997748905530177
+  ],
+  [
+   26.1,
+   21.0
+  ]
+ ],
+ "spare_well_pct": [
+  [
+   31.585606416947176,
+   27.273853354582045
+  ],
+  [
+   31.6,
+   27.3
+  ]
+ ],
+ "v_fresh": [
+  0.365848469035611,
+  0.366
+ ],
+ "v_eol": [
+  0.32755812958956804,
+  0.328
+ ],
+ "window_ms_eol": [
+  3.0528932414316965,
+  3.05
+ ],
+ "pulses_eol": [
+  152.6446620715848,
+  153
+ ],
+ "window_ms_fresh": [
+  2.733372105221689,
+  "not given; dose package quotes 3.05 ms"
+ ],
+ "pulses_fresh": [
+  136.66860526108445,
+  "not given"
+ ],
+ "laser_kW": [
+  47.3,
+  47.3
+ ],
+ "illum_floor_pct": [
+  52.14148572235008,
+  52.1
+ ],
+ "illum_for_fifth_500_600": [
+  [
+   71.69454286823135,
+   59.74545239019279
+  ],
+  [
+   71.7,
+   59.7
+  ]
+ ],
+ "wph_worst_eol": [
+  [
+   137.7822122904737,
+   132.9384996052979
+  ],
+  [
+   137.8,
+   132.9
+  ]
+ ],
+ "contrast_needed_b3.0_f0.050": [
+  0.9586980490382593,
+  null
+ ],
+ "contrast_needed_b2.5_f0.050": [
+  0.8847243515047326,
+  null
+ ],
+ "contrast_needed_b2.0_f0.050": [
+  0.828466250167309,
+  null
+ ],
+ "contrast_needed_b2.0_f0.035": [
+  0.8155885364341385,
+  null
+ ],
+ "contrast_needed_b1.5_f0.050": [
+  0.7871950654079521,
+  null
+ ],
+ "binary_two_beam_max_contrast": [
+  0.9060367009005804,
+  0.906
+ ],
+ "hand_Y5_1.77": [
+  1.7761588246770756,
+  1.77
+ ],
+ "alike_ch2": [
+  [
+   1.2927031803343383,
+   1.3427675068484366
+  ],
+  [
+   1.295,
+   1.343
+  ]
+ ],
+ "unlike_ch2": [
+  [
+   1.3938377152526014,
+   1.410630877694443
+  ],
+  [
+   1.393,
+   1.411
+  ]
+ ],
+ "common_factor": [
+  0.6553628945530695,
+  0.6553
+ ],
+ "factor_along": [
+  0.680744051215532,
+  0.68
+ ],
+ "held_only": [
+  [
+   0.6848837327770761,
+   0.8411805454879288
+  ],
+  [
+   0.684,
+   0.84
+  ]
+ ],
+ "n_held_picked": [
+  [
+   16,
+   18
+  ],
+  [
+   16,
+   18
+  ]
+ ],
+ "reading_allot": [
+  0.2818060446578199,
+  0.282
+ ],
+ "readings_needed": [
+  24,
+  24
+ ],
+ "single_needed_in_10avg": [
+  0.8911489595218366,
+  0.891
+ ],
+ "gap": [
+  1.5261197193449394,
+  1.53
+ ],
+ "reading_needed_for_scale_row_single": [
+  0.847593902088051,
+  "not computed (0.891 from reading row only)"
+ ],
+ "unlike_at_share": [
+  [
+   0.9134695196051819,
+   0.9244751351517672
+  ],
+  [
+   0.912,
+   0.925
+  ]
+ ],
+ "room_whole_sem0.3": [
+  [
+   0.4047930789332724,
+   0.3789851243599437
+  ],
+  [
+   0.407,
+   0.379
+  ]
+ ],
+ "pair_share": [
+  0.6201111697847186,
+  0.62
+ ],
+ "whole_pair": [
+  [
+   [
+    1.2409494378304233,
+    1.3409494378304234
+   ],
+   [
+    1.24853360509789,
+    1.34853360509789
+   ]
+  ],
+  [
+   [
+    1.24,
+    1.34
+   ],
+   [
+    1.249,
+    1.349
+   ]
+  ]
+ ],
+ "whole_pair_spare_pct_worst": [
+  20.674493817771175,
+  "not stated (~20.6)"
+ ],
+ "machine_part_bias_at_0.620": [
+  [
+   0.9783343360953501,
+   0.9707479637015453
+  ],
+  "not computed (quadrature used)"
+ ],
+ "heat_rows_list": [
+  [
+   "wafer: a 0.5% step of light with the plates left a",
+   "mask: the same step on the mask's uncorrected heat",
+   "mirrors: the same step, not followed by the heater",
+   "heat removal by the plates off by up to 2.1%",
+   "zone steadiness, each of the 42 zones at its own l",
+   "scale across the scan between the per-wafer measur",
+   "all heater powers wrong together by 0.5% (a shared",
+   "the heating pattern left with the plates matched",
+   "each mask's light known zone by zone to 0.69%",
+   "what the mask's temperature model leaves (71% of i"
+  ],
+  null
+ ],
+ "maskheight_factor_6_over_3.86": [
+  1.5577501680628159,
+  null
+ ],
+ "alike_heat_rows_scaled": [
+  [
+   1.2976977376765186,
+   1.373768993010307
+  ],
+  "not computed by the drafter"
+ ],
+ "unlike_heat_rows_scaled": [
+  [
+   1.4394544144412984,
+   1.449900709866707
+  ],
+  "not computed by the drafter"
+ ],
+ "common_factor_heat_scaled": [
+  0.6405734912328143,
+  "not computed by the drafter"
+ ],
+ "held_only_heat_scaled": [
+  [
+   0.6940780290575157,
+   0.8908840133216646
+  ],
+  "not computed by the drafter"
+ ],
+ "alike_heat_scaled_maskheight_6deg": [
+  [
+   1.374159338620126,
+   1.3927326693739117
+  ],
+  "not computed by the drafter"
+ ],
+ "held_only_heat_scaled_maskheight_6deg": [
+  [
+   0.7881136331290682,
+   0.9062643086273819
+  ],
+  "not computed by the drafter"
+ ],
+ "need_worst_W_24_readings": [
+  [
+   1.9005969546300387,
+   2.089143783173687
+  ],
+  "not computed (light counts 10)"
+ ],
+ "source_for_fifth_24_readings_W": [
+  562.1575504578166,
+  "not computed"
+ ],
+ "spare_worst_at_550_24_readings_pct": [
+  18.231629024317588,
+  "not computed"
+ ],
+ "mask_model_correction_needed_for_overlay_allotment_pct": [
+  89.66403785488959,
+  84.2
+ ],
+ "wafer_pattern_scaled_vs_allotted_nm": [
+  [
+   0.3,
+   0.12680055
+  ],
+  "0.300 scaled (light13) vs 0.127 allotted (overlay13): not compared by drafter"
+ ],
+ "zone_mW_if_scaled_from_leaf_fresh_4.0": [
+  2.6972353337828725,
+  1.62
+ ],
+ "zone_mW_if_scaled_from_leaf_eol_3.7": [
+  2.4949426837491573,
+  1.62
+ ],
+ "ceiling_eol_at_low_inferred_share_0.49pct_W": [
+  2.4129365952272406,
+  "not given in Chapter 3"
+ ],
+ "spare_worst_at_low_share_pct": [
+  16.34795904134548,
+  "not given in Chapter 3"
+ ],
+ "focus_range_rule_at_0.33_nm": [
+  80.34894398530761,
+  100
+ ],
+ "focus_range_rule_at_0.30_nm": [
+  97.22222222222223,
+  97
+ ],
+ "rating_fraction_ch2_130_of_170": [
+  0.7647058823529411,
+  0.75
+ ]
+}

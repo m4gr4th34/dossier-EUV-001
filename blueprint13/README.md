@@ -15,6 +15,7 @@ to be, top-down, and how far what is public is from it. Ledger rows of this chap
 | `light13.py`, `light13.results.json` | Light, speed and heat for 120 wafers an hour at 30 mJ/cm2: the chain with every factor named once, the watts from the start of a lot, the source for a fifth to spare at the end of the mirrors' life, the tables at that speed, and heat scaled from Chapter 2. Four checks, about three minutes. | Y10, Y11 |
 | `overlay13.py`, `overlay13.results.json` | The overlay allocation against 1.1 nm with a fifth, on Chapter 2's 34 rows as a stand-in: the common share, the picked rows squeezed, the readings needed from the first wafer, the room for the pair's fixed difference, the rows at a wall. Four checks, about two minutes. | Y12, Y13 |
 | `doc13.py`, `SPEC13.md`, `../editions/chapter-3.source.html` | The chapter's working document, version 0.1, and its living page, both GENERATED from the four results files and the ledger. Never edit them by hand. | Y14 |
+| `review13.py`, `review13.results.json`, `referee/` | The first referee pass (report, findings, figures, scripts, kept whole) and the drafter's reruns of its figures. | Y15, Y16 |
 | `check13.py` | The checker: results valid and newer than their scripts; both generated files equal to `doc13.render()` whole; ledger labels; citation cards. `--measure` changes every number in turn. Run it before any commit that touches Chapter 3. | Y14 |
 
 `../blueprint/consistency.py` does not read this folder; `check13.py` is Chapter 3's checker.
