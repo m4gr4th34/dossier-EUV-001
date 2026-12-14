@@ -1969,6 +1969,10 @@ verification script, and its claim ledger all live here.
   - EXPECTED TO PASS, NOT SHOWN (diffusion length is not shown to be the model's sigma; 2013 resists, not the 2022 anchor's;
   thin mask). Say exactly that, never 'passes'. Cards dow2013, kozawa2013, vanschoot2022. 972 checks (969 numeric). Unreviewed;
   nothing scheduled.
+  **AUTHOR, 2026-12-14 15:13 PT: "i think that's a good place to leave it. we're at the end of the road for publicly available
+  data. hopefully work like this encourages people to opensource more..." RULING: Chapter 3 STOPS here, as it stands (v0.2 as
+  refereed + the author's 13 nm ruling, Y24-Y27). No further work, no referee pass, nothing scheduled. Not started: the 8 nm
+  chapter. Still his: U13, P1/P4 scope, 'release chapter 1' + F1-F5, the REPORTED doctrine question.**
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design

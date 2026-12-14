@@ -679,3 +679,5 @@ profiles); the reading on sensors, masks, tables, source, contamination (ledger 
 | 5 | The author's ruling and the work it asked for. | DONE 2026-12-14 ('yes, set the target at 13'): Y24 (13 nm lines, judged at the best published resist blur 3.35 nm), Y25 (ruling13.py: 13 nm lines pass if the measured resist blurred >= 4.4 nm - undetermined, a threshold; readings on the binding row, 53, 2.28x finer; source 610 W; heat on one state 62.7 W / 2.43 mW). Unreviewed. Nothing scheduled. |
 | 6 | A published blur for a chemically amplified resist. | DONE 2026-12-14 (author: 'yes'): Y26 (REPORTED: Dow 2013 4.9 nm fitted; 5-10 nm typical; Kozawa 2013 9.5 nm 3-D; ASML 2022 assumes 2 nm for a future resist), Y27 (blur13.py: every measured or fitted figure is above the 4.4 nm threshold; 13 nm lines 130-196 nm - EXPECTED to pass, not shown). The anchor resist's own blur is still unpublished. Unreviewed. Nothing scheduled. |
 
+QUEUE 14 CLOSED 2026-12-14 15:13 PT by the author ('a good place to leave it ... the end of the road for publicly available data'). Chapter 3 stops as it stands; nothing scheduled.
+
