@@ -997,9 +997,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Second rung: the binding scale row asks one reading of 0.644 nm in a ten-average, so 1.36 nm readings need 45 before a lot
 - [PASS] Second rung: a worst need of 2.205 W with a fifth to spare at the end of mirror life asks a source of about 593 W
 - [PASS] Second rung: 90 nm of focus against 80 nm needed keeps 11.1 percent, not a fifth
+- [PASS] Second rung: a worst need of 2.253 W with a fifth to spare at the end of mirror life asks a source of about 606 W, so 610 W
+- [PASS] Second rung: 610 W at the end of mirror life gives 2.834 W at the wafer, and the worst need of 2.253 W keeps 20.5 percent
+- [PASS] Second rung: one reading of 1.36 nm against 0.596 nm needed is 2.28 times too coarse
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 968 checks · 968 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 971 checks · 971 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

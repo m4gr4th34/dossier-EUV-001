@@ -1,0 +1,258 @@
+{
+ "heat": {
+  "binding": "fresh",
+  "end_of_life": {
+   "carried_W": 59.9,
+   "ratio": 1.473,
+   "zone_mW": 2.51
+  },
+  "fresh": {
+   "carried_W": 62.7,
+   "ratio": 1.645,
+   "zone_mW": 2.43
+  },
+  "mask": {
+   "correction_needed_percent": 85.8,
+   "raw_end_of_life_nm": [
+    0.381,
+    1.337
+   ],
+   "raw_fresh_nm": [
+    0.401,
+    1.406
+   ]
+  },
+  "note": "taken in proportion to the light on the wafer from Chapter 2's matching state (fresh: leaf zones at the ceiling; end of life: the same at the end of mirror life); the zone figure taken inversely, which is unchecked"
+ },
+ "image": {
+  "note": "13 nm lines at 3.35 nm blur; the bar calibrated on the 212 nm window with the same flare and the anchor's own resist blur swept; perfect optics + 0.21 nm lens error, 5th percentile of 100 trials (anchor13's construction)",
+  "sweep": {
+   "0.02": {
+    "anchor_blur_for_a_fifth": 4.59,
+    "anchor_blur_where_13nm_passes": 4.41,
+    "at_bar_2_0_100nm": false,
+    "bar_from_2016_report": 1.375,
+    "in_focus": null,
+    "old_bar_2_0_range_nm": 0,
+    "rows": [
+     {
+      "anchor_blur_nm": 3.0,
+      "bar": 1.919,
+      "lines13_nm": 0,
+      "passes": false,
+      "spare_percent": null
+     },
+     {
+      "anchor_blur_nm": 3.35,
+      "bar": 1.835,
+      "lines13_nm": 0,
+      "passes": false,
+      "spare_percent": null
+     },
+     {
+      "anchor_blur_nm": 3.5,
+      "bar": 1.795,
+      "lines13_nm": 0,
+      "passes": false,
+      "spare_percent": null
+     },
+     {
+      "anchor_blur_nm": 3.75,
+      "bar": 1.735,
+      "lines13_nm": 0,
+      "passes": false,
+      "spare_percent": null
+     },
+     {
+      "anchor_blur_nm": 4.0,
+      "bar": 1.67,
+      "lines13_nm": 24,
+      "passes": false,
+      "spare_percent": -233.3
+     },
+     {
+      "anchor_blur_nm": 4.5,
+      "bar": 1.544,
+      "lines13_nm": 92,
+      "passes": true,
+      "spare_percent": 13.4
+     },
+     {
+      "anchor_blur_nm": 5.0,
+      "bar": 1.41,
+      "lines13_nm": 136,
+      "passes": true,
+      "spare_percent": 41.2
+     }
+    ]
+   },
+   "0.05": {
+    "anchor_blur_for_a_fifth": 4.58,
+    "anchor_blur_where_13nm_passes": 4.41,
+    "at_bar_2_0_100nm": false,
+    "bar_from_2016_report": 1.325,
+    "in_focus": null,
+    "old_bar_2_0_range_nm": 0,
+    "rows": [
+     {
+      "anchor_blur_nm": 3.0,
+      "bar": 1.86,
+      "lines13_nm": 0,
+      "passes": false,
+      "spare_percent": null
+     },
+     {
+      "anchor_blur_nm": 3.35,
+      "bar": 1.772,
+      "lines13_nm": 0,
+      "passes": false,
+      "spare_percent": null
+     },
+     {
+      "anchor_blur_nm": 3.5,
+      "bar": 1.745,
+      "lines13_nm": 0,
+      "passes": false,
+      "spare_percent": null
+     },
+     {
+      "anchor_blur_nm": 3.75,
+      "bar": 1.685,
+      "lines13_nm": 0,
+      "passes": false,
+      "spare_percent": null
+     },
+     {
+      "anchor_blur_nm": 4.0,
+      "bar": 1.62,
+      "lines13_nm": 24,
+      "passes": false,
+      "spare_percent": -233.3
+     },
+     {
+      "anchor_blur_nm": 4.5,
+      "bar": 1.495,
+      "lines13_nm": 92,
+      "passes": true,
+      "spare_percent": 13.0
+     },
+     {
+      "anchor_blur_nm": 5.0,
+      "bar": 1.36,
+      "lines13_nm": 140,
+      "passes": true,
+      "spare_percent": 42.9
+     }
+    ]
+   }
+  }
+ },
+ "light": {
+  "binding_row": "scale across the scan",
+  "ceiling_W": {
+   "end_of_life": 2.834,
+   "fresh": 3.165
+  },
+  "dose_window_shortest": {
+   "ms": 2.46,
+   "pulses_50kHz": 123
+  },
+  "gap_vs_published": 2.28,
+  "illuminator_floor_percent": 52.5,
+  "iterations": [
+   {
+    "alike": [
+     1.378,
+     1.399
+    ],
+    "heat_factor": 1.564,
+    "readings_reading_row": 31,
+    "readings_scale_row": 48,
+    "share": 0.5719,
+    "source_W": 580.0,
+    "source_next_W": 600.0
+   },
+   {
+    "alike": [
+     1.379,
+     1.403
+    ],
+    "heat_factor": 1.618,
+    "readings_reading_row": 31,
+    "readings_scale_row": 51,
+    "share": 0.5701,
+    "source_W": 600.0,
+    "source_next_W": 610.0
+   },
+   {
+    "alike": [
+     1.379,
+     1.406
+    ],
+    "heat_factor": 1.645,
+    "readings_reading_row": 31,
+    "readings_scale_row": 53,
+    "share": 0.569,
+    "source_W": 610.0,
+    "source_next_W": 610.0
+   }
+  ],
+  "laser_kW": 52.5,
+  "low_share": {
+   "ceiling_W": 2.675,
+   "share_percent": 0.49,
+   "spare_worst": 15.8
+  },
+  "needed_W": {
+   "a table slot idling a lot (worst listed)": [
+    1.925,
+    2.253
+   ],
+   "lots falling well": [
+    1.778,
+    2.055
+   ]
+  },
+  "reading_allotted_nm": 0.245,
+  "readings_before_lot": 53,
+  "scale_row_one_reading_nm": 0.596,
+  "source_W": 610.0,
+  "spare_worst": [
+   20.5,
+   32.1
+  ],
+  "speed": {
+   "end_of_life": 0.363,
+   "fresh": 0.406
+  }
+ },
+ "overlay": {
+  "alike": [
+   1.379,
+   1.406
+  ],
+  "common_share": 0.569,
+  "heat_factor": 1.645,
+  "heat_rows_of_chapter2": 0.936,
+  "mask_height_of_chapter2": 0.886,
+  "other_rows_of_chapter2": 0.569,
+  "target": 0.8,
+  "unlike": [
+   1.535,
+   1.489
+  ]
+ },
+ "requirement": {
+  "blur_nm": 3.35,
+  "fifth": 0.2,
+  "focus_nm": 80.0,
+  "lines_nm": 13.0,
+  "overlay_matched_nm": 1.1,
+  "overlay_one_nm": 1.0,
+  "rating_dose_mJ": 30.0,
+  "rating_wph": 120.0,
+  "ruled_by": "the author, 2026-12-14"
+ },
+ "script_sha256": "cdf5222d77c4096344b8978f98a2865f8a43b64ca01ecac0e4d5eb054ed46bbd",
+ "validation_ok": true
+}

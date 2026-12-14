@@ -1948,6 +1948,19 @@ verification script, and its claim ledger all live here.
   For the AUTHOR: whether a 13 nm chapter keeps the old image bar (2.0, 100 nm, 13 nm lines) or he adopts the eased one himself;
   whether to repair v0.2 (most findings are work in reach) or stop; plus U13, P1/P4 scope, 'release chapter 1' + F1-F5, the
   REPORTED doctrine question. 968 checks (965 numeric).
+  **AUTHOR, 2026-12-14 14:33-14:35 PT: "we are trying to match what asml can do. so. does 14nm lines do it? or do we have
+  to keep chipping away at 13nm?" -> told: 13 nm is ASML's stated number; 14 nm is the drafter's inference; the result turns
+  on resist blur -> "yes, set the target at 13". RULING (the AUTHOR's, `Y24`, OPEN-UNVERIFIED): 13 nm lines are the
+  requirement, the image judged at the best published resist blur 3.35 nm (Maas 2018, MOR, calibrated); focus 80 nm; overlay
+  1.0 / 1.1 nm; a fifth. SUPERSEDES Y19's 14 nm. `Y25` (OPEN-UNVERIFIED, `blueprint13/ruling13.py` + results, three checks):
+  with the bar calibrated on the 212 nm window at the same flare and the measured CAR's own blur SWEPT (no source gives it;
+  2.5-5 nm assumed in print), 13 nm lines PASS once that blur is >= 4.41 nm (a fifth from ~4.6); the 2016 report fits only if
+  it is a little above 5 nm. UNDETERMINED WITH A THRESHOLD - say so, never 'passes' or 'fails'. Repairs on one basis: readings
+  on the binding scale row, source iterated with its own heat -> 53 readings, 2.28x finer than published, SOURCE 610 W (laser
+  52.5 kW), worst spare 20.5-32.1%, 15.8% at the low share; heat one state 62.7 W / 2.43 mW fresh (binding), mask model 85.8%.
+  SPEC13 / page: a status bullet, the section 'After the second review: the author's ruling (2026-12-14) and the work it
+  asked for' after section 0, page section 21; v0.2's own sections keep their 14 nm wording as the record. NOT reviewed;
+  NOTHING scheduled. 971 checks (968 numeric).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
