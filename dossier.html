@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 92 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>175 resolved · 197 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>175 resolved · 199 open</b></span>
   </div>
 
 <section>
@@ -2297,6 +2297,16 @@
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Chapter 3, tested and set aside: the public aperture-0.30 design cannot simply be opened to 0.33</summary>
     <div class="body">With its stop enlarged to the maker’s aperture and nothing re-optimised, the recovered design of US 7,375,798 Table 14 carries 0.90 to 1.18 nm of wavefront error and one beam is cut by a mirror (clearance -1.8 mm against 10.7 mm as traced). No re-optimisation was attempted: an unobscured design of aperture 0.33 is a work package, not something this chapter has. Ledger Y5.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 3: at the maker’s aperture the resist’s blur, not the optics, decides whether 13 nm lines print</summary>
+    <div class="body">With perfect optics of aperture 0.33 and the mask lit at 6 degrees, 13 nm lines meet the image bar only if the resist blurs the image by at most 1.5 nm (at 2 percent flare) or 1.0 nm (at 3.5 to 5 percent); 14 nm lines need at most 2.0 nm. Halving the lens error changes no outcome. Otherwise the mask must leave a contrast of at least about 0.82 at 26 nm pitch, more than any height of the modelled tantalum-like absorber gives (0.774 at best). No published blur figure for a production EUV resist was found; absorbers of low refractive index are reported to raise contrast, with no figure read. Ledger Y7 to Y9.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 3, for the author: specify the machine at 14 nm lines instead?</summary>
+    <div class="body">14 nm lines are the finest lines read about on chips of the 5 nm generation and need only a 2 nm resist blur with today’s mask; 13 nm lines need a resist or a mask nobody has published. Changing the chapter’s line width now would change its requirement after a result was seen, which the drafter may not do. The chapter keeps 13 nm unless the author rules otherwise. Ledger Y3, Y9.</div>
   </details>
 </section>
 

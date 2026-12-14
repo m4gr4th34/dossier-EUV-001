@@ -975,9 +975,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Second rung: a perfect thin mask gives a two-beam contrast of 0.906
 - [PASS] Second rung: a perfect thin mask, 5 percent flare and a 3 nm blur give a steepness of at most 2.08
 - [PASS] Second rung: mask contrast 0.774, 5 percent flare, 3 nm blur and 0.2 nm jitter give a steepness of 1.77
+- [PASS] Second rung: a mask contrast of 0.959 is needed at a 3 nm blur and 5 percent flare
+- [PASS] Second rung: a mask contrast of 0.828 is needed at a 2 nm blur and 5 percent flare
+- [PASS] Second rung: a mask contrast of 0.816 is needed at a 2 nm blur and 3.5 percent flare
+- [PASS] Second rung: a mask contrast of 0.775 is needed at a 1.5 nm blur and 3.5 percent flare
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 946 checks · 946 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 950 checks · 950 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

@@ -11,5 +11,6 @@ to be, top-down, and how far what is public is from it. Ledger rows of this chap
 | File | What it is | Ledger |
 |---|---|---|
 | `gate13.py`, `gate13.results.json` | The first gate: can 13 nm lines be printed, to the image bar fixed beforehand, with the optics in hand (the six-mirror design of US 7,375,798 Table 14 as recovered and traced) - and what perfect optics of the maker's aperture would give with the same mask and resist. Five checks, a few minutes. | Y4, Y5, Y6 |
+| `image13.py`, `image13.results.json` | The image at the target (aperture 0.33, mask at 6 degrees, perfect optics plus lens error): which resist blur, flare and lens error let 13 nm and 14 nm lines pass the bar; the mask contrast each blur needs; the absorber's height. Three checks, about two minutes. | Y7, Y8, Y9 |
 
 No checker yet: `../blueprint/consistency.py` does not read this folder. Run 5 of chain 11 builds the document's checker.

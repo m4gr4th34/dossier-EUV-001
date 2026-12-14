@@ -1845,6 +1845,19 @@ verification script, and its claim ledger all live here.
   accordingly (top-down). No page changed (the chapter's page comes in run 5); `blueprint13/README.md` written; consistency.py does not
   read `blueprint13/`. Audit: three new OPEN (the requirement ruling; the gate failed; the bar question), one RESOLVED (Table 14 cannot
   simply be opened). 946 checks (943 numeric); 175 resolved / 197 open. NEXT: run 2, the image top-down (QUEUE 13 row 2).
+  Chain 11 run 2 (2026-12-13; run DIRECTLY in the session after the author's 'keep going', no self-scheduled trigger) - **THE IMAGE,
+  TOP-DOWN, AT THE TARGET 0.33 / 6 DEGREES: THE RESIST'S BLUR DECIDES IT, NOT THE OPTICS.** `Y7` (REPORTED: absorbers - Ta-based ~60 nm
+  today, low-n / high-k reported to raise contrast, NO figure at 26 nm pitch read; resist blur - NO published figure found), `Y8`
+  (OPEN-UNVERIFIED, `blueprint13/image13.py` + results, three checks, ~2 min: perfect optics + 0.10-0.21 nm lens error, flare 2-5%,
+  blur 1-3 nm, through gate13.lines()), `Y9` (OPEN-UNVERIFIED position: the image work packages with numbers). 13 nm lines pass only at
+  blur <= 1.5 nm (2% flare) / 1.0 nm (3.5-5%); 12 of 45 settings; 14 nm lines pass at <= 2.0 nm everywhere (27 of 45); lens error
+  changes no outcome. Pass threshold in the model: steepness in focus ~2.20. Mask contrast needed = 2.20 / (pi (1-f) exp(-2 pi^2 b^2 / 26^2)):
+  0.959 at 3 nm / 5% (above the 0.906 a perfect binary mask can give: impossible), 0.828 at 2 nm / 5%, 0.816 at 2 nm / 3.5%; the modelled
+  absorber leaves 0.774 at 60 nm and less at any other height. PACKAGES (Y9): optics 0.33 / ~6 deg / unobscured / <= 0.21 nm (none public);
+  resist blur <= 1.0-1.5 nm (a wall, no figure) OR mask contrast >= 0.82 at 26 nm pitch (then 2 nm blur); flare 2% buys half a nm of
+  blur. NOT DONE (carried to run 4): pattern movement per lens error for the two settings at 0.33; focus and line-width allowances as
+  budgets. FOR THE AUTHOR: whether to specify the machine at 14 nm instead (the drafter may not change Y3 after a result). Audit: two new
+  OPEN. 950 checks (947 numeric); 175 resolved / 199 open. NEXT: run 3, light, speed and heat top-down (QUEUE 13 row 3).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1870,7 +1883,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 175 RESOLVED and 197 OPEN (including
+  `editions/dossier.source.html` publishes 175 RESOLVED and 199 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
