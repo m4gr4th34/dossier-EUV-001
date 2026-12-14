@@ -985,9 +985,13 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Second rung: at 2.854 W fresh the scan runs at 0.366 m/s at 30 mJ/cm2
 - [PASS] Second rung: the drive laser for a 550 W source is about 47.3 kW at the 2019 efficiency
 - [PASS] Second rung: at a 500 W source the illuminator would have to pass 71.7 percent for a fifth
+- [PASS] Second rung: a fifth under 1.1 nm leaves 0.88 nm, a share of 0.655 of the 1.343 nm Chapter 2's rows give across the scan
+- [PASS] Second rung: one reading of 1.36 nm needs 24 readings averaged to reach the 0.282 nm allotted
+- [PASS] Second rung: a ten-reading average at 0.282 nm needs one reading good to 0.891 nm, 1.53 times finer than 1.36 nm
+- [PASS] Second rung: with a fixed difference of 0.096 nm across the scan the pair's machine part keeps a fifth at a share of 0.620
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 956 checks · 956 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 960 checks · 960 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

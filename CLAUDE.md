@@ -1869,6 +1869,16 @@ verification script, and its claim ledger all live here.
   drift pair 0.271 - speed does not limit them. HEAT SCALED (x1.483, NOT modelled): heaters 56.5 W, zones ~1.62 mW; plates 21948 W/m2, 24.6 K;
   pattern 0.300 nm; mask model must take out 84.2%. Audit: one new OPEN, one RESOLVED. 956 checks (953 numeric); 176 resolved / 200 open.
   NEXT: run 4, overlay allocation top-down vs 1.1 nm (QUEUE 13 row 4).
+  Chain 11 run 4 (2026-12-13, in the session) - **THE OVERLAY ALLOCATION, TOP-DOWN: EVERY ROW A THIRD SMALLER.** `Y12` (OPEN-UNVERIFIED,
+  `blueprint13/overlay13.py` + results, four checks, ~2 min; calls pair20.rows_of_the_position() and eleventh17.total, edits nothing) and `Y13`
+  (OPEN-UNVERIFIED position). STAND-IN: Chapter 2's 34 rows at its position (running average of ten readings); none is a 13 nm figure.
+  Alike vs 0.88 nm: common share 0.655 (across binds; 0.680 along) -> 0.848 / 0.880 nm. Picked rows only: the 16 held rows alone 0.684 / 0.840 nm;
+  picked to 0.454 / 0.195 of Ch2's. FROM THE FIRST WAFER: reading allotted 0.282 nm -> 24 readings before the first wafer (Y10 counted 10;
+  +0.09-0.47 s a wafer), or one reading 0.891 nm in a ten-average (1.53x the published 1.36). PAIR: unlike at the share 0.912 / 0.925 nm >
+  0.88 - machine's part has NO room for a fixed term; for it to keep a fifth with Ch2's p90 per-machine 17-place term (0.114 / 0.096 nm)
+  every row must be 0.620 of Ch2's (quadrature); whole pair then 1.240-1.349 nm vs 1.36. 7 rows at a wall. NOT DONE: pattern movement per
+  lens error at 0.33 for the two settings; focus and line-width budgets (named as open packages). 960 checks (957 numeric); 176 resolved /
+  202 open. NEXT: run 5, the document and chapter-3.html (QUEUE 13 row 5).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1894,7 +1904,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 176 RESOLVED and 200 OPEN (including
+  `editions/dossier.source.html` publishes 176 RESOLVED and 202 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

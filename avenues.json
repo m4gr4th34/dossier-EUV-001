@@ -5901,6 +5901,30 @@
     "hi": 71.9
    },
    {
+    "label": "Second rung: a fifth under 1.1 nm leaves 0.88 nm, a share of 0.655 of the 1.343 nm Chapter 2's rows give across the scan",
+    "expr": "0.88 / 1.343",
+    "lo": 0.654,
+    "hi": 0.657
+   },
+   {
+    "label": "Second rung: one reading of 1.36 nm needs 24 readings averaged to reach the 0.282 nm allotted",
+    "expr": "(1.36 / 0.282) ** 2",
+    "lo": 23.0,
+    "hi": 24.0
+   },
+   {
+    "label": "Second rung: a ten-reading average at 0.282 nm needs one reading good to 0.891 nm, 1.53 times finer than 1.36 nm",
+    "expr": "1.36 / (0.282 * sqrt(10))",
+    "lo": 1.52,
+    "hi": 1.54
+   },
+   {
+    "label": "Second rung: with a fixed difference of 0.096 nm across the scan the pair's machine part keeps a fifth at a share of 0.620",
+    "expr": "sqrt(0.88 ** 2 - 0.096 ** 2) / 1.411",
+    "lo": 0.619,
+    "hi": 0.621
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

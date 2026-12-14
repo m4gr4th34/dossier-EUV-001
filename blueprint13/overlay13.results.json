@@ -1,0 +1,727 @@
+{
+ "alike_allotted": [
+  0.848,
+  0.88
+ ],
+ "chapter2": {
+  "alike": [
+   1.295,
+   1.343
+  ],
+  "requirement_nm": 1.4,
+  "unlike": [
+   1.393,
+   1.411
+  ]
+ },
+ "common_factor": 0.6551,
+ "factor_by_direction": [
+  0.6798,
+  0.6551
+ ],
+ "held_only": [
+  0.684,
+  0.84
+ ],
+ "held_rows": 16,
+ "pair": {
+  "alike_at_that_share": [
+   0.802,
+   0.833
+  ],
+  "chapter2_fixed_p90_at17": {
+   "across": 0.096,
+   "along": 0.114
+  },
+  "chapter2_fixed_p90_calibrated": {
+   "across": 1.691,
+   "along": 1.529
+  },
+  "fixed_room_machine_part": [
+   0.0,
+   0.0
+  ],
+  "fixed_room_whole": [
+   [
+    0.407,
+    0.0
+   ],
+   [
+    0.379,
+    0.0
+   ]
+  ],
+  "masks_nm": 0.354,
+  "note": "the fixed difference between the two pole settings that is left after offset and rotation, per machine (90th percentile of machines): Chapter 2's for 17 nm lines on its own mirrors",
+  "sem_offset_nm": [
+   0.3,
+   0.4
+  ],
+  "share_for_machine_part": 0.6198,
+  "unlike_at_that_share": [
+   0.863,
+   0.875
+  ],
+  "whole_at_that_share": [
+   [
+    1.24,
+    1.34
+   ],
+   [
+    1.249,
+    1.349
+   ]
+  ]
+ },
+ "picked_factor": [
+  0.454,
+  0.195
+ ],
+ "picked_factor_binding": 0.195,
+ "picked_rows": 18,
+ "requirement": {
+  "alike_target": 0.88,
+  "fifth": 0.2,
+  "one_nm": 1.1,
+  "product_nm": 1.7,
+  "product_target": 1.36
+ },
+ "rows": [
+  {
+   "allotted": [
+    0.26,
+    0.167
+   ],
+   "allotted_if_picked_squeezed": [
+    0.397,
+    0.255
+   ],
+   "chapter2": [
+    0.397,
+    0.255
+   ],
+   "kind": "two",
+   "row": "the two tables, gain re-identified before each lot, 100 ppm of drift inside it",
+   "status": "SIMULATED",
+   "wall": "the row is assumed sensor and force noise through a simulated loop; no table's figure is published (Chapter 2 ledger U19)"
+  },
+  {
+   "allotted": [
+    0.003,
+    0.002
+   ],
+   "allotted_if_picked_squeezed": [
+    0.004,
+    0.003
+   ],
+   "chapter2": [
+    0.004,
+    0.003
+   ],
+   "kind": "noise",
+   "row": "wafer: a 0.5% step of light with the plates left as they were",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.003,
+    0.003
+   ],
+   "allotted_if_picked_squeezed": [
+    0.004,
+    0.004
+   ],
+   "chapter2": [
+    0.004,
+    0.004
+   ],
+   "kind": "noise",
+   "row": "mask: the same step on the mask's uncorrected heating",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.023,
+    0.058
+   ],
+   "allotted_if_picked_squeezed": [
+    0.034,
+    0.089
+   ],
+   "chapter2": [
+    0.034,
+    0.089
+   ],
+   "kind": "noise",
+   "row": "mirrors: the same step, not followed by the heaters",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.011,
+    0.01
+   ],
+   "allotted_if_picked_squeezed": [
+    0.003,
+    0.003
+   ],
+   "chapter2": [
+    0.017,
+    0.015
+   ],
+   "kind": "bound",
+   "row": "heat removal by the plates off by up to 2.1%",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.03,
+    0.026
+   ],
+   "allotted_if_picked_squeezed": [
+    0.046,
+    0.039
+   ],
+   "chapter2": [
+    0.046,
+    0.039
+   ],
+   "kind": "noise",
+   "row": "zone steadiness, each of the 42 zones at its own limit",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.0,
+    0.292
+   ],
+   "allotted_if_picked_squeezed": [
+    0.0,
+    0.445
+   ],
+   "chapter2": [
+    0.0,
+    0.445
+   ],
+   "kind": "noise",
+   "row": "scale across the scan between the per-wafer measurements (sensor 0.035 nm; the whole settled response to zone steadiness)",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.014,
+    0.04
+   ],
+   "allotted_if_picked_squeezed": [
+    0.021,
+    0.062
+   ],
+   "chapter2": [
+    0.021,
+    0.062
+   ],
+   "kind": "bound",
+   "row": "all heater powers wrong together by 0.5% (a shared reference)",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.02,
+    0.02
+   ],
+   "allotted_if_picked_squeezed": [
+    0.006,
+    0.006
+   ],
+   "chapter2": [
+    0.03,
+    0.03
+   ],
+   "kind": "bound",
+   "row": "the heater pattern displaced on the mirrors",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.282,
+    0.282
+   ],
+   "allotted_if_picked_squeezed": [
+    0.084,
+    0.084
+   ],
+   "chapter2": [
+    0.43,
+    0.43
+   ],
+   "kind": "noise",
+   "row": "the per-wafer reading of the image through the optics, applied as a correction",
+   "status": "ALLOWANCE",
+   "wall": "one reading 1.36 nm, 0.43 nm after ten wafers' averaging (the one published figure; Chapter 2 ledger U26)"
+  },
+  {
+   "allotted": [
+    0.02,
+    0.0
+   ],
+   "allotted_if_picked_squeezed": [
+    0.03,
+    0.0
+   ],
+   "chapter2": [
+    0.03,
+    0.0
+   ],
+   "kind": "noise",
+   "row": "focus error sliding 17 nm lines",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.035,
+    0.0
+   ],
+   "allotted_if_picked_squeezed": [
+    0.054,
+    0.0
+   ],
+   "chapter2": [
+    0.054,
+    0.0
+   ],
+   "kind": "noise",
+   "row": "unequal poles times focus error",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.059,
+    0.053
+   ],
+   "allotted_if_picked_squeezed": [
+    0.018,
+    0.016
+   ],
+   "chapter2": [
+    0.091,
+    0.081
+   ],
+   "kind": "bound",
+   "row": "mirror mounts moving on the frame (a third of the mirror-drift row), inside one wafer: a fifth of the bound it has over a lot",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.055,
+    0.055
+   ],
+   "allotted_if_picked_squeezed": [
+    0.016,
+    0.016
+   ],
+   "chapter2": [
+    0.084,
+    0.084
+   ],
+   "kind": "bound",
+   "row": "frame drift, inside one wafer: a fifth of the bound it has over a lot",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.037,
+    0.037
+   ],
+   "allotted_if_picked_squeezed": [
+    0.011,
+    0.011
+   ],
+   "chapter2": [
+    0.056,
+    0.056
+   ],
+   "kind": "bound",
+   "row": "alignment sensor to image (hand-over), inside one wafer: a fifth of the bound it has over a lot",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.106,
+    0.095
+   ],
+   "allotted_if_picked_squeezed": [
+    0.031,
+    0.028
+   ],
+   "chapter2": [
+    0.162,
+    0.145
+   ],
+   "kind": "noise",
+   "row": "the mirrors' position sensors (a third of the mirror-drift row)",
+   "status": "ALLOWANCE",
+   "wall": "sensors steady to a few picometres over a lot: no published instrument (Chapter 2 ledger G14)"
+  },
+  {
+   "allotted": [
+    0.106,
+    0.095
+   ],
+   "allotted_if_picked_squeezed": [
+    0.031,
+    0.028
+   ],
+   "chapter2": [
+    0.162,
+    0.145
+   ],
+   "kind": "noise",
+   "row": "what the mirrors' servo leaves (a third of the mirror-drift row)",
+   "status": "ALLOWANCE",
+   "wall": "as for the sensors: nothing published"
+  },
+  {
+   "allotted": [
+    0.091,
+    0.038
+   ],
+   "allotted_if_picked_squeezed": [
+    0.14,
+    0.059
+   ],
+   "chapter2": [
+    0.14,
+    0.059
+   ],
+   "kind": "bound",
+   "row": "mask height, 11 nm at the mask",
+   "status": "SOURCED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.066,
+    0.066
+   ],
+   "allotted_if_picked_squeezed": [
+    0.019,
+    0.019
+   ],
+   "chapter2": [
+    0.1,
+    0.1
+   ],
+   "kind": "noise",
+   "row": "mask clamping, load to load",
+   "status": "ALLOWANCE",
+   "wall": "the only measured figures, on 2009-2011 tools, are 0.62 nm and above (Chapter 2 ledger U16)"
+  },
+  {
+   "allotted": [
+    0.189,
+    0.189
+   ],
+   "allotted_if_picked_squeezed": [
+    0.289,
+    0.289
+   ],
+   "chapter2": [
+    0.289,
+    0.289
+   ],
+   "kind": "noise",
+   "row": "alignment sensor and mark quality",
+   "status": "MODEL",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.131,
+    0.131
+   ],
+   "allotted_if_picked_squeezed": [
+    0.039,
+    0.039
+   ],
+   "chapter2": [
+    0.2,
+    0.2
+   ],
+   "kind": "noise",
+   "row": "what does not repeat of the wafer's seating on its burls",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.066,
+    0.066
+   ],
+   "allotted_if_picked_squeezed": [
+    0.019,
+    0.019
+   ],
+   "chapter2": [
+    0.1,
+    0.1
+   ],
+   "kind": "noise",
+   "row": "the mask alignment sensor",
+   "status": "ALLOWANCE",
+   "wall": "the same kind of reading as the per-wafer reading: 1.36 nm published"
+  },
+  {
+   "allotted": [
+    0.052,
+    0.052
+   ],
+   "allotted_if_picked_squeezed": [
+    0.016,
+    0.016
+   ],
+   "chapter2": [
+    0.08,
+    0.08
+   ],
+   "kind": "noise",
+   "row": "floor vibration reaching the mirrors and frame",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.02,
+    0.02
+   ],
+   "allotted_if_picked_squeezed": [
+    0.006,
+    0.006
+   ],
+   "chapter2": [
+    0.03,
+    0.03
+   ],
+   "kind": "noise",
+   "row": "the tables' reaction forces reaching the mirror carriers",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.02,
+    0.02
+   ],
+   "allotted_if_picked_squeezed": [
+    0.006,
+    0.006
+   ],
+   "chapter2": [
+    0.03,
+    0.03
+   ],
+   "kind": "noise",
+   "row": "water flow shaking the mirrors",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.052,
+    0.052
+   ],
+   "allotted_if_picked_squeezed": [
+    0.015,
+    0.015
+   ],
+   "chapter2": [
+    0.079,
+    0.079
+   ],
+   "kind": "noise",
+   "row": "the alignment sensor reading the plate's own mark at every wafer",
+   "status": "ALLOWANCE",
+   "wall": "1.0 nm a mark is the only figure on file (Chapter 2 ledger U15)"
+  },
+  {
+   "allotted": [
+    0.003,
+    0.003
+   ],
+   "allotted_if_picked_squeezed": [
+    0.004,
+    0.004
+   ],
+   "chapter2": [
+    0.004,
+    0.004
+   ],
+   "kind": "bound",
+   "row": "the plate between its image gratings and its mark (20 mm at 20 ppb/K, 10 mK)",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.127,
+    0.047
+   ],
+   "allotted_if_picked_squeezed": [
+    0.193,
+    0.071
+   ],
+   "chapter2": [
+    0.193,
+    0.071
+   ],
+   "kind": "repeats",
+   "row": "the heating pattern left with the plates matched",
+   "status": "SIMULATED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.02,
+    0.02
+   ],
+   "allotted_if_picked_squeezed": [
+    0.006,
+    0.006
+   ],
+   "chapter2": [
+    0.03,
+    0.03
+   ],
+   "kind": "noise",
+   "row": "what does not repeat of that pattern (the wafer's hold on the burls)",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.069,
+    0.058
+   ],
+   "allotted_if_picked_squeezed": [
+    0.105,
+    0.089
+   ],
+   "chapter2": [
+    0.105,
+    0.089
+   ],
+   "kind": "repeats",
+   "row": "each mask's light known zone by zone to 0.69%",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.131,
+    0.131
+   ],
+   "allotted_if_picked_squeezed": [
+    0.039,
+    0.039
+   ],
+   "chapter2": [
+    0.2,
+    0.2
+   ],
+   "kind": "one-sided",
+   "row": "what the mask's temperature model leaves (71% of its heating taken out)",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.004,
+    0.0
+   ],
+   "allotted_if_picked_squeezed": [
+    0.007,
+    0.0
+   ],
+   "chapter2": [
+    0.007,
+    0.0
+   ],
+   "kind": "noise",
+   "row": "table yaw",
+   "status": "COMPUTED",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.023,
+    0.023
+   ],
+   "allotted_if_picked_squeezed": [
+    0.007,
+    0.007
+   ],
+   "chapter2": [
+    0.035,
+    0.035
+   ],
+   "kind": "noise",
+   "row": "table tilt",
+   "status": "ALLOWANCE",
+   "wall": null
+  },
+  {
+   "allotted": [
+    0.029,
+    0.029
+   ],
+   "allotted_if_picked_squeezed": [
+    0.045,
+    0.045
+   ],
+   "chapter2": [
+    0.045,
+    0.045
+   ],
+   "kind": "bound",
+   "row": "the frame's scale across the wafer between alignments",
+   "status": "COMPUTED",
+   "wall": null
+  }
+ ],
+ "script_sha256": "a1b765c57ca63861ab38d5aa811211c4dd25e50a2771657898f146585743acb1",
+ "squeeze_check": [
+  0.742,
+  0.88
+ ],
+ "start_of_lot": {
+  "allotted_reading": 0.282,
+  "counted_in_Y10": 10,
+  "extra_s_per_wafer": [
+   0.09,
+   0.47
+  ],
+  "first_wafer_one_reading_row": 1.36,
+  "gap_with_ten": 1.53,
+  "note": "the allotment holds from the first wafer only if this many readings are taken before it; one reading alone is 1.36 nm, more than the whole 1.1 nm",
+  "readings_needed": 24,
+  "single_needed_with_ten": 0.891
+ },
+ "unlike_allotted": [
+  0.912,
+  0.925
+ ],
+ "validation_ok": true,
+ "walls": 7
+}
