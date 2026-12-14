@@ -1879,6 +1879,18 @@ verification script, and its claim ledger all live here.
   every row must be 0.620 of Ch2's (quadrature); whole pair then 1.240-1.349 nm vs 1.36. 7 rows at a wall. NOT DONE: pattern movement per
   lens error at 0.33 for the two settings; focus and line-width budgets (named as open packages). 960 checks (957 numeric); 176 resolved /
   202 open. NEXT: run 5, the document and chapter-3.html (QUEUE 13 row 5).
+  Chain 11 run 5 (2026-12-13, in the session) - **CHAPTER 3, VERSION 0.1: THE DOCUMENT AND THE PAGE, GENERATED; NOT REVIEWED.** `Y14`
+  (OPEN-UNVERIFIED position). `blueprint13/doc13.py` writes `blueprint13/SPEC13.md` AND `editions/chapter-3.source.html` (body, its own ten
+  citation cards, footer) from gate13 / image13 / light13 / overlay13 results + the ledger, nothing else - NEVER edit either by hand.
+  `blueprint13/check13.py` (must exit 0 before a commit touching Chapter 3; rebuild.sh runs doc13 then check13): results valid and
+  newer than their scripts, both files equal to doc13.render() whole, 'Yn (LABEL)' = ledger, chips = cards; `--measure`: 786 of 786 single
+  number changes noticed. It guards text against results, NOT scripts against the world. Version 0.1: 16 packages, none with a design;
+  15 build tests (CT-01..CT-15), 11 at a wall, the rest 'runnable' on the drafter's judgement only; drafter's P-reading P1 NOT MET, P2
+  NOT MET, P3 not claimed, P4 NOT MET, P5 NOT YET RUN, P6 stated. Page: `render_edition.js` has CHAPTER3_SOURCE / CHAPTER3_OUT in
+  EDITIONS (round-trip gated); lineage lists it; sections 14-18. Cards: asml3400c, asml3600d, smeets2022, hudyma2008, erdmann2020,
+  bilski2019, fomenkov2019, vankampen2016, pmj2019, lee2011 (copied from recorded sources only). Known gaps: no markdown twin; its
+  checks are not in avenues.json beyond the 'Second rung' entries. 960 checks (957 numeric); 176 resolved / 203 open. NEXT: run 6, the
+  fresh hostile referee pass; publish every finding; then STOP and report (QUEUE 13 row 6).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1904,7 +1916,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 176 RESOLVED and 202 OPEN (including
+  `editions/dossier.source.html` publishes 176 RESOLVED and 203 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
@@ -1973,6 +1985,7 @@ verification script, and its claim ledger all live here.
   - render_backcatalog.js / verify_backcatalog.js — re-skin every lineage chapter into live/<tag>/index.html (current skin@HEAD + the chapter's OWN sealed source/avenues.json, with a banner pointing at the frozen record); CI sync gate (`check-backcatalog`). live/ is fully automated: a new chapter is born with its view in the freeze commit (`freeze-chapter.yml` runs the renderer atomically); skin/renderer changes re-skin the existing catalog (`reskin-backcatalog.yml`). Both gate before committing; humans never run it — `npm run render-backcatalog` is a local-preview convenience only.
   - live/<tag>/         — GENERATED current-skin reading view of each frozen chapter (NOT the record; chapters/<tag>/ is the immutable DOI'd record)
   - paper.html        — redirect stub → index.html (legacy link target)
+  - chapter-3.html    — Chapter 3, a living page (GENERATED: blueprint13/doc13.py writes editions/chapter-3.source.html, then `npm run render-edition`; never hand-edit either). DOSSIER-LOCAL.
   - chapter-2.html    — Chapter 2, a living page (GENERATED from editions/chapter-2.source.html + skin/edition.html by `npm run render-edition`; never hand-edit). DOSSIER-LOCAL: not in the template.
   - dossier.html      — audit trail: red team, citation audit (GENERATED: edit editions/dossier.source.html + skin/edition.html, then `npm run render-edition`; never hand-edit — CI's `check-edition` gate enforces it).
   - verify.html       — independent verification: the OpenTimestamps/Bitcoin proof (GENERATED: edit editions/verify.source.html + skin/edition.html, then `npm run render-edition`; never hand-edit — CI's `check-edition` gate enforces it).

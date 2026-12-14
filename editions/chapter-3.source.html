@@ -1,0 +1,100 @@
+<!--edition
+eyebrow: An Open Dossier · <b>EUV-001</b> · Chapter 3
+title: What a 13 nm EUV Scanner Would Have to Be
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Chapter 3 — what a 13-nanometre machine would have to be. Working draft, produced by an AI system and not yet reviewed by the author or by a referee.</b> The question of this chapter: if someone set out to build an EUV scanner that prints lines 13 nanometres wide, the finest the maker states for its machines of aperture 0.33 <button class="cite" data-c="asml3400c">ASML NXE:3400C</button>, what would each part have to reach? The answer here is not a design. The first test of the optics in hand failed, so the chapter works top-down: a requirement fixed before any calculation, an allocation of every error against it, and 16 work packages, each with the number it must meet and none with a design. Every vendor figure is the maker's own statement, not a measurement this dossier can check. Nothing here is ASML's design or budget.</p>
+
+<div class="kicker teal">CHAPTER 3 · WHAT A 13 nm MACHINE WOULD HAVE TO BE</div>
+
+<h2><span class="num">14</span>THE REQUIREMENT, AND THE FIRST GATE</h2>
+
+<p>The requirement was fixed before anything was calculated, so that no result could move it. Lines 13 nm wide. Two layers printed alike on one machine and one wafer table must land on each other within 1.1 nm, with a fifth to spare: the figure the maker gives for its NXE:3600D when two machines are matched <button class="cite" data-c="smeets2022">Smeets ’22</button>, which a single table cannot be looser than. A rating of 120 wafers an hour at 30 mJ/cm², three quarters of the 160 the maker states for that machine <button class="cite" data-c="asml3600d">ASML NXE:3600D</button>. A fifth to spare on every budget. And the image: lines must keep a steepness of at least 2.0 over 100 nm of focus with every allowance on. These are the drafter's choices under a standing delegation from the author, who may overrule any of them.</p>
+
+<p>Then the gate: can 13 nm lines be printed with the optics in hand? The only design this dossier holds near this aperture is a six-mirror table from a Zeiss patent <button class="cite" data-c="hudyma2008">Hudyma ’08</button>, recovered and traced: aperture 0.2965, the mask lit at 9.3 degrees. With it, 13 nm lines reach a steepness of 1.62; the finest lines that pass are 18 nm. Opened to the maker's 0.33, a mirror cuts the beam. Even perfect optics of aperture 0.33, the mask lit at 6 degrees, reach only 1.76, because the mask and the resist take the contrast away before the optics do. So the gate failed, and the chapter does not pretend otherwise. It does not lower the bar and does not rename itself for wider lines; it asks what each part would have to reach.</p>
+
+<h2><span class="num">15</span>THE IMAGE: THE RESIST DECIDES IT</h2>
+
+<p>With perfect optics at the target and every other allowance on, 13 nm lines pass only if the resist blurs the image by no more than 1.5 nm at 2 percent flare, or 1.0 nm at 3.5 to 5 percent. No blur figure for a production resist was found. Lens error between 0.10 and 0.21 nm changes nothing. Lines 14 nm wide would need only 2.0 nm of blur. The other way out is the mask: today's tantalum absorber, as modelled, gives a contrast of 0.77 at this pitch, and absorbers of lower refractive index are reported to give more <button class="cite" data-c="erdmann2020">Erdmann ’20</button>, but no figure at 26 nm pitch was read; a contrast of 0.82 would let a 2 nm blur pass.</p>
+
+<h2><span class="num">16</span>LIGHT, SPEED AND HEAT</h2>
+
+<p>Light is counted as a chain of eight factors, each named once: four illuminator mirrors, the illuminator's geometry (66 percent, an allocation with no source), the mask, six projection mirrors, colour, hydrogen, scatter, and the light held back so the source can hold the dose. Together they pass 0.519 percent of the light at the source's doorway. Counted from the start of a lot, with every reading and calibration the machine needs, the rating asks for 1.89 to 2.02 watts at the wafer in the worst case listed. For a fifth to spare when the mirrors have each lost one part in a hundred <button class="cite" data-c="vankampen2016">van Kampen ’16</button>, the source must give <b>550 watts in band</b>. The drive laser would be about 47 kilowatts at the efficiency of 2019 <button class="cite" data-c="fomenkov2019">Fomenkov ’19</button>. The poles fill a fifth of the pupil, the fill below which the makers' own paper says their illuminator starts to lose light <button class="cite" data-c="bilski2019">Bilski ’19</button>.</p>
+
+<p>The scan runs at 0.37 metres a second, about as fast as the 17 nm machine's, and simulated tables are no worse for it: 0.11 nm of error in one exposure. Each point of the wafer gets 153 pulses in 3.0 milliseconds, and whether a source holds its dose to 0.35 percent over so short a window is unpublished. The heat is half again the 17 nm machine's, scaled rather than modelled: mirror heaters carrying about 56 watts with each zone steady to about 1.6 milliwatts, wafer cooling plates taking about 21948 watts a square metre, and a model of the mask's heating that takes out about 84 percent of it. None of these has a design.</p>
+
+<h2><span class="num">17</span>OVERLAY: EVERY ERROR A THIRD SMALLER</h2>
+
+<p>No 13 nm machine has been designed, so its overlay errors cannot be computed. Instead the 34 error sources found for the 17 nm machine are used as a named stand-in: the same causes, the same way of adding them. There they come to 1.34 nm against that machine's 1.4 nm. To keep a fifth under 1.1 nm every one of them must be <b>0.66 of what the 17 nm design reached</b>. Squeezing only the 18 values that were picked rather than computed does not do it across the scan. The reading the machine uses to re-zero its image must be good to 0.89 nm in an average of ten, 1.5 times finer than the one published figure <button class="cite" data-c="pmj2019">PMJ ’19</button>, or be repeated 24 times before the first wafer of every lot. A mask must re-seat on its clamp within 0.07 nm; the only measurements read, from early tools, are 0.62 nm and above <button class="cite" data-c="lee2011">Lee ’11</button>. For the pair of layers a chip actually uses, lines over contacts, every error must be 0.62 of the 17 nm figure, and the difference between the two illuminations must be measured on the device patterns and written into one mask at no fewer than 17 places. 7 of the error sources rest on a figure nobody publishes or on a published figure far from what is allotted.</p>
+
+<h2><span class="num">18</span>WHERE THIS CHAPTER STANDS</h2>
+
+<p>What this chapter is: a requirement drawn from the maker's published figures, an allocation against it, and 16 work packages, each with the number it must meet. What it is not: a blueprint, a design, or anything that closes. None of the packages has a design. Of the 15 build tests, 11 need a measurement no instrument read shows can be made. The overlay figures are the 17 nm machine's, scaled; the heat figures are scaled; the illuminator's share is an allocation; focus, line width and how far patterns move per lens error at the new aperture were not worked out. Against the dossier's proposal test this version meets no condition but the last, that its limits are stated. The next step is a fresh hostile referee, whose findings will be published here in full. The working document, with its tables, is <a href="https://github.com/m4gr4th34/dossier-EUV-001/blob/main/blueprint13/SPEC13.md">blueprint13/SPEC13.md</a> in the repository.</p>
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- cite fields. who / what / src. Re-stated in full in this chapter; never a back-reference. GENERATED by blueprint13/doc13.py. -->
+<script type="application/json" id="cites-data">
+{
+ "asml3400c": {
+  "who": "ASML (product page, read December 2026)",
+  "what": "The maker's page for the TWINSCAN NXE:3400C, sold for volume production at the 7 and 5 nm nodes: aperture 0.33, a resolution of 13 nm, at least 170 wafers an hour at 20 mJ/cm2 and 135 at 30. It is where this chapter's 13 nm line width comes from. A specification, not a measurement this dossier can check.",
+  "src": "ASML, ‘TWINSCAN NXE:3400C’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400c"
+ },
+ "asml3600d": {
+  "who": "ASML (product page, read December 2026)",
+  "what": "The maker's page for the TWINSCAN NXE:3600D, sold for the 5 and 3 nm logic nodes: 13 nm resolution at aperture 0.33 and at least 160 wafers an hour at 30 mJ/cm2. This chapter's rating, 120 wafers an hour at 30 mJ/cm2, is three quarters of that figure. The page's numbers were read from a third-party copy; the stored copy's number fields did not survive the automated reader.",
+  "src": "ASML, ‘TWINSCAN NXE:3600D’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3600d"
+ },
+ "bilski2019": {
+  "who": "Bilski, Zimmermann, Roesch, Liddle, van Setten, Bottiglieri & van Schoot (Zeiss and ASML, 2019)",
+  "what": "The makers' own paper on imaging at high aperture. It says the lowest pupil fill at which their illuminator loses no light is about 20 percent and calls a fixed dipole at 14 percent lossy, without giving a figure. It is why the poles of this chapter fill a fifth of the pupil, and why the illuminator's 66 percent stays an allocation.",
+  "src": "Bilski, B. et al., ‘High-NA EUV imaging: challenges and outlook’, Proc. SPIE 11177, 35th European Mask and Lithography Conference (2019), doi:10.1117/12.2536329"
+ },
+ "erdmann2020": {
+  "who": "Erdmann et al. (2020)",
+  "what": "A review of mask absorber materials for EUV: today's absorber is tantalum-based and about 60 nm high, and materials of lower refractive index or higher extinction are expected to give the image more contrast. It matters here because the image of 13 nm lines needs more mask contrast than the modelled absorber gives. Only the abstract and excerpts were read.",
+  "src": "J. Micro/Nanolith. MEMS MOEMS 19(4), 041001 (2020), doi:10.1117/1.JMM.19.4.041001"
+ },
+ "fomenkov2019": {
+  "who": "Fomenkov (ASML Fellow, 2019)",
+  "what": "Slides giving one fully stated operating point of a shipped light source: 21.5 kW of drive laser on the tin droplets at 50 kHz for 250 W out. This chapter scales the drive laser from that ratio; no source of 550 W is designed here.",
+  "src": "‘EUV Source for Lithography in HVM: performance and prospects’, 2019 Source Workshop, Amsterdam, 5 Nov 2019, https://www.euvlitho.com/2019/S1.pdf"
+ },
+ "hudyma2008": {
+  "who": "Hudyma, Mann & Dinger (Carl Zeiss SMT patent, granted 2008; priority 1999)",
+  "what": "A Zeiss patent tabulating six-mirror EUV projection designs up to aperture 0.30. Its Table 14, recovered from scrambled machine text and traced by this dossier, is the only optics in hand: aperture 0.2965, the mask lit at 9.3 degrees, 0.21 to 0.28 nm of wavefront error. Here it is a named stand-in for layout, not the design a 13 nm machine needs.",
+  "src": "US Patent 7,375,798 B2, ‘Projection system for EUV lithography’, filed 24 Jan 2007, https://patents.google.com/patent/US7375798"
+ },
+ "lee2011": {
+  "who": "Lee et al. (Hynix, 2011)",
+  "what": "Slides on overlay with early EUV tools, giving how well a mask re-seats on its clamp: about 0.62 to 0.66 nm over three days. They are the only measured figures read for that error, and they are many times what this chapter's allocation leaves for it.",
+  "src": "B. Lee et al., ‘Process Overlay Controllability in EUV Lithography’, International Symposium on Extreme Ultraviolet Lithography, October 2011, https://euvlsymposium.lbl.gov/pdf/2011/pres/Byounghoon%20Lee.pdf"
+ },
+ "pmj2019": {
+  "who": "Authors not shown in what was read (Photomask Japan, 2019)",
+  "what": "An abstract that splits a 0.58 nm mismatch between mask and scanner into the reproducibility of the scanner's mask alignment, about 0.43 nm after averaging ten wafers, and a sampling difference. It is the one published figure for the kind of reading a machine uses to re-zero its image, so one reading is about 1.36 nm. Only the abstract was read.",
+  "src": "‘The impact of the reticle and wafer alignment mark placement accuracy on the intra-field mask-to-mask overlay’, Photomask Japan 2019, Proc. SPIE 11178, 111780R, doi:10.1117/12.2535900"
+ },
+ "smeets2022": {
+  "who": "Smeets et al. (ASML, 2022), as reported by S. Jones (SemiWiki / TechInsights, 24 June 2022)",
+  "what": "A conference talk on the NXE:3600D giving a matched-machine overlay of 1.1 nm against the NXE:3400C's 1.5 nm. This chapter's overlay requirement, 1.1 nm, is that figure. Only the report and the abstract were read.",
+  "src": "Proc. SPIE PC12051, PC1205103 (2022), doi:10.1117/12.2614220; report: S. Jones, SemiWiki, 24 June 2022"
+ },
+ "vankampen2016": {
+  "who": "van Kampen (ASML Research, 2016)",
+  "what": "Workshop slides on the lifetime of EUV optics: one percent of reflectivity lost per mirror costs about ten percent of the machine's productivity. This chapter takes one part in a hundred per reflection, over eleven reflections, as what the mirrors may lose by the end of their life, and sizes the source for it.",
+  "src": "‘EUV optics lifetime’, PXRNMS Workshop, University of Twente, 10 Nov 2016, https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/oral-presentations/van-kampen-pxrnms-2016-optics-lifetime.pdf"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Chapter 3 of Dossier EUV-001, on its own page. It is a living page: it stays open, is amended as the work goes on, and carries no DOI. Its arithmetic is recomputed by the verification console on <a href="index.html#verify">the front page</a>; every finding is on the <a href="dossier.html">audit trail</a>; all chapters are listed <a href="lineage.html">here</a>. This page is generated from the chapter's results files by blueprint13/doc13.py.
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) on 12 and 13 December 2026; not yet reviewed by the author. Nothing here is ASML's design or budget.</span>
+</footer>
+
+<!--/slot:foot-->

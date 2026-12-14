@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Chapter 3, chain 11 run 5: THE DOCUMENT AND THE PAGE, GENERATED.
+
+Writes, from the four results files of this folder and the ledger's Y rows, and from nothing else:
+  blueprint13/SPEC13.md                - the chapter's working document, version 0.1, named for what it is;
+  editions/chapter-3.source.html       - the chapter's living page (its body, its own citation cards, its footer).
+Every number in both is formatted here from a results file; every 'Yn (LABEL)' is read from claim_ledger.csv. Nothing in either
+file is to be edited by hand: change a script, re-run it, re-run this. blueprint13/check13.py compares both files whole against
+render() and fails on any difference, on a results file older than its script, and on a label that is not the ledger's.
+Run: python3 doc13.py (seconds)."""
+import os, csv, json, hashlib
+HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(HERE + '/..')
+RESULTS = ("gate13", "image13", "light13", "overlay13")
+def load():
+    R = {k: json.load(open(os.path.join(HERE, k + '.results.json'))) for k in RESULTS}
+    L = {r[0]: r for r in csv.reader(open(os.path.join(REPO, 'claim_ledger.csv'), encoding='utf-8', newline=''))}
+    return R, L
+def lab(L, i): return "%s (%s)" % (i, L[i][4])
+def pct(x): return ("%+.1f%%" % x)
+
+# The chapter's own citation cards: full identity, a plain summary of what each showed and why it matters HERE. Re-stated in this
+# chapter; no pointer into another chapter.
+CARDS = {
+ "asml3400c": dict(who="ASML (product page, read December 2026)",
+   what="The maker's page for the TWINSCAN NXE:3400C, sold for volume production at the 7 and 5 nm nodes: aperture 0.33, a resolution of 13 nm, at least 170 wafers an hour at 20 mJ/cm2 and 135 at 30. It is where this chapter's 13 nm line width comes from. A specification, not a measurement this dossier can check.",
+   src="ASML, ‘TWINSCAN NXE:3400C’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400c"),
+ "asml3600d": dict(who="ASML (product page, read December 2026)",
+   what="The maker's page for the TWINSCAN NXE:3600D, sold for the 5 and 3 nm logic nodes: 13 nm resolution at aperture 0.33 and at least 160 wafers an hour at 30 mJ/cm2. This chapter's rating, 120 wafers an hour at 30 mJ/cm2, is three quarters of that figure. The page's numbers were read from a third-party copy; the stored copy's number fields did not survive the automated reader.",
+   src="ASML, ‘TWINSCAN NXE:3600D’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe-3600d"),
+ "smeets2022": dict(who="Smeets et al. (ASML, 2022), as reported by S. Jones (SemiWiki / TechInsights, 24 June 2022)",
+   what="A conference talk on the NXE:3600D giving a matched-machine overlay of 1.1 nm against the NXE:3400C's 1.5 nm. This chapter's overlay requirement, 1.1 nm, is that figure. Only the report and the abstract were read.",
+   src="Proc. SPIE PC12051, PC1205103 (2022), doi:10.1117/12.2614220; report: S. Jones, SemiWiki, 24 June 2022"),
+ "hudyma2008": dict(who="Hudyma, Mann & Dinger (Carl Zeiss SMT patent, granted 2008; priority 1999)",
+   what="A Zeiss patent tabulating six-mirror EUV projection designs up to aperture 0.30. Its Table 14, recovered from scrambled machine text and traced by this dossier, is the only optics in hand: aperture 0.2965, the mask lit at 9.3 degrees, 0.21 to 0.28 nm of wavefront error. Here it is a named stand-in for layout, not the design a 13 nm machine needs.",
+   src="US Patent 7,375,798 B2, ‘Projection system for EUV lithography’, filed 24 Jan 2007, https://patents.google.com/patent/US7375798"),
+ "erdmann2020": dict(who="Erdmann et al. (2020)",
+   what="A review of mask absorber materials for EUV: today's absorber is tantalum-based and about 60 nm high, and materials of lower refractive index or higher extinction are expected to give the image more contrast. It matters here because the image of 13 nm lines needs more mask contrast than the modelled absorber gives. Only the abstract and excerpts were read.",
+   src="J. Micro/Nanolith. MEMS MOEMS 19(4), 041001 (2020), doi:10.1117/1.JMM.19.4.041001"),
+ "bilski2019": dict(who="Bilski, Zimmermann, Roesch, Liddle, van Setten, Bottiglieri & van Schoot (Zeiss and ASML, 2019)",
+   what="The makers' own paper on imaging at high aperture. It says the lowest pupil fill at which their illuminator loses no light is about 20 percent and calls a fixed dipole at 14 percent lossy, without giving a figure. It is why the poles of this chapter fill a fifth of the pupil, and why the illuminator's 66 percent stays an allocation.",
+   src="Bilski, B. et al., ‘High-NA EUV imaging: challenges and outlook’, Proc. SPIE 11177, 35th European Mask and Lithography Conference (2019), doi:10.1117/12.2536329"),
+ "fomenkov2019": dict(who="Fomenkov (ASML Fellow, 2019)",
+   what="Slides giving one fully stated operating point of a shipped light source: 21.5 kW of drive laser on the tin droplets at 50 kHz for 250 W out. This chapter scales the drive laser from that ratio; no source of 550 W is designed here.",
+   src="‘EUV Source for Lithography in HVM: performance and prospects’, 2019 Source Workshop, Amsterdam, 5 Nov 2019, https://www.euvlitho.com/2019/S1.pdf"),
+ "vankampen2016": dict(who="van Kampen (ASML Research, 2016)",
+   what="Workshop slides on the lifetime of EUV optics: one percent of reflectivity lost per mirror costs about ten percent of the machine's productivity. This chapter takes one part in a hundred per reflection, over eleven reflections, as what the mirrors may lose by the end of their life, and sizes the source for it.",
+   src="‘EUV optics lifetime’, PXRNMS Workshop, University of Twente, 10 Nov 2016, https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/oral-presentations/van-kampen-pxrnms-2016-optics-lifetime.pdf"),
+ "pmj2019": dict(who="Authors not shown in what was read (Photomask Japan, 2019)",
+   what="An abstract that splits a 0.58 nm mismatch between mask and scanner into the reproducibility of the scanner's mask alignment, about 0.43 nm after averaging ten wafers, and a sampling difference. It is the one published figure for the kind of reading a machine uses to re-zero its image, so one reading is about 1.36 nm. Only the abstract was read.",
+   src="‘The impact of the reticle and wafer alignment mark placement accuracy on the intra-field mask-to-mask overlay’, Photomask Japan 2019, Proc. SPIE 11178, 111780R, doi:10.1117/12.2535900"),
+ "lee2011": dict(who="Lee et al. (Hynix, 2011)",
+   what="Slides on overlay with early EUV tools, giving how well a mask re-seats on its clamp: about 0.62 to 0.66 nm over three days. They are the only measured figures read for that error, and they are many times what this chapter's allocation leaves for it.",
+   src="B. Lee et al., ‘Process Overlay Controllability in EUV Lithography’, International Symposium on Extreme Ultraviolet Lithography, October 2011, https://euvlsymposium.lbl.gov/pdf/2011/pres/Byounghoon%20Lee.pdf"),
+}
+
+def render():
+    R, L = load(); G, I, LT, O = (R[k] for k in RESULTS)
+    for k in RESULTS: assert R[k]["validation_ok"]
+    req = O["requirement"]; LB = I["largest_blur"]; P = O["pair"]; S = O["start_of_lot"]
+    K = list(LT["needed_W"]); well, worst = LT["needed_W"][K[0]], LT["needed_W"][K[1]]
+    sx, sw = LT["spare_percent"][K[1]], LT["spare_percent"][K[0]]; wx, ww = LT["wph_at_ceiling"][K[1]], LT["wph_at_ceiling"][K[0]]
+    pf033 = G["perfect_033_blur"]
+    F = dict(
+        lines13_t14=G["lines"]["13.0"]["in_focus"], fin_t14=G["finest_passing"]["table14"], fin_p=G["finest_passing"]["perfect_033"], p033=G["perfect_033_at_6deg"]["13.0"]["in_focus"],
+        ap=G["aperture"], ang=G["mask_angle_deg"], open_cl=G["opened"]["0.33"]["clearance_mm"], open_wf=max(G["opened"]["0.33"]["wavefront_nm"]), blur1_range=pf033["1.0"]["range_p5"], blur15_range=pf033["1.5"]["range_p5"],
+        c48=G["contacts"]["48"]["allowances_50nm"][0], b13_2=LB["13.0"]["0.020/0.10"], b13_5=LB["13.0"]["0.050/0.10"], b14=LB["14.0"]["0.050/0.21"], n13=I["passing_count"]["13.0"], n14=I["passing_count"]["14.0"], nset=I["settings_tried"],
+        c60=I["absorber"]["60"]["contrast"], share=LT["share_percent"], eol=LT["end_of_life_factor"], src=LT["source_W"], laser=LT["laser_kW"], ceil=LT["ceiling_for_a_fifth_W"], ill=LT["illuminator_floor_percent"],
+        i500=LT["illuminator_for_a_fifth_at_maker_source_percent"]["500"], i600=LT["illuminator_for_a_fifth_at_maker_source_percent"]["600"], v=LT["speed_m_s"]["fresh"], win=LT["dose"]["window_ms"], pulses=LT["dose"]["pulses_at_50kHz"],
+        tw=LT["tables"]["one"]["wafer"], tm=LT["tables"]["one"]["mask"], heat=LT["mirror_heat_scaled"]["carried_W"], zone=LT["mirror_heat_scaled"]["zone_mW_if_scaled_inversely"], lvl=LT["mirror_heat_scaled"]["level_ratio"],
+        flux=LT["wafer_heat_scaled"]["flux_each_W_m2"], plateK=LT["wafer_heat_scaled"]["plate_K"], maskcorr=LT["mask_heat_scaled"]["correction_percent"],
+        f=O["common_factor"], fa=O["factor_by_direction"][0], held_a=O["held_only"][0], held_x=O["held_only"][1], pk_a=O["picked_factor"][0], pk_x=O["picked_factor"][1], rd=S["allotted_reading"], nrd=S["readings_needed"],
+        one_rd=S["single_needed_with_ten"], gap=S["gap_with_ten"], ua=O["unlike_allotted"][0], ux=O["unlike_allotted"][1], fp=P["share_for_machine_part"], walls=O["walls"], nrows=len(O["rows"]), npick=O["picked_rows"],
+        p90a=P["chapter2_fixed_p90_at17"]["along"], p90x=P["chapter2_fixed_p90_at17"]["across"], cala=P["chapter2_fixed_p90_calibrated"]["along"], whole_lo=P["whole_at_that_share"][0][0], whole_hi=max(P["whole_at_that_share"][1]),
+        ch2a=O["chapter2"]["alike"][0], ch2x=O["chapter2"]["alike"][1])
+    # ------------------------------------------------------------------ the work packages: what each must meet; in hand; state
+    WP = [
+     ("Projection optics", "aperture 0.33, mask lit near 6 degrees, unobscured, design residual and figure together no worse than 0.21 nm", "the recovered Table 14 design: aperture %.4f, mask at %.2f degrees; opened to 0.33 its beam is cut by a mirror (clearance %.1f mm) and its error grows to %.2f nm" % (F["ap"], F["ang"], F["open_cl"], F["open_wf"]), "no design; none public", "Y6, Y9"),
+     ("Resist", "blur no more than %.1f nm (2%% flare) or %.1f nm (3.5-5%% flare) for 13 nm lines; %.1f nm would do for 14 nm lines" % (F["b13_2"], F["b13_5"], F["b14"]), "no blur figure for a production EUV resist found in two searches", "wall: no figure", "Y8, Y9"),
+     ("Mask absorber", "contrast of at least 0.82 at 26 nm pitch, which would let a 2 nm blur pass", "the modelled tantalum absorber of 60 nm gives %.3f; no published contrast figure at that pitch" % F["c60"], "no design; no figure", "Y7, Y8"),
+     ("Light source", "%.0f W in band at the source's doorway, all of it usable, at the end of the mirrors' life" % F["src"], "makers report sources above 500 W (Chapter 2 ledger G21, REPORTED); the drive laser would be about %.0f kW at the 2019 efficiency" % F["laser"], "a specification on a bought-in part", "Y10, Y11"),
+     ("Illuminator", "pass at least %.1f%% of its light for the bare need and 66%% for a fifth to spare, with poles filling a fifth of the pupil" % F["ill"], "the makers say no light is lost down to 20% fill; no transmission figure; 66% is an allocation", "no design; allocation", "Y10, Y11"),
+     ("Dose", "the source's own loop holds the dose to 0.35%% (3 sigma) over %.2f ms (%d pulses at 50 kHz)" % (F["win"], F["pulses"]), "no published figure at this power and window", "wall: no figure", "Y10, Y11"),
+     ("Tables", "the two tables' difference between two layers within %.3f nm along the scan (a third below what was simulated for Chapter 2's machine)" % [r for r in O["rows"] if r["row"].startswith("the two tables")][0]["allotted"][0], "calibrated tables simulated at %.3f m/s give %.3f / %.3f nm in one exposure; the noise is assumed, not measured" % (F["v"], F["tw"], F["tm"]), "simulated on assumed noise; wall", "Y10, Y12"),
+     ("Mirror heaters", "carry about %.0f W over the mirrors with each zone steady to about %.1f mW" % (F["heat"], F["zone"]), "SCALED from Chapter 2's heat model by %.2f, not modelled" % F["lvl"], "no design", "Y10, Y11"),
+     ("Wafer cooling plates", "take about %d W/m2 each, about %.0f K below the wafer" % (F["flux"], F["plateK"]), "SCALED from Chapter 2's wafer model, not modelled", "no design", "Y10, Y11"),
+     ("Mask heat model", "take out about %.0f%% of the mask's heating" % F["maskcorr"], "SCALED from Chapter 2's estimate", "no design", "Y10, Y11"),
+     ("Image re-zeroing reading", "one reading good to %.2f nm in a ten-reading average, or %d readings before the first wafer of each lot" % (F["one_rd"], F["nrd"]), "the one published figure: 1.36 nm a reading (0.43 nm after ten wafers' averaging), %.2f times too coarse" % F["gap"], "wall: a published figure far off", "Y12, Y13"),
+     ("Mirror position sensors and servo", "together about two thirds of what Chapter 2 allotted (each row %.3f nm along the scan)" % [r for r in O["rows"] if r["row"].startswith("the mirrors' position sensors")][0]["allotted"][0], "no published instrument holds a few picometres over a lot", "wall: no figure", "Y12, Y13"),
+     ("Mask clamping", "re-seating within %.3f nm, load to load" % [r for r in O["rows"] if r["row"].startswith("mask clamping")][0]["allotted"][0], "the only measured figures, from 2009-2011 tools, are 0.62 nm and above", "wall: a published figure far off", "Y12, Y13"),
+     ("The pair's fixed difference", "measured on device patterns and written into one mask at no fewer than 17 places; every other row then at %.3f of Chapter 2's" % F["fp"], "Chapter 2's per-machine figure at 17 places (90th percentile of machines): %.3f / %.3f nm" % (F["p90a"], F["p90x"]), "no design; rests on the reading and the mask writer", "Y12, Y13"),
+     ("The other overlay causes", "each at %.3f of what Chapter 2 reached for its 17 nm machine" % F["f"], "Chapter 2's %d rows, %d of them picked values; none computed for 13 nm" % (F["nrows"], F["npick"]), "an allocation", "Y12, Y13"),
+     ("Lens-error movement, focus and line width", "how far 13 nm lines and contacts move per nm of each lens error under their two pole settings at 0.33; focus and line-width budgets", "not computed", "not done", "Y13"),
+    ]
+    # ------------------------------------------------------------------ the build tests: one per package
+    WALLED = {"Resist": "measuring a resist's blur to a fraction of a nanometre", "Dose": "the source's dose inside a 3 ms window at full power", "Tables": "the tables' error between two layers to a hundredth of a nanometre",
+              "Image re-zeroing reading": "the image's position to a few tenths of a nanometre per reading", "Mirror position sensors and servo": "a mirror's position to picometres over a lot",
+              "Mask clamping": "a mask's seating to a few hundredths of a nanometre", "The pair's fixed difference": "device-pattern overlay to a few tenths of a nanometre at 17 places",
+              "Projection optics": "a mirror's figure and a lens's wavefront to hundredths of a nanometre", "Mask absorber": "a mask's image contrast at 26 nm pitch", "Mirror heaters": "a heated mirror's surface to hundredths of a nanometre", "The other overlay causes": "printed overlay to a few hundredths of a nanometre"}
+    BT = []
+    for i, (name, need, have, state, ids) in enumerate(WP, 1):
+        if name == "Lens-error movement, focus and line width": continue
+        w = WALLED.get(name); BT.append(("CT-%02d" % len(BT) + "x", name, need, ("AT A WALL: " + w + " - no instrument read shows it can be done") if w else "runnable on ordinary instruments, in the drafter's judgement (no instrument figure on file)"))
+    BT = [("CT-%02d" % (j + 1),) + t[1:] for j, t in enumerate(BT)]
+    nwall = sum(1 for t in BT if t[3].startswith("AT A WALL"))
+    # ------------------------------------------------------------------ SPEC13.md
+    md = []; A = md.append
+    A("# Chapter 3 working document, version 0.1: what a 13 nm EUV machine would have to be")
+    A("")
+    A("**A requirement, an allocation against it, and %d open work packages. Not a blueprint, not a design of a machine, and not ASML's design or budget.** Generated by `blueprint13/doc13.py` from the results files of this folder and the ledger; do not edit by hand. Version 0.1 has had NO referee pass; the next step is one fresh hostile pass, with every finding published." % len(WP))
+    A("")
+    A("## Status")
+    A("")
+    A("- The first gate failed: with the only optics in hand, 13 nm lines reach a steepness of %.2f against the bar of 2.0; the finest lines that pass are %.0f nm. With perfect optics at the maker's aperture they reach %.2f; the finest passing is %.0f nm. %s." % (F["lines13_t14"], F["fin_t14"], F["p033"], F["fin_p"], lab(L, "Y5")))
+    A("- So this chapter states top-down what each part must reach, beside what is in hand (%s). Nothing in it is called closed." % lab(L, "Y6"))
+    A("- Every budget here is an ALLOCATION: the overlay rows are Chapter 2's 17 nm rows used as a named stand-in, %d of them picked values; the heat figures are scaled, not modelled; the light chain holds one unsourced allocation (the illuminator's 66%%)." % F["npick"])
+    A("")
+    A("## 1. The requirement, fixed before any calculation (%s)" % lab(L, "Y3"))
+    A("")
+    A("| What | Requirement | Where it comes from |")
+    A("|---|---|---|")
+    A("| Lines | 13 nm | the maker's stated resolution for its 0.33 machines (%s) |" % lab(L, "Y1"))
+    A("| Overlay, layers alike on one wafer table | %.1f nm, a fifth to spare (%.2f nm) | the maker's matched-machine figure for the NXE:3600D; a one-table figure cannot be looser |" % (req["one_nm"], req["alike_target"]))
+    A("| The pair of unlike layers | scored two ways, counted under neither: the machine's part against %.1f nm; the whole pair against %.1f nm 'on product' (%.2f nm with a fifth) | the maker's slide; the scoring is the author's to rule on |" % (req["one_nm"], req["product_nm"], req["product_target"]))
+    A("| Rating | %.0f wafers an hour at %.0f mJ/cm2, a fifth to spare in light | three quarters of the NXE:3600D's 160 |" % (LT["rating_wph"], LT["dose_mJ"]))
+    A("| Image | steepness of at least 2.0 at every field height over 100 nm of focus, every allowance on (5%% flare, 3 nm blur, 0.2 nm jitter, 0.21 nm lens error) | Chapter 2's bar, focus scaled (%s) |" % lab(L, "Y4"))
+    A("")
+    A("## 2. The image (%s, %s)" % (lab(L, "Y8"), lab(L, "Y9")))
+    A("")
+    A("At the target (aperture 0.33, mask lit at 6 degrees, perfect optics plus 0.10-0.21 nm of lens error), 13 nm lines pass the bar only with a resist blur of at most %.1f nm (2%% flare) or %.1f nm (3.5 to 5%% flare): %d of %d settings tried. 14 nm lines pass with a blur of %.1f nm at every flare and lens error tried (%d of %d). Lens error changes no outcome. The modelled absorber gives a mask contrast of %.3f at 26 nm pitch; a 2 nm blur would need at least 0.82, a 3 nm blur more than a perfect binary mask can give. Contacts at 48 nm pitch under four poles pass (%.2f with allowances)." % (F["b13_2"], F["b13_5"], F["n13"], F["nset"], F["b14"], F["n14"], F["nset"], F["c60"], F["c48"]))
+    A("")
+    A("## 3. Light, speed and heat (%s, %s)" % (lab(L, "Y10"), lab(L, "Y11")))
+    A("")
+    A("| Factor of the chain, each counted once | Value | Why |")
+    A("|---|---|---|")
+    for c in LT["chain"]: A("| %s | %.3f | %s |" % (c["factor"], c["value"], c["why"]))
+    A("| **All eight** | **%.3f%%** of the light in band at the source's doorway | |" % F["share"])
+    A("")
+    A("From the start of a lot, with every per-wafer cost (readings, plate reading, calibration, ten readings before the first wafer): %.3f-%.3f W at the wafer with lots falling well, %.3f-%.3f W in the worst listed case. A fifth to spare in the worst case at the end of the mirrors' life (each of eleven reflections losing one part in a hundred: x%.3f) needs a ceiling of %.3f W and **a source of %.0f W in band**, all of it usable (drive laser about %.0f kW at the 2019 efficiency). Spare at that source: %s to %s (worst), %s to %s (lots falling well); %.1f-%.1f wafers an hour in the worst case. The illuminator must pass at least %.1f%% for the bare need; at 500 / 600 W it would need %.1f / %.1f%% for a fifth." % (*well, *worst, F["eol"], F["ceil"], F["src"], F["laser"], pct(sx[0]), pct(sx[1]), pct(sw[0]), pct(sw[1]), *wx, F["ill"], F["i500"], F["i600"]))
+    A("")
+    A("Scan speed %.3f m/s; dose window %.2f ms, %d pulses at 50 kHz. Calibrated tables at that speed (60 seeds, without Chapter 2's 100 ppm force allowance): %.3f / %.3f nm in one exposure, the same as at 0.370 m/s. Heat, SCALED by %.2f from Chapter 2's models, not modelled: heaters about %.0f W, zones about %.1f mW; plates about %d W/m2; a mask model taking out about %.0f%%." % (F["v"], F["win"], F["pulses"], F["tw"], F["tm"], F["lvl"], F["heat"], F["zone"], F["flux"], F["maskcorr"]))
+    A("")
+    A("## 4. The overlay allocation (%s, %s)" % (lab(L, "Y12"), lab(L, "Y13")))
+    A("")
+    A("Chapter 2's %d rows (its 17 nm machine, image re-zeroed from a ten-reading average) give %.3f / %.3f nm for layers alike against its own 1.4 nm. For %.2f nm every row must be **%.3f of Chapter 2's** (%.3f along the scan alone). Held at Chapter 2's values, the %d computed, simulated, sourced and model rows alone take %.3f / %.3f nm; squeezing only the picked rows needs them at %.3f / %.3f of Chapter 2's. The reading allotted %.3f nm holds from the first wafer only with %d readings before it, or with one reading good to %.3f nm (%.2f times finer than published) in a ten-reading average. Unlike layers at the same share are %.3f / %.3f nm, above %.2f already: the pair's machine part has no room for a fixed difference; with Chapter 2's per-machine difference written into a mask at 17 places (%.3f / %.3f nm) it needs every row at %.3f, and the whole pair is then %.3f-%.3f nm against %.2f. Calibrated only, Chapter 2's difference is %.3f nm, more than the whole allocation." % (
+        F["nrows"], F["ch2a"], F["ch2x"], req["alike_target"], F["f"], F["fa"], len(O["rows"]) - F["npick"], F["held_a"], F["held_x"], F["pk_a"], F["pk_x"], F["rd"], F["nrd"], F["one_rd"], F["gap"], F["ua"], F["ux"], req["alike_target"], F["p90a"], F["p90x"], F["fp"], F["whole_lo"], F["whole_hi"], req["product_target"], F["cala"]))
+    A("")
+    A("| Row (Chapter 2's cause) | Type | Chapter 2, along / across (nm) | Allotted (nm) | Gap at a wall |")
+    A("|---|---|---|---|---|")
+    for r in O["rows"]: A("| %s | %s | %.3f / %.3f | %.3f / %.3f | %s |" % (r["row"], r["status"].lower(), *r["chapter2"], *r["allotted"], r["wall"] or ""))
+    A("")
+    A("## 5. The %d work packages, none with a design" % len(WP))
+    A("")
+    A("| Package | What it must meet | What is in hand | State | Ledger |")
+    A("|---|---|---|---|---|")
+    for w in WP: A("| %s | %s | %s | %s | %s |" % w)
+    A("")
+    A("## 6. Build tests: %d, of which %d at a wall" % (len(BT), nwall))
+    A("")
+    A("One test per package; its pass mark is the package's number above. A test is AT A WALL when it needs a measurement no instrument read shows can be made; the rest are classed runnable on the drafter's judgement alone, with no instrument figure on file.")
+    A("")
+    A("| Test | Package | Pass mark | Class |")
+    A("|---|---|---|---|")
+    for t in BT: A("| %s | %s | %s | %s |" % t)
+    A("")
+    A("## 7. What was not found in anything read")
+    A("")
+    for s in ("an unobscured projection design of aperture 0.33 with its prescription", "a production resist's blur", "a mask absorber's contrast at 26 nm pitch", "an illuminator's transmission",
+              "a light source's dose stability inside a few milliseconds at full power", "the repeatability of one image-sensor reading in an EUV machine", "a mask clamp's re-seating on a current machine",
+              "a production machine's overlay budget, row by row"): A("- " + s)
+    A("")
+    A("## 8. The proposal test, the drafter's reading of version 0.1")
+    A("")
+    A("| Condition | The drafter's reading (not a referee's) |")
+    A("|---|---|")
+    A("| P1 Complete | NOT MET. None of the %d packages has a design. |" % len(WP))
+    A("| P2 Closes on paper with a fifth to spare | NOT MET. The image does not pass at the bar's 3 nm resist blur and needs 1.0-1.5 nm, which no published figure shows; light keeps a fifth only at an allotted illuminator share; dose is open; overlay is an allocation on a stand-in; focus and line width are not computed. |")
+    A("| P3 One set of numbers | Not claimed. The document and the page are generated from the same results and compared whole by `check13.py`; no referee has looked for contradictions. |")
+    A("| P4 Feedback hooks | NOT MET. %d of the %d tests are at a wall. |" % (nwall, len(BT)))
+    A("| P5 A fresh hostile referee finds no contradiction | NOT YET RUN. |")
+    A("| P6 Limits stated | Stated: the title, the status, and the list below. |")
+    A("")
+    A("## 9. What is not claimed")
+    A("")
+    for s in ("that a 13 nm machine can be built from this document", "that any budget closes", "that any figure here is ASML's design or budget", "that the overlay rows are 13 nm figures (they are Chapter 2's 17 nm rows)",
+              "that the heat figures are modelled (they are scaled)", "that the 66% illuminator share is sourced", "that the pair of unlike layers keeps a fifth under either scoring", "that a built machine would compete (the author's FORECAST)"): A("- " + s)
+    A("")
+    # ------------------------------------------------------------------ the chapter page
+    def chip(k, t): return '<button class="cite" data-c="%s">%s</button>' % (k, t)
+    P_ = []
+    P_.append('<p class="abstract"><b>Chapter 3 — what a 13-nanometre machine would have to be. Working draft, produced by an AI system and not yet reviewed by the author or by a referee.</b> The question of this chapter: if someone set out to build an EUV scanner that prints lines 13 nanometres wide, the finest the maker states for its machines of aperture 0.33 %s, what would each part have to reach? The answer here is not a design. The first test of the optics in hand failed, so the chapter works top-down: a requirement fixed before any calculation, an allocation of every error against it, and %d work packages, each with the number it must meet and none with a design. Every vendor figure is the maker\'s own statement, not a measurement this dossier can check. Nothing here is ASML\'s design or budget.</p>' % (chip("asml3400c", "ASML NXE:3400C"), len(WP)))
+    P_.append('<div class="kicker teal">CHAPTER 3 · WHAT A 13 nm MACHINE WOULD HAVE TO BE</div>')
+    P_.append('<h2><span class="num">14</span>THE REQUIREMENT, AND THE FIRST GATE</h2>')
+    P_.append('<p>The requirement was fixed before anything was calculated, so that no result could move it. Lines 13 nm wide. Two layers printed alike on one machine and one wafer table must land on each other within %.1f nm, with a fifth to spare: the figure the maker gives for its NXE:3600D when two machines are matched %s, which a single table cannot be looser than. A rating of %.0f wafers an hour at %.0f mJ/cm², three quarters of the 160 the maker states for that machine %s. A fifth to spare on every budget. And the image: lines must keep a steepness of at least 2.0 over 100 nm of focus with every allowance on. These are the drafter\'s choices under a standing delegation from the author, who may overrule any of them.</p>' % (req["one_nm"], chip("smeets2022", "Smeets ’22"), LT["rating_wph"], LT["dose_mJ"], chip("asml3600d", "ASML NXE:3600D")))
+    P_.append('<p>Then the gate: can 13 nm lines be printed with the optics in hand? The only design this dossier holds near this aperture is a six-mirror table from a Zeiss patent %s, recovered and traced: aperture %.4f, the mask lit at %.1f degrees. With it, 13 nm lines reach a steepness of %.2f; the finest lines that pass are %.0f nm. Opened to the maker\'s 0.33, a mirror cuts the beam. Even perfect optics of aperture 0.33, the mask lit at 6 degrees, reach only %.2f, because the mask and the resist take the contrast away before the optics do. So the gate failed, and the chapter does not pretend otherwise. It does not lower the bar and does not rename itself for wider lines; it asks what each part would have to reach.</p>' % (chip("hudyma2008", "Hudyma ’08"), F["ap"], F["ang"], F["lines13_t14"], F["fin_t14"], F["p033"]))
+    P_.append('<h2><span class="num">15</span>THE IMAGE: THE RESIST DECIDES IT</h2>')
+    P_.append('<p>With perfect optics at the target and every other allowance on, 13 nm lines pass only if the resist blurs the image by no more than %.1f nm at 2 percent flare, or %.1f nm at 3.5 to 5 percent. No blur figure for a production resist was found. Lens error between 0.10 and 0.21 nm changes nothing. Lines 14 nm wide would need only %.1f nm of blur. The other way out is the mask: today\'s tantalum absorber, as modelled, gives a contrast of %.2f at this pitch, and absorbers of lower refractive index are reported to give more %s, but no figure at 26 nm pitch was read; a contrast of 0.82 would let a 2 nm blur pass.</p>' % (F["b13_2"], F["b13_5"], F["b14"], F["c60"], chip("erdmann2020", "Erdmann ’20")))
+    P_.append('<h2><span class="num">16</span>LIGHT, SPEED AND HEAT</h2>')
+    P_.append('<p>Light is counted as a chain of eight factors, each named once: four illuminator mirrors, the illuminator\'s geometry (66 percent, an allocation with no source), the mask, six projection mirrors, colour, hydrogen, scatter, and the light held back so the source can hold the dose. Together they pass %.3f percent of the light at the source\'s doorway. Counted from the start of a lot, with every reading and calibration the machine needs, the rating asks for %.2f to %.2f watts at the wafer in the worst case listed. For a fifth to spare when the mirrors have each lost one part in a hundred %s, the source must give <b>%.0f watts in band</b>. The drive laser would be about %.0f kilowatts at the efficiency of 2019 %s. The poles fill a fifth of the pupil, the fill below which the makers\' own paper says their illuminator starts to lose light %s.</p>' % (F["share"], *worst, chip("vankampen2016", "van Kampen ’16"), F["src"], F["laser"], chip("fomenkov2019", "Fomenkov ’19"), chip("bilski2019", "Bilski ’19")))
+    P_.append('<p>The scan runs at %.2f metres a second, about as fast as the 17 nm machine\'s, and simulated tables are no worse for it: %.2f nm of error in one exposure. Each point of the wafer gets %d pulses in %.1f milliseconds, and whether a source holds its dose to 0.35 percent over so short a window is unpublished. The heat is half again the 17 nm machine\'s, scaled rather than modelled: mirror heaters carrying about %.0f watts with each zone steady to about %.1f milliwatts, wafer cooling plates taking about %d watts a square metre, and a model of the mask\'s heating that takes out about %.0f percent of it. None of these has a design.</p>' % (F["v"], F["tw"], F["pulses"], F["win"], F["heat"], F["zone"], F["flux"], F["maskcorr"]))
+    P_.append('<h2><span class="num">17</span>OVERLAY: EVERY ERROR A THIRD SMALLER</h2>')
+    P_.append('<p>No 13 nm machine has been designed, so its overlay errors cannot be computed. Instead the %d error sources found for the 17 nm machine are used as a named stand-in: the same causes, the same way of adding them. There they come to %.2f nm against that machine\'s 1.4 nm. To keep a fifth under 1.1 nm every one of them must be <b>%.2f of what the 17 nm design reached</b>. Squeezing only the %d values that were picked rather than computed does not do it across the scan. The reading the machine uses to re-zero its image must be good to %.2f nm in an average of ten, %.1f times finer than the one published figure %s, or be repeated %d times before the first wafer of every lot. A mask must re-seat on its clamp within %.2f nm; the only measurements read, from early tools, are 0.62 nm and above %s. For the pair of layers a chip actually uses, lines over contacts, every error must be %.2f of the 17 nm figure, and the difference between the two illuminations must be measured on the device patterns and written into one mask at no fewer than 17 places. %d of the error sources rest on a figure nobody publishes or on a published figure far from what is allotted.</p>' % (F["nrows"], F["ch2x"], F["f"], F["npick"], F["one_rd"], F["gap"], chip("pmj2019", "PMJ ’19"), F["nrd"], [r for r in O["rows"] if r["row"].startswith("mask clamping")][0]["allotted"][0], chip("lee2011", "Lee ’11"), F["fp"], F["walls"]))
+    P_.append('<h2><span class="num">18</span>WHERE THIS CHAPTER STANDS</h2>')
+    P_.append('<p>What this chapter is: a requirement drawn from the maker\'s published figures, an allocation against it, and %d work packages, each with the number it must meet. What it is not: a blueprint, a design, or anything that closes. None of the packages has a design. Of the %d build tests, %d need a measurement no instrument read shows can be made. The overlay figures are the 17 nm machine\'s, scaled; the heat figures are scaled; the illuminator\'s share is an allocation; focus, line width and how far patterns move per lens error at the new aperture were not worked out. Against the dossier\'s proposal test this version meets no condition but the last, that its limits are stated. The next step is a fresh hostile referee, whose findings will be published here in full. The working document, with its tables, is <a href="https://github.com/m4gr4th34/dossier-EUV-001/blob/main/blueprint13/SPEC13.md">blueprint13/SPEC13.md</a> in the repository.</p>' % (len(WP), len(BT), nwall))
+    body = "\n\n".join(P_)
+    used = sorted(set(k for k in CARDS if 'data-c="%s"' % k in body)); assert used == sorted(CARDS), set(CARDS) - set(used)
+    cj = json.dumps({k: CARDS[k] for k in used}, ensure_ascii=False, indent=1); assert '</' not in cj
+    page = ('<!--edition\neyebrow: An Open Dossier · <b>EUV-001</b> · Chapter 3\ntitle: What a 13 nm EUV Scanner Would Have to Be\nbyline: Irfan Ali-Khan — Independent Researcher\nactive: lineage.html\n-->\n<!--slot:body-->\n'
+            + body + '\n<!--/slot:body-->\n<!--slot:cites-->\n<!-- cite fields. who / what / src. Re-stated in full in this chapter; never a back-reference. GENERATED by blueprint13/doc13.py. -->\n<script type="application/json" id="cites-data">\n'
+            + cj + '\n</script>\n<!--/slot:cites-->\n<!--slot:foot-->\n\n<footer>\n  <b>About this chapter:</b> Chapter 3 of Dossier EUV-001, on its own page. It is a living page: it stays open, is amended as the work goes on, and carries no DOI. Its arithmetic is recomputed by the verification console on <a href="index.html#verify">the front page</a>; every finding is on the <a href="dossier.html">audit trail</a>; all chapters are listed <a href="lineage.html">here</a>. This page is generated from the chapter\'s results files by blueprint13/doc13.py.\n  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) on 12 and 13 December 2026; not yet reviewed by the author. Nothing here is ASML\'s design or budget.</span>\n</footer>\n\n<!--/slot:foot-->\n')
+    return "\n".join(md), page, dict(packages=len(WP), tests=len(BT), walls=nwall)
+if __name__ == "__main__":
+    md, page, n = render()
+    open(os.path.join(HERE, 'SPEC13.md'), 'w', encoding='utf-8').write(md); open(os.path.join(REPO, 'editions', 'chapter-3.source.html'), 'w', encoding='utf-8').write(page)
+    print("wrote SPEC13.md (%d lines) and editions/chapter-3.source.html (%d bytes): %d packages, %d tests, %d at a wall" % (md.count("\n") + 1, len(page), n["packages"], n["tests"], n["walls"]))

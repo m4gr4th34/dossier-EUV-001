@@ -14,5 +14,7 @@ to be, top-down, and how far what is public is from it. Ledger rows of this chap
 | `image13.py`, `image13.results.json` | The image at the target (aperture 0.33, mask at 6 degrees, perfect optics plus lens error): which resist blur, flare and lens error let 13 nm and 14 nm lines pass the bar; the mask contrast each blur needs; the absorber's height. Three checks, about two minutes. | Y7, Y8, Y9 |
 | `light13.py`, `light13.results.json` | Light, speed and heat for 120 wafers an hour at 30 mJ/cm2: the chain with every factor named once, the watts from the start of a lot, the source for a fifth to spare at the end of the mirrors' life, the tables at that speed, and heat scaled from Chapter 2. Four checks, about three minutes. | Y10, Y11 |
 | `overlay13.py`, `overlay13.results.json` | The overlay allocation against 1.1 nm with a fifth, on Chapter 2's 34 rows as a stand-in: the common share, the picked rows squeezed, the readings needed from the first wafer, the room for the pair's fixed difference, the rows at a wall. Four checks, about two minutes. | Y12, Y13 |
+| `doc13.py`, `SPEC13.md`, `../editions/chapter-3.source.html` | The chapter's working document, version 0.1, and its living page, both GENERATED from the four results files and the ledger. Never edit them by hand. | Y14 |
+| `check13.py` | The checker: results valid and newer than their scripts; both generated files equal to `doc13.render()` whole; ledger labels; citation cards. `--measure` changes every number in turn. Run it before any commit that touches Chapter 3. | Y14 |
 
-No checker yet: `../blueprint/consistency.py` does not read this folder. Run 5 of chain 11 builds the document's checker.
+`../blueprint/consistency.py` does not read this folder; `check13.py` is Chapter 3's checker.
