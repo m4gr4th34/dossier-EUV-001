@@ -47,7 +47,7 @@ active: lineage.html
 
 <h2><span class="num">21</span>THE AUTHOR’S RULING: 13 NANOMETRES</h2>
 
-<p>After the second review the author ruled that the target is 13 nm lines, the resolution the maker states for these machines, with the image judged at the blur of the best published resist, since the resist is not part of the machine. The best calibrated figure read is a blur of 3.35 nm, for a metal-oxide resist <button class="cite" data-c="maas2018">Maas ’18</button>. At that blur, 13 nm lines get no focus at all under the old, strict bar. The bar is now set as the second review asked: by making the model match the one measured process window with the same flare, and with that measurement’s own resist blur. No source states that blur; values assumed in print for such resists run from 2.5 to 5 nm. So the calculation was run across that range. <b>13 nm lines pass, with the 80 nm of focus required, if the measured resist blurred by 4.4 nm or more, and keep a fifth to spare from 4.6 nm.</b> The 2016 report of 13 nm lines printed with about 150 nm of focus <button class="cite" data-c="smeets2016">Smeets ’16</button> fits the same model only if that blur was a little above 5 nm, and then 13 nm lines pass. So the answer is not yet yes or no: it turns on one published number about a resist, not on the machine.</p>
+<p>After the second review the author ruled that the target is 13 nm lines, the resolution the maker states for these machines, with the image judged at the blur of the best published resist, since the resist is not part of the machine. The best calibrated figure read is a blur of 3.35 nm, for a metal-oxide resist <button class="cite" data-c="maas2018">Maas ’18</button>. At that blur, 13 nm lines get no focus at all under the old, strict bar. The bar is now set as the second review asked: by making the model match the one measured process window with the same flare, and with that measurement’s own resist blur. No source states that blur; values assumed in print for such resists run from 2.5 to 5 nm. So the calculation was run across that range. <b>13 nm lines pass, with the 80 nm of focus required, if the measured resist blurred by 4.4 nm or more, and keep a fifth to spare from 4.6 nm.</b> The 2016 report of 13 nm lines printed with about 150 nm of focus <button class="cite" data-c="smeets2016">Smeets ’16</button> fits the same model only if that blur was a little above 5 nm, and then 13 nm lines pass. So the answer turns on one number about a resist, not on the machine. The published figures for such resists all lie above the threshold: an acid diffusion length of 4.9 nm fitted to one resist maker’s resist <button class="cite" data-c="dow2013">Dow ’13</button>, a three-dimensional 9.5 nm in a standard research resist <button class="cite" data-c="kozawa2013">Kozawa ’13</button>, and 5 to 10 nm called typical. Taken as the measured resist’s blur, any of them gives 13 nm lines 130 to 196 nm of focus, with a fifth to spare. Only the 2 nm the scanner maker assumes for a future high-NA resist <button class="cite" data-c="vanschoot2022">van Schoot ’22</button> falls below. So 13 nm lines are <b>expected to pass, not shown to</b>: those figures describe 2013 resists, not the one measured in 2022, and a diffusion length is not quite the model’s blur.</p>
 
 <p>The repairs the second review found within reach were made on one basis. The readings that re-zero the image before each lot are now sized on the error that binds: 53 of them, each 2.3 times finer than the one published figure, and a light source of 610 watts (a 52.5 kW drive laser at the 2019 efficiency). The heat figures now describe one operating state: 62.7 watts carried by the mirror heaters with fresh mirrors, each zone steady to 2.43 milliwatts. None of this has been reviewed, and none of it supplies a design: Chapter 3 remains a requirement, an allocation and sixteen open work packages, not a blueprint.</p>
 <!--/slot:body-->
@@ -75,6 +75,11 @@ active: lineage.html
   "what": "The makers' own paper on imaging at the high aperture of 0.55, not 0.33. It says the lowest pupil fill at which that illuminator loses no light is about 20 percent and calls a fixed dipole at 14 percent lossy, without giving a figure. This chapter applies that fill, as its own assumption, to an illuminator for aperture 0.33; it is also why the illuminator's 66 percent stays an allocation.",
   "src": "Bilski, B. et al., ‘High-NA EUV imaging: challenges and outlook’, Proc. SPIE 11177, 35th European Mask and Lithography Conference (2019), doi:10.1117/12.2536329"
  },
+ "dow2013": {
+  "who": "Dow (authors not read), J. Photopolym. Sci. Technol. 2013",
+  "what": "A resist maker's paper on chemically amplified EUV resists reporting an acid diffusion length of 4.9 nm, fitted with a commercial stochastic resist simulator to one of its resists; the same group put EUV resists' acid diffusion at 5-10 nm. Read only as search excerpts (the journal's site refused the reader). Here it is the published figure nearest the blur of the measured resist this chapter calibrates its image bar against, and it lies above the 4.4 nm at which 13 nm lines begin to pass.",
+  "src": "J. Photopolym. Sci. Technol. 26(5), 605-610 (2013), doi:10.2494/photopolymer.26.605"
+ },
  "fomenkov2019": {
   "who": "Fomenkov (ASML Fellow, 2019)",
   "what": "Slides giving one fully stated operating point of a shipped light source: 21.5 kW of drive laser on the tin droplets at 50 kHz for 250 W out. This chapter scales the drive laser from that ratio; no source of the 550-600 W this chapter asks for is designed here.",
@@ -84,6 +89,11 @@ active: lineage.html
   "who": "Hudyma, Mann & Dinger (Carl Zeiss SMT patent, granted 2008; priority 1999)",
   "what": "A Zeiss patent tabulating six-mirror EUV projection designs up to aperture 0.30. Its Table 14, recovered from scrambled machine text and traced by this dossier, is the only optics in hand: aperture 0.2965, the mask lit at 9.3 degrees, 0.21 to 0.28 nm of wavefront error. Here it is a named stand-in for layout, not the design a 13 nm machine needs.",
   "src": "US Patent 7,375,798 B2, ‘Projection system for EUV lithography’, filed 24 Jan 2007, https://patents.google.com/patent/US7375798"
+ },
+ "kozawa2013": {
+  "who": "Kozawa, Santillan & Itani (2013)",
+  "what": "A measurement of acid diffusion in line-and-space patterns printed with EUV in a standard research resist, giving a three-dimensional diffusion length of 9.5 nm for 21 nm lines. Abstract read; the definition of the length is not given there. Here, read along one axis (about 5.5 nm), it is a second published figure above the 13 nm lines' threshold.",
+  "src": "Jpn. J. Appl. Phys. 52, 076501 (2013), doi:10.7567/JJAP.52.076501"
  },
  "lee2011": {
   "who": "Lee et al. (Hynix, 2011)",
@@ -124,6 +134,11 @@ active: lineage.html
   "who": "van Kampen (ASML Research, 2016)",
   "what": "Workshop slides on the lifetime of EUV optics: one percent of reflectivity lost per mirror costs about ten percent of the machine's productivity. That each of the chapter's eleven reflections may lose one part in a hundred by the end of the mirrors' life, and that the source is sized for it, is this dossier's reading of those slides, not their statement.",
   "src": "‘EUV optics lifetime’, PXRNMS Workshop, University of Twente, 10 Nov 2016, https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/oral-presentations/van-kampen-pxrnms-2016-optics-lifetime.pdf"
+ },
+ "vanschoot2022": {
+  "who": "J. van Schoot (ASML), EUVL Workshop 2022, slides",
+  "what": "Slides on high-NA EUV that assume, for a future 20 nm thick chemically amplified resist, a blur of 2 nm (one sigma). An assumption about a resist not yet made, not a measurement; it is the one figure read below the 13 nm lines' threshold, and it describes a different resist from the one measured in 2022.",
+  "src": "https://euvlitho.com/2022/P3.pdf"
  }
 }
 </script>

@@ -1,0 +1,84 @@
+{
+ "caveat": "a published 'diffusion length' is not shown to be the model's Gaussian blur; the resists are not the one measured in 2022",
+ "rows": {
+  "0.02": [
+   {
+    "anchor_blur_nm": 2.0,
+    "bar": 2.11,
+    "keeps_a_fifth": false,
+    "lines13_nm": 0,
+    "passes": false,
+    "source": "assumed for a future resist (maker's 2022 slides)",
+    "spare_percent": null
+   },
+   {
+    "anchor_blur_nm": 4.9,
+    "bar": 1.435,
+    "keeps_a_fifth": true,
+    "lines13_nm": 130,
+    "passes": true,
+    "source": "fitted, one company's EUV resist (2013)",
+    "spare_percent": 38.5
+   },
+   {
+    "anchor_blur_nm": 5.5,
+    "bar": 1.272,
+    "keeps_a_fifth": true,
+    "lines13_nm": 180,
+    "passes": true,
+    "source": "the 2013 standard resist, one axis if 9.5 nm is three-dimensional",
+    "spare_percent": 55.6
+   },
+   {
+    "anchor_blur_nm": 5.77,
+    "bar": 1.198,
+    "keeps_a_fifth": true,
+    "lines13_nm": 191,
+    "passes": true,
+    "source": "upper end of 'typical' 5-10 nm, one axis if three-dimensional",
+    "spare_percent": 58.1
+   }
+  ],
+  "0.05": [
+   {
+    "anchor_blur_nm": 2.0,
+    "bar": 2.045,
+    "keeps_a_fifth": false,
+    "lines13_nm": 0,
+    "passes": false,
+    "source": "assumed for a future resist (maker's 2022 slides)",
+    "spare_percent": null
+   },
+   {
+    "anchor_blur_nm": 4.9,
+    "bar": 1.394,
+    "keeps_a_fifth": true,
+    "lines13_nm": 132,
+    "passes": true,
+    "source": "fitted, one company's EUV resist (2013)",
+    "spare_percent": 39.6
+   },
+   {
+    "anchor_blur_nm": 5.5,
+    "bar": 1.235,
+    "keeps_a_fifth": true,
+    "lines13_nm": 176,
+    "passes": true,
+    "source": "the 2013 standard resist, one axis if 9.5 nm is three-dimensional",
+    "spare_percent": 54.5
+   },
+   {
+    "anchor_blur_nm": 5.77,
+    "bar": 1.16,
+    "keeps_a_fifth": true,
+    "lines13_nm": 196,
+    "passes": true,
+    "source": "upper end of 'typical' 5-10 nm, one axis if three-dimensional",
+    "spare_percent": 59.2
+   }
+  ]
+ },
+ "script_sha256": "1686f67638a8bdefedadb110e6b08f724fcc74d0bd3bd32aff3f2c67cb36aa80",
+ "threshold_nm": 4.41,
+ "validation_ok": true
+}

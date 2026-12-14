@@ -1961,6 +1961,14 @@ verification script, and its claim ledger all live here.
   SPEC13 / page: a status bullet, the section 'After the second review: the author's ruling (2026-12-14) and the work it
   asked for' after section 0, page section 21; v0.2's own sections keep their 14 nm wording as the record. NOT reviewed;
   NOTHING scheduled. 971 checks (968 numeric).
+  **AUTHOR, 2026-12-14 15:09 PT: "yes" (to searching for a published CAR blur).** `Y26` (REPORTED: Dow, JPST 26(5) 605 (2013),
+  doi:10.2494/photopolymer.26.605, authors NOT read, 4.9 nm acid diffusion length fitted with PROLITH SRM; 5-10 nm 'typical';
+  Kozawa, Santillan & Itani, JJAP 52 076501 (2013), 9.5 nm three-dimensional; van Schoot (ASML) EUVL 2022 slides ASSUME 2 nm
+  for a future high-NA CAR), `Y27` (OPEN-UNVERIFIED, `blueprint13/blur13.py` + results, four checks, bar grid widened to
+  1.00-2.40): every MEASURED or FITTED figure is above the 4.41 nm threshold; 13 nm lines then hold 130-196 nm (a fifth needs 100)
+  - EXPECTED TO PASS, NOT SHOWN (diffusion length is not shown to be the model's sigma; 2013 resists, not the 2022 anchor's;
+  thin mask). Say exactly that, never 'passes'. Cards dow2013, kozawa2013, vanschoot2022. 972 checks (969 numeric). Unreviewed;
+  nothing scheduled.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design

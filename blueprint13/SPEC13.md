@@ -4,7 +4,7 @@
 
 ## Status of version 0.2
 
-- **AUTHOR'S RULING (2026-12-14), after the second review: the requirement is 13 nm lines again** - the resolution the maker states for these machines - with the image judged at the best published resist blur, 3.35 nm (Y24 (OPEN-UNVERIFIED)). Under it 13 nm lines are UNDETERMINED with a threshold: they pass if the one measured window's own resist blurred by 4.4 nm or more, which no source states. The source the reachable repairs ask for is 610 W. See 'After the second review' below section 0; nothing of it has been reviewed.
+- **AUTHOR'S RULING (2026-12-14), after the second review: the requirement is 13 nm lines again** - the resolution the maker states for these machines - with the image judged at the best published resist blur, 3.35 nm (Y24 (OPEN-UNVERIFIED)). Under it 13 nm lines are UNDETERMINED with a threshold: they pass if the one measured window's own resist blurred by 4.4 nm or more, which no source states; every published figure for such resists read lies above it (Y27 (OPEN-UNVERIFIED)), so they are EXPECTED to pass, not shown to. The source the reachable repairs ask for is 610 W. See 'After the second review' below section 0; nothing of it has been reviewed.
 - **SECOND REFEREE PASS (2026-12-14): version 0.2 FAILED - 18 findings (5 major, 9 moderate, 4 minor); the referee scored P1-P5 NOT MET, P6 MET. It is kept AS REFEREED, not reworked: everything below section 0 is the text the referee read, and section 0 says what in it is withdrawn.** The drafter reproduced 28 of the referee's 28 figures with his own code (Y22 (OPEN-UNVERIFIED)). The image result of version 0.2 - '14 nm lines pass at a 3 nm blur, 13 nm lines fail at every blur' - is WITHDRAWN: it is UNDETERMINED, because it hangs on the blur of the anchor measurement's own resist, which no source read gives.
 
 - **The requirement was re-read AFTER version 0.1 failed its review**, at the author's direction of 2026-12-13 ('do deep research on what the typical use case is, and use that to decide how to fix this'). The decisions are the drafter's under that direction (Y19 (OPEN-UNVERIFIED)); each is printed with the facts against it, and every figure under the old requirement is printed beside the new one.
@@ -75,6 +75,17 @@ Asked whether 14 nm lines 'do it' or the chapter keeps working at 13 nm, the aut
 | 5.00 nm | 1.410 | 136 nm: passes | 1.360 | 140 nm: passes |
 
 **13 nm lines pass once the measured chemically amplified resist blurred by 4.4 nm or more, and keep a fifth from 4.6 nm.** The 2016 report of 13 nm lines with about 150 nm of focus implies a bar of 1.375 / 1.325 (2% / 5% flare); the 2022 window reaches that bar only if its resist blurred a little more than 5 nm - so the two measurements agree with each other only then, and then 13 nm lines pass. That is the strongest statement the evidence allows: UNDETERMINED, with a threshold that sits inside the range assumed in print, and one published number (the blur of a named chemically amplified resist) would settle it.
+
+**What is published on that blur (Y26 (REPORTED), Y27 (OPEN-UNVERIFIED)).** No source gives the blur of the measured resist. Published figures for chemically amplified EUV resists, each taken as that resist's Gaussian blur:
+
+| Published figure | Taken as | Bar (2% / 5% flare) | 13 nm lines, 2% / 5% (need 80 nm) |
+|---|---|---|---|
+| assumed for a future resist (maker's 2022 slides) | 2.00 nm | 2.110 / 2.045 | 0 / 0 nm |
+| fitted, one company's EUV resist (2013) | 4.90 nm | 1.435 / 1.394 | 130 / 132 nm |
+| the 2013 standard resist, one axis if 9.5 nm is three-dimensional | 5.50 nm | 1.272 / 1.235 | 180 / 176 nm |
+| upper end of 'typical' 5-10 nm, one axis if three-dimensional | 5.77 nm | 1.198 / 1.160 | 191 / 196 nm |
+
+**Every measured or fitted figure read lies above the threshold, and with any of them 13 nm lines hold 130-196 nm of focus - expected to pass with a fifth to spare; only the 2 nm assumed for a future high-NA resist gives none.** That is an expectation, not a result: a published 'diffusion length' is not shown to equal the model's Gaussian blur, which also lumps in electron spread and development; the figures belong to 2013 resists, not the one measured in 2022, and resists have improved since, which would lower the blur toward the threshold; and the image model uses a thin mask. One calibrated blur for the measured resist would settle it.
 
 **The light, the readings and the overlay share, on one basis (second review, finding 4).** The readings before each lot are now set by the binding row (the scale across the scan), and the source is iterated with the heat it brings into the overlay rows until it stands still: 53 readings before the first wafer of a lot; one reading good to 0.596 nm in a ten-reading average, 2.28 times finer than the one published figure; **source 610 W** (laser 52.5 kW at the 2019 efficiency); the worst listed case keeps 20.5-32.1%, 15.8% at the low end of the inferred share (not a fifth); scan 0.406 / 0.363 m/s; shortest dose window 2.46 ms (123 pulses at 50 kHz). Overlay at that heat: layers alike 1.379 / 1.406 nm, unlike 1.535 / 1.489 nm, against 0.80 nm with a fifth to spare; every row must come to 0.569 of its stand-in - 0.936 of Chapter 2's for the heat rows, 0.886 for mask height, 0.569 for the rest.
 

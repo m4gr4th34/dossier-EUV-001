@@ -5991,6 +5991,12 @@
     "hi": 2.29
    },
    {
+    "label": "Second rung: a three-dimensional diffusion length of 9.5 nm is about 5.5 nm along one axis",
+    "expr": "9.5 / sqrt(3)",
+    "lo": 5.48,
+    "hi": 5.49
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
