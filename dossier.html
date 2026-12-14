@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 92 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>175 resolved · 199 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>176 resolved · 200 open</b></span>
   </div>
 
 <section>
@@ -2307,6 +2307,16 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Chapter 3, for the author: specify the machine at 14 nm lines instead?</summary>
     <div class="body">14 nm lines are the finest lines read about on chips of the 5 nm generation and need only a 2 nm resist blur with today’s mask; 13 nm lines need a resist or a mask nobody has published. Changing the chapter’s line width now would change its requirement after a result was seen, which the drafter may not do. The chapter keeps 13 nm unless the author rules otherwise. Ledger Y3, Y9.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 3: the rating of 120 wafers an hour at 30 mJ/cm² asks for a 550 W source, a 66 percent illuminator and heat a half again Chapter 2’s</summary>
+    <div class="body">Counted from the start of a lot, with every per-wafer cost and the light held back for dose counted once, the rating needs 1.889 to 2.018 W at the wafer in the worst listed case; a fifth to spare at the end of the mirrors’ life needs 550 W in band at the source’s doorway. The illuminator’s 66 percent is still an allocation with no source, the dose window of 3.05 ms is unpublished territory, and the heat figures are scaled from Chapter 2, not modelled. Recorded as ledger rows Y10 and Y11.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Chapter 3: speed does not limit the tables</summary>
+    <div class="body">At 0.366 m/s the calibrated tables give 0.108 / 0.051 nm in one exposure, the same as at Chapter 2’s 0.370 m/s within 2 percent (60 seeds; Chapter 2’s 100 ppm force allowance is added in the overlay run).</div>
   </details>
 </section>
 

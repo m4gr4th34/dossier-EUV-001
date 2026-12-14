@@ -1858,6 +1858,17 @@ verification script, and its claim ledger all live here.
   blur. NOT DONE (carried to run 4): pattern movement per lens error for the two settings at 0.33; focus and line-width allowances as
   budgets. FOR THE AUTHOR: whether to specify the machine at 14 nm instead (the drafter may not change Y3 after a result). Audit: two new
   OPEN. 950 checks (947 numeric); 175 resolved / 199 open. NEXT: run 3, light, speed and heat top-down (QUEUE 13 row 3).
+  Chain 11 run 3 (2026-12-13, in the session) - **LIGHT, SPEED, HEAT, TOP-DOWN: THE RATING ASKS FOR A 550 W SOURCE.** `Y10` (OPEN-UNVERIFIED,
+  `blueprint13/light13.py` + results, four checks, ~3 min; no model edited; table routine copied from light17 with the arc radius as an
+  argument) and `Y11` (OPEN-UNVERIFIED position: the light/heat work packages). CHAIN, each factor once in text and script: 0.67^4,
+  illuminator 0.66 (allocation), mask 0.65, 0.67^6, colour 0.80, hydrogen 0.97, scatter 0.95, dose hold-back 0.90 (once; NOT also in the
+  source) = 0.519%; end of life x0.895. Arc 26 mm (Table 14 stand-in), scan 37.48 mm; per wafer readings 0.16-0.84 s, plate 0.10, calibration
+  0.2, START OF LOT ten readings before the first wafer (0.064-0.336 s a wafer); worst case a slot idling a lot. NEEDED 1.748-1.858 W (well),
+  1.889-2.018 W (worst); ceiling for a fifth 2.523 W -> SOURCE 550 W in band at the doorway, all usable (laser 47.3 kW). Spare +21.0 to +26.1% worst;
+  132.9-137.8 wph worst. Speed 0.366 m/s (mask 1.46); dose 153 pulses / 3.05 ms (OPEN: source loop). Tables (60 seeds, no 100 ppm): 0.108 / 0.051 nm,
+  drift pair 0.271 - speed does not limit them. HEAT SCALED (x1.483, NOT modelled): heaters 56.5 W, zones ~1.62 mW; plates 21948 W/m2, 24.6 K;
+  pattern 0.300 nm; mask model must take out 84.2%. Audit: one new OPEN, one RESOLVED. 956 checks (953 numeric); 176 resolved / 200 open.
+  NEXT: run 4, overlay allocation top-down vs 1.1 nm (QUEUE 13 row 4).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1883,7 +1894,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 175 RESOLVED and 199 OPEN (including
+  `editions/dossier.source.html` publishes 176 RESOLVED and 200 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

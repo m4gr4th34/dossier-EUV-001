@@ -979,9 +979,15 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Second rung: a mask contrast of 0.828 is needed at a 2 nm blur and 5 percent flare
 - [PASS] Second rung: a mask contrast of 0.816 is needed at a 2 nm blur and 3.5 percent flare
 - [PASS] Second rung: a mask contrast of 0.775 is needed at a 1.5 nm blur and 3.5 percent flare
+- [PASS] Second rung: 0.519 percent of the doorway's light reaches the wafer through all eight factors of the chain, each counted once
+- [PASS] Second rung: the ceiling for a fifth to spare in the worst listed case is 2.523 W at the wafer
+- [PASS] Second rung: a source of 550 W gives 2.555 W at the wafer at the end of the mirrors' life
+- [PASS] Second rung: at 2.854 W fresh the scan runs at 0.366 m/s at 30 mJ/cm2
+- [PASS] Second rung: the drive laser for a 550 W source is about 47.3 kW at the 2019 efficiency
+- [PASS] Second rung: at a 500 W source the illuminator would have to pass 71.7 percent for a fifth
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 950 checks · 950 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 956 checks · 956 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

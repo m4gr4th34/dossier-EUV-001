@@ -5865,6 +5865,42 @@
     "hi": 0.778
    },
    {
+    "label": "Second rung: 0.519 percent of the doorway's light reaches the wafer through all eight factors of the chain, each counted once",
+    "expr": "100 * 0.67 ** 10 * 0.66 * 0.65 * 0.80 * 0.97 * 0.95 * 0.90",
+    "lo": 0.517,
+    "hi": 0.521
+   },
+   {
+    "label": "Second rung: the ceiling for a fifth to spare in the worst listed case is 2.523 W at the wafer",
+    "expr": "2.018 / 0.8",
+    "lo": 2.521,
+    "hi": 2.524
+   },
+   {
+    "label": "Second rung: a source of 550 W gives 2.555 W at the wafer at the end of the mirrors' life",
+    "expr": "550 * 0.67 ** 10 * 0.66 * 0.65 * 0.80 * 0.97 * 0.95 * 0.90 * 0.99 ** 11",
+    "lo": 2.55,
+    "hi": 2.56
+   },
+   {
+    "label": "Second rung: at 2.854 W fresh the scan runs at 0.366 m/s at 30 mJ/cm2",
+    "expr": "550 * 0.67 ** 10 * 0.66 * 0.65 * 0.80 * 0.97 * 0.95 * 0.90 / (300 * 0.026)",
+    "lo": 0.364,
+    "hi": 0.368
+   },
+   {
+    "label": "Second rung: the drive laser for a 550 W source is about 47.3 kW at the 2019 efficiency",
+    "expr": "21.5 * 550 / 250",
+    "lo": 47.2,
+    "hi": 47.4
+   },
+   {
+    "label": "Second rung: at a 500 W source the illuminator would have to pass 71.7 percent for a fifth",
+    "expr": "100 * 0.66 * 2.5225 / (500 * 0.67 ** 10 * 0.66 * 0.65 * 0.80 * 0.97 * 0.95 * 0.90 * 0.99 ** 11)",
+    "lo": 71.5,
+    "hi": 71.9
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,
