@@ -16,6 +16,8 @@ to be, top-down, and how far what is public is from it. Ledger rows of this chap
 | `overlay13.py`, `overlay13.results.json` | The overlay allocation against 1.1 nm with a fifth, on Chapter 2's 34 rows as a stand-in: the common share, the picked rows squeezed, the readings needed from the first wafer, the room for the pair's fixed difference, the rows at a wall. Four checks, about two minutes. | Y12, Y13 |
 | `doc13.py`, `SPEC13.md`, `../editions/chapter-3.source.html` | The chapter's working document, version 0.1, and its living page, both GENERATED from the four results files and the ledger. Never edit them by hand. | Y14 |
 | `review13.py`, `review13.results.json`, `referee/` | The first referee pass (report, findings, figures, scripts, kept whole) and the drafter's reruns of its figures. | Y15, Y16 |
+| `anchor13.py`, `anchor13.results.json` | The image model and its bar checked against the two published windows; the bar that reproduces the measured one. | Y18 |
+| `fix13.py`, `fix13.results.json` | Version 0.2's figures: the re-read requirement, rows at this machine's heat and mask angle, readings counted in light, one operating point, heat from Chapter 2's end-of-life state. | Y20 |
 | `check13.py` | The checker: results valid and newer than their scripts; both generated files equal to `doc13.render()` whole; ledger labels; citation cards. `--measure` changes every number in turn. Run it before any commit that touches Chapter 3. | Y14 |
 
 `../blueprint/consistency.py` does not read this folder; `check13.py` is Chapter 3's checker.

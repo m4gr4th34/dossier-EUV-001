@@ -16,7 +16,7 @@ _ledger = functools.lru_cache(maxsize=1)(lambda: {r[0]: r[4] for r in csv.reader
 FILES = (os.path.join(HERE, 'SPEC13.md'), os.path.join(REPO, 'editions', 'chapter-3.source.html'))
 def problems(texts=None):
     out = []
-    for k in doc13.RESULTS + ("review13",):
+    for k in doc13.RESULTS + doc13.RESULTS02:
         R = json.load(open(os.path.join(HERE, k + '.results.json')))
         if not R.get("validation_ok"): out.append(k + ": not marked valid")
         if R.get("script_sha256") != hashlib.sha256(open(os.path.join(HERE, k + '.py'), 'rb').read()).hexdigest(): out.append(k + ": results older than the script - re-run " + k + ".py")
@@ -42,5 +42,5 @@ if __name__ == "__main__":
     p = problems()
     for x in p: print("FAIL: " + x)
     if p: sys.exit(1)
-    print("check13: ALL CONSISTENT (5 results files, SPEC13.md and chapter-3.source.html whole, ledger labels, citation cards)")
+    print("check13: ALL CONSISTENT (7 results files, SPEC13.md and chapter-3.source.html whole, ledger labels, citation cards)")
     if "--measure" in sys.argv: n, c = measure(); print("measured: %d of %d single changes to a number in the two files noticed" % (c, n))

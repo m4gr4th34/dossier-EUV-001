@@ -5925,6 +5925,36 @@
     "hi": 0.621
    },
    {
+    "label": "Second rung: Chapter 2's 140 nm of focus scaled to aperture 0.33 is 80 nm",
+    "expr": "140 * (0.25 / 0.33) ** 2",
+    "lo": 80.0,
+    "hi": 81.0
+   },
+   {
+    "label": "Second rung: 1.0 nm with a fifth to spare leaves 0.80 nm, a share of 0.575 of the 1.391 nm the rows give at this machine",
+    "expr": "0.80 / 1.391",
+    "lo": 0.574,
+    "hi": 0.576
+   },
+   {
+    "label": "Second rung: a ten-reading average at 0.247 nm needs one reading good to 0.782 nm, 1.74 times finer than 1.36 nm",
+    "expr": "1.36 / (0.247 * sqrt(10))",
+    "lo": 1.73,
+    "hi": 1.75
+   },
+   {
+    "label": "Second rung: one reading of 1.36 nm needs 31 readings averaged to reach 0.247 nm",
+    "expr": "(1.36 / 0.247) ** 2",
+    "lo": 30.0,
+    "hi": 31.0
+   },
+   {
+    "label": "Second rung: the mask-height row grows by the ratio of the tangents of 6 and 3.86 degrees, 1.558",
+    "expr": "(sin_deg(6) / sqrt(1 - sin_deg(6) ** 2)) / (sin_deg(3.86) / sqrt(1 - sin_deg(3.86) ** 2))",
+    "lo": 1.55,
+    "hi": 1.56
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

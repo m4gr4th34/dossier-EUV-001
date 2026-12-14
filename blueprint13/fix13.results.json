@@ -1,0 +1,893 @@
+{
+ "heat": {
+  "carried_W": 63.7,
+  "mask_raw_nm": [
+   0.405,
+   1.42
+  ],
+  "note": "SCALED, not modelled: Chapter 2's leaf heaters at the end of mirror life (40.7 W, 3.7 mW a zone at 1.924 W on the wafer) taken in proportion to the light on the wafer at the fresh ceiling; the zone figure taken inversely, which is unchecked",
+  "ratio": 1.564,
+  "zone_mW": 2.37
+ },
+ "image": {
+  "anchor_32nm_pitch": {
+   "aerial_in_focus": 2.66,
+   "fill_percent": 20.5,
+   "in_focus": 2.023,
+   "range_mean": {
+    "1.0": 320,
+    "1.8": 210,
+    "2.0": 57
+   },
+   "range_p5": {
+    "1.0": 320,
+    "1.8": 200,
+    "2.0": 30
+   }
+  },
+  "contacts": {
+   "36": {
+    "allowances_50nm": [
+     2.26,
+     2.26
+    ],
+    "in_focus": [
+     2.81,
+     2.81
+    ],
+    "k1": 0.44,
+    "passes": true,
+    "pitch": 36.0,
+    "pole_centre": 0.568,
+    "pole_radius": 0.2236
+   },
+   "40": {
+    "allowances_50nm": [
+     2.36,
+     2.36
+    ],
+    "in_focus": [
+     2.85,
+     2.85
+    ],
+    "k1": 0.489,
+    "passes": true,
+    "pitch": 40.0,
+    "pole_centre": 0.511,
+    "pole_radius": 0.2236
+   },
+   "48": {
+    "allowances_50nm": [
+     2.48,
+     2.48
+    ],
+    "in_focus": [
+     2.85,
+     2.85
+    ],
+    "k1": 0.587,
+    "passes": true,
+    "pitch": 48.0,
+    "pole_centre": 0.426,
+    "pole_radius": 0.2236
+   }
+  },
+  "lines": {
+   "13/3.00/0.02": {
+    "cal": 0,
+    "in_focus": 1.814,
+    "old": 0,
+    "passes_cal_80": false,
+    "passes_old_100": false,
+    "ten_pct": 250
+   },
+   "13/3.00/0.05": {
+    "cal": 0,
+    "in_focus": 1.759,
+    "old": 0,
+    "passes_cal_80": false,
+    "passes_old_100": false,
+    "ten_pct": 250
+   },
+   "13/3.35/0.02": {
+    "cal": 0,
+    "in_focus": 1.7,
+    "old": 0,
+    "passes_cal_80": false,
+    "passes_old_100": false,
+    "ten_pct": 240
+   },
+   "13/3.35/0.05": {
+    "cal": 0,
+    "in_focus": 1.648,
+    "old": 0,
+    "passes_cal_80": false,
+    "passes_old_100": false,
+    "ten_pct": 230
+   },
+   "14/3.00/0.02": {
+    "cal": 120,
+    "in_focus": 1.955,
+    "old": 0,
+    "passes_cal_80": true,
+    "passes_old_100": false,
+    "ten_pct": 320
+   },
+   "14/3.00/0.05": {
+    "cal": 90,
+    "in_focus": 1.895,
+    "old": 0,
+    "passes_cal_80": true,
+    "passes_old_100": false,
+    "ten_pct": 320
+   },
+   "14/3.35/0.02": {
+    "cal": 60,
+    "in_focus": 1.849,
+    "old": 0,
+    "passes_cal_80": false,
+    "passes_old_100": false,
+    "ten_pct": 320
+   },
+   "14/3.35/0.05": {
+    "cal": 0,
+    "in_focus": 1.792,
+    "old": 0,
+    "passes_cal_80": false,
+    "passes_old_100": false,
+    "ten_pct": 320
+   }
+  }
+ },
+ "light": {
+  "ceiling_W": {
+   "end_of_life": 2.694,
+   "fresh": 3.009
+  },
+  "ceiling_for_fifth_W": 2.658,
+  "dose_policy": "the source runs at full power over the mirrors' life and the scan slows as the mirrors lose light; the dose window is shortest with fresh mirrors and is stated there",
+  "dose_window_shortest": {
+   "ms": 2.59,
+   "pulses_50kHz": 130
+  },
+  "illuminator_floor_percent": 52.1,
+  "laser_kW": 49.9,
+  "lot_cost_s": [
+   0.198,
+   1.042
+  ],
+  "low_share": {
+   "ceiling_W": 2.544,
+   "share_percent": 0.49,
+   "spare_worst": 16.4
+  },
+  "needed_W": {
+   "a table slot idling a lot (worst listed)": [
+    1.906,
+    2.126
+   ],
+   "lots falling well": [
+    1.763,
+    1.949
+   ]
+  },
+  "readings_before_lot": 31,
+  "source_W": 580.0,
+  "source_v01_W": 550.0,
+  "spare_worst": [
+   21.1,
+   29.2
+  ],
+  "speed": {
+   "end_of_life": 0.345,
+   "fresh": 0.386
+  }
+ },
+ "overlay": {
+  "alike_at13": [
+   1.377,
+   1.391
+  ],
+  "common_share": 0.5749,
+  "heat_factor": 1.483,
+  "held_at13": [
+   0.788,
+   0.907
+  ],
+  "mask_angle_factor": 1.558,
+  "pair": {
+   "alike_at_bias_share": [
+    0.623,
+    0.629
+   ],
+   "fixed_p90_at17": [
+    0.114,
+    0.096
+   ],
+   "share_bias": 0.4524,
+   "share_quadrature": 0.5221,
+   "unlike_at_bias_share": [
+    0.686,
+    0.666
+   ],
+   "whole_at_bias_share": [
+    [
+     1.186,
+     1.286
+    ],
+    [
+     1.15,
+     1.25
+    ]
+   ]
+  },
+  "picked_only_possible": false,
+  "reading": {
+   "allotted": 0.247,
+   "gap": 1.74,
+   "one_reading_in_ten_average": 0.782,
+   "readings_before_lot": 31,
+   "scale_row_one_reading": 0.644
+  },
+  "rows": [
+   {
+    "allotted": [
+     0.228,
+     0.147
+    ],
+    "at13": [
+     0.397,
+     0.255
+    ],
+    "chapter2": [
+     0.397,
+     0.255
+    ],
+    "kind": "two",
+    "row": "the two tables, gain re-identified before each lot, 100 ppm of drift inside it",
+    "scaled": "",
+    "status": "SIMULATED"
+   },
+   {
+    "allotted": [
+     0.004,
+     0.003
+    ],
+    "at13": [
+     0.007,
+     0.005
+    ],
+    "chapter2": [
+     0.004,
+     0.003
+    ],
+    "kind": "noise",
+    "row": "wafer: a 0.5% step of light with the plates left as they were",
+    "scaled": "heat x1.483",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.004,
+     0.004
+    ],
+    "at13": [
+     0.006,
+     0.006
+    ],
+    "chapter2": [
+     0.004,
+     0.004
+    ],
+    "kind": "noise",
+    "row": "mask: the same step on the mask's uncorrected heating",
+    "scaled": "heat x1.483",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.029,
+     0.076
+    ],
+    "at13": [
+     0.051,
+     0.132
+    ],
+    "chapter2": [
+     0.034,
+     0.089
+    ],
+    "kind": "noise",
+    "row": "mirrors: the same step, not followed by the heaters",
+    "scaled": "heat x1.483",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.014,
+     0.013
+    ],
+    "at13": [
+     0.025,
+     0.023
+    ],
+    "chapter2": [
+     0.017,
+     0.015
+    ],
+    "kind": "bound",
+    "row": "heat removal by the plates off by up to 2.1%",
+    "scaled": "heat x1.483",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.039,
+     0.033
+    ],
+    "at13": [
+     0.068,
+     0.058
+    ],
+    "chapter2": [
+     0.046,
+     0.039
+    ],
+    "kind": "noise",
+    "row": "zone steadiness, each of the 42 zones at its own limit",
+    "scaled": "heat x1.483",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.0,
+     0.266
+    ],
+    "at13": [
+     0.0,
+     0.463
+    ],
+    "chapter2": [
+     0.0,
+     0.445
+    ],
+    "kind": "noise",
+    "row": "scale across the scan between the per-wafer measurements (sensor 0.035 nm; the whole settled response to zone steadiness)",
+    "scaled": "heat x1.483",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.018,
+     0.053
+    ],
+    "at13": [
+     0.032,
+     0.091
+    ],
+    "chapter2": [
+     0.021,
+     0.062
+    ],
+    "kind": "bound",
+    "row": "all heater powers wrong together by 0.5% (a shared reference)",
+    "scaled": "heat x1.483",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.017,
+     0.017
+    ],
+    "at13": [
+     0.03,
+     0.03
+    ],
+    "chapter2": [
+     0.03,
+     0.03
+    ],
+    "kind": "bound",
+    "row": "the heater pattern displaced on the mirrors",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.247,
+     0.247
+    ],
+    "at13": [
+     0.43,
+     0.43
+    ],
+    "chapter2": [
+     0.43,
+     0.43
+    ],
+    "kind": "noise",
+    "row": "the per-wafer reading of the image through the optics, applied as a correction",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.017,
+     0.0
+    ],
+    "at13": [
+     0.03,
+     0.0
+    ],
+    "chapter2": [
+     0.03,
+     0.0
+    ],
+    "kind": "noise",
+    "row": "focus error sliding 17 nm lines",
+    "scaled": "",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.031,
+     0.0
+    ],
+    "at13": [
+     0.054,
+     0.0
+    ],
+    "chapter2": [
+     0.054,
+     0.0
+    ],
+    "kind": "noise",
+    "row": "unequal poles times focus error",
+    "scaled": "",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.052,
+     0.047
+    ],
+    "at13": [
+     0.091,
+     0.081
+    ],
+    "chapter2": [
+     0.091,
+     0.081
+    ],
+    "kind": "bound",
+    "row": "mirror mounts moving on the frame (a third of the mirror-drift row), inside one wafer: a fifth of the bound it has over a lot",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.048,
+     0.048
+    ],
+    "at13": [
+     0.084,
+     0.084
+    ],
+    "chapter2": [
+     0.084,
+     0.084
+    ],
+    "kind": "bound",
+    "row": "frame drift, inside one wafer: a fifth of the bound it has over a lot",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.032,
+     0.032
+    ],
+    "at13": [
+     0.056,
+     0.056
+    ],
+    "chapter2": [
+     0.056,
+     0.056
+    ],
+    "kind": "bound",
+    "row": "alignment sensor to image (hand-over), inside one wafer: a fifth of the bound it has over a lot",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.093,
+     0.084
+    ],
+    "at13": [
+     0.162,
+     0.145
+    ],
+    "chapter2": [
+     0.162,
+     0.145
+    ],
+    "kind": "noise",
+    "row": "the mirrors' position sensors (a third of the mirror-drift row)",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.093,
+     0.084
+    ],
+    "at13": [
+     0.162,
+     0.145
+    ],
+    "chapter2": [
+     0.162,
+     0.145
+    ],
+    "kind": "noise",
+    "row": "what the mirrors' servo leaves (a third of the mirror-drift row)",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.125,
+     0.053
+    ],
+    "at13": [
+     0.217,
+     0.092
+    ],
+    "chapter2": [
+     0.14,
+     0.059
+    ],
+    "kind": "bound",
+    "row": "mask height, 11 nm at the mask",
+    "scaled": "mask angle x1.558",
+    "status": "SOURCED"
+   },
+   {
+    "allotted": [
+     0.057,
+     0.057
+    ],
+    "at13": [
+     0.1,
+     0.1
+    ],
+    "chapter2": [
+     0.1,
+     0.1
+    ],
+    "kind": "noise",
+    "row": "mask clamping, load to load",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.166,
+     0.166
+    ],
+    "at13": [
+     0.289,
+     0.289
+    ],
+    "chapter2": [
+     0.289,
+     0.289
+    ],
+    "kind": "noise",
+    "row": "alignment sensor and mark quality",
+    "scaled": "",
+    "status": "MODEL"
+   },
+   {
+    "allotted": [
+     0.115,
+     0.115
+    ],
+    "at13": [
+     0.2,
+     0.2
+    ],
+    "chapter2": [
+     0.2,
+     0.2
+    ],
+    "kind": "noise",
+    "row": "what does not repeat of the wafer's seating on its burls",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.057,
+     0.057
+    ],
+    "at13": [
+     0.1,
+     0.1
+    ],
+    "chapter2": [
+     0.1,
+     0.1
+    ],
+    "kind": "noise",
+    "row": "the mask alignment sensor",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.046,
+     0.046
+    ],
+    "at13": [
+     0.08,
+     0.08
+    ],
+    "chapter2": [
+     0.08,
+     0.08
+    ],
+    "kind": "noise",
+    "row": "floor vibration reaching the mirrors and frame",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.017,
+     0.017
+    ],
+    "at13": [
+     0.03,
+     0.03
+    ],
+    "chapter2": [
+     0.03,
+     0.03
+    ],
+    "kind": "noise",
+    "row": "the tables' reaction forces reaching the mirror carriers",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.017,
+     0.017
+    ],
+    "at13": [
+     0.03,
+     0.03
+    ],
+    "chapter2": [
+     0.03,
+     0.03
+    ],
+    "kind": "noise",
+    "row": "water flow shaking the mirrors",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.045,
+     0.045
+    ],
+    "at13": [
+     0.079,
+     0.079
+    ],
+    "chapter2": [
+     0.079,
+     0.079
+    ],
+    "kind": "noise",
+    "row": "the alignment sensor reading the plate's own mark at every wafer",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.002,
+     0.002
+    ],
+    "at13": [
+     0.004,
+     0.004
+    ],
+    "chapter2": [
+     0.004,
+     0.004
+    ],
+    "kind": "bound",
+    "row": "the plate between its image gratings and its mark (20 mm at 20 ppb/K, 10 mK)",
+    "scaled": "",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.165,
+     0.061
+    ],
+    "at13": [
+     0.287,
+     0.105
+    ],
+    "chapter2": [
+     0.193,
+     0.071
+    ],
+    "kind": "repeats",
+    "row": "the heating pattern left with the plates matched",
+    "scaled": "heat x1.483",
+    "status": "SIMULATED"
+   },
+   {
+    "allotted": [
+     0.017,
+     0.017
+    ],
+    "at13": [
+     0.03,
+     0.03
+    ],
+    "chapter2": [
+     0.03,
+     0.03
+    ],
+    "kind": "noise",
+    "row": "what does not repeat of that pattern (the wafer's hold on the burls)",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.089,
+     0.076
+    ],
+    "at13": [
+     0.156,
+     0.132
+    ],
+    "chapter2": [
+     0.105,
+     0.089
+    ],
+    "kind": "repeats",
+    "row": "each mask's light known zone by zone to 0.69%",
+    "scaled": "heat x1.483",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.115,
+     0.115
+    ],
+    "at13": [
+     0.2,
+     0.2
+    ],
+    "chapter2": [
+     0.2,
+     0.2
+    ],
+    "kind": "one-sided",
+    "row": "what the mask's temperature model leaves (71% of its heating taken out)",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.004,
+     0.0
+    ],
+    "at13": [
+     0.007,
+     0.0
+    ],
+    "chapter2": [
+     0.007,
+     0.0
+    ],
+    "kind": "noise",
+    "row": "table yaw",
+    "scaled": "",
+    "status": "COMPUTED"
+   },
+   {
+    "allotted": [
+     0.02,
+     0.02
+    ],
+    "at13": [
+     0.035,
+     0.035
+    ],
+    "chapter2": [
+     0.035,
+     0.035
+    ],
+    "kind": "noise",
+    "row": "table tilt",
+    "scaled": "",
+    "status": "ALLOWANCE"
+   },
+   {
+    "allotted": [
+     0.026,
+     0.026
+    ],
+    "at13": [
+     0.045,
+     0.045
+    ],
+    "chapter2": [
+     0.045,
+     0.045
+    ],
+    "kind": "bound",
+    "row": "the frame's scale across the wafer between alignments",
+    "scaled": "",
+    "status": "COMPUTED"
+   }
+  ],
+  "share_by_direction": [
+   0.5811,
+   0.5749
+  ],
+  "target": 0.8,
+  "unlike_at13": [
+   1.516,
+   1.471
+  ],
+  "v01": {
+   "common_share": 0.6553,
+   "target": 0.88
+  }
+ },
+ "requirement": {
+  "bar": 1.8,
+  "bar_old": 2.0,
+  "blur_high_nm": 3.35,
+  "blur_nm": 3.0,
+  "contacts_pitch_nm": [
+   36.0,
+   40.0
+  ],
+  "fifth": 0.2,
+  "focus_nm": 80.0,
+  "focus_old_nm": 100.0,
+  "lines_nm": 14.0,
+  "overlay_matched_nm": 1.1,
+  "overlay_one_nm": 1.0,
+  "product_nm": 1.7,
+  "rating_case_nm": 13.0,
+  "rating_dose_mJ": 30.0,
+  "rating_wph": 120.0
+ },
+ "script_sha256": "d8a917ff1e8300ce961165d58ccd93e5a10fd403dffb1e09ffa10663aaaccaf5",
+ "tables": {
+  "mask_one": 0.07,
+  "rows": [
+   0.397,
+   0.255
+  ],
+  "source": "Chapter 2, budget/seeds17.py, 1000 seeds, 0.370 m/s, 100 ppm",
+  "speed_here": 0.386,
+  "wafer_one": 0.128,
+  "within_percent": 4.3
+ },
+ "validation_ok": true
+}

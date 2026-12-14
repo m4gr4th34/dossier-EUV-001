@@ -1909,6 +1909,25 @@ verification script, and its claim ledger all live here.
   SCHEDULED.** For the AUTHOR: the image bar's focus range (100 nm, or 80 nm at 0.33); the overlay requirement (1.1 or ~1.0 nm); whether
   to repair version 0.1 (findings 1-4, 6, 8-15 are work in reach), go on to 8 nm, or stop; plus the older ones (U13, P1 / P4 scope,
   'release chapter 1' + F1-F5, the REPORTED doctrine question). 960 checks (957 numeric); 177 resolved / 212 open.
+  **AUTHOR, 2026-12-13 19:27 PT, on the first Chapter 3 verdict: "do deep research on what the typical use case is, and use that to decide how to
+  fix this."** Read as: research the production use, decide the open requirement questions from it under the standing delegation, and repair
+  version 0.1. DONE THE SAME EVENING (in the session; nothing scheduled): research (four researchers + report; `expedition/research_notes/
+  typical_use_13nm_2026-12-13.md` + `typical_use_13nm/`): single-exposure lines stop near 28 nm pitch (14 nm); critical layers = tight metal +
+  vias/contacts 32-40 nm pitch; blur sigma 3-5 nm (MOR 3.35 calibrated); DOF 212 nm at 10% EL (32 nm pitch), ~150 nm 13 nm lines (EL
+  unstated); focus control < 60 nm (3400B); DCO always tighter than MMO (3800E <= 0.8 / 0.9). `Y17` (REPORTED). `Y18` (OPEN-UNVERIFIED,
+  `blueprint13/anchor13.py`): the model + old bar forbid 28 nm pitch lines; the literal 10%-EL criterion (NILS 1.0 on a two-beam image) gives
+  320 nm vs 212 measured - the model is OPTIMISTIC on focus; bar ~1.8 reproduces the measurement. `Y19` (OPEN-UNVERIFIED, the drafter's ruling
+  AFTER the failure, at the author's direction, facts against stated; supersedes Y3/Y4 in part): production pair 14 nm lines + 36-40 nm
+  contacts required, 13 nm a rating case; focus 80 nm; bar 1.8 (2.0 beside); blur 3 nm (3.35 beside); overlay 1.0 nm one table (TIGHTER),
+  1.1 matched; pair scored two ways, counted under neither. `Y20` (OPEN-UNVERIFIED, `blueprint13/fix13.py`): 14 nm lines pass at 3 nm blur
+  (90 / 120 nm), fail at 3.35; 13 nm fail everywhere; contacts pass; overlay every row 0.575 of Ch2's (heat x1.483, mask height x1.558), the 16
+  not picked exceed the allowance; 31 readings before a lot; one reading 0.782 nm (1.74x); pair share 0.452 as a bias; source 580 W (laser 49.9
+  kW); low share 16.4%; dose window 2.59 ms / 130 pulses (fresh); heat 63.7 W / 2.37 mW scaled. `Y21` (OPEN-UNVERIFIED) = version 0.2 as a
+  position. **`blueprint13/SPEC13.md` / chapter-3.html are VERSION 0.2, NOT REVIEWED; version 0.1 as refereed is kept in SPEC13.md under
+  '# History'.** doc13.py: `render_v01()` = the record, `render()` = v0.2 (cards: + smeets2016, mack2022, maas2018, asml2023ws,
+  semianalysis2022); check13 now checks 7 results files; 1767 of 1767 number changes noticed (by construction). 16 packages, 16 tests, 10 at a
+  wall. NOT DONE: lens-error movement at 0.33, focus / line-width budgets, dose for 13 nm, tables at this speed on many seeds, a heat model
+  at this load. NO referee pass on v0.2 has been run; nothing is scheduled. 965 checks (962 numeric); 178 resolved / 215 open.
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1934,7 +1953,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 177 RESOLVED and 212 OPEN (including
+  `editions/dossier.source.html` publishes 178 RESOLVED and 215 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes

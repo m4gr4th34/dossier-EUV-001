@@ -989,9 +989,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Second rung: one reading of 1.36 nm needs 24 readings averaged to reach the 0.282 nm allotted
 - [PASS] Second rung: a ten-reading average at 0.282 nm needs one reading good to 0.891 nm, 1.53 times finer than 1.36 nm
 - [PASS] Second rung: with a fixed difference of 0.096 nm across the scan the pair's machine part keeps a fifth at a share of 0.620
+- [PASS] Second rung: Chapter 2's 140 nm of focus scaled to aperture 0.33 is 80 nm
+- [PASS] Second rung: 1.0 nm with a fifth to spare leaves 0.80 nm, a share of 0.575 of the 1.391 nm the rows give at this machine
+- [PASS] Second rung: a ten-reading average at 0.247 nm needs one reading good to 0.782 nm, 1.74 times finer than 1.36 nm
+- [PASS] Second rung: one reading of 1.36 nm needs 31 readings averaged to reach 0.247 nm
+- [PASS] Second rung: the mask-height row grows by the ratio of the tangents of 6 and 3.86 degrees, 1.558
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 960 checks · 960 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 965 checks · 965 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

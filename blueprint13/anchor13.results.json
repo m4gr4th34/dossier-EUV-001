@@ -1,0 +1,209 @@
+{
+ "anchors": {
+  "13 nm lines, 150 nm, latitude not stated (ASML 2016, NXE:3350B)": {
+   "0.020": {
+    "aerial_in_focus": 2.432,
+    "fill_percent": 20.5,
+    "in_focus": 1.7,
+    "range_mean": {
+     "1.0": 245,
+     "1.5": 118,
+     "2.0": 0
+    },
+    "range_p5": {
+     "1.0": 240,
+     "1.5": 110,
+     "2.0": 0
+    }
+   },
+   "0.050": {
+    "aerial_in_focus": 2.432,
+    "fill_percent": 20.5,
+    "in_focus": 1.648,
+    "range_mean": {
+     "1.0": 236,
+     "1.5": 102,
+     "2.0": 0
+    },
+    "range_p5": {
+     "1.0": 230,
+     "1.5": 90,
+     "2.0": 0
+    }
+   }
+  },
+  "32 nm pitch lines, 212 nm at 10% latitude (imec data, Mack et al. 2022)": {
+   "0.020": {
+    "aerial_in_focus": 2.66,
+    "fill_percent": 20.5,
+    "in_focus": 2.086,
+    "range_mean": {
+     "1.0": 320,
+     "1.5": 318,
+     "2.0": 123
+    },
+    "range_p5": {
+     "1.0": 320,
+     "1.5": 310,
+     "2.0": 110
+    }
+   },
+   "0.050": {
+    "aerial_in_focus": 2.66,
+    "fill_percent": 20.5,
+    "in_focus": 2.023,
+    "range_mean": {
+     "1.0": 320,
+     "1.5": 311,
+     "2.0": 57
+    },
+    "range_p5": {
+     "1.0": 320,
+     "1.5": 300,
+     "2.0": 30
+    }
+   }
+  }
+ },
+ "criterion": "10% exposure latitude at +-10% width <=> NILS >= 1.0 in the recorded image (the drafter's derivation)",
+ "lines": {
+  "13.0/3.0": {
+   "aerial_in_focus": 2.432,
+   "fill_percent": 20.5,
+   "in_focus": 1.759,
+   "range_mean": {
+    "1.0": 251,
+    "1.5": 132,
+    "2.0": 0
+   },
+   "range_p5": {
+    "1.0": 250,
+    "1.5": 130,
+    "2.0": 0
+   }
+  },
+  "13.0/4.0": {
+   "aerial_in_focus": 2.432,
+   "fill_percent": 20.5,
+   "in_focus": 1.434,
+   "range_mean": {
+    "1.0": 203,
+    "1.5": 0,
+    "2.0": 0
+   },
+   "range_p5": {
+    "1.0": 200,
+    "1.5": 0,
+    "2.0": 0
+   }
+  },
+  "13.0/5.0": {
+   "aerial_in_focus": 2.432,
+   "fill_percent": 20.5,
+   "in_focus": 1.102,
+   "range_mean": {
+    "1.0": 104,
+    "1.5": 0,
+    "2.0": 0
+   },
+   "range_p5": {
+    "1.0": 100,
+    "1.5": 0,
+    "2.0": 0
+   }
+  },
+  "14.0/3.0": {
+   "aerial_in_focus": 2.524,
+   "fill_percent": 20.5,
+   "in_focus": 1.895,
+   "range_mean": {
+    "1.0": 320,
+    "1.5": 216,
+    "2.0": 0
+   },
+   "range_p5": {
+    "1.0": 320,
+    "1.5": 210,
+    "2.0": 0
+   }
+  },
+  "14.0/4.0": {
+   "aerial_in_focus": 2.524,
+   "fill_percent": 20.5,
+   "in_focus": 1.589,
+   "range_mean": {
+    "1.0": 301,
+    "1.5": 104,
+    "2.0": 0
+   },
+   "range_p5": {
+    "1.0": 300,
+    "1.5": 100,
+    "2.0": 0
+   }
+  },
+  "14.0/5.0": {
+   "aerial_in_focus": 2.524,
+   "fill_percent": 20.5,
+   "in_focus": 1.267,
+   "range_mean": {
+    "1.0": 217,
+    "1.5": 0,
+    "2.0": 0
+   },
+   "range_p5": {
+    "1.0": 210,
+    "1.5": 0,
+    "2.0": 0
+   }
+  },
+  "16.0/3.0": {
+   "aerial_in_focus": 2.66,
+   "fill_percent": 20.5,
+   "in_focus": 2.111,
+   "range_mean": {
+    "1.0": 320,
+    "1.5": 319,
+    "2.0": 140
+   },
+   "range_p5": {
+    "1.0": 320,
+    "1.5": 310,
+    "2.0": 130
+   }
+  },
+  "16.0/4.0": {
+   "aerial_in_focus": 2.66,
+   "fill_percent": 20.5,
+   "in_focus": 1.845,
+   "range_mean": {
+    "1.0": 320,
+    "1.5": 280,
+    "2.0": 0
+   },
+   "range_p5": {
+    "1.0": 320,
+    "1.5": 270,
+    "2.0": 0
+   }
+  },
+  "16.0/5.0": {
+   "aerial_in_focus": 2.66,
+   "fill_percent": 20.5,
+   "in_focus": 1.551,
+   "range_mean": {
+    "1.0": 320,
+    "1.5": 108,
+    "2.0": 0
+   },
+   "range_p5": {
+    "1.0": 320,
+    "1.5": 90,
+    "2.0": 0
+   }
+  }
+ },
+ "nils_for_10pct": 1.0016,
+ "script_sha256": "fb616fa420bbe96df6c389dddedaf587b94bf7d05a4189457dfacedf807ec603",
+ "validation_ok": true
+}
