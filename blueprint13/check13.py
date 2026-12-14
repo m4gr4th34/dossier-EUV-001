@@ -42,5 +42,5 @@ if __name__ == "__main__":
     p = problems()
     for x in p: print("FAIL: " + x)
     if p: sys.exit(1)
-    print("check13: ALL CONSISTENT (7 results files, SPEC13.md and chapter-3.source.html whole, ledger labels, citation cards)")
+    print("check13: ALL CONSISTENT (%d results files," % len(doc13.RESULTS + doc13.RESULTS02) + " SPEC13.md and chapter-3.source.html whole, ledger labels, citation cards)")
     if "--measure" in sys.argv: n, c = measure(); print("measured: %d of %d single changes to a number in the two files noticed" % (c, n))

@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-14",
+ "version": "0.2",
+ "verdict": "FAILED",
+ "scores": {
+  "P1": "NOT MET",
+  "P2": "NOT MET",
+  "P3": "NOT MET",
+  "P4": "NOT MET",
+  "P5": "NOT MET",
+  "P6": "MET"
+ },
+ "grades": {
+  "major": 5,
+  "moderate": 9,
+  "minor": 4
+ },
+ "wall": "Not a genuine wall as a whole: findings 1-4 and 6-17 are work within reach with the models and sources in hand; P1 and P4 rest, as in Chapter 2, on what nobody publishes, and the calibrated blur of the anchor's own resist may also be unpublished, which would leave the image result undetermined rather than a pass.",
+ "findings": [
+  {
+   "n": 1,
+   "grade": "major",
+   "finding": "The 14 nm image pass comes from calibrating the bar at 3.35 nm blur and 5% flare and applying it at 3.0 nm and 2%; calibrated with the same blur and flare for anchor and requirement, 14 nm lines hold 14-38 nm of focus against 80 and fail in every consistent case; with the anchor's resist given 4 nm, 13 nm lines pass (82 nm) - the image result hangs on an unsourced blur for the anchor's resist",
+   "p": "P2, P3"
+  },
+  {
+   "n": 2,
+   "grade": "major",
+   "finding": "The second anchor (13 nm lines, about 150 nm of focus, 2016) contradicts the calibrated model, which gives 0 nm there and would need a bar of about 1.33; section 3 omits this, the page dismisses it, a card presents it as a check the model passes",
+   "p": "P3, P5"
+  },
+  {
+   "n": 3,
+   "grade": "major",
+   "finding": "The requirement was moved after the failure exactly as the pass needs (lines 13 to 14 nm, bar 2.0 to 1.8, focus 100 to 80 nm, all three needed): a widened tolerance in substance; even so the image keeps 11.1%, not a fifth, and the P2 line does not say so",
+   "p": "P2, P3"
+  },
+  {
+   "n": 4,
+   "grade": "major",
+   "finding": "The reading package is sized on the wrong row: the binding scale row needs 0.645 nm (2.11 times finer than published, not 1.74), 45 readings before a lot (not 31) and about 600 W (593.3 W exact); at 580 W the worst spare is 18.2%, 13.3% at the low share",
+   "p": "P2, P3"
+  },
+  {
+   "n": 5,
+   "grade": "major",
+   "finding": "No package has a design; 10 of 16 tests at a wall, 4 with no instrument named, no mark set on simulated tests, four marks not numbers, one test for 18 picked rows; the 16 rows not picked exceed 0.80 nm across the scan on their own",
+   "p": "P1, P4, P2"
+  },
+  {
+   "n": 6,
+   "grade": "moderate",
+   "finding": "Two heat states: overlay rows at x1.483 (v0.1's 550 W), heaters, plates and mask at x1.564 on Chapter 2's end-of-life state (a 649 W state that never occurs); consistent figures 59.6 W / 2.56 mW fresh, 56.9 W / 2.64 mW end of life; mask model must take out 85.9%, not 71%; wafer pattern 0.287 vs 0.300 nm",
+   "p": "P3"
+  },
+  {
+   "n": 7,
+   "grade": "moderate",
+   "finding": "'Every row 0.575 of Chapter 2's' is false for the scaled rows (0.853 for heat rows, 0.896 for mask height); nine heat rows are scaled, not ten",
+   "p": "P3, P5"
+  },
+  {
+   "n": 8,
+   "grade": "moderate",
+   "finding": "Ledger Y18 swaps the two anchors' figures; the checker does not read ledger text",
+   "p": "P3, P5"
+  },
+  {
+   "n": 9,
+   "grade": "moderate",
+   "finding": "The anchor misread: Mack et al. state a 30 nm chemically amplified resist, a source optimised for 32 nm pitch and a probabilistic process window (99.73% in spec), not a +-10% mean-width window",
+   "p": "P3"
+  },
+  {
+   "n": 10,
+   "grade": "moderate",
+   "finding": "'14 nm lines are the production single exposure' is an inference labelled REPORTED; the source does not say the 28 nm M0 is a single EUV exposure, and lists contacts among N3's double-exposed layers",
+   "p": "P3"
+  },
+  {
+   "n": 11,
+   "grade": "moderate",
+   "finding": "Contacts are said to pass 'with every allowance' but carry no lens error or jitter and use bar 2.0 at +-50 nm (2.26 / 2.18 / 2.02 at 3.0 / 3.35 / 4.0 nm blur); first finding 15 repeated",
+   "p": "P3"
+  },
+  {
+   "n": 12,
+   "grade": "moderate",
+   "finding": "Four stale or overstated cards (fomenkov2019 550 W, smeets2022 1.1 nm, asml3400c 13 nm, smeets2016)",
+   "p": "P5"
+  },
+  {
+   "n": 13,
+   "grade": "moderate",
+   "finding": "The checker is true by construction: no hashes of Chapter 2's imports or results, no reading of ledger text; first finding 13 not answered",
+   "p": "P3"
+  },
+  {
+   "n": 14,
+   "grade": "moderate",
+   "finding": "Requirements without a budget: matched overlay, focus, line width, lens-error movement; dose and tables are Chapter 2's (30 mm arc, 0.370 m/s)",
+   "p": "P2"
+  },
+  {
+   "n": 15,
+   "grade": "minor",
+   "finding": "'320 nm' at NILS 1.0 is the focus grid's ceiling: a lower bound",
+   "p": "P3"
+  },
+  {
+   "n": 16,
+   "grade": "minor",
+   "finding": "Section 4 of version 0.2 does not list the eight light factors in words",
+   "p": "P3"
+  },
+  {
+   "n": 17,
+   "grade": "minor",
+   "finding": "The pass sits inside the calibration's uncertainty: a bar 0.025 higher fails at 3.0 nm and 5% flare",
+   "p": "P2"
+  },
+  {
+   "n": 18,
+   "grade": "minor",
+   "finding": "The title '13 nm-class' beside a model in which 13 nm lines fail",
+   "p": "P6"
+  }
+ ]
+}

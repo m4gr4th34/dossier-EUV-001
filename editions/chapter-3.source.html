@@ -5,7 +5,7 @@ byline: Irfan Ali-Khan — Independent Researcher
 active: lineage.html
 -->
 <!--slot:body-->
-<p class="abstract"><b>Chapter 3 — what a 13-nanometre-class machine would have to be. Working draft, version 0.2, produced by an AI system and not yet reviewed by the author; version 0.1 failed its first hostile review and version 0.2 has had none.</b> The question: if someone set out to build an EUV scanner of aperture 0.33 that prints what such machines print in production, what would each part have to reach? The answer here is not a design: a requirement, read from what fabs are reported to print, an allocation of every error against it, and 16 work packages, each with the number it must meet and none with a design. Every vendor and analyst figure is someone else's statement, not a measurement this dossier can check. Nothing here is ASML's design or budget.</p>
+<p class="abstract"><b>Chapter 3 — what a 13-nanometre-class machine would have to be. Working draft, version 0.2, produced by an AI system and not yet reviewed by the author; version 0.1 failed its first hostile review and version 0.2 failed its second (section 20), which withdrew its image result.</b> The question: if someone set out to build an EUV scanner of aperture 0.33 that prints what such machines print in production, what would each part have to reach? The answer here is not a design: a requirement, read from what fabs are reported to print, an allocation of every error against it, and 16 work packages, each with the number it must meet and none with a design. Every vendor and analyst figure is someone else's statement, not a measurement this dossier can check. Nothing here is ASML's design or budget.</p>
 
 <div class="kicker teal">CHAPTER 3 · WHAT A 13 nm-CLASS MACHINE WOULD HAVE TO BE</div>
 
@@ -16,6 +16,8 @@ active: lineage.html
 <p>Overlay, the accuracy with which one layer lands on the one below, is asked tighter than before. The maker gives 1.1 nm for two matched NXE:3600D machines <button class="cite" data-c="smeets2022">Smeets ’22</button>, and quotes one-table figures tighter than matched ones on every machine where it gives both: 0.8 against 0.9 nm on its newest <button class="cite" data-c="asml2023ws">ASML ’23</button>. So two layers printed on one wafer table must land within 1.0 nm, with a fifth to spare. The pair a chip uses is scored two ways and counted under neither until the author rules. The rating stays 120 wafers an hour at 30 mJ/cm², three quarters of the NXE:3600D's 160 <button class="cite" data-c="asml3600d">ASML NXE:3600D</button>.</p>
 
 <h2><span class="num">15</span>THE IMAGE, CHECKED AGAINST A MEASUREMENT</h2>
+
+<div class="openclaim"><b>Withdrawn by the second review (section 20).</b> This section is version 0.2 as its reviewer read it. Its conclusion, that 14 nm lines pass at a 3 nm blur and 13 nm lines fail at every blur, does not survive a consistent calibration: the result is undetermined.</div>
 
 <p>Version 0.1 judged the image by a steepness of 2.0 after the resist's blur. By that bar even the 14 nm lines production prints would be impossible at a 3 nm blur, and real resists are reported to blur by 3 to 5 nm <button class="cite" data-c="maas2018">Maas ’18</button>. A bar that forbids what fabs do is wrong, so it was checked against the one published measurement of a process window: 212 nm of focus at 10 percent exposure latitude for 32 nm pitch lines <button class="cite" data-c="mack2022">Mack ’22</button>. Read literally, that criterion lets this model claim 320 nm, far more than was measured; the steepness at which the model reproduces the measurement is about 1.8, and that is the bar now, applied with every allowance on and over 80 nm of focus - the 140 nm asked of the 17 nm machine at aperture 0.25, scaled by the square of the apertures, and 20 nm more than the maker's focus control of under 60 nm <button class="cite" data-c="smeets2016">Smeets ’16</button>. The bar rests on one measurement whose tolerance and resist were not stated in what was read.</p>
 
@@ -36,6 +38,12 @@ active: lineage.html
 <h2><span class="num">19</span>THE FIRST REVIEW, OF VERSION 0.1</h2>
 
 <p>A fresh AI session read version 0.1 as a hostile referee, with its own code and no stake in the result. It rebuilt every figure it checked and found them right, and failed the version anyway: of the six conditions a proposed blueprint must meet it found five not met. It made 15 findings, 6 of them major: the overlay allocation borrowed the 17 nm machine's errors at that machine's lighter heat; the mask's height matters more at the steeper angle; the image bar's focus range had been scaled to the stand-in optics rather than the target aperture; the readings that re-zero the image were not counted against the light; one paragraph mixed two scan speeds; and the build tests did not follow the chapter's own rules. It also found the overlay requirement of 1.1 nm the loosest reading the sources allow. The drafter reproduced 14 of the referee's 14 figures with his own code. Version 0.2 answers those findings as sections 14 to 17 describe. Version 0.1 as refereed, and every finding, are in the working document and on the <a href="dossier.html">audit trail</a>.</p>
+
+<h2><span class="num">20</span>THE SECOND REVIEW, OF VERSION 0.2</h2>
+
+<p>A second fresh AI session read version 0.2 as a hostile referee and failed it too: five of the six conditions not met, and only the last, that the limits are stated, met. It made 18 findings, 5 of them major, and the drafter reproduced 28 of its 28 figures with his own code. The worst concerns the image. Version 0.2 had set its bar by making the model reproduce the one measured process window, but it did so assuming one resist blur for the measurement and then applied the bar at a sharper blur. Done consistently, with the same blur and flare for the measurement and the machine, the 14 nm lines hold only 14 to 38 nm of focus against the 80 needed, and fail. Yet if the measured resist blurred by 4 nm, within what is reported, even 13 nm lines would pass, with 82 nm. So whether this machine prints 14 nm lines, or 13, turns on how much the measured resist blurred, and no source read says. The measurement was also misread: it used a chemically amplified resist and a window defined by the share of features within specification <button class="cite" data-c="mack2022">Mack ’22</button>, and a second report of 13 nm lines printed with about 150 nm of focus <button class="cite" data-c="smeets2016">Smeets ’16</button> disagrees with the calibrated model.</p>
+
+<p>The reviewer also judged that version 0.2 had moved its requirement after the first failure in exactly the three ways the image needed - wider lines, a lower bar, less focus - which in substance is a widened tolerance, however it was argued; the drafter accepts that, and those three choices now count for nothing until the author rules on them himself. The one change that tightened, overlay of 1.0 nm on one table, stands. The readings that re-zero the image were sized on the wrong error: by the one that binds, each reading must be 2.1 times finer than the one published figure, 45 readings are needed before each lot, and the source must give about 600 watts, not 580. Two heat states had been mixed, a ledger row had its two measurements swapped (now corrected), and several citation cards were stale (now corrected). The reviewer judged this no genuine wall as a whole - most of it is work within reach - but the designs and instruments nobody publishes are the same ones that stopped the 17 nm chapter. As the author asked, the cycle stops here: version 0.2 is kept as refereed, and every finding is in the working document and on the <a href="dossier.html">audit trail</a>.</p>
 <!--/slot:body-->
 <!--slot:cites-->
 <!-- cite fields. who / what / src. Re-stated in full in this chapter; never a back-reference. GENERATED by blueprint13/doc13.py. -->
@@ -48,7 +56,7 @@ active: lineage.html
  },
  "asml3400c": {
   "who": "ASML (product page, read December 2026)",
-  "what": "The maker's page for the TWINSCAN NXE:3400C, sold for volume production at the 7 and 5 nm nodes: aperture 0.33, a resolution of 13 nm, at least 170 wafers an hour at 20 mJ/cm2 and 135 at 30. It is where this chapter's 13 nm line width comes from. A specification, not a measurement this dossier can check.",
+  "what": "The maker's page for the TWINSCAN NXE:3400C, sold for volume production at the 7 and 5 nm nodes: aperture 0.33, a resolution of 13 nm, at least 170 wafers an hour at 20 mJ/cm2 and 135 at 30. It is where this chapter's 13 nm rating case comes from (version 0.1 asked for 13 nm lines). A specification, not a measurement this dossier can check.",
   "src": "ASML, ‘TWINSCAN NXE:3400C’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-nxe3400c"
  },
  "asml3600d": {
@@ -63,7 +71,7 @@ active: lineage.html
  },
  "fomenkov2019": {
   "who": "Fomenkov (ASML Fellow, 2019)",
-  "what": "Slides giving one fully stated operating point of a shipped light source: 21.5 kW of drive laser on the tin droplets at 50 kHz for 250 W out. This chapter scales the drive laser from that ratio; no source of 550 W is designed here.",
+  "what": "Slides giving one fully stated operating point of a shipped light source: 21.5 kW of drive laser on the tin droplets at 50 kHz for 250 W out. This chapter scales the drive laser from that ratio; no source of the 550-600 W this chapter asks for is designed here.",
   "src": "‘EUV Source for Lithography in HVM: performance and prospects’, 2019 Source Workshop, Amsterdam, 5 Nov 2019, https://www.euvlitho.com/2019/S1.pdf"
  },
  "hudyma2008": {
@@ -83,7 +91,7 @@ active: lineage.html
  },
  "mack2022": {
   "who": "Mack, Yannuzzi, Lorusso, Zidan, De Simone et al. (Fractilia and imec, 2022)",
-  "what": "A paper on reading process windows from measured focus-exposure data. Its Figure 7 gives a depth of focus of 212 nm at 10 percent exposure latitude for 32 nm pitch lines printed at aperture 0.33 on imec wafers; the line-width tolerance behind it is not stated in what was read. It is the one measured window this chapter calibrates its image bar against.",
+  "what": "A paper on reading process windows from measured focus-exposure data. Its Figure 7 gives a depth of focus of 212 nm at 10 percent exposure latitude for 32 nm pitch lines printed at aperture 0.33 on imec wafers; the resist was a 30 nm chemically amplified resist with a source optimised for that pitch, and the window is PROBABILISTIC: the dose and focus range over which 99.73 percent of features stay within the line-width and line-width-roughness specifications (whose values are not given). It is the one measured window this chapter calibrates its image bar against, and that bar depends on the blur assumed for this resist, which no source read gives.",
   "src": "‘Probabilistic Process Window: a new approach to focus-exposure analysis’, Proc. SPIE 12053 (2022); copy read: https://static1.squarespace.com/static/60106e4f45502509466c0e52/t/628232bf6d24572a467092ff/1652699840379/SPIE+2022+Probabilistic+Process+Window.pdf"
  },
  "pmj2019": {
@@ -93,17 +101,17 @@ active: lineage.html
  },
  "semianalysis2022": {
   "who": "Patel & Ahmad (SemiAnalysis, 21 December 2022)",
-  "what": "An analyst's account of TSMC's 3 nm process: about 25 EUV layers in its first version, with the vias V1 and V2 and the metals M0, M1 and M2 printed by two EUV exposures each, and 28 nm as the tightest metal pitch of its 5 nm process. It is the main evidence read that single-exposure lines at aperture 0.33 stop near 28 nm pitch, so that 14 nm lines, not 13, are the production case. An analyst's estimate, not the maker's.",
+  "what": "An analyst's account of TSMC's 3 nm process: about 25 EUV layers in its first version, with the vias V1 and V2 and the metals M0, M1 and M2 printed by two EUV exposures each, and 28 nm as the tightest metal pitch of its 5 nm process. It does not say that the 28 nm metal is printed in a single EUV exposure, and it lists contacts among the double-exposed layers of the 3 nm process: that single-exposure lines stop near 28 nm pitch is this chapter's inference from it, not what it states. An analyst's estimate, not the maker's.",
   "src": "D. Patel and A. Ahmad, ‘TSMC's 3nm conundrum’, SemiAnalysis, 21 Dec 2022, https://newsletter.semianalysis.com/p/tsmcs-3nm-conundrum-does-it-even"
  },
  "smeets2016": {
   "who": "Smeets (ASML), EUVL Symposium, Hiroshima, October 2016",
-  "what": "Slides on the industrialisation of EUV. They report 13 nm dense lines printed on the NXE:3350B prototype with a custom dipole, with about 150 nm of depth of focus in two resists (the exposure latitude behind that figure is not stated), and give the focus control of the NXE:3350B as under 70 nm and of the NXE:3400B as under 60 nm. Here they are the reason the image bar asks for 80 nm of focus, and one of two measurements the image model is checked against.",
+  "what": "Slides on the industrialisation of EUV. They report 13 nm dense lines printed on the NXE:3350B prototype with a custom dipole, with about 150 nm of depth of focus in two resists (the exposure latitude behind that figure is not stated), and give the focus control of the NXE:3350B as under 70 nm and of the NXE:3400B as under 60 nm. Here they are the reason the image bar asks for 80 nm of focus, and a second measurement the image model was checked against - and fails: at the bar calibrated on the other measurement the model gives 13 nm lines no focus at all, and would need a bar of about 1.33 to give them 150 nm.",
   "src": "C. Smeets, ‘EUV Lithography Industrialization Progress’, International Symposium on Extreme Ultraviolet Lithography, 2016, slide 36, https://euvlsymposium.lbl.gov/pdf/2016/Oral/Mon_S3-1.pdf"
  },
  "smeets2022": {
   "who": "Smeets et al. (ASML, 2022), as reported by S. Jones (SemiWiki / TechInsights, 24 June 2022)",
-  "what": "A conference talk on the NXE:3600D giving a matched-machine overlay of 1.1 nm against the NXE:3400C's 1.5 nm. This chapter's overlay requirement, 1.1 nm, is that figure. Only the report and the abstract were read.",
+  "what": "A conference talk on the NXE:3600D giving a matched-machine overlay of 1.1 nm against the NXE:3400C's 1.5 nm. Version 0.1 of this chapter took its overlay requirement, 1.1 nm, from that figure; version 0.2 asks 1.0 nm on one table and 1.1 nm between matched machines. Only the report and the abstract were read.",
   "src": "Proc. SPIE PC12051, PC1205103 (2022), doi:10.1117/12.2614220; report: S. Jones, SemiWiki, 24 June 2022"
  },
  "vankampen2016": {

@@ -1,0 +1,366 @@
+{
+ "agree": 28,
+ "compared": {
+  "13 nm lines, anchor blur 4 nm, requirement 3 nm (nm)": {
+   "agrees": true,
+   "mine": [
+    82
+   ],
+   "referee": [
+    82
+   ]
+  },
+  "13 nm lines, anchor blur 5 nm, requirement 3 nm (nm)": {
+   "agrees": true,
+   "mine": [
+    166
+   ],
+   "referee": [
+    166
+   ]
+  },
+  "14 nm lines at that bar, 3.35/0.02 (nm)": {
+   "agrees": true,
+   "mine": [
+    18
+   ],
+   "referee": [
+    18
+   ]
+  },
+  "14 nm lines at that bar, 3.35/0.05 (nm)": {
+   "agrees": true,
+   "mine": [
+    14
+   ],
+   "referee": [
+    14
+   ]
+  },
+  "14 nm lines at that bar, 3/0.02 (nm)": {
+   "agrees": true,
+   "mine": [
+    37
+   ],
+   "referee": [
+    37
+   ]
+  },
+  "14 nm lines at that bar, 3/0.05 (nm)": {
+   "agrees": true,
+   "mine": [
+    38
+   ],
+   "referee": [
+    38
+   ]
+  },
+  "14 nm lines, the same (nm)": {
+   "agrees": true,
+   "mine": [
+    172
+   ],
+   "referee": [
+    172
+   ]
+  },
+  "at the low share (%)": {
+   "agrees": true,
+   "mine": [
+    13.3463
+   ],
+   "referee": [
+    13.3
+   ]
+  },
+  "bar for 13 nm lines at 150 nm": {
+   "agrees": true,
+   "mine": [
+    1.325
+   ],
+   "referee": [
+    1.33
+   ]
+  },
+  "binding gap against the published 1.36 nm": {
+   "agrees": true,
+   "mine": [
+    2.1118
+   ],
+   "referee": [
+    2.11
+   ]
+  },
+  "contacts 36/3 (steepness, the lower direction)": {
+   "agrees": true,
+   "mine": [
+    2.257
+   ],
+   "referee": [
+    2.257
+   ]
+  },
+  "contacts 36/3.35 (steepness, the lower direction)": {
+   "agrees": true,
+   "mine": [
+    2.181
+   ],
+   "referee": [
+    2.181
+   ]
+  },
+  "contacts 36/4 (steepness, the lower direction)": {
+   "agrees": true,
+   "mine": [
+    2.024
+   ],
+   "referee": [
+    2.024
+   ]
+  },
+  "contacts 40/3.35 (steepness, the lower direction)": {
+   "agrees": true,
+   "mine": [
+    2.295
+   ],
+   "referee": [
+    2.295
+   ]
+  },
+  "end-of-life ratio 580 / 415": {
+   "agrees": true,
+   "mine": [
+    1.3976
+   ],
+   "referee": [
+    1.398
+   ]
+  },
+  "heaters at end of life, consistent (W)": {
+   "agrees": true,
+   "mine": [
+    56.9223
+   ],
+   "referee": [
+    56.9
+   ]
+  },
+  "image spare (%)": {
+   "agrees": true,
+   "mine": [
+    11.1111
+   ],
+   "referee": [
+    11.1
+   ]
+  },
+  "readings before a lot, scale row": {
+   "agrees": true,
+   "mine": [
+    45
+   ],
+   "referee": [
+    45
+   ]
+  },
+  "self-consistent bar, blur/flare 3.35/0.02": {
+   "agrees": true,
+   "mine": [
+    1.835
+   ],
+   "referee": [
+    1.835
+   ]
+  },
+  "self-consistent bar, blur/flare 3.35/0.05": {
+   "agrees": true,
+   "mine": [
+    1.772
+   ],
+   "referee": [
+    1.772
+   ]
+  },
+  "self-consistent bar, blur/flare 3/0.02": {
+   "agrees": true,
+   "mine": [
+    1.919
+   ],
+   "referee": [
+    1.919
+   ]
+  },
+  "self-consistent bar, blur/flare 3/0.05": {
+   "agrees": true,
+   "mine": [
+    1.86
+   ],
+   "referee": [
+    1.86
+   ]
+  },
+  "self-consistent bar, blur/flare 4/0.02": {
+   "agrees": true,
+   "mine": [
+    1.67
+   ],
+   "referee": [
+    1.67
+   ]
+  },
+  "self-consistent bar, blur/flare 4/0.05": {
+   "agrees": true,
+   "mine": [
+    1.62
+   ],
+   "referee": [
+    1.62
+   ]
+  },
+  "self-consistent bar, blur/flare 5/0.05": {
+   "agrees": true,
+   "mine": [
+    1.36
+   ],
+   "referee": [
+    1.36
+   ]
+  },
+  "source, exact (W)": {
+   "agrees": true,
+   "mine": [
+    593.3185
+   ],
+   "referee": [
+    593.3
+   ]
+  },
+  "worst need with 45 readings (W)": {
+   "agrees": true,
+   "mine": [
+    1.9181,
+    2.2049
+   ],
+   "referee": [
+    1.918,
+    2.205
+   ]
+  },
+  "worst spare at 580 W (%)": {
+   "agrees": true,
+   "mine": [
+    18.163,
+    28.8111
+   ],
+   "referee": [
+    18.2,
+    28.8
+   ]
+  }
+ },
+ "finding1": {
+  "anchor_4nm_requirement_3nm": {
+   "bar": 1.62,
+   "lines13_nm": 82,
+   "lines14_nm": 172
+  },
+  "anchor_5nm_requirement_3nm": {
+   "bar": 1.36,
+   "lines13_nm": 166
+  },
+  "calibrated": {
+   "3.35/0.02": {
+    "bar": 1.835,
+    "lines13_nm": 0,
+    "lines14_at_bar_plus_0025_nm": 0,
+    "lines14_nm": 18
+   },
+   "3.35/0.05": {
+    "bar": 1.772,
+    "lines13_nm": 0,
+    "lines14_at_bar_plus_0025_nm": 1,
+    "lines14_nm": 14
+   },
+   "3/0.02": {
+    "bar": 1.919,
+    "lines13_nm": 0,
+    "lines14_at_bar_plus_0025_nm": 7,
+    "lines14_nm": 37
+   },
+   "3/0.05": {
+    "bar": 1.86,
+    "lines13_nm": 0,
+    "lines14_at_bar_plus_0025_nm": 12,
+    "lines14_nm": 38
+   },
+   "4/0.02": {
+    "bar": 1.67,
+    "lines13_nm": 0,
+    "lines14_at_bar_plus_0025_nm": 0,
+    "lines14_nm": 0
+   },
+   "4/0.05": {
+    "bar": 1.62,
+    "lines13_nm": 0,
+    "lines14_at_bar_plus_0025_nm": 0,
+    "lines14_nm": 0
+   },
+   "5/0.02": {
+    "bar": 1.41,
+    "lines13_nm": 0,
+    "lines14_at_bar_plus_0025_nm": 0,
+    "lines14_nm": 0
+   },
+   "5/0.05": {
+    "bar": 1.36,
+    "lines13_nm": 0,
+    "lines14_at_bar_plus_0025_nm": 0,
+    "lines14_nm": 0
+   }
+  },
+  "every_consistent_case_fails_14nm": true
+ },
+ "finding11": {
+  "36/3": 2.257,
+  "36/3.35": 2.181,
+  "36/4": 2.024,
+  "40/3": 2.359,
+  "40/3.35": 2.295,
+  "40/4": 2.162
+ },
+ "finding2": {
+  "anchor_bar": 1.772,
+  "bar_for_150nm": 1.325
+ },
+ "finding3": {
+  "image_spare_pct": 11.1
+ },
+ "finding4": {
+  "gap": 2.11,
+  "need_worst_W": [
+   1.918,
+   2.205
+  ],
+  "readings_before_lot": 45,
+  "readings_if_sensor_meets_it": 11,
+  "scale_row_one_reading_nm": 0.644,
+  "source_W": 600,
+  "source_exact_W": 593.3,
+  "spare_at_580_pct": 18.2,
+  "spare_low_share_pct": 13.3
+ },
+ "finding6": {
+  "heaters_eol_W": 56.9,
+  "ratio_consistent": 1.398,
+  "ratio_used": 1.564,
+  "zone_eol_mW": 2.65
+ },
+ "finding8": {
+  "ledger_swapped_as_found": true,
+  "results_13nm_2pct": "0 / 110 / 240",
+  "results_32nm_2pct": "110 / 310 / 320"
+ },
+ "of": 28,
+ "script_sha256": "1c36f940f39f43ee97a9f7df004d145968dd6526f98ebd287931b6d1a4199520",
+ "validation_ok": true
+}

@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 92 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>178 resolved · 215 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>180 resolved · 219 open</b></span>
   </div>
 
 <section>
@@ -2399,9 +2399,39 @@
     <div class="body">Heat rows taken at this machine’s light and the mask-height row at 6 degrees before allotting (every row at 0.575 of Chapter 2’s; the rows not picked alone exceed the allowance, said); focus 80 nm; the 31 readings before a lot counted in light (source 580 W); one operating point (shortest dose window 2.59 ms); heat scaled from Chapter 2’s end-of-life leaf state; tables from Chapter 2’s 1000-seed run with the force allowance; the low end of the inferred share printed (16.4 percent); the pair’s fixed difference as a bias. Unreviewed: version 0.2 has had no referee pass. Ledger row Y20.</div>
   </details>
 
-  <details class="finding">
-    <summary><span class="tag open">OPEN</span>Chapter 3, version 0.2, not reviewed</summary>
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Chapter 3, version 0.2, not reviewed (superseded: reviewed 2026-12-14)</summary>
     <div class="body">Version 0.2 (blueprint13/SPEC13.md, chapter-3.html): 16 work packages, none with a design; 16 build tests, 10 at a wall; the drafter reads the proposal test as not met except for stated limits. Findings 5, 7, 12, 13 and 15 of the first pass are answered only in part (marks not set on simulated tests; overlay tightened; cards added and corrected; the checker’s count, 1767 of 1767, is still true by construction). Ledger row Y21.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 3, second referee pass: version 0.2 FAILED</summary>
+    <div class="body">A fresh hostile referee (2026-12-14) made 18 findings, 5 major, 9 moderate, 4 minor, and scored P1-P5 not met, P6 met; the drafter reproduced 28 of its 28 figures (blueprint13/second13.py). Version 0.2 is kept as refereed with the findings in section 0 of the working document and section 20 of the page; the cycle stops here, as the author asked for Chapter 3. Ledger rows Y21 and Y22.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 3, the image result is undetermined</summary>
+    <div class="body">Calibrated with the same resist blur and flare for the anchor measurement and the machine, 14 nm lines hold 14-38 nm of focus against 80 nm and fail; if the anchor’s chemically amplified resist blurred by 4 nm, 13 nm lines would pass (82 nm). The result turns on that blur, which no source read gives; a second anchor (13 nm lines, about 150 nm of focus) disagrees with the calibrated model by about half a unit of steepness. Version 0.2’s image pass is withdrawn. Ledger rows Y18 and Y22.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 3, the re-read requirement is a widened tolerance in substance; the author’s call</summary>
+    <div class="body">Version 0.2 moved lines (13 to 14 nm), bar (2.0 to 1.8) and focus (100 to 80 nm) after version 0.1 failed, exactly the three changes the image pass needed. The drafter accepts the referee’s reading: those three parts count toward nothing until the author rules on them himself; the tightened overlay (1.0 nm on one table) stands. Ledger row Y19.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 3, the re-zeroing reading and the source are understated</summary>
+    <div class="body">The binding reading is the scale row: one reading must be 2.11 times finer than the one published figure, 45 readings are needed before each lot, and a fifth to spare asks about 600 W of source (593.3 W exact); at 580 W the worst case keeps 18.2 percent. Ledger rows Y20 and Y22.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 3, one heat state, the contacts and the checker</summary>
+    <div class="body">Version 0.2 used two heat states (overlay at 1.483, heaters at 1.564 on an end-of-life state that never occurs; one state gives 56.9 W and 2.64 mW at end of life); the contacts carry no lens error or jitter (2.26 / 2.18 / 2.02 at 3.0 / 3.35 / 4.0 nm blur); the checker hashes no Chapter 2 module and reads no ledger text (first pass finding 13, still unanswered). Ledger rows Y20 and Y22.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Chapter 3, ledger Y18 swapped figures and stale citation cards (second referee pass, findings 8, 9, 10, 12)</summary>
+    <div class="body">Y18 printed the two anchors’ figures swapped: corrected from anchor13.results.json. The Mack et al. anchor re-read from the stored copy: a 30 nm chemically amplified resist and a probabilistic window (99.73 percent of features in specification). The 28 nm single-exposure floor moved to its own OPEN-UNVERIFIED row, Y23. Four cards corrected (asml3400c, smeets2022, fomenkov2019, smeets2016) and two reworded (mack2022, semianalysis2022).</div>
   </details>
 </section>
 

@@ -994,9 +994,12 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Second rung: a ten-reading average at 0.247 nm needs one reading good to 0.782 nm, 1.74 times finer than 1.36 nm
 - [PASS] Second rung: one reading of 1.36 nm needs 31 readings averaged to reach 0.247 nm
 - [PASS] Second rung: the mask-height row grows by the ratio of the tangents of 6 and 3.86 degrees, 1.558
+- [PASS] Second rung: the binding scale row asks one reading of 0.644 nm in a ten-average, so 1.36 nm readings need 45 before a lot
+- [PASS] Second rung: a worst need of 2.205 W with a fifth to spare at the end of mirror life asks a source of about 593 W
+- [PASS] Second rung: 90 nm of focus against 80 nm needed keeps 11.1 percent, not a fifth
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 965 checks · 965 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 968 checks · 968 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

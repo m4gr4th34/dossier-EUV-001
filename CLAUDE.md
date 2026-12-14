@@ -1928,6 +1928,26 @@ verification script, and its claim ledger all live here.
   semianalysis2022); check13 now checks 7 results files; 1767 of 1767 number changes noticed (by construction). 16 packages, 16 tests, 10 at a
   wall. NOT DONE: lens-error movement at 0.33, focus / line-width budgets, dose for 13 nm, tables at this speed on many seeds, a heat model
   at this load. NO referee pass on v0.2 has been run; nothing is scheduled. 965 checks (962 numeric); 178 resolved / 215 open.
+  **AUTHOR, 2026-12-14 09:32 PT: "yes, let's drill down on this" = run the fresh referee pass on version 0.2. SECOND REFEREE
+  PASS ON CHAPTER 3 (2026-12-14): version 0.2 FAILED - 18 findings (5 major, 9 moderate, 4 minor); P1-P5 NOT MET, P6 MET. It is
+  NOT a blueprint; never say otherwise.** `Y22` (OPEN-UNVERIFIED; `blueprint13/second13.py` + results: 28 of 28 of the referee's
+  figures reproduced; report, findings, figures, scripts kept in `blueprint13/referee/second_*`), `Y23` (OPEN-UNVERIFIED: '28 nm
+  pitch is the single-exposure floor' is the drafter's inference, moved out of REPORTED Y17). Majors: (1) THE IMAGE RESULT IS
+  WITHDRAWN AS UNDETERMINED - the 1.8 bar was calibrated at 3.35 nm blur and applied at 3.0; with one blur and flare for anchor
+  and machine 14 nm lines hold 14-38 nm against 80 (fail); with the anchor's resist at 4 nm, 13 nm lines PASS (82 nm); it turns
+  on the anchor resist's blur, which nobody publishes; (2) the 2016 anchor (13 nm lines, ~150 nm) needs a bar of ~1.33 against
+  ~1.77: the anchors disagree; (3) THE RE-READ REQUIREMENT IS A WIDENED TOLERANCE IN SUBSTANCE (lines 13->14, bar 2.0->1.8,
+  focus 100->80, all three needed for the pass): accepted; those three parts COUNT TOWARD NOTHING until the author rules;
+  overlay 1.0 nm stands; image spare was 11.1% anyway; (4) the reading binds on the scale row: 2.11x finer than published,
+  45 readings before a lot, ~600 W (593.3 exact; 18.2% at 580 W); (5) no designs, 10 of 16 tests at a wall, marks not
+  simulated. Moderate: two heat states (one state: 56.9 W / 2.64 mW at end of life); '0.575 of Chapter 2's' true only of
+  unscaled rows; Y18 printed the anchors swapped (CORRECTED); Mack et al. = 30 nm chemically amplified resist, PROBABILISTIC
+  window (confirmed by the drafter from the stored copy); contacts lack lens error and jitter; four stale cards (CORRECTED);
+  checker true by construction. SPEC13.md and the page are v0.2 AS REFEREED: SPEC section 0, a referee column first in the
+  P-table, page section 20 and a withdrawal box in section 15. **THE CYCLE HAS STOPPED: NO CHAIN IS RUNNING, NONE SCHEDULED.**
+  For the AUTHOR: whether a 13 nm chapter keeps the old image bar (2.0, 100 nm, 13 nm lines) or he adopts the eased one himself;
+  whether to repair v0.2 (most findings are work in reach) or stop; plus U13, P1/P4 scope, 'release chapter 1' + F1-F5, the
+  REPORTED doctrine question. 968 checks (965 numeric).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design

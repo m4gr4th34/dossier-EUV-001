@@ -1,0 +1,342 @@
+{
+ "anchor_32nm_p5_range_bar1.8_blur3.35_flare5pct_nm": [
+  200,
+  200
+ ],
+ "lines14_blur3.0_flare5pct_range_bar1.8_nm": [
+  90,
+  90
+ ],
+ "lines14_blur3.0_flare2pct_range_bar1.8_nm": [
+  120,
+  120
+ ],
+ "lines14_blur3.35_flare2pct_range_bar1.8_nm": [
+  60,
+  60
+ ],
+ "lines13_blur3.0_flare5pct_range_bar1.8_nm": [
+  0,
+  0
+ ],
+ "lines14_blur3.0_flare5pct_in_focus_nils": [
+  1.895,
+  1.895
+ ],
+ "selfconsistent_bar_blur3.0_flare2pct": [
+  1.919,
+  null
+ ],
+ "selfconsistent_bar_blur3.0_flare5pct": [
+  1.86,
+  null
+ ],
+ "selfconsistent_bar_blur3.35_flare2pct": [
+  1.835,
+  null
+ ],
+ "selfconsistent_bar_blur3.35_flare5pct": [
+  1.772,
+  1.8
+ ],
+ "selfconsistent_bar_blur4.0_flare2pct": [
+  1.67,
+  null
+ ],
+ "selfconsistent_bar_blur4.0_flare5pct": [
+  1.62,
+  null
+ ],
+ "selfconsistent_bar_blur5.0_flare5pct": [
+  1.36,
+  null
+ ],
+ "lines14_range_at_selfconsistent_bar_blur3.0_flare2pct_nm": [
+  37,
+  null
+ ],
+ "lines14_range_at_selfconsistent_bar_blur3.0_flare5pct_nm": [
+  38,
+  null
+ ],
+ "lines14_range_at_selfconsistent_bar_blur3.35_flare2pct_nm": [
+  18,
+  null
+ ],
+ "lines14_range_at_selfconsistent_bar_blur3.35_flare5pct_nm": [
+  14,
+  null
+ ],
+ "lines14_range_at_selfconsistent_bar_blur4.0_nm": [
+  0,
+  null
+ ],
+ "lines13_range_req3nm_if_anchor_blur4.0_nm": [
+  82,
+  0
+ ],
+ "lines14_range_req3nm_if_anchor_blur4.0_nm": [
+  172,
+  null
+ ],
+ "lines13_range_req3nm_if_anchor_blur5.0_nm": [
+  166,
+  0
+ ],
+ "bar_needed_for_smeets_13nm_150nm_blur3.35_flare5pct": [
+  1.33,
+  null
+ ],
+ "image_spare_lines14_3nm_5pct_percent": [
+  11.1,
+  null
+ ],
+ "lines14_bar1.8_need100nm_flare5pct_passes": [
+  false,
+  null
+ ],
+ "overlay_alike_heat1.483_nm": [
+  [
+   1.377,
+   1.391
+  ],
+  [
+   1.377,
+   1.391
+  ]
+ ],
+ "overlay_unlike_heat1.483_nm": [
+  [
+   1.516,
+   1.471
+  ],
+  [
+   1.516,
+   1.471
+  ]
+ ],
+ "overlay_alike_heat1.564_nm": [
+  [
+   1.378,
+   1.399
+  ],
+  null
+ ],
+ "overlay_unlike_heat1.564_nm": [
+  [
+   1.525,
+   1.479
+  ],
+  null
+ ],
+ "overlay_common_share_heat1.483": [
+  0.5749,
+  0.5749
+ ],
+ "overlay_common_share_heat1.564": [
+  0.5719,
+  null
+ ],
+ "overlay_nonpicked_rows_alone_heat1.483_nm": [
+  [
+   0.788,
+   0.907
+  ],
+  [
+   0.788,
+   0.907
+  ]
+ ],
+ "overlay_nonpicked_rows_alone_heat1.564_nm": [
+  [
+   0.79,
+   0.917
+  ],
+  null
+ ],
+ "pair_share_bias": [
+  0.4524,
+  0.452
+ ],
+ "pair_whole_low_along_nm": [
+  1.186,
+  1.186
+ ],
+ "heat_rows_scaled_count": [
+  9,
+  10
+ ],
+ "heat_row_allotment_as_fraction_of_chapter2": [
+  0.853,
+  0.575
+ ],
+ "mask_height_allotment_as_fraction_of_chapter2": [
+  0.896,
+  0.575
+ ],
+ "reading_allotted_nm": [
+  0.247,
+  0.247
+ ],
+ "one_reading_in_ten_average_nm": [
+  0.782,
+  0.782
+ ],
+ "scale_row_one_reading_nm": [
+  0.645,
+  0.644
+ ],
+ "binding_gap_vs_published_1.36": [
+  2.11,
+  1.74
+ ],
+ "readings_before_lot_reading_row": [
+  31,
+  31
+ ],
+ "readings_before_lot_scale_row": [
+  45,
+  null
+ ],
+ "readings_before_lot_if_sensor_meets_0.645": [
+  10,
+  null
+ ],
+ "light_share_percent": [
+  0.5188,
+  0.519
+ ],
+ "light_need_worst_31reads_W": [
+  [
+   1.906,
+   2.126
+  ],
+  [
+   1.906,
+   2.126
+  ]
+ ],
+ "light_ceiling_for_fifth_W": [
+  2.658,
+  2.658
+ ],
+ "source_exact_W_31reads": [
+  572.2,
+  null
+ ],
+ "source_W_31reads": [
+  580,
+  580
+ ],
+ "spare_worst_580W_31reads_percent": [
+  [
+   21.1,
+   29.2
+  ],
+  [
+   21.1,
+   29.2
+  ]
+ ],
+ "spare_low_share_580W_percent": [
+  16.4,
+  16.4
+ ],
+ "light_need_worst_45reads_W": [
+  [
+   1.918,
+   2.205
+  ],
+  null
+ ],
+ "source_exact_W_45reads": [
+  593.3,
+  null
+ ],
+ "source_W_45reads": [
+  600,
+  null
+ ],
+ "spare_worst_580W_45reads_percent": [
+  [
+   18.2,
+   28.8
+  ],
+  null
+ ],
+ "spare_low_share_580W_45reads_percent": [
+  13.3,
+  null
+ ],
+ "speed_fresh_m_s": [
+  0.386,
+  0.386
+ ],
+ "speed_eol_m_s": [
+  0.345,
+  0.345
+ ],
+ "dose_window_ms": [
+  2.59,
+  2.59
+ ],
+ "dose_pulses_50kHz": [
+  130,
+  130
+ ],
+ "laser_kW": [
+  49.9,
+  49.9
+ ],
+ "wph_580W_eol_worst": [
+  [
+   132.3,
+   140.1
+  ],
+  null
+ ],
+ "heaters_W_consistent_fresh": [
+  59.6,
+  63.7
+ ],
+ "heaters_W_consistent_eol": [
+  56.9,
+  63.7
+ ],
+ "zone_mW_consistent_fresh": [
+  2.56,
+  2.37
+ ],
+ "zone_mW_consistent_eol": [
+  2.64,
+  2.37
+ ],
+ "heat_ratio_eol_580_over_415": [
+  1.398,
+  1.564
+ ],
+ "mask_model_takeout_needed_percent_at_1.42nm_raw": [
+  85.9,
+  71
+ ],
+ "contacts36_nils_50nm_blur3.0": [
+  2.257,
+  2.26
+ ],
+ "contacts36_nils_50nm_blur3.35": [
+  2.181,
+  null
+ ],
+ "contacts36_nils_50nm_blur4.0": [
+  2.024,
+  null
+ ],
+ "contacts40_nils_50nm_blur3.35": [
+  2.295,
+  null
+ ],
+ "pair_whole_check_sqrt(0.686^2+0.354^2)+0.114+0.3": [
+  1.186,
+  1.186
+ ]
+}

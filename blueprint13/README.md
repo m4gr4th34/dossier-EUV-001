@@ -18,6 +18,7 @@ to be, top-down, and how far what is public is from it. Ledger rows of this chap
 | `review13.py`, `review13.results.json`, `referee/` | The first referee pass (report, findings, figures, scripts, kept whole) and the drafter's reruns of its figures. | Y15, Y16 |
 | `anchor13.py`, `anchor13.results.json` | The image model and its bar checked against the two published windows; the bar that reproduces the measured one. | Y18 |
 | `fix13.py`, `fix13.results.json` | Version 0.2's figures: the re-read requirement, rows at this machine's heat and mask angle, readings counted in light, one operating point, heat from Chapter 2's end-of-life state. | Y20 |
+| `second13.py`, `second13.results.json`, `referee/second_*` | The second referee pass, on version 0.2 (report, findings, figures, scripts, kept whole) and the drafter's reruns of its figures (28 of 28 reproduced). Version 0.2 FAILED; kept as refereed. | Y22, Y23 |
 | `check13.py` | The checker: results valid and newer than their scripts; both generated files equal to `doc13.render()` whole; ledger labels; citation cards. `--measure` changes every number in turn. Run it before any commit that touches Chapter 3. | Y14 |
 
 `../blueprint/consistency.py` does not read this folder; `check13.py` is Chapter 3's checker.

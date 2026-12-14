@@ -675,5 +675,5 @@ profiles); the reading on sensors, masks, tables, source, contamination (ledger 
 | 1 | Research the typical production use (layers, pitches, focus, overlay, resist blur, illumination). | DONE 2026-12-13: Y17; report in expedition/research_notes/typical_use_13nm_2026-12-13.md. |
 | 2 | Check the image model and bar against what is printed; decide the requirement from the research (after the failure, facts against stated). | DONE 2026-12-13: Y18, Y19 (bar 1.8; production pair 14 nm + contacts; focus 80 nm; overlay 1.0 nm). |
 | 3 | Repair version 0.1 against the first referee's findings; regenerate as version 0.2. | DONE 2026-12-13: Y20, Y21; 16 packages, 16 tests, 10 at a wall. |
-| 4 | A fresh referee pass on version 0.2. | not started; the author's call |
+| 4 | A fresh referee pass on version 0.2. | DONE 2026-12-14 at the author's word ('yes, let's drill down on this'): version 0.2 FAILED - 18 findings (5 major, 9 moderate, 4 minor), P1-P5 NOT MET, P6 MET; the image result withdrawn as undetermined (it turns on the anchor resist's blur); the re-read requirement's lines, bar and focus parts count for nothing until the author rules; reading 2.11x finer, 45 readings, about 600 W. Y22, Y23; referee files blueprint13/referee/second_*. THE CYCLE STOPS: nothing reworked, nothing scheduled. |
 
