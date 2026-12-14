@@ -5787,6 +5787,60 @@
     "hi": 0.525
    },
    {
+    "label": "Second rung: 13 nm lines at aperture 0.33 are a k1 of 0.318",
+    "expr": "13 * 0.33 / 13.5",
+    "lo": 0.317,
+    "hi": 0.319
+   },
+   {
+    "label": "Second rung: 13 nm lines at aperture 0.2965 are a k1 of 0.286",
+    "expr": "13 * 0.2965 / 13.5",
+    "lo": 0.285,
+    "hi": 0.287
+   },
+   {
+    "label": "Second rung: 120 of 160 wafers an hour is three quarters",
+    "expr": "120 / 160",
+    "lo": 0.749,
+    "hi": 0.751
+   },
+   {
+    "label": "Second rung: 130 of 170 wafers an hour is 76 percent",
+    "expr": "100 * 130 / 170",
+    "lo": 76.0,
+    "hi": 77.0
+   },
+   {
+    "label": "Second rung: 140 nm of focus scaled by the square of the apertures 0.25 and 0.30 is 97 nm",
+    "expr": "140 * (0.25 / 0.30) ** 2",
+    "lo": 97.0,
+    "hi": 97.5
+   },
+   {
+    "label": "Second rung: a 3 nm blur leaves 77 percent of the contrast of lines at 26 nm pitch",
+    "expr": "100 * exp(-2 * pi ** 2 * 3 ** 2 / 26 ** 2)",
+    "lo": 76.5,
+    "hi": 77.5
+   },
+   {
+    "label": "Second rung: a perfect thin mask gives a two-beam contrast of 0.906",
+    "expr": "2 * (2 / pi) / (1 + (2 / pi) ** 2)",
+    "lo": 0.905,
+    "hi": 0.907
+   },
+   {
+    "label": "Second rung: a perfect thin mask, 5 percent flare and a 3 nm blur give a steepness of at most 2.08",
+    "expr": "pi * 0.906 * 0.95 * exp(-2 * pi ** 2 * 3 ** 2 / 26 ** 2)",
+    "lo": 2.07,
+    "hi": 2.09
+   },
+   {
+    "label": "Second rung: mask contrast 0.774, 5 percent flare, 3 nm blur and 0.2 nm jitter give a steepness of 1.77",
+    "expr": "pi * 0.774 * 0.95 * exp(-2 * pi ** 2 * (3 ** 2 + 0.2 ** 2) / 26 ** 2)",
+    "lo": 1.76,
+    "hi": 1.78
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

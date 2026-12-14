@@ -966,9 +966,18 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] First rung: 0.403 of 0.5 percent leaves 19.4 percent to spare
 - [PASS] First rung: 0.873 percent times 0.90 is 0.786 percent
 - [PASS] First rung: 0.786 percent times 66 percent is the share of 0.52 percent
+- [PASS] Second rung: 13 nm lines at aperture 0.33 are a k1 of 0.318
+- [PASS] Second rung: 13 nm lines at aperture 0.2965 are a k1 of 0.286
+- [PASS] Second rung: 120 of 160 wafers an hour is three quarters
+- [PASS] Second rung: 130 of 170 wafers an hour is 76 percent
+- [PASS] Second rung: 140 nm of focus scaled by the square of the apertures 0.25 and 0.30 is 97 nm
+- [PASS] Second rung: a 3 nm blur leaves 77 percent of the contrast of lines at 26 nm pitch
+- [PASS] Second rung: a perfect thin mask gives a two-beam contrast of 0.906
+- [PASS] Second rung: a perfect thin mask, 5 percent flare and a 3 nm blur give a steepness of at most 2.08
+- [PASS] Second rung: mask contrast 0.774, 5 percent flare, 3 nm blur and 0.2 nm jitter give a steepness of 1.77
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 937 checks · 937 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 946 checks · 946 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

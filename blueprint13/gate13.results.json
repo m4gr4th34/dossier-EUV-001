@@ -1,0 +1,949 @@
+{
+ "absorber": {
+  "45": {
+   "13.0": {
+    "contrast_perfect_in_focus": 0.629,
+    "fill_by_formula": 9.1,
+    "fill_percent": 9.0,
+    "focus_check_50nm": {
+     "full": 1.0008,
+     "two_beam": 0.9801
+    },
+    "half_pitch": 13.0,
+    "in_focus": 1.42,
+    "k1": 0.286,
+    "passes": false,
+    "points": 450,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 0,
+    "range_worst": 0,
+    "whole_leaf_percent": 9.0
+   },
+   "14.4": {
+    "contrast_perfect_in_focus": 0.664,
+    "fill_by_formula": 20.6,
+    "fill_percent": 20.5,
+    "focus_check_50nm": {
+     "full": 0.9634,
+     "two_beam": 0.9501
+    },
+    "half_pitch": 14.4,
+    "in_focus": 1.57,
+    "k1": 0.316,
+    "passes": false,
+    "points": 1028,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 0,
+    "range_worst": 0,
+    "whole_leaf_percent": 20.5
+   }
+  },
+  "50": {
+   "13.0": {
+    "contrast_perfect_in_focus": 0.615,
+    "fill_by_formula": 9.1,
+    "fill_percent": 9.0,
+    "focus_check_50nm": {
+     "full": 1.0025,
+     "two_beam": 0.9801
+    },
+    "half_pitch": 13.0,
+    "in_focus": 1.39,
+    "k1": 0.286,
+    "passes": false,
+    "points": 450,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 0,
+    "range_worst": 0,
+    "whole_leaf_percent": 9.0
+   },
+   "14.4": {
+    "contrast_perfect_in_focus": 0.653,
+    "fill_by_formula": 20.6,
+    "fill_percent": 20.5,
+    "focus_check_50nm": {
+     "full": 0.9664,
+     "two_beam": 0.9501
+    },
+    "half_pitch": 14.4,
+    "in_focus": 1.54,
+    "k1": 0.316,
+    "passes": false,
+    "points": 1028,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 0,
+    "range_worst": 0,
+    "whole_leaf_percent": 20.5
+   }
+  }
+ },
+ "aperture": 0.2965,
+ "bar": 2.0,
+ "blur": {
+  "2.0": {
+   "13.0": {
+    "contrast_perfect_in_focus": 0.717,
+    "fill_by_formula": 9.1,
+    "fill_percent": 9.0,
+    "focus_check_50nm": {
+     "full": 0.991,
+     "two_beam": 0.9801
+    },
+    "half_pitch": 13.0,
+    "in_focus": 1.87,
+    "k1": 0.286,
+    "passes": false,
+    "points": 450,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 60,
+    "range_worst": 0,
+    "whole_leaf_percent": 9.0
+   },
+   "14.4": {
+    "contrast_perfect_in_focus": 0.759,
+    "fill_by_formula": 20.6,
+    "fill_percent": 20.5,
+    "focus_check_50nm": {
+     "full": 0.9532,
+     "two_beam": 0.9501
+    },
+    "half_pitch": 14.4,
+    "in_focus": 2.01,
+    "k1": 0.316,
+    "passes": false,
+    "points": 1028,
+    "range_mean": 23,
+    "range_p5": 0,
+    "range_p5_at_1p8": 120,
+    "range_worst": 0,
+    "whole_leaf_percent": 20.5
+   }
+  },
+  "2.5": {
+   "13.0": {
+    "contrast_perfect_in_focus": 0.717,
+    "fill_by_formula": 9.1,
+    "fill_percent": 9.0,
+    "focus_check_50nm": {
+     "full": 0.991,
+     "two_beam": 0.9801
+    },
+    "half_pitch": 13.0,
+    "in_focus": 1.75,
+    "k1": 0.286,
+    "passes": false,
+    "points": 450,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 0,
+    "range_worst": 0,
+    "whole_leaf_percent": 9.0
+   },
+   "14.4": {
+    "contrast_perfect_in_focus": 0.759,
+    "fill_by_formula": 20.6,
+    "fill_percent": 20.5,
+    "focus_check_50nm": {
+     "full": 0.9532,
+     "two_beam": 0.9501
+    },
+    "half_pitch": 14.4,
+    "in_focus": 1.91,
+    "k1": 0.316,
+    "passes": false,
+    "points": 1028,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 70,
+    "range_worst": 0,
+    "whole_leaf_percent": 20.5
+   }
+  }
+ },
+ "checks": {
+  "e12": {
+   "1.010/13.0": [
+    1.835,
+    1.835
+   ],
+   "1.010/14.4": [
+    2.311,
+    2.311
+   ],
+   "1.015/13.0": [
+    1.895,
+    1.895
+   ],
+   "1.015/14.4": [
+    2.332,
+    2.332
+   ]
+  },
+  "wavefront": {
+   "aperture": 0.2965,
+   "fit_refocused": [
+    0.238,
+    0.206,
+    0.216,
+    0.234,
+    0.264
+   ],
+   "mask_angle_deg": 9.3,
+   "one_plane": [
+    0.257,
+    0.209,
+    0.218,
+    0.242,
+    0.279
+   ],
+   "tracer": [
+    0.22,
+    0.202,
+    0.216,
+    0.231,
+    0.253
+   ],
+   "tracer_same_rays": [
+    0.235,
+    0.205,
+    0.216,
+    0.234,
+    0.263
+   ],
+   "wafer_moved_um": -1.2
+  }
+ },
+ "contacts": {
+  "44": {
+   "allowances_50nm": [
+    2.44,
+    2.44
+   ],
+   "in_focus": [
+    2.85,
+    2.85
+   ],
+   "k1": 0.483,
+   "passes": true,
+   "pitch": 44.0,
+   "pole_centre": 0.517,
+   "pole_radius": 0.2236
+  },
+  "48": {
+   "allowances_50nm": [
+    2.49,
+    2.49
+   ],
+   "in_focus": [
+    2.85,
+    2.85
+   ],
+   "k1": 0.527,
+   "passes": true,
+   "pitch": 48.0,
+   "pole_centre": 0.474,
+   "pole_radius": 0.2236
+  },
+  "51": {
+   "allowances_50nm": [
+    2.52,
+    2.52
+   ],
+   "in_focus": [
+    2.85,
+    2.85
+   ],
+   "k1": 0.56,
+   "passes": true,
+   "pitch": 51.0,
+   "pole_centre": 0.446,
+   "pole_radius": 0.2236
+  },
+  "54": {
+   "allowances_50nm": [
+    2.55,
+    2.55
+   ],
+   "in_focus": [
+    2.85,
+    2.85
+   ],
+   "k1": 0.593,
+   "passes": true,
+   "pitch": 54.0,
+   "pole_centre": 0.422,
+   "pole_radius": 0.2236
+  }
+ },
+ "design_only": {
+  "13.0": {
+   "contrast_perfect_in_focus": 0.717,
+   "fill_by_formula": 9.1,
+   "fill_percent": 9.0,
+   "focus_check_50nm": {
+    "full": 0.991,
+    "two_beam": 0.9801
+   },
+   "half_pitch": 13.0,
+   "in_focus": 1.63,
+   "k1": 0.286,
+   "passes": false,
+   "points": 450,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 0,
+   "range_worst": 0,
+   "whole_leaf_percent": 9.0
+  },
+  "14.4": {
+   "contrast_perfect_in_focus": 0.759,
+   "fill_by_formula": 20.6,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9532,
+    "two_beam": 0.9501
+   },
+   "half_pitch": 14.4,
+   "in_focus": 1.81,
+   "k1": 0.316,
+   "passes": false,
+   "points": 1028,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 10,
+   "range_worst": 0,
+   "whole_leaf_percent": 20.5
+  }
+ },
+ "finest_passing": {
+  "perfect_033": 16.0,
+  "table14": 18.0
+ },
+ "focus_range_needed_nm": 100.0,
+ "lines": {
+  "13.0": {
+   "contrast_perfect_in_focus": 0.717,
+   "fill_by_formula": 9.1,
+   "fill_percent": 9.0,
+   "focus_check_50nm": {
+    "full": 0.991,
+    "two_beam": 0.9801
+   },
+   "half_pitch": 13.0,
+   "in_focus": 1.62,
+   "k1": 0.286,
+   "passes": false,
+   "points": 450,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 0,
+   "range_worst": 0,
+   "whole_leaf_percent": 9.0
+  },
+  "13.5": {
+   "contrast_perfect_in_focus": 0.739,
+   "fill_by_formula": 13.1,
+   "fill_percent": 13.2,
+   "focus_check_50nm": {
+    "full": 0.9792,
+    "two_beam": 0.9682
+   },
+   "half_pitch": 13.5,
+   "in_focus": 1.69,
+   "k1": 0.297,
+   "passes": false,
+   "points": 664,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 0,
+   "range_worst": 0,
+   "whole_leaf_percent": 13.2
+  },
+  "14.0": {
+   "contrast_perfect_in_focus": 0.751,
+   "fill_by_formula": 17.3,
+   "fill_percent": 17.3,
+   "focus_check_50nm": {
+    "full": 0.9646,
+    "two_beam": 0.9589
+   },
+   "half_pitch": 14.0,
+   "in_focus": 1.75,
+   "k1": 0.307,
+   "passes": false,
+   "points": 868,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 0,
+   "range_worst": 0,
+   "whole_leaf_percent": 17.3
+  },
+  "14.4": {
+   "contrast_perfect_in_focus": 0.759,
+   "fill_by_formula": 20.6,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9532,
+    "two_beam": 0.9501
+   },
+   "half_pitch": 14.4,
+   "in_focus": 1.79,
+   "k1": 0.316,
+   "passes": false,
+   "points": 1028,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 0,
+   "range_worst": 0,
+   "whole_leaf_percent": 20.5
+  },
+  "15.0": {
+   "contrast_perfect_in_focus": 0.772,
+   "fill_by_formula": 25.6,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.962,
+    "two_beam": 0.965
+   },
+   "half_pitch": 15.0,
+   "in_focus": 1.85,
+   "k1": 0.329,
+   "passes": false,
+   "points": 1030,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 50,
+   "range_worst": 0,
+   "whole_leaf_percent": 25.7
+  },
+  "16.0": {
+   "contrast_perfect_in_focus": 0.797,
+   "fill_by_formula": 33.6,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9791,
+    "two_beam": 0.976
+   },
+   "half_pitch": 16.0,
+   "in_focus": 1.96,
+   "k1": 0.351,
+   "passes": false,
+   "points": 1030,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 150,
+   "range_worst": 0,
+   "whole_leaf_percent": 33.6
+  },
+  "17.0": {
+   "contrast_perfect_in_focus": 0.821,
+   "fill_by_formula": 41.2,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9812,
+    "two_beam": 0.9817
+   },
+   "half_pitch": 17.0,
+   "in_focus": 2.06,
+   "k1": 0.373,
+   "passes": false,
+   "points": 1030,
+   "range_mean": 103,
+   "range_p5": 70,
+   "range_p5_at_1p8": 230,
+   "range_worst": 50,
+   "whole_leaf_percent": 41.2
+  },
+  "18.0": {
+   "contrast_perfect_in_focus": 0.842,
+   "fill_by_formula": 48.2,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9871,
+    "two_beam": 0.9855
+   },
+   "half_pitch": 18.0,
+   "in_focus": 2.15,
+   "k1": 0.395,
+   "passes": true,
+   "points": 1030,
+   "range_mean": 196,
+   "range_p5": 180,
+   "range_p5_at_1p8": 300,
+   "range_worst": 170,
+   "whole_leaf_percent": 48.2
+  },
+  "19.0": {
+   "contrast_perfect_in_focus": 0.861,
+   "fill_by_formula": 54.8,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9879,
+    "two_beam": 0.9881
+   },
+   "half_pitch": 19.0,
+   "in_focus": 2.23,
+   "k1": 0.417,
+   "passes": true,
+   "points": 1030,
+   "range_mean": 272,
+   "range_p5": 260,
+   "range_p5_at_1p8": 320,
+   "range_worst": 250,
+   "whole_leaf_percent": 54.8
+  },
+  "20.0": {
+   "contrast_perfect_in_focus": 0.872,
+   "fill_by_formula": 60.9,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9889,
+    "two_beam": 0.9898
+   },
+   "half_pitch": 20.0,
+   "in_focus": 2.29,
+   "k1": 0.439,
+   "passes": true,
+   "points": 1030,
+   "range_mean": 318,
+   "range_p5": 310,
+   "range_p5_at_1p8": 320,
+   "range_worst": 300,
+   "whole_leaf_percent": 60.9
+  },
+  "22.0": {
+   "contrast_perfect_in_focus": 0.885,
+   "fill_by_formula": 71.8,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.996,
+    "two_beam": 0.9926
+   },
+   "half_pitch": 22.0,
+   "in_focus": 2.37,
+   "k1": 0.483,
+   "passes": true,
+   "points": 1030,
+   "range_mean": 320,
+   "range_p5": 320,
+   "range_p5_at_1p8": 320,
+   "range_worst": 320,
+   "whole_leaf_percent": 72.0
+  }
+ },
+ "mask_angle_deg": 9.3,
+ "mask_period_scale": 1.012,
+ "opened": {
+  "0.30": {
+   "aperture": 0.3,
+   "clearance_mm": 10.3,
+   "stop_scale": 1.0118,
+   "wavefront_nm": [
+    0.23,
+    0.22,
+    0.26
+   ]
+  },
+  "0.33": {
+   "aperture": 0.3302,
+   "clearance_mm": -1.8,
+   "stop_scale": 1.113,
+   "wavefront_nm": [
+    0.97,
+    0.9,
+    1.18
+   ]
+  },
+  "as_traced": {
+   "aperture": 0.2965,
+   "clearance_mm": 10.7,
+   "wavefront_nm": [
+    0.22,
+    0.22,
+    0.25
+   ]
+  }
+ },
+ "perfect_030_at_6deg": {
+  "13.0": {
+   "contrast_perfect_in_focus": 0.774,
+   "fill_by_formula": 9.1,
+   "fill_percent": 9.0,
+   "focus_check_50nm": {
+    "full": 0.9906,
+    "two_beam": 0.9801
+   },
+   "half_pitch": 13.0,
+   "in_focus": 1.76,
+   "k1": 0.286,
+   "passes": false,
+   "points": 450,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 0,
+   "range_worst": 0,
+   "whole_leaf_percent": 9.0
+  },
+  "14.4": {
+   "contrast_perfect_in_focus": 0.815,
+   "fill_by_formula": 20.6,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9499,
+    "two_beam": 0.9501
+   },
+   "half_pitch": 14.4,
+   "in_focus": 1.94,
+   "k1": 0.316,
+   "passes": false,
+   "points": 1028,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 110,
+   "range_worst": 0,
+   "whole_leaf_percent": 20.5
+  }
+ },
+ "perfect_030_at_9p3deg": {
+  "13.0": {
+   "contrast_perfect_in_focus": 0.717,
+   "fill_by_formula": 9.1,
+   "fill_percent": 9.0,
+   "focus_check_50nm": {
+    "full": 0.991,
+    "two_beam": 0.9801
+   },
+   "half_pitch": 13.0,
+   "in_focus": 1.63,
+   "k1": 0.286,
+   "passes": false,
+   "points": 450,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 0,
+   "range_worst": 0,
+   "whole_leaf_percent": 9.0
+  },
+  "14.4": {
+   "contrast_perfect_in_focus": 0.759,
+   "fill_by_formula": 20.6,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9532,
+    "two_beam": 0.9501
+   },
+   "half_pitch": 14.4,
+   "in_focus": 1.81,
+   "k1": 0.316,
+   "passes": false,
+   "points": 1028,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 0,
+   "range_worst": 0,
+   "whole_leaf_percent": 20.5
+  },
+  "17.0": {
+   "contrast_perfect_in_focus": 0.821,
+   "fill_by_formula": 41.2,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9812,
+    "two_beam": 0.9817
+   },
+   "half_pitch": 17.0,
+   "in_focus": 2.08,
+   "k1": 0.373,
+   "passes": true,
+   "points": 1030,
+   "range_mean": 137,
+   "range_p5": 120,
+   "range_p5_at_1p8": 260,
+   "range_worst": 110,
+   "whole_leaf_percent": 41.2
+  }
+ },
+ "perfect_033_at_6deg": {
+  "13.0": {
+   "contrast_perfect_in_focus": 0.774,
+   "fill_by_formula": 21.2,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9281,
+    "two_beam": 0.9271
+   },
+   "half_pitch": 13.0,
+   "in_focus": 1.76,
+   "k1": 0.318,
+   "passes": false,
+   "points": 1030,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 0,
+   "range_worst": 0,
+   "whole_leaf_percent": 21.2
+  },
+  "14.4": {
+   "contrast_perfect_in_focus": 0.815,
+   "fill_by_formula": 33.8,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9621,
+    "two_beam": 0.9629
+   },
+   "half_pitch": 14.4,
+   "in_focus": 1.95,
+   "k1": 0.352,
+   "passes": false,
+   "points": 1030,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 130,
+   "range_worst": 0,
+   "whole_leaf_percent": 33.8
+  },
+  "15.0": {
+   "contrast_perfect_in_focus": 0.828,
+   "fill_by_formula": 38.9,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9573,
+    "two_beam": 0.9696
+   },
+   "half_pitch": 15.0,
+   "in_focus": 2.01,
+   "k1": 0.367,
+   "passes": false,
+   "points": 1030,
+   "range_mean": 34,
+   "range_p5": 0,
+   "range_p5_at_1p8": 170,
+   "range_worst": 0,
+   "whole_leaf_percent": 39.0
+  },
+  "16.0": {
+   "contrast_perfect_in_focus": 0.847,
+   "fill_by_formula": 46.9,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.961,
+    "two_beam": 0.9768
+   },
+   "half_pitch": 16.0,
+   "in_focus": 2.11,
+   "k1": 0.391,
+   "passes": true,
+   "points": 1030,
+   "range_mean": 140,
+   "range_p5": 130,
+   "range_p5_at_1p8": 240,
+   "range_worst": 120,
+   "whole_leaf_percent": 47.0
+  },
+  "17.0": {
+   "contrast_perfect_in_focus": 0.863,
+   "fill_by_formula": 54.3,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9755,
+    "two_beam": 0.9813
+   },
+   "half_pitch": 17.0,
+   "in_focus": 2.19,
+   "k1": 0.416,
+   "passes": true,
+   "points": 1030,
+   "range_mean": 208,
+   "range_p5": 200,
+   "range_p5_at_1p8": 290,
+   "range_worst": 200,
+   "whole_leaf_percent": 54.3
+  },
+  "18.0": {
+   "contrast_perfect_in_focus": 0.872,
+   "fill_by_formula": 61.1,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9834,
+    "two_beam": 0.9843
+   },
+   "half_pitch": 18.0,
+   "in_focus": 2.25,
+   "k1": 0.44,
+   "passes": true,
+   "points": 1030,
+   "range_mean": 260,
+   "range_p5": 250,
+   "range_p5_at_1p8": 320,
+   "range_worst": 250,
+   "whole_leaf_percent": 61.2
+  }
+ },
+ "perfect_033_blur": {
+  "1.0": {
+   "contrast_perfect_in_focus": 0.774,
+   "fill_by_formula": 21.2,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9281,
+    "two_beam": 0.9271
+   },
+   "half_pitch": 13.0,
+   "in_focus": 2.22,
+   "k1": 0.318,
+   "passes": true,
+   "points": 1030,
+   "range_mean": 108,
+   "range_p5": 100,
+   "range_p5_at_1p8": 150,
+   "range_worst": 100,
+   "whole_leaf_percent": 21.2
+  },
+  "1.5": {
+   "contrast_perfect_in_focus": 0.774,
+   "fill_by_formula": 21.2,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9281,
+    "two_beam": 0.9271
+   },
+   "half_pitch": 13.0,
+   "in_focus": 2.14,
+   "k1": 0.318,
+   "passes": false,
+   "points": 1030,
+   "range_mean": 86,
+   "range_p5": 80,
+   "range_p5_at_1p8": 130,
+   "range_worst": 80,
+   "whole_leaf_percent": 21.2
+  },
+  "2.0": {
+   "contrast_perfect_in_focus": 0.774,
+   "fill_by_formula": 21.2,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9281,
+    "two_beam": 0.9271
+   },
+   "half_pitch": 13.0,
+   "in_focus": 2.04,
+   "k1": 0.318,
+   "passes": false,
+   "points": 1030,
+   "range_mean": 39,
+   "range_p5": 30,
+   "range_p5_at_1p8": 110,
+   "range_worst": 20,
+   "whole_leaf_percent": 21.2
+  },
+  "2.5": {
+   "contrast_perfect_in_focus": 0.774,
+   "fill_by_formula": 21.2,
+   "fill_percent": 20.5,
+   "focus_check_50nm": {
+    "full": 0.9281,
+    "two_beam": 0.9271
+   },
+   "half_pitch": 13.0,
+   "in_focus": 1.91,
+   "k1": 0.318,
+   "passes": false,
+   "points": 1030,
+   "range_mean": 0,
+   "range_p5": 0,
+   "range_p5_at_1p8": 70,
+   "range_worst": 0,
+   "whole_leaf_percent": 21.2
+  }
+ },
+ "period": {
+  "1.008": {
+   "13.0": {
+    "contrast_perfect_in_focus": 0.679,
+    "fill_by_formula": 9.1,
+    "fill_percent": 9.0,
+    "focus_check_50nm": {
+     "full": 0.9938,
+     "two_beam": 0.9801
+    },
+    "half_pitch": 13.0,
+    "in_focus": 1.53,
+    "k1": 0.286,
+    "passes": false,
+    "points": 450,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 0,
+    "range_worst": 0,
+    "whole_leaf_percent": 9.0
+   },
+   "14.4": {
+    "contrast_perfect_in_focus": 0.741,
+    "fill_by_formula": 20.6,
+    "fill_percent": 20.5,
+    "focus_check_50nm": {
+     "full": 0.9532,
+     "two_beam": 0.9501
+    },
+    "half_pitch": 14.4,
+    "in_focus": 1.75,
+    "k1": 0.316,
+    "passes": false,
+    "points": 1028,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 0,
+    "range_worst": 0,
+    "whole_leaf_percent": 20.5
+   }
+  },
+  "1.016": {
+   "13.0": {
+    "contrast_perfect_in_focus": 0.735,
+    "fill_by_formula": 9.1,
+    "fill_percent": 9.0,
+    "focus_check_50nm": {
+     "full": 0.9911,
+     "two_beam": 0.9801
+    },
+    "half_pitch": 13.0,
+    "in_focus": 1.66,
+    "k1": 0.286,
+    "passes": false,
+    "points": 450,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 0,
+    "range_worst": 0,
+    "whole_leaf_percent": 9.0
+   },
+   "14.4": {
+    "contrast_perfect_in_focus": 0.766,
+    "fill_by_formula": 20.6,
+    "fill_percent": 20.5,
+    "focus_check_50nm": {
+     "full": 0.9542,
+     "two_beam": 0.9501
+    },
+    "half_pitch": 14.4,
+    "in_focus": 1.8,
+    "k1": 0.316,
+    "passes": false,
+    "points": 1028,
+    "range_mean": 0,
+    "range_p5": 0,
+    "range_p5_at_1p8": 0,
+    "range_worst": 0,
+    "whole_leaf_percent": 20.5
+   }
+  }
+ },
+ "script_sha256": "22ec48efcc7c4c0bfd5d2b0f6d8db3c04ef5d72311c06f66c045905093f1fa96",
+ "validation_ok": true
+}

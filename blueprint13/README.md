@@ -1,0 +1,15 @@
+# blueprint13/ - Chapter 3, the 13 nm machine
+
+Scripts, results files and (from chain 11, run 5) the document of Chapter 3 of Dossier EUV-001. The models themselves stay in
+`../blueprint/` and are not edited: a script here imports them, passes its own line width, aperture and angles in, and writes a
+`*.results.json` that carries its own script hash and nothing that changes from one run to the next. Never edit a results file;
+re-run the script.
+
+Not a blueprint, and not a design of a machine: the first gate (below) failed. Chapter 3 states what a 13 nm machine would have
+to be, top-down, and how far what is public is from it. Ledger rows of this chapter carry the prefix `Y`.
+
+| File | What it is | Ledger |
+|---|---|---|
+| `gate13.py`, `gate13.results.json` | The first gate: can 13 nm lines be printed, to the image bar fixed beforehand, with the optics in hand (the six-mirror design of US 7,375,798 Table 14 as recovered and traced) - and what perfect optics of the maker's aperture would give with the same mask and resist. Five checks, a few minutes. | Y4, Y5, Y6 |
+
+No checker yet: `../blueprint/consistency.py` does not read this folder. Run 5 of chain 11 builds the document's checker.

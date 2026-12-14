@@ -1812,6 +1812,39 @@ verification script, and its claim ledger all live here.
   of `blueprint/`, which are NOT edited); its ledger rows take the prefix `Y` (free; the `^[B-JU]` count of Chapter 2's OPEN-CAVEATED
   rows is not disturbed); its page is `chapter-3.html` from `editions/chapter-3.source.html` (a new marker pair in the scaffold, one
   more line in `EDITIONS`, one more `<li>` in the lineage; its own full citation cards; no pointer into another chapter).**
+  Chain 11 run 1 - **CHAPTER 3: THE REQUIREMENT FIXED FIRST; THE FIRST GATE FAILS - 13 nm LINES ARE NOT SHOWN AT THE IMAGE BAR, AND THE MASK
+  AND RESIST LIMIT IT BEFORE THE OPTICS DO. CHAPTER 3 IS NOT A DESIGN OF A MACHINE: it states TOP-DOWN what a 13 nm machine would have to
+  be.** `Y1`, `Y2` (REPORTED; notes in `expedition/research_notes/requirement_13nm_2026-12-12.md`), `Y3` (OPEN-UNVERIFIED: THE REQUIREMENT,
+  the drafter's ruling under delegation, fixed BEFORE any calculation, never to be changed after a result), `Y4` (OPEN-UNVERIFIED: the
+  image bar), `Y5` (OPEN-UNVERIFIED, `blueprint13/gate13.py` + results, five checks, ~4 min; no model edited), `Y6` (OPEN-UNVERIFIED
+  design position). READ: NXE:3400C 13 nm, 0.33, >= 170 wph at 20 / >= 135 at 30 mJ/cm2, 1.4 / 1.5 nm (7 and 5 nm nodes); NXE:3600D 13 nm,
+  >= 160 wph at 30 mJ/cm2, matched 1.1 nm, '1.7 nm on product' (5 and 3 nm logic); NXE:3800E > 195 / 220 wph, matched 'less than 1.1' vs
+  0.9 nm (a conflict, kept); N5 chips: single EUV exposures at 28-30 nm pitch (14-15 nm lines; the DRAFTER's reading), gate pitch 45-51 nm.
+  NOT FOUND: a one-table overlay figure for the 3600D; the steepness at which the maker prints 13 nm lines. A fetch of the 2022 workshop
+  slides asked for a permission nobody answered: NOT retried. **THE REQUIREMENT (Y3): 13 nm lines; overlay 1.1 nm (used for like layers
+  on one table too; 1.4 / 1.5 nm printed beside as comparison only); the pair of unlike layers scored two ways, neither counted (machine's
+  part vs 1.1 nm; whole pair vs the 1.7 nm 'on product'); a rating of 120 wph at 30 mJ/cm2 (75% of 160, the fraction the author took for
+  17 nm); a fifth to spare. THE IMAGE BAR (Y4): steepness >= 2.0 at every field height over 100 nm of focus with every allowance on (5%
+  flare, 3 nm resist blur, 0.2 nm jitter, 0.21 nm random lens error) - Chapter 2's bar, focus rescaled.** gate13.py runs margin17's
+  routine with line width, aperture, mask angle and mask period SWAPPED IN (context `machine()`; constants put back, checked), the Table
+  14 design traced and refocused (`traced14`: wafer moved -1.20 um; 0.21-0.28 nm over five heights on one plane; aperture 0.2965; mask at
+  9.30 degrees), a leaf source capped at a fifth of the pupil. **RESULT ON THE OPTICS IN HAND: 13 nm lines 1.62 in focus (bar 2.0),
+  14.4 nm 1.79, 16 nm 1.96, 17 nm 2.06 with 70 nm of focus; finest passing (of the widths tried) 18 nm - COARSER than Chapter
+  2's machine; the 13 nm leaf fills 9.0% of the pupil (20% is the makers' loss-free minimum). WITH PERFECT OPTICS at 0.33 and 6
+  degrees, same mask and resist: 13 nm 1.76, 14.4 nm 1.95; finest passing 16 nm; 13 nm lines pass only at a resist blur of 1.0 nm
+  (100 nm of focus; 1.5 nm: 80; 2.0 nm: 30).** The model's mask leaves contrast 0.774 at 26 nm pitch; a 3 nm blur takes 23% more;
+  a perfect thin mask would give at most 2.08. Contacts at 48 nm pitch pass (2.49). Table 14 opened to 0.33 without re-optimising:
+  0.90-1.18 nm and a beam cut by a mirror (clearance -1.8 mm): NOT openable; no re-optimisation was attempted. DRAFTING CATCHES
+  (resolved before anything was written down): the first fit kept 1.2 um of defocus as spherical aberration (refocus the trace, not the
+  Zernike term); the full leaf for wide lines (up to 72% of the pupil) wrecked the focus range - cap it at a fifth; Zernike sums carried
+  to the rim read 9% above an RMS over traced rays. **DECISION Y6: the bar is NOT lowered and the chapter NOT renamed for a wider line;
+  Chapter 3 states top-down what the optics, mask, resist and each subsystem must reach, beside what is in hand, with Table 14 as a
+  NAMED STAND-IN wherever a mirror layout is needed and 0.33 / 6 degrees as the TARGET, not a design. Three things stand before any
+  machine budget: an unobscured 0.33 design near 6 degrees (none public), a mask with more contrast at 26 nm pitch, a resist blur nearer
+  1 nm than 3. FOR THE AUTHOR (not decided): whether a 13 nm chapter keeps Chapter 2's image bar.** QUEUE 13 rows 2-4 are reworded
+  accordingly (top-down). No page changed (the chapter's page comes in run 5); `blueprint13/README.md` written; consistency.py does not
+  read `blueprint13/`. Audit: three new OPEN (the requirement ruling; the gate failed; the bar question), one RESOLVED (Table 14 cannot
+  simply be opened). 946 checks (943 numeric); 175 resolved / 197 open. NEXT: run 2, the image top-down (QUEUE 13 row 2).
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design
@@ -1837,7 +1870,7 @@ verification script, and its claim ledger all live here.
   arithmetic the checks recompute. Do not promote a vendor number without an
   independent measurement.
 - Red team: one hostile-referee pass (fresh AI session, 2026-12-08), 21 findings.
-  `editions/dossier.source.html` publishes 174 RESOLVED and 194 OPEN (including
+  `editions/dossier.source.html` publishes 175 RESOLVED and 197 OPEN (including
   drafting catches and the items raised by the later section 08). The largest open one is a doctrine question for the author:
   the constitution walls REPORTED material out of the abstract and forbids it as a
   premise, but here vendor specifications ARE the subject; the chapter attributes
