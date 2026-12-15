@@ -10,7 +10,7 @@ Run: python3 doc8.py (seconds)."""
 import os, csv, json, math
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.normpath(HERE + '/..')
 RESULTS = ("gate8", "budget8")
-EXTRA = ()          # results written after a referee pass are added here
+EXTRA = ("review8",)          # results written after a referee pass
 def load():
     R = {k: json.load(open(os.path.join(HERE, k + '.results.json'))) for k in RESULTS + EXTRA}
     for k, v in R.items(): assert v["validation_ok"], k
@@ -75,7 +75,8 @@ CARDS = {
 }
 def chip(k, t): return '<button class="cite" data-c="%s">%s</button>' % (k, t)
 def render():
-    R, L = load(); G, B = R["gate8"], R["budget8"]; Q = B["requirement"]; Lg, O, H = B["light"], B["overlay"], B["heat"]
+    R, L = load(); G, B = R["gate8"], R["budget8"]; RV = R["review8"]
+    RF = json.load(open(os.path.join(HERE, 'referee', 'first_findings.json'), encoding='utf-8')); gr = RF["grades"]; nf = len(RF["findings"]); Q = B["requirement"]; Lg, O, H = B["light"], B["overlay"], B["heat"]
     e = G["eight"]; e20, e177, e14 = e["2.0"], e["1.77"], e["1.4"]; fin = G["finest_passing_at_best_blur"]; bw = G["by_width"]
     worst = Lg["needed_W"]["a table slot idling a lot (worst listed)"]; well = Lg["needed_W"]["lots falling well"]
     sw = B["sweep"]; ok_pts = [s for s in sw if s["converged"]]; HQ, ACC = B["heat_q_chosen"], B["accel_chosen_m_s2"]
@@ -107,7 +108,24 @@ def render():
     a("- A working draft produced by an AI system in one session on 14 December 2026. **Not reviewed by the author. Not a blueprint, not a proposed blueprint.** It states top-down what a machine printing 8 nm lines would have to reach, beside what is in hand; no subsystem has a design.")
     a("- The image is NOT shown at the requirement: at the best published resist blur, 8 nm lines hold no focus at any bar printed. They need a resist blur of about 2 nm or less.")
     a("- Light, overlay and heat have a solution only if the heat corrections leave %.2f of what the dossier's 17 nm machine's leave per watt and the wafer table accelerates at %d m/s2 (the mask table at %d m/s2)." % (HQ, ACC, Lg["mask_table_accel_m_s2"]))
-    a("- Every overlay row is the 17 nm machine's, scaled. None has been computed for 8 nm lines.\n")
+    a("- Every overlay row is the 17 nm machine's, scaled. None has been computed for 8 nm lines.")
+    a("- **FIRST REFEREE PASS (%s): version 0.1 FAILED - %d findings (%d major, %d moderate, %d minor); the referee scored P1-P5 NOT MET, P6 MET. It is kept AS REFEREED, not reworked: everything below section 0 is the text the referee read, and section 0 says what in it is withdrawn. The chapter's plan was one review: the work stops here and nothing is scheduled; what comes next is the author's call.**\n" % (RF["date"], nf, gr["major"], gr["moderate"], gr["minor"]))
+    a("## 0. What the first referee pass found (%s)\n" % RF["date"])
+    a("A fresh AI session, briefed as a hostile referee, read the chapter with web access and changed nothing; its report, findings, figures and scripts are kept in blueprint8/referee/. It found the arithmetic sound: every printed figure it checked follows from the results files, and gate8.py rerun in a copy gave an identical results file. The drafter reran the figures the findings rest on (blueprint8/review8.py, %s): %d of %d agree.\n" % (lab(L, "V7"), RV["compared"], RV["of"]))
+    a("| # | Grade | Finding | Bears on |\n|---|---|---|---|")
+    for f in RF["findings"]: a("| %d | %s | %s | %s |" % (f["n"], f["grade"], f["finding"], f["p"]))
+    a("\n**Withdrawn by this review, in the text below:**\n")
+    a("- the image verdict 'does not print' / 'the image fails': the result is UNDETERMINED at the requirement. The blur and bars were calibrated at coarser pitches, and together they forbid the 8 nm lines imec printed; it turns on the blur of a metal-oxide resist at 16 nm pitch, which nobody publishes;")
+    a("- the source of %d W and the drive laser of %.1f kW as requirements. The same time and light model needs %.2f W at the wafer for the maker's reported 175 wph at 50 mJ/cm2 with no readings and fresh mirrors, about 4.8 kW of source, and makes %.1f wph at 1000 W, so its stand-ins (step and settling, exchange, the eight-mirror chain) contradict the maker's machine;" % (B["light"]["source_W"], B["light"]["laser_kW"], RV["mine"]["model_wafer_W_for_maker_175wph"], RV["mine"]["model_wph_at_1000W"]))
+    a("- the heat requirement as printed. The budget uses heat rows at %.3f of the 17 nm design's (%.3f per watt), not 0.15; 'heat rows 2.398' omits the 0.15, and the 0.70 mW zones follow a third, unchecked rule;" % (RV["mine"]["heat_rows_of_chapter2"], RV["mine"]["heat_per_watt_required"]))
+    a("- 'no stage acceleration of the maker's was read'. The cited ASML story gives the wafer stage 8g and the reticle stage 32g (%.0f m/s2), so the 640 m/s2 asked of the mask table is about twice the maker's;" % RV["mine"]["mask_accel_m_s2_vs_maker_32g"])
+    a("- 'the tighter reading' of 0.7 nm overlay. Read as one table, it is the looser reading; no matched case is scored;")
+    a("- '0.377 nm left' for the pair's fixed difference. Unlike layers at 0.590 nm already exceed the 0.56 nm a fifth allows, so none is left;")
+    a("- 'the published 1.36 nm'. It is the dossier's inference (0.43 nm x the square root of ten);")
+    a("- '36 nm for a fifth'. 36 nm keeps %.1f%% over 29 nm; a fifth needs 37 nm. The 29 nm itself scales a machine focus-control figure by the square of the aperture, which eases the test;" % RV["mine"]["focus_fifth_spare_percent_at_36nm"])
+    a("- the blur limits printed as 4.00 nm and the focus printed as 160 nm, which are grid edges, not limits.\n")
+    a("**The referee's wall judgement, accepted:** %s\n" % RF["wall"])
+    a("**What this leaves.** The one firm result is in the image: with the resist figures that are published, 8 nm lines are not shown, and the answer turns on a number nobody publishes. The machine budgets are not a requirement until the time model is calibrated against the maker's own throughput figures. The chapter stops here, at its planned single review; nothing is scheduled.\n")
     a("## 1. The requirement (%s), fixed before any figure was computed\n" % lab(L, "V3"))
     a("The maker states 8 nm resolution at aperture 0.55 for the EXE:5000 and EXE:5200B, and for the EXE:5200B 175 wafers an hour at 50 mJ/cm2 and 0.7 nm overlay, kind not stated (%s). imec printed 8 nm lines in a metal-oxide resist in 2024; production metal is reported nearer 20 nm pitch (%s).\n" % (lab(L, "V1"), lab(L, "V2")))
     a("| Item | Requirement | Basis |\n|---|---|---|")
@@ -155,13 +173,14 @@ def render():
     for p in WP: a("| %s | %s | %s | %s | %s |" % (p[0], p[1], p[2], p[3], lab(L, p[4])))
     a("\n%d of %d packages wait on what nobody publishes.\n" % (walls, len(WP)))
     a("## 5. The proposal test, the drafter's reading of version 0.1 (%s)\n" % lab(L, "V6"))
-    a("| Condition | Version 0.1 |\n|---|---|")
-    a("| P1 Complete | NOT MET. None of the %d packages has a design. |" % len(WP))
-    a("| P2 Closes with a fifth to spare | NOT MET. The image fails at the best published blur; overlay is an allocation on a stand-in; dose is open. |")
-    a("| P3 One set of numbers | Not claimed; no referee has read it. |")
-    a("| P4 Feedback hooks | NOT MET. %d packages are at a wall; no build test is set. |" % walls)
-    a("| P5 No contradiction found by a fresh referee | NOT YET RUN. |")
-    a("| P6 Limits stated | Stated. |\n")
+    sc = RF["scores"]
+    a("| Condition | First referee pass (%s) | The drafter's reading of version 0.1, before that review |\n|---|---|---|" % RF["date"])
+    a("| P1 Complete | %s | NOT MET. None of the %d packages has a design. |" % (sc["P1"], len(WP)))
+    a("| P2 Closes with a fifth to spare | %s | NOT MET. The image fails at the best published blur; overlay is an allocation on a stand-in; dose is open. |" % sc["P2"])
+    a("| P3 One set of numbers | %s | Not claimed; no referee has read it. |" % sc["P3"])
+    a("| P4 Feedback hooks | %s | NOT MET. %d packages are at a wall; no build test is set. |" % (sc["P4"], walls))
+    a("| P5 No contradiction found by a fresh referee | %s | NOT YET RUN. |" % sc["P5"])
+    a("| P6 Limits stated | %s | Stated. |\n" % sc["P6"])
     a("## 6. What is not claimed\n")
     a("That an 8 nm machine can be built from this. That 8 nm lines print at the best published resist blur. That any budget closes. That any row is a figure for an 8 nm machine. That the mask table, wafer table or heat corrections have a design. That any of this is the maker's design or budget.\n")
     md = "\n".join(md) + "\n"
@@ -171,6 +190,7 @@ def render():
     p("<!--edition\neyebrow: An Open Dossier · <b>EUV-001</b> · Chapter 4\ntitle: What an 8 nm-Class EUV Scanner Would Have to Be\nbyline: Irfan Ali-Khan — Independent Researcher\nactive: lineage.html\n-->\n<!--slot:body-->")
     p('<p class="abstract"><b>Chapter 4 - what an 8-nanometre-class machine would have to be. Working draft, version 0.1, produced by an AI system in one session and not reviewed by the author.</b> Like Chapter 3 it is a top-down statement of what each part of such a machine must reach, beside what is in hand. It is not a design. In this model, 8 nm lines do not print with the best published resist; they need a resist about twice as sharp. The light, overlay and heat budgets have a solution only if the heat corrections leave %.2f of what the dossier\'s 17 nm design leaves per watt and the wafer table accelerates at %d m/s2, %.0f times the 17 nm design\'s. None of the %d work packages has a design.</p>\n' % (HQ, ACC, ACC / 20.0, len(WP)))
     p('<div class="kicker teal">CHAPTER 4 · WHAT AN 8 nm-CLASS MACHINE WOULD HAVE TO BE</div>\n')
+    p('<div class="openclaim"><b>Reviewed: version 0.1 failed its first hostile review (section 26).</b> Sections 22-25 are version 0.1 as its reviewer read it. Withdrawn by that review: the image verdict, now UNDETERMINED (it turns on a resist blur nobody publishes); the source, laser and heat figures as requirements, because the time model contradicts the maker\'s own machine; and the words \'the tighter reading\' for the overlay requirement.</div>\n')
     p('<h2><span class="num">22</span>THE REQUIREMENT</h2>\n')
     p('<p>The maker states a resolution of 8 nm for its machines of aperture 0.55, with 40 percent more imaging contrast than the machines of aperture 0.33 %s. Its optics are anamorphic: the mask is imaged eight times smaller along the scan and four times across it %s, so each exposure field is half as large and a wafer takes twice as many %s. For the EXE:5200B it reports 175 wafers an hour at 50 mJ/cm2 and 0.7 nm overlay, without saying which kind of overlay that is %s. imec printed 8 nm lines in one exposure in 2024, in a metal-oxide resist; production metal is reported nearer 20 nm pitch %s.</p>\n' % (chip("asmlexe", "ASML EXE pages"), chip("heil2015", "Heil 2015"), chip("asml5things", "ASML 2024"), chip("intel5200", "EXE:5200B reports"), chip("imec2025", "imec 2025")))
     p('<p>The requirement was fixed before anything was computed and does not change after a result (%s). It asks for 8 nm lines at aperture 0.55, judged with the best published resist blur, 3.35 nm %s, and 29 nm of focus. That figure is the 80 nm asked of the 13 nm machine %s scaled by Rayleigh\'s law; 36 nm is needed for a fifth to spare. Overlay is 0.7 nm, read as one wafer table, which is the tighter reading, with a fifth to spare. The rating is 131 wafers an hour at 50 mJ/cm2. The image bar is printed at three values because it rests on a resist blur nobody publishes: 2.0, 1.77 (the bar that reproduces a measured window %s) and 1.4 (what published chemically amplified blurs imply %s).</p>\n' % (lab(L, "V3"), chip("maas2018", "Maas 2018"), chip("smeets2016", "Smeets 2016"), chip("mack2022", "Mack 2022"), chip("dow2013", "Dow 2013")))
@@ -182,6 +202,15 @@ def render():
     p('<p>With the 17 nm machine\'s heat corrections there is <b>no solution at any table acceleration tried</b>: %s. Of the %d combinations of heat correction and table acceleration tried, %d has a solution. It needs heat corrections at %.2f of the 17 nm design\'s per watt and a wafer table at %d m/s2 (%s), which puts the mask table at %d m/s2 and %.2f m/s. There the source must give %d W in band, with a drive laser of about %.1f kW at the 2019 efficiency %s, sized for mirrors that have each lost one part in a hundred %s. In the worst listed case the spare is %.1f%% to %.1f%%. %d readings are needed before each lot, one reading good to %.3f nm, %.2f times finer than published. Every overlay row must be %.3f of the 17 nm machine\'s; unlike layers then come to %.3f / %.3f nm against 0.7 nm.</p>\n' % (q1, len(sw), len(ok_pts), HQ, ACC, lab(L, "V5"), Lg["mask_table_accel_m_s2"], Lg["mask_table_m_s"]["fresh"], Lg["source_W"], Lg["laser_kW"], chip("fomenkov2019", "Fomenkov 2019"), chip("vankampen2016", "van Kampen 2016"), Lg["spare_worst"][0], Lg["spare_worst"][1], Lg["readings_before_lot"], Lg["scale_row_one_reading_nm"], Lg["gap_vs_published"], O["common_share"], *O["unlike_at_share"]))
     p('<h2><span class="num">25</span>WHAT IT WOULD TAKE, AND WHERE IT STOPS</h2>\n')
     p('<p>There are %d work packages, and none has a design (%s). %d of them wait on what nobody publishes: the resist, the optics, the dose at this power, the heat corrections, the reading and every overlay row. The drafter scores the proposal test: P1, P2 and P4 NOT MET, P3 not claimed, P5 not yet run, P6 stated. This is not a blueprint. It records how far public sources reach for an 8 nm machine. They describe the machine\'s results; they do not say how the resist, the heat and the tables get there.</p>\n' % (len(WP), lab(L, "V6"), walls))
+    p('<h2><span class="num">26</span>THE FIRST REVIEW, OF VERSION 0.1</h2>\n')
+    p('<p>A fresh AI session, briefed as a hostile referee, read this chapter with web access and changed nothing. It found the arithmetic sound: every figure it checked follows from the results files, and the image script rerun in a copy gave the same results. It still failed version 0.1, with %d findings (%d major, %d moderate, %d minor), scoring P1-P5 NOT MET and P6 MET. The drafter reran the figures the findings rest on, and %d of %d agree (%s).</p>\n' % (nf, gr["major"], gr["moderate"], gr["minor"], RV["compared"], RV["of"], lab(L, "V7")))
+    p('<p>The four major findings:</p>\n')
+    p('<p>First, the chapter\'s time and light model needs %.2f W on the wafer to give the maker\'s reported 175 wafers an hour at 50 mJ/cm2, even with no readings and fresh mirrors. That is about 4.8 kW of source, and at 1000 W the model makes only %.1f wafers an hour. Its stand-ins (the time to step and settle between fields, the wafer exchange, eight mirrors at 67 percent) therefore contradict the maker\'s machine, and the %d W source and %.0f kW laser are artifacts of them, not requirements.</p>\n' % (RV["mine"]["model_wafer_W_for_maker_175wph"], RV["mine"]["model_wph_at_1000W"], B["light"]["source_W"], B["light"]["laser_kW"]))
+    p('<p>Second, the heat requirement printed is not what the budget uses: the budget asks %.3f of the 17 nm design\'s heat error per watt, not 0.15.</p>\n' % RV["mine"]["heat_per_watt_required"])
+    p('<p>Third, the maker\'s own explainer %s, which the chapter cites, gives the wafer stage 8g and the reticle stage 32g, and the ledger had said no acceleration was found. Asking 640 m/s2 of the mask table is about twice the maker\'s %.0f m/s2.</p>\n' % (chip("asml5things", "ASML 2024"), RV["mine"]["mask_accel_m_s2_vs_maker_32g"]))
+    p('<p>Fourth, reading 0.7 nm as one-table overlay was called the tighter reading when it is the looser one.</p>\n')
+    p('<p>Among the moderate findings: the image verdict is withdrawn as UNDETERMINED, because the resist blur and bars, calibrated at coarser pitches, forbid the 8 nm lines imec printed %s. Unlike layers already exceed the 0.56 nm a fifth allows. And 36 nm of focus keeps %.1f percent over 29 nm, not a fifth.</p>\n' % (chip("imec2025", "imec 2025"), RV["mine"]["focus_fifth_spare_percent_at_36nm"]))
+    p('<p>The referee judged that most of this is work within reach: calibrate the time model against the maker\'s throughput, fix the heat bookkeeping, score a matched overlay case. P1 and P4, as in the earlier chapters, rest on designs and instruments nobody publishes. The chapter stops here, at its planned single review. This is how far public sources reach for an 8 nm machine: the image turns on the sharpness of a resist that is not published, and the machine budgets need the maker\'s own stage, light and heat figures before they become requirements.</p>\n')
     p("<!--/slot:body-->\n<!--slot:cites-->\n<!-- cite fields. who / what / src. Re-stated in full in this chapter; never a back-reference. GENERATED by blueprint8/doc8.py. -->\n<script type=\"application/json\" id=\"cites-data\">")
     p(json.dumps({k: dict(who=v["who"], what=v["what"], src=v["src"]) for k, v in sorted(CARDS.items())}, indent=1, ensure_ascii=False))
     p("</script>\n<!--/slot:cites-->\n<!--slot:foot-->\n\n<footer>\n  <b>About this chapter:</b> Chapter 4 of Dossier EUV-001, on its own page. It is a living page: it stays open, is amended as the work goes on, and carries no DOI. Its working document is blueprint8/SPEC8.md in the repository, generated from its results files.\n  <br><br><span class=\"mono\">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) on 14 December 2026; not yet reviewed by the author. Nothing here is ASML's design or budget.</span>\n</footer>\n\n<!--/slot:foot-->")

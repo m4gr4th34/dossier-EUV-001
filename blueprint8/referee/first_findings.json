@@ -1,0 +1,117 @@
+{
+ "verdict": "version 0.1 FAILED",
+ "date": "2026-12-14",
+ "version": "0.1",
+ "scores": {
+  "P1": "NOT MET",
+  "P2": "NOT MET",
+  "P3": "NOT MET",
+  "P4": "NOT MET",
+  "P5": "NOT MET",
+  "P6": "MET"
+ },
+ "grades": {
+  "major": 4,
+  "moderate": 7,
+  "minor": 5
+ },
+ "wall": "Not a genuine wall as a whole: findings 1-4 and 6-10 are work within reach (calibrate the time and light model against the maker's throughput figures, fix the heat bookkeeping, read the article already cited, state the overlay reading honestly and score a matched case, apply the fifth to the pair). P1 and P4 rest on what nobody publishes (optics, resist, heaters, the makers' instruments), as in Chapters 2 and 3; resolving the findings would not change those two scores.",
+ "findings": [
+  {
+   "n": 1,
+   "grade": "major",
+   "finding": "The chapter's own time and light model, applied to the maker's reported EXE:5200B (175 wph at 50 mJ/cm2), needs 11.25 W at the wafer (about 4.8 kW of source, no margin); at 1000 W it gives 94 wph. The 4690 W / 403 kW requirement is an artifact of the stand-ins (192 x 62 ms steps, 4 s exchange, 0.233% chain); no reality check is run.",
+   "p": "P2, P3"
+  },
+  {
+   "n": 2,
+   "grade": "major",
+   "finding": "The budget shrinks heat rows by 0.15 and again by the share 0.422 (0.063 per watt, rows 0.360 of Chapter 2's), but the document demands 0.15 per watt, prints 'heat rows 2.398' (no 0.15) and zones 0.70 mW by a third rule.",
+   "p": "P3, P2"
+  },
+  {
+   "n": 3,
+   "grade": "major",
+   "finding": "V1 and the notes say stage accelerations NOT FOUND, but the cited ASML '5 things' story gives wafer 8g and reticle 32g; the 640 m/s2 mask-table requirement is about twice the maker's reticle stage, and the model ties scan and step accelerations.",
+   "p": "P3"
+  },
+  {
+   "n": 4,
+   "grade": "major",
+   "finding": "Reading 0.7 nm as one-table overlay is called 'the tighter reading' but is the looser one (one-table overlay is tighter than matched); no matched-machine budget is scored.",
+   "p": "P2, P3"
+  },
+  {
+   "n": 5,
+   "grade": "moderate",
+   "finding": "The image verdict uses a blur and bar calibrated at 60 nm and 32 nm pitch, a combination that forbids imec's actual 8 nm print; it is undetermined, not 'fails'. Only the 8x orientation is modelled.",
+   "p": "P2"
+  },
+  {
+   "n": 6,
+   "grade": "moderate",
+   "finding": "Unlike layers at 0.590 nm already exceed the 0.56 nm fifth; '0.377 nm left' is computed against 0.7 nm without the fifth.",
+   "p": "P2, P3"
+  },
+  {
+   "n": 7,
+   "grade": "moderate",
+   "finding": "The page states the light spare 20.1-42.7% without the 15.4% at the low share; the obscuration's light loss is not counted.",
+   "p": "P2"
+  },
+  {
+   "n": 8,
+   "grade": "moderate",
+   "finding": "1.36 nm is called 'published'; it is the dossier's inference (0.43 x sqrt 10), labelled OPEN-UNVERIFIED elsewhere.",
+   "p": "P3"
+  },
+  {
+   "n": 9,
+   "grade": "moderate",
+   "finding": "The 29 nm focus need scales a machine focus-control figure by NA^2, which eases the image test and asks an unstated 29 nm focus budget; 36 nm gives 19.4%, not a fifth.",
+   "p": "P2, P4"
+  },
+  {
+   "n": 10,
+   "grade": "moderate",
+   "finding": "The readings package prints two alternatives (74 readings at 1.36 nm, or one reading at 0.50 nm in a ten-average) as joint requirements; steady state is untreated.",
+   "p": "P3"
+  },
+  {
+   "n": 11,
+   "grade": "moderate",
+   "finding": "Heat is only scaled (x5.677, zone figure inverted and unchecked); no heat budget exists at this load.",
+   "p": "P2"
+  },
+  {
+   "n": 12,
+   "grade": "minor",
+   "finding": "'Blur for a fifth 4.00 nm' and '160 nm' are grid edges printed as limits.",
+   "p": "P3"
+  },
+  {
+   "n": 13,
+   "grade": "minor",
+   "finding": "'About 2 nm or less' and 'twice as sharp' overstate; at the middle bar 1.25 nm is needed.",
+   "p": "P3"
+  },
+  {
+   "n": 14,
+   "grade": "minor",
+   "finding": "'6 of 13 at a wall' is a hand-set flag that disagrees with the table's Status column for three packages.",
+   "p": "P3"
+  },
+  {
+   "n": 15,
+   "grade": "minor",
+   "finding": "The 0.15 requirement is set by a coarse grid (0.20 also has no fixed point); the stated 'heat' reason is where the iteration stopped.",
+   "p": "P3"
+  },
+  {
+   "n": 16,
+   "grade": "minor",
+   "finding": "The Smeets card says 80 nm 'rests on' focus-control figures under 60 and 70 nm without saying how.",
+   "p": "P3"
+  }
+ ]
+}

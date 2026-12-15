@@ -1,0 +1,70 @@
+{
+ "focus_need_nm": {
+  "referee": 28.8,
+  "document": 29
+ },
+ "focus_fifth_spare_percent_at_36nm": {
+  "referee": 19.4,
+  "document": 20
+ },
+ "steepness_in_focus_3p35": {
+  "referee": 0.92,
+  "document": 0.91
+ },
+ "needed_worst_high_W": {
+  "referee": 7.67,
+  "document": 7.656
+ },
+ "chain_percent": {
+  "referee": 0.2329,
+  "document": 0.2329
+ },
+ "ceiling_fresh_W": {
+  "referee": 10.923,
+  "document": 10.923
+ },
+ "low_share_spare_percent": {
+  "referee": 15.4,
+  "document": 15.4
+ },
+ "laser_kW": {
+  "referee": 403.3,
+  "document": 403.3
+ },
+ "mask_accel_m_s2_vs_maker_32g": {
+  "referee": 314,
+  "document": 640
+ },
+ "step_s": {
+  "referee": 0.0621,
+  "document": 0.0621
+ },
+ "mask_height_factor": {
+  "referee": 0.779,
+  "document": 0.779
+ },
+ "readings_gap": {
+  "referee": 2.72,
+  "document": 2.72
+ },
+ "fixed_term_room_nm_vs_fifth": {
+  "referee": 0.0,
+  "document": 0.377
+ },
+ "heat_rows_of_chapter2": {
+  "referee": 0.36,
+  "document": 2.398
+ },
+ "heat_per_watt_required": {
+  "referee": 0.063,
+  "document": 0.15
+ },
+ "model_wafer_W_for_maker_175wph": {
+  "referee": 11.25,
+  "document": 0
+ },
+ "model_wph_at_1000W": {
+  "referee": 93.7,
+  "document": 0
+ }
+}

@@ -415,7 +415,7 @@
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 92 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>181 resolved · 222 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>182 resolved · 224 open</b></span>
   </div>
 
 <section>
@@ -2452,6 +2452,21 @@
   <details class="finding">
     <summary><span class="tag open">OPEN</span>Chapter 3: on the published resist figures, 13 nm lines are expected to pass - not shown</summary>
     <div class="body">Published figures for chemically amplified EUV resists (an acid diffusion length of 4.9 nm fitted to one resist maker's resist, 2013; 5-10 nm called typical; a three-dimensional 9.5 nm in a standard research resist, 2013) all lie above the 4.4 nm at which 13 nm lines begin to pass; taken as the measured resist's blur they give 13 nm lines 130-196 nm of focus against 80 nm, a fifth to spare. Only the 2 nm the scanner maker assumes for a future high-NA resist falls below. Not shown: a diffusion length is not proven to equal the model's Gaussian blur, the figures are from 2013 resists rather than the one measured in 2022, and the mask model is thin. Unreviewed. Ledger rows Y26 and Y27.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 4: version 0.1 failed its first hostile review - 16 findings, 4 major</summary>
+    <div class="body">A fresh AI referee found the arithmetic sound but scored P1-P5 NOT MET. Majors: the chapter's time and light model needs 11.25 W at the wafer for the maker's reported 175 wph at 50 mJ/cm2, so its 4690 W source and 403 kW laser are artifacts of its stand-ins, not requirements; the heat requirement printed (0.15 per watt) is not what the budget uses (0.063); the cited ASML story gives stage accelerations (wafer 8g, reticle 32g) the ledger said were not found, and the 640 m/s2 asked of the mask table is about twice the maker's; reading 0.7 nm as one-table overlay was called the tighter reading when it is the looser. The drafter reran the figures: 7 of 7 agree. Ledger rows V6 and V7.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 4: the image of 8 nm lines is undetermined - it turns on an unpublished resist blur</summary>
+    <div class="body">At the best calibrated published blur, 3.35 nm, 8 nm lines hold no focus at any bar; a fifth needs a blur of 1.25 nm (bar 1.77) or 2.12 nm (bar 1.4). But the blur and bars were calibrated at coarser pitches, and imec printed 8 nm lines in a metal-oxide resist in 2024, so the review withdrew the verdict 'does not print' as undetermined. Ledger row V4.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Chapter 4: two drafting catches before any figure was written down</summary>
+    <div class="body">light13.py's functions bind the rating, dose and light chain as default arguments at import, so constants swapped in later were ignored: the first budget run used Chapter 3's rating, dose and six-mirror chain. Checks 4 and 2 of budget8.py caught both; the script now passes them explicitly. Ledger row V5.</div>
   </details>
 </section>
 

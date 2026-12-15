@@ -360,6 +360,8 @@
 
 <div class="kicker teal">CHAPTER 4 · WHAT AN 8 nm-CLASS MACHINE WOULD HAVE TO BE</div>
 
+<div class="openclaim"><b>Reviewed: version 0.1 failed its first hostile review (section 26).</b> Sections 22-25 are version 0.1 as its reviewer read it. Withdrawn by that review: the image verdict, now UNDETERMINED (it turns on a resist blur nobody publishes); the source, laser and heat figures as requirements, because the time model contradicts the maker's own machine; and the words 'the tighter reading' for the overlay requirement.</div>
+
 <h2><span class="num">22</span>THE REQUIREMENT</h2>
 
 <p>The maker states a resolution of 8 nm for its machines of aperture 0.55, with 40 percent more imaging contrast than the machines of aperture 0.33 <button class="cite" data-c="asmlexe">ASML EXE pages</button>. Its optics are anamorphic: the mask is imaged eight times smaller along the scan and four times across it <button class="cite" data-c="heil2015">Heil 2015</button>, so each exposure field is half as large and a wafer takes twice as many <button class="cite" data-c="asml5things">ASML 2024</button>. For the EXE:5200B it reports 175 wafers an hour at 50 mJ/cm2 and 0.7 nm overlay, without saying which kind of overlay that is <button class="cite" data-c="intel5200">EXE:5200B reports</button>. imec printed 8 nm lines in one exposure in 2024, in a metal-oxide resist; production metal is reported nearer 20 nm pitch <button class="cite" data-c="imec2025">imec 2025</button>.</p>
@@ -381,6 +383,24 @@
 <h2><span class="num">25</span>WHAT IT WOULD TAKE, AND WHERE IT STOPS</h2>
 
 <p>There are 13 work packages, and none has a design (V6 (OPEN-UNVERIFIED)). 6 of them wait on what nobody publishes: the resist, the optics, the dose at this power, the heat corrections, the reading and every overlay row. The drafter scores the proposal test: P1, P2 and P4 NOT MET, P3 not claimed, P5 not yet run, P6 stated. This is not a blueprint. It records how far public sources reach for an 8 nm machine. They describe the machine's results; they do not say how the resist, the heat and the tables get there.</p>
+
+<h2><span class="num">26</span>THE FIRST REVIEW, OF VERSION 0.1</h2>
+
+<p>A fresh AI session, briefed as a hostile referee, read this chapter with web access and changed nothing. It found the arithmetic sound: every figure it checked follows from the results files, and the image script rerun in a copy gave the same results. It still failed version 0.1, with 16 findings (4 major, 7 moderate, 5 minor), scoring P1-P5 NOT MET and P6 MET. The drafter reran the figures the findings rest on, and 7 of 7 agree (V7 (OPEN-UNVERIFIED)).</p>
+
+<p>The four major findings:</p>
+
+<p>First, the chapter's time and light model needs 11.25 W on the wafer to give the maker's reported 175 wafers an hour at 50 mJ/cm2, even with no readings and fresh mirrors. That is about 4.8 kW of source, and at 1000 W the model makes only 93.7 wafers an hour. Its stand-ins (the time to step and settle between fields, the wafer exchange, eight mirrors at 67 percent) therefore contradict the maker's machine, and the 4690 W source and 403 kW laser are artifacts of them, not requirements.</p>
+
+<p>Second, the heat requirement printed is not what the budget uses: the budget asks 0.063 of the 17 nm design's heat error per watt, not 0.15.</p>
+
+<p>Third, the maker's own explainer <button class="cite" data-c="asml5things">ASML 2024</button>, which the chapter cites, gives the wafer stage 8g and the reticle stage 32g, and the ledger had said no acceleration was found. Asking 640 m/s2 of the mask table is about twice the maker's 314 m/s2.</p>
+
+<p>Fourth, reading 0.7 nm as one-table overlay was called the tighter reading when it is the looser one.</p>
+
+<p>Among the moderate findings: the image verdict is withdrawn as UNDETERMINED, because the resist blur and bars, calibrated at coarser pitches, forbid the 8 nm lines imec printed <button class="cite" data-c="imec2025">imec 2025</button>. Unlike layers already exceed the 0.56 nm a fifth allows. And 36 nm of focus keeps 19.4 percent over 29 nm, not a fifth.</p>
+
+<p>The referee judged that most of this is work within reach: calibrate the time model against the maker's throughput, fix the heat bookkeeping, score a matched overlay case. P1 and P4, as in the earlier chapters, rest on designs and instruments nobody publishes. The chapter stops here, at its planned single review. This is how far public sources reach for an 8 nm machine: the image turns on the sharpness of a resist that is not published, and the machine budgets need the maker's own stage, light and heat figures before they become requirements.</p>
 
 
 <footer>

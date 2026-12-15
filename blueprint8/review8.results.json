@@ -1,0 +1,27 @@
+{
+ "agree": {
+  "fixed_term_room_nm_vs_fifth": true,
+  "focus_fifth_spare_percent_at_36nm": true,
+  "heat_per_watt_required": true,
+  "heat_rows_of_chapter2": true,
+  "mask_accel_m_s2_vs_maker_32g": true,
+  "model_wafer_W_for_maker_175wph": true,
+  "model_wph_at_1000W": true
+ },
+ "compared": 7,
+ "maker_scan_s": 20.57,
+ "mine": {
+  "fixed_term_room_nm_vs_fifth": 0.0,
+  "focus_fifth_spare_percent_at_36nm": 19.4444,
+  "heat_per_watt_required": 0.0633,
+  "heat_rows_of_chapter2": 0.3596,
+  "mask_accel_m_s2_vs_maker_32g": 313.8128,
+  "model_wafer_W_for_maker_175wph": 11.2469,
+  "model_wph_at_1000W": 93.7453
+ },
+ "of": 7,
+ "script_sha256": "a6f3abbc9dd5cf6cd15ff459d04bea2aa1a99358c549d376e3deb84f9e985de3",
+ "step_total_s": 11.92,
+ "validation_ok": true,
+ "wph_at_1000W_with_lowest_costs": 92.6
+}
