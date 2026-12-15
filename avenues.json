@@ -5997,6 +5997,48 @@
     "hi": 5.49
    },
    {
+    "label": "Third rung: Chapter 3's 80 nm of focus scaled by (0.33/0.55)^2 is about 29 nm",
+    "expr": "80 * (0.33 / 0.55) ** 2",
+    "lo": 28.7,
+    "hi": 28.9
+   },
+   {
+    "label": "Third rung: 29 nm of focus with a fifth to spare asks about 36 nm",
+    "expr": "29 / (1 - 0.2)",
+    "lo": 36.2,
+    "hi": 36.3
+   },
+   {
+    "label": "Third rung: three quarters of the maker's 175 wafers an hour is about 131",
+    "expr": "0.75 * 175",
+    "lo": 131.2,
+    "hi": 131.3
+   },
+   {
+    "label": "Third rung: 0.7 nm overlay with a fifth to spare is 0.56 nm",
+    "expr": "0.7 * (1 - 0.2)",
+    "lo": 0.559,
+    "hi": 0.561
+   },
+   {
+    "label": "Third rung: two more mirrors at 67% leave about 0.45 of the light",
+    "expr": "0.67 ** 2",
+    "lo": 0.448,
+    "hi": 0.449
+   },
+   {
+    "label": "Third rung: a 4690 W source at the 2019 ratio of 21.5 kW of laser per 250 W asks about 403 kW of laser",
+    "expr": "4690 * 21.5 / 250",
+    "lo": 403.3,
+    "hi": 403.4
+   },
+   {
+    "label": "Third rung: a wafer table at 80 m/s2 puts an 8x mask table at 640 m/s2",
+    "expr": "8 * 80",
+    "lo": 640,
+    "hi": 640
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

@@ -1,0 +1,221 @@
+{
+ "by_width": {
+  "10.0": {
+   "bars": {
+    "1.4": {
+     "blur_limit_fifth_nm": 3.13,
+     "range_nm": 0
+    },
+    "1.77": {
+     "blur_limit_fifth_nm": 2.3,
+     "range_nm": 0
+    },
+    "2.0": {
+     "blur_limit_fifth_nm": 1.68,
+     "range_nm": 0
+    }
+   },
+   "fill_percent": 20.5
+  },
+  "11.0": {
+   "bars": {
+    "1.4": {
+     "blur_limit_fifth_nm": 3.61,
+     "range_nm": 84
+    },
+    "1.77": {
+     "blur_limit_fifth_nm": 2.7,
+     "range_nm": 0
+    },
+    "2.0": {
+     "blur_limit_fifth_nm": 2.07,
+     "range_nm": 0
+    }
+   },
+   "fill_percent": 20.5
+  },
+  "12.0": {
+   "bars": {
+    "1.4": {
+     "blur_limit_fifth_nm": 4.0,
+     "range_nm": 138
+    },
+    "1.77": {
+     "blur_limit_fifth_nm": 3.1,
+     "range_nm": 0
+    },
+    "2.0": {
+     "blur_limit_fifth_nm": 2.44,
+     "range_nm": 0
+    }
+   },
+   "fill_percent": 20.5
+  },
+  "13.0": {
+   "bars": {
+    "1.4": {
+     "blur_limit_fifth_nm": 4.0,
+     "range_nm": 160
+    },
+    "1.77": {
+     "blur_limit_fifth_nm": 3.47,
+     "range_nm": 68
+    },
+    "2.0": {
+     "blur_limit_fifth_nm": 2.83,
+     "range_nm": 0
+    }
+   },
+   "fill_percent": 20.5
+  },
+  "8.0": {
+   "bars": {
+    "1.4": {
+     "blur_limit_fifth_nm": 2.12,
+     "range_nm": 0
+    },
+    "1.77": {
+     "blur_limit_fifth_nm": 1.25,
+     "range_nm": 0
+    },
+    "2.0": {
+     "blur_limit_fifth_nm": null,
+     "range_nm": 0
+    }
+   },
+   "fill_percent": 20.5
+  },
+  "9.0": {
+   "bars": {
+    "1.4": {
+     "blur_limit_fifth_nm": 2.72,
+     "range_nm": 0
+    },
+    "1.77": {
+     "blur_limit_fifth_nm": 1.87,
+     "range_nm": 0
+    },
+    "2.0": {
+     "blur_limit_fifth_nm": 1.26,
+     "range_nm": 0
+    }
+   },
+   "fill_percent": 20.5
+  }
+ },
+ "check_4x": {
+  "chapter3": 1.76,
+  "in_focus": 1.76
+ },
+ "contrast_perfect_in_focus": 0.733,
+ "eight": {
+  "1.4": {
+   "blur_limit_for_fifth_nm": 2.12,
+   "blur_limit_for_need_nm": 2.21,
+   "in_focus_at_best_blur": 0.91,
+   "range_at_best_blur_nm": 0,
+   "range_by_blur": {
+    "0.5": 83,
+    "0.75": 81,
+    "1.0": 77,
+    "1.25": 73,
+    "1.5": 66,
+    "1.75": 58,
+    "2.0": 46,
+    "2.25": 26,
+    "2.5": 0,
+    "2.75": 0,
+    "3.0": 0,
+    "3.25": 0,
+    "3.5": 0,
+    "3.75": 0,
+    "4.0": 0
+   }
+  },
+  "1.77": {
+   "blur_limit_for_fifth_nm": 1.25,
+   "blur_limit_for_need_nm": 1.35,
+   "in_focus_at_best_blur": 0.91,
+   "range_at_best_blur_nm": 0,
+   "range_by_blur": {
+    "0.5": 55,
+    "0.75": 51,
+    "1.0": 45,
+    "1.25": 36,
+    "1.5": 18,
+    "1.75": 0,
+    "2.0": 0,
+    "2.25": 0,
+    "2.5": 0,
+    "2.75": 0,
+    "3.0": 0,
+    "3.25": 0,
+    "3.5": 0,
+    "3.75": 0,
+    "4.0": 0
+   }
+  },
+  "2.0": {
+   "blur_limit_for_fifth_nm": null,
+   "blur_limit_for_need_nm": 0.53,
+   "in_focus_at_best_blur": 0.91,
+   "range_at_best_blur_nm": 0,
+   "range_by_blur": {
+    "0.5": 30,
+    "0.75": 22,
+    "1.0": 0,
+    "1.25": 0,
+    "1.5": 0,
+    "1.75": 0,
+    "2.0": 0,
+    "2.25": 0,
+    "2.5": 0,
+    "2.75": 0,
+    "3.0": 0,
+    "3.25": 0,
+    "3.5": 0,
+    "3.75": 0,
+    "4.0": 0
+   }
+  }
+ },
+ "finest_passing_at_best_blur": {
+  "1.4": 11.0,
+  "1.77": 13.0,
+  "2.0": null
+ },
+ "focus_check_30nm": {
+  "full": 0.7983,
+  "two_beam": 0.8169
+ },
+ "passes_at_best_blur": {
+  "1.4": false,
+  "1.77": false,
+  "2.0": false
+ },
+ "pupil": {
+  "D": 1.534,
+  "fill_percent": 20.5,
+  "k1": 0.326,
+  "whole_leaf_percent": 24.3
+ },
+ "requirement": {
+  "NA": 0.55,
+  "anamorphic": "8x in the plane of incidence, 4x across",
+  "bars": [
+   2.0,
+   1.77,
+   1.4
+  ],
+  "blur_judged_nm": 3.35,
+  "flare": 0.05,
+  "focus_for_a_fifth_nm": 36.0,
+  "focus_needed_nm": 29.0,
+  "jitter_nm": 0.2,
+  "lens_rms_nm": 0.21,
+  "lines_nm": 8.0,
+  "mask_angle_deg": 6.0
+ },
+ "script_sha256": "a5a5fb459765795c02ae7c17372fe3b4df155a9fd8b8f73f7faefcf994f34c73",
+ "validation_ok": true
+}

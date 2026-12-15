@@ -1,0 +1,134 @@
+<!--edition
+eyebrow: An Open Dossier · <b>EUV-001</b> · Chapter 4
+title: What an 8 nm-Class EUV Scanner Would Have to Be
+byline: Irfan Ali-Khan — Independent Researcher
+active: lineage.html
+-->
+<!--slot:body-->
+<p class="abstract"><b>Chapter 4 - what an 8-nanometre-class machine would have to be. Working draft, version 0.1, produced by an AI system in one session and not reviewed by the author.</b> Like Chapter 3 it is a top-down statement of what each part of such a machine must reach, beside what is in hand. It is not a design. In this model, 8 nm lines do not print with the best published resist; they need a resist about twice as sharp. The light, overlay and heat budgets have a solution only if the heat corrections leave 0.15 of what the dossier's 17 nm design leaves per watt and the wafer table accelerates at 80 m/s2, 4 times the 17 nm design's. None of the 13 work packages has a design.</p>
+
+<div class="kicker teal">CHAPTER 4 · WHAT AN 8 nm-CLASS MACHINE WOULD HAVE TO BE</div>
+
+<h2><span class="num">22</span>THE REQUIREMENT</h2>
+
+<p>The maker states a resolution of 8 nm for its machines of aperture 0.55, with 40 percent more imaging contrast than the machines of aperture 0.33 <button class="cite" data-c="asmlexe">ASML EXE pages</button>. Its optics are anamorphic: the mask is imaged eight times smaller along the scan and four times across it <button class="cite" data-c="heil2015">Heil 2015</button>, so each exposure field is half as large and a wafer takes twice as many <button class="cite" data-c="asml5things">ASML 2024</button>. For the EXE:5200B it reports 175 wafers an hour at 50 mJ/cm2 and 0.7 nm overlay, without saying which kind of overlay that is <button class="cite" data-c="intel5200">EXE:5200B reports</button>. imec printed 8 nm lines in one exposure in 2024, in a metal-oxide resist; production metal is reported nearer 20 nm pitch <button class="cite" data-c="imec2025">imec 2025</button>.</p>
+
+<p>The requirement was fixed before anything was computed and does not change after a result (V3 (OPEN-UNVERIFIED)). It asks for 8 nm lines at aperture 0.55, judged with the best published resist blur, 3.35 nm <button class="cite" data-c="maas2018">Maas 2018</button>, and 29 nm of focus. That figure is the 80 nm asked of the 13 nm machine <button class="cite" data-c="smeets2016">Smeets 2016</button> scaled by Rayleigh's law; 36 nm is needed for a fifth to spare. Overlay is 0.7 nm, read as one wafer table, which is the tighter reading, with a fifth to spare. The rating is 131 wafers an hour at 50 mJ/cm2. The image bar is printed at three values because it rests on a resist blur nobody publishes: 2.0, 1.77 (the bar that reproduces a measured window <button class="cite" data-c="mack2022">Mack 2022</button>) and 1.4 (what published chemically amplified blurs imply <button class="cite" data-c="dow2013">Dow 2013</button>).</p>
+
+<h2><span class="num">23</span>THE IMAGE: THE RESIST DECIDES IT</h2>
+
+<p>The image model has perfect optics plus 0.21 nm of random lens error, a rigorous mask at 8x along the scan, and leaf-shaped poles filling a fifth of the pupil, as the makers say their illuminator needs <button class="cite" data-c="bilski2019">Bilski 2019</button>. Only lines whose period runs along the scan are modelled, and the central obscuration of the optics <button class="cite" data-c="vanschoot2019">van Schoot 2019</button> is not.</p>
+
+<p>At 3.35 nm blur the steepness of 8 nm lines in focus is 0.91, so they hold no focus at any of the three bars (V4 (OPEN-UNVERIFIED)). To hold 36 nm they need a blur of 1.25 nm at the middle bar, or 2.12 nm at the lowest. The makers' own slides assume 2 nm for a future resist <button class="cite" data-c="vanschoot2022">van Schoot 2022</button>. imec printed 8 nm lines in a metal-oxide resist, but only 16 nm lines in a chemically amplified one <button class="cite" data-c="imec2024">imec 2024</button>. In this model that means a blur near 2 nm, or a lower bar; that reading is the drafter's. At 3.35 nm the finest lines holding 36 nm are 13 nm at the middle bar and 11 nm at the lowest.</p>
+
+<h2><span class="num">24</span>LIGHT, OVERLAY AND HEAT, ON ONE BASIS</h2>
+
+<p>Every overlay row is taken from the dossier's 17 nm machine and scaled. Its heat rows grow with the light on the wafer. The source, the heat, the share of the overlay budget left to every other row, the readings through the optics needed before each lot, and their time are then iterated until the source stands still. The light chain has eight projection mirrors, as the makers' patents claim <button class="cite" data-c="zeiss026">Zeiss patent</button>, and 192 half fields. The one published figure for an image-type reading, 1.36 nm for one reading <button class="cite" data-c="pmj2019">PMJ 2019</button>, sets how many readings are needed.</p>
+
+<p>With the 17 nm machine's heat corrections there is <b>no solution at any table acceleration tried</b>: at 20 m/s2 the time a wafer allows runs out; at 40 m/s2 the heat part of the cross-scan scale row grows past that row's whole allotment; at 80 m/s2 the heat part of the cross-scan scale row grows past that row's whole allotment. Of the 18 combinations of heat correction and table acceleration tried, 1 has a solution. It needs heat corrections at 0.15 of the 17 nm design's per watt and a wafer table at 80 m/s2 (V5 (OPEN-UNVERIFIED)), which puts the mask table at 640 m/s2 and 6.72 m/s. There the source must give 4690 W in band, with a drive laser of about 403.3 kW at the 2019 efficiency <button class="cite" data-c="fomenkov2019">Fomenkov 2019</button>, sized for mirrors that have each lost one part in a hundred <button class="cite" data-c="vankampen2016">van Kampen 2016</button>. In the worst listed case the spare is 20.1% to 42.7%. 74 readings are needed before each lot, one reading good to 0.500 nm, 2.72 times finer than published. Every overlay row must be 0.422 of the 17 nm machine's; unlike layers then come to 0.574 / 0.590 nm against 0.7 nm.</p>
+
+<h2><span class="num">25</span>WHAT IT WOULD TAKE, AND WHERE IT STOPS</h2>
+
+<p>There are 13 work packages, and none has a design (V6 (OPEN-UNVERIFIED)). 6 of them wait on what nobody publishes: the resist, the optics, the dose at this power, the heat corrections, the reading and every overlay row. The drafter scores the proposal test: P1, P2 and P4 NOT MET, P3 not claimed, P5 not yet run, P6 stated. This is not a blueprint. It records how far public sources reach for an 8 nm machine. They describe the machine's results; they do not say how the resist, the heat and the tables get there.</p>
+
+<!--/slot:body-->
+<!--slot:cites-->
+<!-- cite fields. who / what / src. Re-stated in full in this chapter; never a back-reference. GENERATED by blueprint8/doc8.py. -->
+<script type="application/json" id="cites-data">
+{
+ "asml5things": {
+  "who": "C. Middleton (ASML), 25 January 2024",
+  "what": "The maker's explainer on its aperture-0.55 machines: the optics are anamorphic, so exposure fields are half the size of the earlier machines' and a wafer takes twice as many exposures. This chapter gives a wafer 192 half fields because of it.",
+  "src": "ASML, ‘5 things you should know about High NA EUV lithography’, https://www.asml.com/en/news/stories/2024/5-things-high-na-euv"
+ },
+ "asmlexe": {
+  "who": "ASML (product pages for the TWINSCAN EXE:5000 and EXE:5200B, read December 2026)",
+  "what": "The maker's pages for its first machines of aperture 0.55. They state a resolution of 8 nm, 40 percent more imaging contrast than the aperture-0.33 machines, features 1.7 times smaller in one exposure, and for the EXE:5200B a throughput rated at a dose of 50 mJ/cm2. They are where this chapter's 8 nm requirement comes from. The maker's statements, not measurements.",
+  "src": "ASML, ‘TWINSCAN EXE:5200B’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5200b; ‘TWINSCAN EXE:5000’, https://www.asml.com/en/products/euv-lithography-systems/twinscan-exe-5000"
+ },
+ "bilski2019": {
+  "who": "Bilski, Zimmermann, Roesch, Liddle, van Setten, Bottiglieri & van Schoot (Zeiss and ASML, 2019)",
+  "what": "The makers' paper on imaging at aperture 0.55. It says the lowest pupil fill at which that illuminator loses no light is about 20 percent and calls a fixed dipole at 14 percent lossy. This chapter's leaf-shaped poles fill a fifth of the pupil because of it; the illuminator's 66 percent transmission is still an allocation with no source.",
+  "src": "Proc. SPIE 11177, 35th European Mask and Lithography Conference (2019), doi:10.1117/12.2536329"
+ },
+ "dow2013": {
+  "who": "Dow (authors not read), J. Photopolym. Sci. Technol. 2013",
+  "what": "A resist maker's paper reporting an acid diffusion length of 4.9 nm fitted to one of its chemically amplified EUV resists, with 5-10 nm called typical. Taken as the blur of the resist behind the measured window above, it gives a bar near 1.4, this chapter's lowest bar. Read only as search excerpts.",
+  "src": "J. Photopolym. Sci. Technol. 26(5), 605-610 (2013), doi:10.2494/photopolymer.26.605"
+ },
+ "fomenkov2019": {
+  "who": "Fomenkov (ASML Fellow, 2019)",
+  "what": "Slides giving one fully stated operating point of a shipped light source: 21.5 kW of drive laser on the tin droplets at 50 kHz for 250 W out. This chapter scales the drive laser from that ratio; no source of the power it asks for is designed here.",
+  "src": "‘EUV Source for Lithography in HVM: performance and prospects’, 2019 Source Workshop, Amsterdam, https://www.euvlitho.com/2019/S1.pdf"
+ },
+ "heil2015": {
+  "who": "Heil, Kneer, Migura, Ruoff, Rösch, Neumann et al. (Carl Zeiss SMT, 2015)",
+  "what": "Conference slides introducing anamorphic optics for aperture 0.55: the mask is imaged 8 times smaller in the scan direction and 4 times across it, so that the light can meet the mask at a shallow 6 degrees without shadowing and without a larger mask. This chapter models that geometry for lines whose period runs along the scan; it is the makers' concept as presented in 2015, not a production prescription.",
+  "src": "T. Heil et al., ‘Anamorphic High NA Optics enabling EUV Lithography with sub 8nm Resolution’, International Symposium on EUV Lithography, Maastricht, 7 October 2015, https://euvlsymposium.lbl.gov/pdf/2015/Oral_Wednesday/Session9_EUV%20Lithography%20Extendibility/S9.2_Heil.pdf"
+ },
+ "imec2024": {
+  "who": "imec (article, 2024) and the ASML-imec press release of 3 June 2024",
+  "what": "The first wafers from the ASML-imec high-NA lab: 10 nm lines (20 nm pitch) in metal-oxide resist and 16 nm lines (32 nm pitch) in chemically amplified resist. It shows the two kinds of resist reaching very different line widths on the same machine, which is the point this chapter's image result turns on.",
+  "src": "imec, ‘Entering the High NA EUV Lithography era’, https://www.imec-int.com/en/articles/entering-high-na-euv-lithography-era; ASML, press release, 3 June 2024, https://www.asml.com/en/news/press-releases/2024/asml-imec-opening-high-na-euv-lithography-lab"
+ },
+ "imec2025": {
+  "who": "imec (article, 2025)",
+  "what": "imec's account of aperture-0.55 printing: 16 nm pitch lines and spaces (8 nm lines) in one exposure on the EXE:5000 in 2024, in a metal-oxide resist, called a world record; and electrical yield on 20 nm pitch metal lines in 2025. It adds that the limit for yielding, industry-relevant structures will be larger than 16 nm pitch. It shows that 8 nm lines have been printed; no depth of focus or resist blur is given.",
+  "src": "imec, ‘The case for High NA EUV: unlocking the next era of chip manufacturing’, https://www.imec-int.com/en/articles/case-high-na-euv-unlocking-next-era-chip-manufacturing"
+ },
+ "intel5200": {
+  "who": "Press reports of Intel's acceptance of the EXE:5200B (Tom's Hardware and TechPowerUp, December 2025; the maker's LinkedIn post, 2026)",
+  "what": "Reports that the EXE:5200B accepted at Intel exposes 175 wafers an hour at 50 mJ/cm2 and reaches 0.7 nm overlay, and that the earlier EXE:5000 ran 185 wafers an hour at 20 mJ/cm2. Which kind of overlay the 0.7 nm is (one wafer table or two matched machines) is not stated. This chapter's rating (131 wafers an hour, three quarters of 175) and its overlay requirement come from these figures. Relays of the maker's and Intel's claims.",
+  "src": "A. Shilov, ‘Intel installs industry's first commercial High-NA EUV lithography tool’, Tom's Hardware, December 2025, https://www.tomshardware.com/tech-industry/semiconductors/intel-installs-industrys-first-commercial-high-na-euv-lithography-tool-asml-twinscan-exe-5200b-sets-the-stage-for-14a; TechPowerUp, 16 December 2025, https://www.techpowerup.com/344132/intel-installs-asml-twinscan-exe-5200b-high-na-euv-machine-for-14a-node"
+ },
+ "maas2018": {
+  "who": "Maas, van Lare, Rispens & Wuister (ASML, 2018)",
+  "what": "A study of randomness in EUV printing whose model, calibrated to 30 nm half-pitch contact holes in a metal-oxide resist, gives a resist blur of 3.35 nm (a Gaussian sigma). It is the one calibrated blur for a named class of production resist that this chapter read, and the blur at which it judges the image.",
+  "src": "J. Micro/Nanolith. MEMS MOEMS 17(4), 041003 (2018), doi:10.1117/1.JMM.17.4.041003"
+ },
+ "mack2022": {
+  "who": "Mack, Yannuzzi, Lorusso, Zidan, De Simone et al. (Fractilia and imec, 2022)",
+  "what": "A paper reading process windows from measured focus-exposure data: a depth of focus of 212 nm at 10 percent exposure latitude for 32 nm pitch lines at aperture 0.33 in a 30 nm chemically amplified resist, as a probabilistic window. This chapter uses it only to set its middle image bar, 1.77: the bar at which its image model, with a 3.35 nm blur and 5 percent flare, reproduces that window.",
+  "src": "‘Probabilistic Process Window: a new approach to focus-exposure analysis’, Proc. SPIE 12053 (2022); copy read: https://static1.squarespace.com/static/60106e4f45502509466c0e52/t/628232bf6d24572a467092ff/1652699840379/SPIE+2022+Probabilistic+Process+Window.pdf"
+ },
+ "pmj2019": {
+  "who": "Authors not shown in what was read (Photomask Japan, 2019)",
+  "what": "An abstract giving the reproducibility of a scanner's mask alignment as about 0.43 nm after averaging ten wafers. One reading is then taken as 1.36 nm (0.43 times the square root of ten: the dossier's inference). It is the one published figure for an image-type reading, and every count of readings in this chapter is made against it.",
+  "src": "‘The impact of the reticle and wafer alignment mark placement accuracy on the intra-field mask-to-mask overlay’, Proc. SPIE 11178, 111780R (2019), doi:10.1117/12.2535900"
+ },
+ "smeets2016": {
+  "who": "Smeets (ASML), EUVL Symposium, Hiroshima, October 2016",
+  "what": "Slides giving the focus control of the NXE:3350B as under 70 nm and of the NXE:3400B as under 60 nm. The 80 nm of focus the dossier asked of a 13 nm machine at aperture 0.33 rests on them; this chapter scales it to aperture 0.55 by Rayleigh's law, which gives 29 nm.",
+  "src": "C. Smeets, ‘EUV Lithography Industrialization Progress’, International Symposium on Extreme Ultraviolet Lithography, 2016, https://euvlsymposium.lbl.gov/pdf/2016/Oral/Mon_S3-1.pdf"
+ },
+ "vankampen2016": {
+  "who": "van Kampen (ASML Research, 2016)",
+  "what": "Workshop slides on the lifetime of EUV optics: one percent of reflectivity lost per mirror costs about ten percent of a machine's productivity. That each of this chapter's thirteen reflections may lose one part in a hundred by the end of the mirrors' life, and that the source is sized for it, is this chapter's reading.",
+  "src": "‘EUV optics lifetime’, PXRNMS Workshop, University of Twente, 10 Nov 2016, https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/oral-presentations/van-kampen-pxrnms-2016-optics-lifetime.pdf"
+ },
+ "vanschoot2019": {
+  "who": "van Schoot et al. (ASML and Carl Zeiss SMT, 2019); abstract read",
+  "what": "A paper on the aperture-0.55 projection optics: a central obscuration in the optics lowers the angles on its mirrors so they reflect more, and its size was chosen to touch imaging as little as possible. This chapter does not model the obscuration; at 16 nm pitch both beams pass outside any central hole, but wider pitches would not.",
+  "src": "J. van Schoot et al., ‘High NA EUV lithography: Next step in EUV imaging’, Proc. SPIE 10957, 1095703 (2019), abstract: https://ui.adsabs.harvard.edu/abs/2019SPIE10957E..09V/abstract"
+ },
+ "vanschoot2022": {
+  "who": "J. van Schoot (ASML), EUVL Workshop 2022, slides",
+  "what": "Slides on aperture-0.55 imaging that assume, for a future 20 nm thick resist, a blur of 2 nm (one sigma). An assumption about a resist not yet made, not a measurement; it is the size of blur this chapter finds 8 nm lines need.",
+  "src": "https://euvlitho.com/2022/P3.pdf"
+ },
+ "zeiss026": {
+  "who": "Carl Zeiss SMT (US patent 10,558,026; claims read)",
+  "what": "A Zeiss patent claiming an EUV projection optical unit of image-side aperture at least 0.4 with eight mirrors and an overall reflectivity above 7 percent. It is this chapter's reason to count eight projection mirrors, not six, in the light chain.",
+  "src": "US Patent 10,558,026, ‘Projection optical unit for imaging an object field into an image field’, https://patents.google.com/patent/US10558026"
+ }
+}
+</script>
+<!--/slot:cites-->
+<!--slot:foot-->
+
+<footer>
+  <b>About this chapter:</b> Chapter 4 of Dossier EUV-001, on its own page. It is a living page: it stays open, is amended as the work goes on, and carries no DOI. Its working document is blueprint8/SPEC8.md in the repository, generated from its results files.
+  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) on 14 December 2026; not yet reviewed by the author. Nothing here is ASML's design or budget.</span>
+</footer>
+
+<!--/slot:foot-->
