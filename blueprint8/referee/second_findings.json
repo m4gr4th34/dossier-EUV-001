@@ -1,0 +1,169 @@
+{
+ "verdict": "version 0.2 FAILED",
+ "date": "2026-12-15",
+ "version": "0.2",
+ "scores": {
+  "P1": "NOT MET",
+  "P2": "NOT MET",
+  "P3": "NOT MET",
+  "P4": "NOT MET",
+  "P5": "NOT MET",
+  "P6": "MET"
+ },
+ "grades": {
+  "major": 2,
+  "moderate": 6,
+  "minor": 3
+ },
+ "first_pass": [
+  {
+   "n": 1,
+   "status": "PARTLY",
+   "note": "time model calibrated, but the new source headline repeats the same mistake through the reading model; fit ill-conditioned"
+  },
+  {
+   "n": 2,
+   "status": "PARTLY",
+   "note": "one rule stated; the scale row books its heat part with and without the share; 0.182 mW falsely precise"
+  },
+  {
+   "n": 3,
+   "status": "ANSWERED",
+   "note": "8g/32g used, 4g at the wafer"
+  },
+  {
+   "n": 4,
+   "status": "ANSWERED",
+   "note": "sized on 0.622 nm; other-table score inconsistent with that reading (minor)"
+  },
+  {
+   "n": 5,
+   "status": "ANSWERED",
+   "note": "UNDETERMINED; bar calibration caveat missing"
+  },
+  {
+   "n": 6,
+   "status": "ANSWERED",
+   "note": "unlike vs 0.498 nm, no room"
+  },
+  {
+   "n": 7,
+   "status": "PARTLY",
+   "note": "watts at the wafer; obscuration loss claimed as named but not in the text"
+  },
+  {
+   "n": 8,
+   "status": "ANSWERED",
+   "note": "called the dossier's inference everywhere"
+  },
+  {
+   "n": 9,
+   "status": "ANSWERED",
+   "note": "37 nm, unscaled 80 nm, focus-budget package"
+  },
+  {
+   "n": 10,
+   "status": "ANSWERED",
+   "note": "before a lot and at each wafer; counts wrong per new finding 1"
+  },
+  {
+   "n": 11,
+   "status": "PARTLY",
+   "note": "six-mirror stand-in scaled by wafer power; 139.5 K out of range; end of life not computed"
+  },
+  {
+   "n": 12,
+   "status": "ANSWERED",
+   "note": "edges marked; 'none in the grid' means below 0.5 nm"
+  },
+  {
+   "n": 13,
+   "status": "ANSWERED",
+   "note": "limits per bar"
+  },
+  {
+   "n": 14,
+   "status": "ANSWERED",
+   "note": "6 of 14 from the Status column"
+  },
+  {
+   "n": 15,
+   "status": "PARTLY",
+   "note": "bisection done; its point is set by the bookkeeping error"
+  },
+  {
+   "n": 16,
+   "status": "ANSWERED",
+   "note": "card explains 80 nm; leans on another chapter's ruling"
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "grade": "major",
+   "finding": "Scale-row heat part shrunk by the share in the overlay total but not when readings are sized; consistent booking gives 70/7 readings and a 5.753 W ceiling at q=0.12, and solutions up to at least q=0.3; 0.12, 0.182, 78/8, 6.79 W, 1322 W, 3320 W are artifacts",
+   "p": "P2,P3,P5"
+  },
+  {
+   "n": 2,
+   "grade": "major",
+   "finding": "Source headline rests on the slowest reading time (0.84 s); at 0.16 s the ceiling is 3.40 W, below the maker's 3.51 W (~662 W of source); the reading model is contradicted by the maker's 3 s overhead",
+   "p": "P2,P3,P6"
+  },
+  {
+   "n": 3,
+   "grade": "moderate",
+   "finding": "Calibration ill-conditioned (220 wph at 95% of the model's 231 wph ceiling); 220+-10 -> 3.21-3.89 W, C 1.8-4.2 s; scan length 17.5-25 mm -> 3.05-4.01 W; at 20 mJ/cm2 no physical fit; roadmap target mixed with a spec; dose evidence both ways not discussed; EXE:5000 cross-check (1.84 W, 4.61 s) not run",
+   "p": "P2,P3"
+  },
+  {
+   "n": 4,
+   "grade": "moderate",
+   "finding": "Heat scaled by wafer power on six mirrors; eight mirrors need 2.23x more light per wafer watt; +139.5 K outside the model's range; end of life not computed; 1.0 mW input rounded to 0.1 mW",
+   "p": "P2,P3"
+  },
+  {
+   "n": 5,
+   "grade": "moderate",
+   "finding": "Section 7 says the obscuration loss is named in section 3; it is not",
+   "p": "P3"
+  },
+  {
+   "n": 6,
+   "grade": "moderate",
+   "finding": "Zeiss card says >7% overall reflectivity for eight mirrors; the chain uses 0.67^8 = 4.06% (at 7%: ~1,930 W instead of 3320 W)",
+   "p": "P3"
+  },
+  {
+   "n": 7,
+   "grade": "moderate",
+   "finding": "Bar 1.77 calibrated on a 30 nm CAR window with a metal-oxide 3.35 nm blur, the mixing Chapter 3's referee withdrew; not disclosed",
+   "p": "P2,P3"
+  },
+  {
+   "n": 8,
+   "grade": "moderate",
+   "finding": "dow2013 and pmj2019 cards lack authors; pmj2019 does not say the 0.43 nm figure is from a DUV scanner",
+   "p": "P3"
+  },
+  {
+   "n": 9,
+   "grade": "minor",
+   "finding": "Page says end-of-life loss raises the source further, but 1322/3320 W already include it",
+   "p": "P3"
+  },
+  {
+   "n": 10,
+   "grade": "minor",
+   "finding": "Design reads 0.7 nm as matched but scores the other table against 0.8 nm; no two-machine case",
+   "p": "P3"
+  },
+  {
+   "n": 11,
+   "grade": "minor",
+   "finding": "'none in the grid' = below 0.5 nm; 'per watt' is per light scale; the Smeets card leans on another chapter's ruling",
+   "p": "P3"
+  }
+ ],
+ "wall": "Not a genuine wall as a whole. P1 and P4 (optics, resist, heaters, instruments, error budget) and the image part of P2 turn on unpublished data. The bookkeeping error, calibration sensitivity, reading-time reality check, heat scaling to eight mirrors, and the contradictions (P3, P5, and the light/overlay/heat parts of P2) are work within reach."
+}

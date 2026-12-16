@@ -46,7 +46,7 @@ CARDS = {
  "vankampen2016": dict(who="van Kampen (ASML Research, 2016)",
    what="Workshop slides on the lifetime of EUV optics: one percent of reflectivity lost per mirror costs about ten percent of the machine's productivity. That each of the chapter's eleven reflections may lose one part in a hundred by the end of the mirrors' life, and that the source is sized for it, is this dossier's reading of those slides, not their statement.",
    src="‘EUV optics lifetime’, PXRNMS Workshop, University of Twente, 10 Nov 2016, https://www.utwente.nl/en/tnw/xuv/workshops/archive/pxrnms-workshop-2016/oral-presentations/van-kampen-pxrnms-2016-optics-lifetime.pdf"),
- "pmj2019": dict(who="Authors not shown in what was read (Photomask Japan, 2019)",
+ "pmj2019": dict(who="van Haren, Steinert, Mouraille, D'have, Van Dijk, Hermans & Beyer (Photomask Japan, 2019)",
    what="An abstract that splits a 0.58 nm mismatch between mask and scanner into the reproducibility of the scanner's mask alignment, about 0.43 nm after averaging ten wafers, and a sampling difference. It is the one published repeatability figure read for an image-type alignment reading, and it is for mask alignment on a deep-ultraviolet machine, not an EUV machine re-zeroing its image. That one reading is about 1.36 nm (0.43 times the square root of ten) is this dossier's inference, not the source's statement. Only the abstract was read.",
    src="‘The impact of the reticle and wafer alignment mark placement accuracy on the intra-field mask-to-mask overlay’, Photomask Japan 2019, Proc. SPIE 11178, 111780R, doi:10.1117/12.2535900"),
  "lee2011": dict(who="Lee et al. (Hynix, 2011)",
@@ -225,9 +225,9 @@ def render_v01():
             + cj + '\n</script>\n<!--/slot:cites-->\n<!--slot:foot-->\n\n<footer>\n  <b>About this chapter:</b> Chapter 3 of Dossier EUV-001, on its own page. It is a living page: it stays open, is amended as the work goes on, and carries no DOI. Its arithmetic is recomputed by the verification console on <a href="index.html#verify">the front page</a>; every finding is on the <a href="dossier.html">audit trail</a>; all chapters are listed <a href="lineage.html">here</a>. This page is generated from the chapter\'s results files by blueprint13/doc13.py.\n  <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) on 12 and 13 December 2026; not yet reviewed by the author. Nothing here is ASML\'s design or budget.</span>\n</footer>\n\n<!--/slot:foot-->\n')
     return "\n".join(md), page, dict(packages=len(WP), tests=len(BT), walls=nwall)
 CARDS02 = {
- "dow2013": dict(who="Dow (authors not read), J. Photopolym. Sci. Technol. 2013",
+ "dow2013": dict(who="Thackeray, Cameron, Jain, LaBeaume, Coley, Ongayi, Wagner, Rachford & Biafore (Dow, 2013)",
    what="A resist maker's paper on chemically amplified EUV resists reporting an acid diffusion length of 4.9 nm, fitted with a commercial stochastic resist simulator to one of its resists; the same group put EUV resists' acid diffusion at 5-10 nm. Read only as search excerpts (the journal's site refused the reader). Here it is the published figure nearest the blur of the measured resist this chapter calibrates its image bar against, and it lies above the 4.4 nm at which 13 nm lines begin to pass.",
-   src="J. Photopolym. Sci. Technol. 26(5), 605-610 (2013), doi:10.2494/photopolymer.26.605"),
+   src="J. Photopolym. Sci. Technol. 26(5), 605-610 (2013), ‘Pursuit of Lower Critical Dimensional Uniformity in EUV Resists’, doi:10.2494/photopolymer.26.605"),
  "kozawa2013": dict(who="Kozawa, Santillan & Itani (2013)",
    what="A measurement of acid diffusion in line-and-space patterns printed with EUV in a standard research resist, giving a three-dimensional diffusion length of 9.5 nm for 21 nm lines. Abstract read; the definition of the length is not given there. Here, read along one axis (about 5.5 nm), it is a second published figure above the 13 nm lines' threshold.",
    src="Jpn. J. Appl. Phys. 52, 076501 (2013), doi:10.7567/JJAP.52.076501"),

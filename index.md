@@ -1012,9 +1012,11 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Third rung: 0.7 nm read as matched, times the NXE:3800E's 0.8 / 0.9, is about 0.62 nm on one table
 - [PASS] Third rung: 0.622 nm with a fifth to spare is about 0.498 nm
 - [PASS] Third rung: 3.51 W at the wafer from a 600 W source is a share of about 0.585%
+- [PASS] Third rung: the same source on eight mirrors at 7% instead of 0.67^8 (4.06%) falls to about 58% of it
+- [PASS] Third rung: 37 nm of focus over a 29 nm need keeps about 21.6% to spare
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 983 checks · 983 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 985 checks · 985 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

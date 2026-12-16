@@ -6063,6 +6063,18 @@
     "hi": 0.586
    },
    {
+    "label": "Third rung: the same source on eight mirrors at 7% instead of 0.67^8 (4.06%) falls to about 58% of it",
+    "expr": "0.67 ** 8 / 0.07",
+    "lo": 0.579,
+    "hi": 0.581
+   },
+   {
+    "label": "Third rung: 37 nm of focus over a 29 nm need keeps about 21.6% to spare",
+    "expr": "100 * (37 - 29) / 37",
+    "lo": 21.6,
+    "hi": 21.7
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

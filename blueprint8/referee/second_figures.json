@@ -1,0 +1,59 @@
+{
+ "wafer_W": {
+  "referee": 3.509,
+  "document": 3.51
+ },
+ "overhead_s": {
+  "referee": 3.006,
+  "document": 3.0
+ },
+ "model_max_wph": {
+  "referee": 231.3,
+  "document": null
+ },
+ "ceiling_eol_W": {
+  "referee": 6.785,
+  "document": 6.785
+ },
+ "ceiling_consistent_q012_W": {
+  "referee": 5.753,
+  "document": 6.785
+ },
+ "readings_before_lot_consistent_q012": {
+  "referee": 70,
+  "document": 78
+ },
+ "readings_each_wafer_consistent_q012": {
+  "referee": 7,
+  "document": 8
+ },
+ "ceiling_at_0p16s_reading_W": {
+  "referee": 3.4,
+  "document": null
+ },
+ "fit_220_210_W": {
+  "referee": 3.89
+ },
+ "fit_220_230_W": {
+  "referee": 3.21
+ },
+ "fit_scan_17p5_W": {
+  "referee": 3.05
+ },
+ "fit_scan_25_W": {
+  "referee": 4.01
+ },
+ "exe5000_W": {
+  "referee": 1.84
+ },
+ "exe5000_overhead_s": {
+  "referee": 4.61
+ },
+ "chain_patent_source_W": {
+  "referee": 1930,
+  "document": 3320
+ },
+ "focus_spare_37_pct": {
+  "referee": 21.6
+ }
+}

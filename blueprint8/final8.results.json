@@ -1,0 +1,446 @@
+{
+ "calibration": {
+  "model_max_wph": 231.0,
+  "overhead_s": 3.0,
+  "sensitivity": {
+   "at_20mJ": null,
+   "at_210": {
+    "overhead_s": 4.2,
+    "wafer_W": 3.89
+   },
+   "at_230": {
+    "overhead_s": 1.8,
+    "wafer_W": 3.21
+   },
+   "base": {
+    "overhead_s": 3.0,
+    "wafer_W": 3.51
+   },
+   "exe5000": {
+    "overhead_s": 4.6,
+    "wafer_W": 1.84
+   },
+   "scan_17p5mm": {
+    "overhead_s": 3.9,
+    "wafer_W": 3.04
+   },
+   "scan_25mm": {
+    "overhead_s": 2.0,
+    "wafer_W": 4.01
+   }
+  },
+  "wafer_W": 3.51
+ },
+ "cases": {
+  "0.7 nm read as one table": {
+   "below_converged": true,
+   "by_reading": {
+    "0.16 s a reading": {
+     "alike": [
+      0.518,
+      0.56
+     ],
+     "ceiling_W": {
+      "end_of_life": 3.35,
+      "fresh": 3.82
+     },
+     "dose_window_ms": 4.85,
+     "gap_vs_inferred": 2.47,
+     "heat_q": 0.81,
+     "heat_rows_of_ch2": 0.65,
+     "heat_rows_per_light_scale": 0.328,
+     "light_scale": 1.98,
+     "mask_m_s": 1.65,
+     "needed_well_W": 2.52,
+     "needed_worst_W": 2.68,
+     "one_reading_nm": 0.551,
+     "other_table": [
+      0.534,
+      0.574
+     ],
+     "other_target": 0.64,
+     "pulses_50kHz": 243,
+     "readings_before_lot": 61,
+     "readings_each_wafer": 7,
+     "room_for_fixed_nm": 0.0,
+     "share": 0.406,
+     "source_W": {
+      "chain_067": 1639,
+      "chain_patent_7pc": 951,
+      "maker_share_if_600W": 652
+     },
+     "speed_m_s": 0.206,
+     "target": 0.56,
+     "unlike": [
+      0.582,
+      0.592
+     ],
+     "unlike_over": true
+    },
+    "0.84 s a reading (the slowest stand-in)": {
+     "alike": [
+      0.467,
+      0.56
+     ],
+     "ceiling_W": {
+      "end_of_life": 6.87,
+      "fresh": 7.83
+     },
+     "dose_window_ms": 2.37,
+     "gap_vs_inferred": 2.82,
+     "heat_q": 0.81,
+     "heat_rows_of_ch2": 1.17,
+     "heat_rows_per_light_scale": 0.287,
+     "light_scale": 4.07,
+     "mask_m_s": 3.38,
+     "needed_well_W": 4.65,
+     "needed_worst_W": 5.5,
+     "one_reading_nm": 0.482,
+     "other_table": [
+      0.48,
+      0.571
+     ],
+     "other_target": 0.64,
+     "pulses_50kHz": 118,
+     "readings_before_lot": 80,
+     "readings_each_wafer": 8,
+     "room_for_fixed_nm": 0.0,
+     "share": 0.354,
+     "source_W": {
+      "chain_067": 3361,
+      "chain_patent_7pc": 1950,
+      "maker_share_if_600W": 1338
+     },
+     "speed_m_s": 0.423,
+     "target": 0.56,
+     "unlike": [
+      0.616,
+      0.606
+     ],
+     "unlike_over": true
+    },
+    "readings inside the maker's overhead": {
+     "alike": [
+      0.521,
+      0.56
+     ],
+     "ceiling_W": {
+      "end_of_life": 3.09,
+      "fresh": 3.52
+     },
+     "dose_window_ms": 5.27,
+     "gap_vs_inferred": 2.45,
+     "heat_q": 0.81,
+     "heat_rows_of_ch2": 0.6,
+     "heat_rows_per_light_scale": 0.331,
+     "light_scale": 1.83,
+     "mask_m_s": 1.52,
+     "needed_well_W": 2.34,
+     "needed_worst_W": 2.47,
+     "one_reading_nm": 0.555,
+     "other_table": [
+      0.537,
+      0.575
+     ],
+     "other_target": 0.64,
+     "pulses_50kHz": 263,
+     "readings_before_lot": 60,
+     "readings_each_wafer": 6,
+     "room_for_fixed_nm": 0.0,
+     "share": 0.408,
+     "source_W": {
+      "chain_067": 1510,
+      "chain_patent_7pc": 876,
+      "maker_share_if_600W": 601
+     },
+     "speed_m_s": 0.19,
+     "target": 0.56,
+     "unlike": [
+      0.58,
+      0.591
+     ],
+     "unlike_over": true
+    }
+   },
+   "heat": {
+    "lower: the light at the wafer": {
+     "carried_W": 155,
+     "hottest_K": 141,
+     "level_of_stand_in_design": 4.07,
+     "wavefront_nm": 0.35,
+     "zone_mW_asked": 1.0,
+     "zone_mW_to_hold_17nm_rows": 1.0
+    },
+    "upper: eight mirrors' first-mirror load (/0.67^2)": {
+     "carried_W": 346,
+     "hottest_K": 315,
+     "level_of_stand_in_design": 9.06,
+     "wavefront_nm": 1.31,
+     "zone_mW_asked": 0.5,
+     "zone_mW_to_hold_17nm_rows": 0.4
+    }
+   },
+   "heat_q": 0.81,
+   "target": 0.56,
+   "tried": [
+    [
+     1.0,
+     false,
+     "time"
+    ],
+    [
+     0.5,
+     true,
+     null
+    ],
+    [
+     0.75,
+     true,
+     null
+    ],
+    [
+     0.875,
+     false,
+     "time"
+    ],
+    [
+     0.812,
+     true,
+     null
+    ],
+    [
+     0.844,
+     false,
+     "time"
+    ],
+    [
+     0.828,
+     false,
+     "time"
+    ],
+    [
+     0.82,
+     false,
+     "time"
+    ],
+    [
+     0.81,
+     true,
+     null
+    ],
+    [
+     0.8,
+     true,
+     null
+    ]
+   ]
+  },
+  "tighter: 0.7 nm read as matched, one table 0.622 nm": {
+   "below_converged": true,
+   "by_reading": {
+    "0.16 s a reading": {
+     "alike": [
+      0.474,
+      0.498
+     ],
+     "ceiling_W": {
+      "end_of_life": 3.39,
+      "fresh": 3.87
+     },
+     "dose_window_ms": 4.79,
+     "gap_vs_inferred": 2.68,
+     "heat_q": 0.46,
+     "heat_rows_of_ch2": 0.34,
+     "heat_rows_per_light_scale": 0.172,
+     "light_scale": 2.01,
+     "mask_m_s": 1.67,
+     "needed_well_W": 2.55,
+     "needed_worst_W": 2.71,
+     "one_reading_nm": 0.507,
+     "other_table": [
+      0.488,
+      0.512
+     ],
+     "other_target": 0.56,
+     "pulses_50kHz": 239,
+     "readings_before_lot": 72,
+     "readings_each_wafer": 8,
+     "room_for_fixed_nm": 0.0,
+     "share": 0.373,
+     "source_W": {
+      "chain_067": 1660,
+      "chain_patent_7pc": 963,
+      "maker_share_if_600W": 661
+     },
+     "speed_m_s": 0.209,
+     "target": 0.498,
+     "unlike": [
+      0.509,
+      0.523
+     ],
+     "unlike_over": true
+    },
+    "0.84 s a reading (the slowest stand-in)": {
+     "alike": [
+      0.455,
+      0.498
+     ],
+     "ceiling_W": {
+      "end_of_life": 6.87,
+      "fresh": 7.83
+     },
+     "dose_window_ms": 2.37,
+     "gap_vs_inferred": 2.82,
+     "heat_q": 0.46,
+     "heat_rows_of_ch2": 0.66,
+     "heat_rows_per_light_scale": 0.163,
+     "light_scale": 4.07,
+     "mask_m_s": 3.38,
+     "needed_well_W": 4.65,
+     "needed_worst_W": 5.5,
+     "one_reading_nm": 0.482,
+     "other_table": [
+      0.468,
+      0.51
+     ],
+     "other_target": 0.56,
+     "pulses_50kHz": 118,
+     "readings_before_lot": 80,
+     "readings_each_wafer": 8,
+     "room_for_fixed_nm": 0.0,
+     "share": 0.354,
+     "source_W": {
+      "chain_067": 3361,
+      "chain_patent_7pc": 1950,
+      "maker_share_if_600W": 1338
+     },
+     "speed_m_s": 0.423,
+     "target": 0.498,
+     "unlike": [
+      0.522,
+      0.528
+     ],
+     "unlike_over": true
+    },
+    "readings inside the maker's overhead": {
+     "alike": [
+      0.475,
+      0.498
+     ],
+     "ceiling_W": {
+      "end_of_life": 3.09,
+      "fresh": 3.52
+     },
+     "dose_window_ms": 5.27,
+     "gap_vs_inferred": 2.67,
+     "heat_q": 0.46,
+     "heat_rows_of_ch2": 0.31,
+     "heat_rows_per_light_scale": 0.172,
+     "light_scale": 1.83,
+     "mask_m_s": 1.52,
+     "needed_well_W": 2.34,
+     "needed_worst_W": 2.47,
+     "one_reading_nm": 0.509,
+     "other_table": [
+      0.489,
+      0.512
+     ],
+     "other_target": 0.56,
+     "pulses_50kHz": 263,
+     "readings_before_lot": 72,
+     "readings_each_wafer": 8,
+     "room_for_fixed_nm": 0.0,
+     "share": 0.374,
+     "source_W": {
+      "chain_067": 1510,
+      "chain_patent_7pc": 876,
+      "maker_share_if_600W": 601
+     },
+     "speed_m_s": 0.19,
+     "target": 0.498,
+     "unlike": [
+      0.508,
+      0.522
+     ],
+     "unlike_over": true
+    }
+   },
+   "heat": {
+    "lower: the light at the wafer": {
+     "carried_W": 155,
+     "hottest_K": 141,
+     "level_of_stand_in_design": 4.07,
+     "wavefront_nm": 0.35,
+     "zone_mW_asked": 0.7,
+     "zone_mW_to_hold_17nm_rows": 1.0
+    },
+    "upper: eight mirrors' first-mirror load (/0.67^2)": {
+     "carried_W": 346,
+     "hottest_K": 315,
+     "level_of_stand_in_design": 9.06,
+     "wavefront_nm": 1.31,
+     "zone_mW_asked": 0.3,
+     "zone_mW_to_hold_17nm_rows": 0.4
+    }
+   },
+   "heat_q": 0.46,
+   "target": 0.498,
+   "tried": [
+    [
+     1.0,
+     false,
+     "time"
+    ],
+    [
+     0.5,
+     false,
+     "time"
+    ],
+    [
+     0.25,
+     true,
+     null
+    ],
+    [
+     0.375,
+     true,
+     null
+    ],
+    [
+     0.438,
+     true,
+     null
+    ],
+    [
+     0.469,
+     true,
+     null
+    ],
+    [
+     0.484,
+     false,
+     "time"
+    ],
+    [
+     0.476,
+     false,
+     "time"
+    ],
+    [
+     0.46,
+     true,
+     null
+    ],
+    [
+     0.45,
+     true,
+     null
+    ]
+   ]
+  }
+ },
+ "design_case": "tighter: 0.7 nm read as matched, one table 0.622 nm",
+ "script_sha256": "b2c1f0556f7c452a6f512492c241854e65283f49d5acb94b07ac1e10d5e4bd75",
+ "stand_in_hottest_K_at_own_level": 34.7,
+ "validation_ok": true
+}

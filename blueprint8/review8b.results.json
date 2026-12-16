@@ -1,0 +1,36 @@
+{
+ "agree": {
+  "ceiling_at_0p16s_reading_W": true,
+  "ceiling_consistent_q012_W": true,
+  "chain_patent_source_W": true,
+  "exe5000_W": true,
+  "exe5000_overhead_s": true,
+  "fit_220_210_W": true,
+  "fit_220_230_W": true,
+  "fit_scan_17p5_W": true,
+  "fit_scan_25_W": true,
+  "focus_spare_37_pct": true,
+  "model_max_wph": true,
+  "readings_before_lot_consistent_q012": true,
+  "readings_each_wafer_consistent_q012": true
+ },
+ "compared": 13,
+ "mine": {
+  "ceiling_at_0p16s_reading_W": 3.4013,
+  "ceiling_consistent_q012_W": 5.7535,
+  "chain_patent_source_W": 1925.921,
+  "exe5000_W": 1.84,
+  "exe5000_overhead_s": 4.6,
+  "fit_220_210_W": 3.89,
+  "fit_220_230_W": 3.21,
+  "fit_scan_17p5_W": 3.04,
+  "fit_scan_25_W": 4.01,
+  "focus_spare_37_pct": 21.6216,
+  "model_max_wph": 231.2892,
+  "readings_before_lot_consistent_q012": 70,
+  "readings_each_wafer_consistent_q012": 7
+ },
+ "of": 13,
+ "script_sha256": "41f2b08e70b2dc53c20851fafa3187a7e7bd43aed37b9509ac46e2360f6a28b9",
+ "validation_ok": true
+}

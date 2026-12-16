@@ -356,7 +356,7 @@
   </div>
 </header>
 <div class="wrap">
-  <p class="abstract"><b>Chapter 4 - what an 8-nanometre-class machine would have to be. Version 0.2, produced by an AI system and not reviewed by the author.</b> Version 0.1 failed its first hostile review, and this version answers every finding. It states top-down what each part of such a machine must reach, beside what is in hand; it is not a design. Whether 8 nm lines print with a published resist is undetermined. The time model is calibrated on the maker's own machine. The budgets keep a fifth to spare only at a design point that nothing published reaches. None of the 14 work packages has a design.</p>
+  <p class="abstract"><b>Chapter 4 - what an 8-nanometre-class machine would have to be. Version 0.3, produced by an AI system and not reviewed by the author.</b> It states top-down what each part of such a machine must reach, beside what is in hand; it is not a design. Two hostile reviews failed versions 0.1 and 0.2, and this version answers every finding of both. Whether 8 nm lines print with a published resist is undetermined. The time model is calibrated on the maker's own machine. The overlay of unlike layers and the heat on the stand-in mirrors do not fit in any case. None of the 15 work packages has a design.</p>
 
 <div class="kicker teal">CHAPTER 4 · WHAT AN 8 nm-CLASS MACHINE WOULD HAVE TO BE</div>
 
@@ -366,11 +366,11 @@
 
 <p>The requirement (V3 (OPEN-UNVERIFIED), as tightened after the first review: V11 (OPEN-UNVERIFIED)) asks for 8 nm lines at aperture 0.55, judged with the best calibrated published resist blur, 3.35 nm <button class="cite" data-c="maas2018">Maas 2018</button>.</p>
 
-<p>Focus: 29 nm, which is the 80 nm asked of a 13 nm machine at aperture 0.33 <button class="cite" data-c="smeets2016">Smeets 2016</button>, scaled by Rayleigh's law. A fifth to spare needs 37 nm. The image is also scored against the unscaled 80 nm, and the machine's whole focus-error budget must fit 29 nm.</p>
+<p>Focus: 29 nm, which is 80 nm at aperture 0.33 <button class="cite" data-c="smeets2016">Smeets 2016</button> scaled by Rayleigh's law. A fifth to spare needs 37 nm. The image is also scored against the unscaled 80 nm, and the machine's whole focus-error budget must fit 29 nm.</p>
 
-<p>Overlay is sized on the tighter reading of 0.7 nm, as a matched figure. One table must then reach about 0.62 nm, by the ratio of the NXE:3800E's one-table and matched targets <button class="cite" data-c="asml2023ws">ASML 2023</button>, with a fifth to spare; the other table is scored against 0.8 nm.</p>
+<p>Overlay is sized on the tighter reading of 0.7 nm, as a matched figure. One table must then reach about 0.62 nm, by the ratio of the NXE:3800E's one-table and matched targets <button class="cite" data-c="asml2023ws">ASML 2023</button>, with a fifth to spare; on that reading the other table is scored against 0.7 nm.</p>
 
-<p>The rating is 131 wafers an hour at 50 mJ/cm2. The image bar is printed at three values (2.0, 1.77 and 1.4), because it rests on a resist blur nobody publishes: 1.77 reproduces a measured window <button class="cite" data-c="mack2022">Mack 2022</button> and 1.4 is what published chemically amplified blurs imply <button class="cite" data-c="dow2013">Dow 2013</button>.</p>
+<p>The rating is 131 wafers an hour at 50 mJ/cm2. The image bar is printed at three values (2.0, 1.77 and 1.4), because it rests on a resist blur nobody publishes: 1.77 reproduces a measured window <button class="cite" data-c="mack2022">Mack 2022</button> with a metal-oxide blur, a mixed calibration, and 1.4 is what published chemically amplified blurs imply <button class="cite" data-c="dow2013">Thackeray 2013</button>.</p>
 
 <h2><span class="num">23</span>THE IMAGE: UNDETERMINED</h2>
 
@@ -382,39 +382,33 @@
 
 <h2><span class="num">24</span>TIME AND LIGHT, CALIBRATED ON THE MAKER'S MACHINE</h2>
 
-<p>A wafer takes a fixed overhead plus, for each of its 192 half fields, a scan and a speed-up and slow-down at 4g, the reticle's 32g seen at the wafer. Two of the EXE:5200B's figures fix the two unknowns: 175 wafers an hour at 50 mJ/cm2, and 220 wafers an hour on a 2023 slide <button class="cite" data-c="vanschoot2023">van Schoot 2023</button> whose dose is not stated and is read here as 30 mJ/cm2. Read this way, the maker's machine delivers about 3.51 W at the wafer, with 3.00 s a wafer outside the scans (V10 (OPEN-UNVERIFIED)).</p>
+<p>A wafer takes a fixed overhead plus, for each of its 192 half fields, a scan and a speed-up and slow-down at 4g, the reticle's 32g seen at the wafer. Two of the EXE:5200B's figures fix the two unknowns: 175 wafers an hour at 50 mJ/cm2, and 220 wafers an hour on a 2023 slide <button class="cite" data-c="vanschoot2023">van Schoot 2023</button> whose dose is not stated and is read here as 30 mJ/cm2. Read this way, the maker's machine delivers about 3.5 W at the wafer, with about 3 s a wafer outside the scans (V14 (OPEN-UNVERIFIED)). The fit is sensitive: plausible changes to its inputs give 3.04-4.01 W, and read at 20 mJ/cm2 the 220 has no fit at all.</p>
 
-<p>The design needs 6.79 W at the wafer at the end of the mirrors' life, a fifth over its worst need. That is about twice the maker's figure, because the readings that re-zero the image (78 before each lot and 8 at every wafer, each as good as the 1.36 nm the dossier infers from the one published figure <button class="cite" data-c="pmj2019">PMJ 2019</button>) take much of each wafer's time.</p>
+<p>The design must also re-zero its image with readings, 72-80 before each lot and 8 at every wafer, each as good as the 1.36 nm the dossier infers from the one published figure <button class="cite" data-c="pmj2019">van Haren 2019</button>. How much light it needs depends on what a reading costs. If the readings fit inside the maker's own overhead, as the maker's machine suggests, it needs 3.09 W at the wafer at the end of the mirrors' life, a fifth over its worst need. At 0.16 s a reading it needs 3.39 W, and at 0.84 s 6.87 W.</p>
 
-<p>How many source watts that takes depends on a share nobody publishes: 1322 W if the maker's machine passes the share it would have with a 600 W source <button class="cite" data-c="trendforce2026">TrendForce 2026</button>, and 3320 W on the dossier's own chain of eight mirrors at 67 percent <button class="cite" data-c="zeiss026">Zeiss patent</button>. Either is more than any source reported, and mirrors that have each lost one part in a hundred <button class="cite" data-c="vankampen2016">van Kampen 2016</button> raise it further. The drive laser would be 114-286 kW at the 2019 ratio <button class="cite" data-c="fomenkov2019">Fomenkov 2019</button>.</p>
+<p>How many source watts that takes depends on a share nobody publishes, and the figures below already allow for mirrors that have each lost one part in a hundred <button class="cite" data-c="vankampen2016">van Kampen 2016</button>. If the maker's machine passes the share it would have with a 600 W source <button class="cite" data-c="trendforce2026">TrendForce 2026</button>, the three cases need 601 / 661 / 1338 W. On the dossier's own chain of eight mirrors at the patent's 7 percent <button class="cite" data-c="zeiss026">Zeiss patent</button> they need 876 / 963 / 1950 W, and 1510 / 1660 / 3361 W at 67 percent a mirror. The central obscuration's loss is in none of these. With fast readings the maker's share asks a source near the 600 W in use; with slow ones, more than the 1,000 W demonstrated. The drive laser scales with the source <button class="cite" data-c="fomenkov2019">Fomenkov 2019</button>.</p>
 
 <h2><span class="num">25</span>OVERLAY AND HEAT</h2>
 
-<p>Every overlay row is taken from the dossier's 17 nm machine and scaled; its heat rows grow with the light on the wafer. A bisection finds the largest heat factor with a solution: 0.12, which means each heat row at 0.182 of the 17 nm machine's at its own load. There, layers alike come to 0.478 / 0.498 nm against 0.498 nm. Unlike layers come to 0.506 / 0.521 nm, larger than the target, so no room is left for the fixed difference between two pole settings.</p>
+<p>Every overlay row is taken from the dossier's 17 nm machine and scaled; its heat rows grow with the light on the wafer. A bisection finds the largest heat factor with a solution at the slowest reading: 0.46, which leaves each heat row at 0.16 of the 17 nm machine's per unit of light. There, layers alike come to 0.455 / 0.498 nm against 0.498 nm. Unlike layers come to 0.522 / 0.528 nm, larger than the target, so no room is left for the fixed difference between two pole settings.</p>
 
-<p>The heat was computed at this load on the 17 nm machine's six mirrors as a stand-in: 153 W of heater power carried, the hottest surface rising 140 K, and the wavefront budget, with its heat rows at this load, at 0.347 nm against 0.30 nm allowed. It does not fit, and the heater zones would have to be steady to 0.182 mW.</p>
+<p>The heat was computed on the 17 nm machine's six mirrors as a stand-in, at two loads. Loaded by the light at the wafer, they carry 155 W of heater power, the hottest surface rises 141 K and the wavefront budget is 0.35 nm against 0.30 nm allowed. Loaded as the first mirrors of an eight-mirror optics would be, they carry 346 W, the hottest surface rises 315 K and the wavefront budget is 1.31 nm. Both are far outside the range the stand-in model was built for, and it does not fit either way. The end-of-life heat state was not computed.</p>
 
 <h2><span class="num">26</span>WHAT IT WOULD TAKE, AND WHERE IT STOPS</h2>
 
-<p>There are 14 work packages, and none has a design (V12 (OPEN-UNVERIFIED)). 6 of them wait on what nobody publishes: the optics, the resist, the dose at this power, the heaters, the image reading, and a real machine's error budget. The drafter scores the proposal test as follows: P1, P2 and P4 NOT MET, P3 not claimed, P5 not yet run on this version, P6 stated. This is not a blueprint. Public sources describe what the maker's machine achieves, but not how the resist, the heat and the stages get there.</p>
+<p>There are 15 work packages, and none has a design (V15 (OPEN-UNVERIFIED)). 6 of them wait on what nobody publishes: the optics, the resist, the dose at this power, the heaters, the image reading, and a real machine's error budget. The drafter scores the proposal test as follows: P1, P2 and P4 NOT MET, P3 not claimed, P5 not yet run on this version, P6 stated. This is not a blueprint. Public sources describe what the maker's machine achieves, but not how the resist, the heat and the stages get there.</p>
 
-<h2><span class="num">27</span>THE FIRST REVIEW, AND WHAT CHANGED</h2>
+<h2><span class="num">27</span>TWO REVIEWS, AND WHAT CHANGED</h2>
 
-<p>A fresh AI session, briefed as a hostile referee, read version 0.1 with web access and changed nothing. It found the arithmetic sound and failed the version on 16 findings (4 major, 7 moderate, 5 minor); the drafter reran the figures they rest on, and 7 of 7 agree (V7 (OPEN-UNVERIFIED)). The four major findings were these.</p>
+<p>Fresh AI sessions, briefed as hostile referees, read versions 0.1 and 0.2 with web access and changed nothing. Both failed their version. The first found 16 problems; the drafter reran the figures they rest on, and 7 of 7 agree (V7 (OPEN-UNVERIFIED)). Version 0.2 answered them: the time model was calibrated on the maker's figures, the image became undetermined, and the overlay was sized on the tighter reading.</p>
 
-<p>First, the time model contradicted the maker's own machine: it needed 11.25 W at the wafer for the maker's 175 wafers an hour, even with nothing extra. It is now calibrated on the maker's figures.</p>
+<p>The second found 11 more, 2 of them major; the drafter reran its figures, and 13 of 13 agree (V13 (OPEN-UNVERIFIED)). The first major finding: one overlay row's heat part was booked two ways, which set version 0.2's heat factor, reading counts and light. The second: version 0.2's source figure rested on the slowest reading time alone.</p>
 
-<p>Second, the heat requirement printed was not the one the budget used. It now follows one stated rule.</p>
-
-<p>Third, the stage accelerations the ledger called unpublished were in a source the chapter cites <button class="cite" data-c="asml5things">ASML 2024</button>. They are now the stages' limits.</p>
-
-<p>Fourth, the overlay reading called tighter was the looser. The budget is now sized on the tighter one.</p>
-
-<p>The moderate and minor findings were answered too: the image verdict became undetermined, the pair is scored against its fifth, the readings are counted at every wafer, heat is computed at this load, a fifth on focus is 37 nm, grid edges are marked, and the search is a bisection. Version 0.1 is kept whole in the chapter's working document, blueprint8/SPEC8.md, under History.</p>
+<p>Version 0.3 fixes both and answers the rest: it adds the calibration's sensitivity, the patent's 7 percent, the stand-in mirrors under an eight-mirror load, the mixed image bar, the obscuration's uncounted loss, and full author lists on two cards. Versions 0.2 and 0.1 are kept whole in the chapter's working document, blueprint8/SPEC8.md, under History.</p>
 
 
 <footer>
-  <b>About this chapter:</b> Chapter 4 of Dossier EUV-001, on its own page. It is a living page: it stays open, is amended as the work goes on, and carries no DOI. Its working document is blueprint8/SPEC8.md in the repository, generated from its results files, with version 0.1 kept under History.
+  <b>About this chapter:</b> Chapter 4 of Dossier EUV-001, on its own page. It is a living page: it stays open, is amended as the work goes on, and carries no DOI. Its working document is blueprint8/SPEC8.md in the repository, generated from its results files, with versions 0.2 and 0.1 kept under History.
   <br><br><span class="mono">An Open Dossier · CC BY 4.0 · AI-assistance: researched, drafted and checked by an AI system (Claude) on 14-15 December 2026; not yet reviewed by the author. Nothing here is ASML's design or budget.</span>
 </footer>
 
@@ -444,9 +438,9 @@
   "src": "Proc. SPIE 11177, 35th European Mask and Lithography Conference (2019), doi:10.1117/12.2536329"
  },
  "dow2013": {
-  "who": "Dow (authors not read), J. Photopolym. Sci. Technol. 2013",
+  "who": "Thackeray, Cameron, Jain, LaBeaume, Coley, Ongayi, Wagner, Rachford & Biafore (Dow, 2013)",
   "what": "A resist maker's paper reporting an acid diffusion length of 4.9 nm fitted to one of its chemically amplified EUV resists, with 5-10 nm called typical. Taken as the blur of the resist behind the measured window above, it gives a bar near 1.4, this chapter's lowest bar. Read only as search excerpts.",
-  "src": "J. Photopolym. Sci. Technol. 26(5), 605-610 (2013), doi:10.2494/photopolymer.26.605"
+  "src": "J. Photopolym. Sci. Technol. 26(5), 605-610 (2013), ‘Pursuit of Lower Critical Dimensional Uniformity in EUV Resists’, doi:10.2494/photopolymer.26.605"
  },
  "fomenkov2019": {
   "who": "Fomenkov (ASML Fellow, 2019)",
@@ -480,17 +474,17 @@
  },
  "mack2022": {
   "who": "Mack, Yannuzzi, Lorusso, Zidan, De Simone et al. (Fractilia and imec, 2022)",
-  "what": "A paper reading process windows from measured focus-exposure data: a depth of focus of 212 nm at 10 percent exposure latitude for 32 nm pitch lines at aperture 0.33 in a 30 nm chemically amplified resist, as a probabilistic window. This chapter uses it only to set its middle image bar, 1.77: the bar at which its image model, with a 3.35 nm blur and 5 percent flare, reproduces that window.",
+  "what": "A paper reading process windows from measured focus-exposure data: a depth of focus of 212 nm at 10 percent exposure latitude for 32 nm pitch lines at aperture 0.33 in a 30 nm chemically amplified resist, as a probabilistic window. This chapter uses it only to set its middle image bar, 1.77: the bar at which its image model, with a 3.35 nm blur and 5 percent flare, reproduces that window. That mixes a chemically amplified resist's window with a metal-oxide resist's blur, which is why the bar is printed at three values and the image result is left undetermined.",
   "src": "‘Probabilistic Process Window: a new approach to focus-exposure analysis’, Proc. SPIE 12053 (2022); copy read: https://static1.squarespace.com/static/60106e4f45502509466c0e52/t/628232bf6d24572a467092ff/1652699840379/SPIE+2022+Probabilistic+Process+Window.pdf"
  },
  "pmj2019": {
-  "who": "Authors not shown in what was read (Photomask Japan, 2019)",
-  "what": "An abstract giving the reproducibility of a scanner's mask alignment as about 0.43 nm after averaging ten wafers. One reading is then taken as 1.36 nm (0.43 times the square root of ten: the dossier's inference). It is the one published figure for an image-type reading, and every count of readings in this chapter is made against it.",
+  "who": "van Haren, Steinert, Mouraille, D'have, Van Dijk, Hermans & Beyer (Photomask Japan, 2019)",
+  "what": "An abstract giving the reproducibility of a scanner's mask alignment as about 0.43 nm after averaging ten wafers - for a deep-ultraviolet scanner, not an EUV machine. One reading is then taken as 1.36 nm (0.43 times the square root of ten: the dossier's inference). It is the one published figure read for an image-type reading, and every count of readings in this chapter is made against it.",
   "src": "‘The impact of the reticle and wafer alignment mark placement accuracy on the intra-field mask-to-mask overlay’, Proc. SPIE 11178, 111780R (2019), doi:10.1117/12.2535900"
  },
  "smeets2016": {
   "who": "Smeets (ASML), EUVL Symposium, Hiroshima, October 2016",
-  "what": "Slides giving the focus control of the NXE:3350B as under 70 nm and of the NXE:3400B as under 60 nm. The dossier asked 80 nm of focus of a 13 nm machine at aperture 0.33: 20 nm above the NXE:3400B's under-60 nm focus control, as room for the image's own losses. This chapter scales that 80 nm to aperture 0.55 by Rayleigh's law (29 nm), scores the image against the unscaled 80 nm too, and asks the machine's whole focus-error budget to fit 29 nm - well under what these slides report for the earlier machines.",
+  "what": "Slides giving the focus control of the NXE:3350B as under 70 nm and of the NXE:3400B as under 60 nm. This chapter takes 80 nm of focus as what a 13 nm machine at aperture 0.33 must hold: the NXE:3400B's under-60 nm focus control plus 20 nm for the image's own losses, a choice made here and stated as one. This chapter scales that 80 nm to aperture 0.55 by Rayleigh's law (29 nm), scores the image against the unscaled 80 nm too, and asks the machine's whole focus-error budget to fit 29 nm - well under what these slides report for the earlier machines.",
   "src": "C. Smeets, ‘EUV Lithography Industrialization Progress’, International Symposium on Extreme Ultraviolet Lithography, 2016, https://euvlsymposium.lbl.gov/pdf/2016/Oral/Mon_S3-1.pdf"
  },
  "trendforce2026": {
@@ -520,7 +514,7 @@
  },
  "zeiss026": {
   "who": "Carl Zeiss SMT (US patent 10,558,026; claims read)",
-  "what": "A Zeiss patent claiming an EUV projection optical unit of image-side aperture at least 0.4 with eight mirrors and an overall reflectivity above 7 percent. It is this chapter's reason to count eight projection mirrors, not six, in the light chain.",
+  "what": "A Zeiss patent claiming an EUV projection optical unit of image-side aperture at least 0.4 with eight mirrors and an overall reflectivity above 7 percent. It is this chapter's reason to count eight projection mirrors, not six, in the light chain. The chain's own eight mirrors at 67 percent pass only 4.06 percent, below the patent's claimed 7, so the source is printed on both.",
   "src": "US Patent 10,558,026, ‘Projection optical unit for imaging an object field into an image field’, https://patents.google.com/patent/US10558026"
  }
 }
