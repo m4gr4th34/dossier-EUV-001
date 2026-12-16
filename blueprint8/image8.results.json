@@ -1,0 +1,239 @@
+{
+ "blur_judged_nm": 3.35,
+ "by_width": {
+  "10.0": {
+   "1.4": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 3.13
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   },
+   "1.77": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 2.3
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   },
+   "2.0": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 1.67
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   }
+  },
+  "11.0": {
+   "1.4": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 3.6
+    },
+    "range_grid_edge": false,
+    "range_nm": 84
+   },
+   "1.77": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 2.69
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   },
+   "2.0": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 2.06
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   }
+  },
+  "12.0": {
+   "1.4": {
+    "for_fifth": {
+     "grid_edge": true,
+     "nm": 4.0
+    },
+    "range_grid_edge": false,
+    "range_nm": 138
+   },
+   "1.77": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 3.09
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   },
+   "2.0": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 2.43
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   }
+  },
+  "13.0": {
+   "1.4": {
+    "for_fifth": {
+     "grid_edge": true,
+     "nm": 4.0
+    },
+    "range_grid_edge": true,
+    "range_nm": 160
+   },
+   "1.77": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 3.46
+    },
+    "range_grid_edge": false,
+    "range_nm": 68
+   },
+   "2.0": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 2.82
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   }
+  },
+  "8.0": {
+   "1.4": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 2.11
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   },
+   "1.77": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 1.22
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   },
+   "2.0": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": null
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   }
+  },
+  "9.0": {
+   "1.4": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 2.72
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   },
+   "1.77": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 1.86
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   },
+   "2.0": {
+    "for_fifth": {
+     "grid_edge": false,
+     "nm": 1.25
+    },
+    "range_grid_edge": false,
+    "range_nm": 0
+   }
+  }
+ },
+ "eight": {
+  "1.4": {
+   "for_any_focus": {
+    "grid_edge": false,
+    "nm": 2.49
+   },
+   "for_fifth": {
+    "grid_edge": false,
+    "nm": 2.11
+   },
+   "for_need": {
+    "grid_edge": false,
+    "nm": 2.21
+   },
+   "for_unscaled": {
+    "grid_edge": false,
+    "nm": 0.81
+   },
+   "range_at_best_blur_nm": 0
+  },
+  "1.77": {
+   "for_any_focus": {
+    "grid_edge": false,
+    "nm": 1.74
+   },
+   "for_fifth": {
+    "grid_edge": false,
+    "nm": 1.22
+   },
+   "for_need": {
+    "grid_edge": false,
+    "nm": 1.35
+   },
+   "for_unscaled": {
+    "grid_edge": false,
+    "nm": null
+   },
+   "range_at_best_blur_nm": 0
+  },
+  "2.0": {
+   "for_any_focus": {
+    "grid_edge": false,
+    "nm": 0.99
+   },
+   "for_fifth": {
+    "grid_edge": false,
+    "nm": null
+   },
+   "for_need": {
+    "grid_edge": false,
+    "nm": 0.53
+   },
+   "for_unscaled": {
+    "grid_edge": false,
+    "nm": null
+   },
+   "range_at_best_blur_nm": 0
+  }
+ },
+ "fifth_nm": 37.0,
+ "finest_for_fifth_at_best_blur": {
+  "1.4": 11.0,
+  "1.77": 13.0,
+  "2.0": null
+ },
+ "finest_for_unscaled_at_best_blur": {
+  "1.4": 11.0,
+  "1.77": null,
+  "2.0": null
+ },
+ "grid": {
+  "blur_edge_nm": 4.0,
+  "focus_edge_nm": 160.0
+ },
+ "need_nm": 29.0,
+ "script_sha256": "fb274a61f902db68982c837074a9f89ef03d082e4738dd2f227348e3c177653e",
+ "unscaled_nm": 80.0,
+ "validation_ok": true
+}

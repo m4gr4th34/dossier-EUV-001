@@ -9,7 +9,7 @@ active: dossier.html
     <span class="chip"><span class="dot t"></span>claims&nbsp;<b>10 surveyed</b></span>
     <span class="chip"><span class="dot v"></span>forecasts&nbsp;<b>5 (all signposted)</b></span>
     <span class="chip"><span class="dot g"></span>citations&nbsp;<b>26 verified · 3 flagged · 92 reported</b></span>
-    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>182 resolved · 224 open</b></span>
+    <span class="chip"><span class="dot o"></span>red team&nbsp;<b>183 resolved · 226 open</b></span>
   </div>
 
 <section>
@@ -2061,6 +2061,21 @@ active: dossier.html
   <details class="finding resolved">
     <summary><span class="tag res">RESOLVED</span>Chapter 4: two drafting catches before any figure was written down</summary>
     <div class="body">light13.py's functions bind the rating, dose and light chain as default arguments at import, so constants swapped in later were ignored: the first budget run used Chapter 3's rating, dose and six-mirror chain. Checks 4 and 2 of budget8.py caught both; the script now passes them explicitly. Ledger row V5.</div>
+  </details>
+
+  <details class="finding resolved">
+    <summary><span class="tag res">RESOLVED</span>Chapter 4: version 0.2 answers the first review's 16 findings</summary>
+    <div class="body">The time model is calibrated on two of the maker's EXE:5200B figures (3.51 W delivered at the wafer, 3.00 s a wafer outside the scans), with the reported 8g / 32g stage accelerations; the source is no longer stated as a requirement; one rule for the heat rows and zones; the budget sized on the tighter overlay reading (one table 0.622 nm); unlike layers scored against the fifth; readings counted at every wafer; heat computed at this load on stand-in mirrors; 37 nm for a fifth on focus; grid edges marked; a bisection in place of a coarse grid. Version 0.1 kept under History in SPEC8.md. Ledger rows V8-V12.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 4, version 0.2: the budgets keep a fifth only at a design point nothing published reaches</summary>
+    <div class="body">With every cost counted, the design needs 6.79 W at the wafer at the end of mirror life (the maker's machine delivers about 3.51 W by this chapter's calibration), 78 readings before each lot and 8 at every wafer, heat rows at 0.182 of the 17 nm machine's, and a source of 1322-3320 W depending on an unpublished share; on the 17 nm machine's mirrors as a stand-in, the wavefront budget comes to 0.347 nm against 0.30 at this load; unlike layers exceed the one-table target. Ledger row V10.</div>
+  </details>
+
+  <details class="finding">
+    <summary><span class="tag open">OPEN</span>Chapter 4, version 0.2: the image of 8 nm lines is undetermined</summary>
+    <div class="body">At the best calibrated published blur, 3.35 nm, 8 nm lines hold no focus at any bar; imec printed them, which in this model needs a blur at or below 2.49 nm. A fifth over 29 nm (37 nm) needs 1.22 nm at the middle bar or 2.11 nm at the lowest. Ledger row V9.</div>
   </details>
 </section>
 

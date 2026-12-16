@@ -1,0 +1,489 @@
+{
+ "cases": {
+  "0.7 nm read as one table": {
+   "below_converged": true,
+   "binding": "scale across the scan",
+   "ceiling_W": {
+    "end_of_life": 6.745,
+    "fresh": 7.686
+   },
+   "costs_s": {
+    "a table slot idling a lot (worst listed)": [
+     3.17,
+     10.71
+    ],
+    "lots falling well": [
+     2.07,
+     9.61
+    ]
+   },
+   "dose_window_ms": [
+    4.78,
+    2.41
+   ],
+   "gap_vs_inferred_1p36": 2.76,
+   "heat": {
+    "carried_W": 152.3,
+    "hottest_K": 138.7,
+    "level": 5.912,
+    "tightest": "M1",
+    "trim_mK": 14.0,
+    "wavefront_nm": 0.3444,
+    "zone_mW_asked": 0.369,
+    "zone_mW_to_hold_17nm_rows": 1.0,
+    "zone_percent_17nm": 0.01
+   },
+   "heat_q": 0.22,
+   "iterations": [
+    {
+     "alike": [
+      1.268,
+      1.328
+     ],
+     "binding": "scale across the scan",
+     "ceiling_W": 6.0,
+     "heat_core_nm": 0.09,
+     "heat_factor": 3.554,
+     "next_ceiling_W": 6.517,
+     "readings_before_lot": 71,
+     "readings_each_wafer": 8,
+     "scale_allotted_nm": 0.185,
+     "share": 0.4218,
+     "unlike": [
+      1.354,
+      1.392
+     ]
+    },
+    {
+     "alike": [
+      1.269,
+      1.331
+     ],
+     "binding": "scale across the scan",
+     "ceiling_W": 6.517,
+     "heat_core_nm": 0.098,
+     "heat_factor": 3.86,
+     "next_ceiling_W": 6.666,
+     "readings_before_lot": 75,
+     "readings_each_wafer": 8,
+     "scale_allotted_nm": 0.186,
+     "share": 0.4208,
+     "unlike": [
+      1.359,
+      1.396
+     ]
+    },
+    {
+     "alike": [
+      1.269,
+      1.332
+     ],
+     "binding": "scale across the scan",
+     "ceiling_W": 6.666,
+     "heat_core_nm": 0.1,
+     "heat_factor": 3.948,
+     "next_ceiling_W": 6.705,
+     "readings_before_lot": 76,
+     "readings_each_wafer": 8,
+     "scale_allotted_nm": 0.186,
+     "share": 0.4205,
+     "unlike": [
+      1.36,
+      1.397
+     ]
+    },
+    {
+     "alike": [
+      1.269,
+      1.332
+     ],
+     "binding": "scale across the scan",
+     "ceiling_W": 6.705,
+     "heat_core_nm": 0.101,
+     "heat_factor": 3.971,
+     "next_ceiling_W": 6.745,
+     "readings_before_lot": 77,
+     "readings_each_wafer": 8,
+     "scale_allotted_nm": 0.186,
+     "share": 0.4205,
+     "unlike": [
+      1.36,
+      1.397
+     ]
+    },
+    {
+     "alike": [
+      1.269,
+      1.332
+     ],
+     "binding": "scale across the scan",
+     "ceiling_W": 6.745,
+     "heat_core_nm": 0.101,
+     "heat_factor": 3.995,
+     "next_ceiling_W": 6.745,
+     "readings_before_lot": 77,
+     "readings_each_wafer": 8,
+     "scale_allotted_nm": 0.186,
+     "share": 0.4204,
+     "unlike": [
+      1.361,
+      1.397
+     ]
+    }
+   ],
+   "laser_kW": {
+    "chain": 283.8,
+    "maker_share_if_600W": 113.0
+   },
+   "mask_m_s": [
+    1.67,
+    3.32
+   ],
+   "needed_W": {
+    "a table slot idling a lot (worst listed)": [
+     2.72,
+     5.396
+    ],
+    "lots falling well": [
+     2.558,
+     4.589
+    ]
+   },
+   "one_reading_nm": 0.492,
+   "overlay": {
+    "alike": [
+     0.533,
+     0.56
+    ],
+    "heat_factor": 3.995,
+    "heat_per_watt": 0.0925,
+    "heat_rows_of_ch2": 0.369,
+    "mask_height_of_ch2": 0.327,
+    "other_table": [
+     0.55,
+     0.576
+    ],
+    "other_target": 0.64,
+    "others_of_ch2": 0.4204,
+    "room_for_fixed_nm": 0.0,
+    "share": 0.4204,
+    "share_for_pair_with_p90": 0.3929,
+    "unlike": [
+     0.572,
+     0.587
+    ]
+   },
+   "pulses_50kHz": [
+    239,
+    120
+   ],
+   "readings_before_lot": 77,
+   "readings_each_wafer": 8,
+   "source_W": {
+    "chain": 3300,
+    "maker_share_if_600W": 1314
+   },
+   "spare_worst": [
+    20.0,
+    59.7
+   ],
+   "speed_m_s": [
+    0.209,
+    0.415
+   ],
+   "target": 0.56,
+   "tried": [
+    [
+     1.0,
+     false,
+     "heat: the heat part of the cross-scan scale row exceeds that row's whole allotment"
+    ],
+    [
+     0.5,
+     false,
+     "heat: the heat part of the cross-scan scale row exceeds that row's whole allotment"
+    ],
+    [
+     0.25,
+     false,
+     "time: the readings leave too little time for the scans at any power"
+    ],
+    [
+     0.125,
+     true,
+     null
+    ],
+    [
+     0.188,
+     true,
+     null
+    ],
+    [
+     0.219,
+     true,
+     null
+    ],
+    [
+     0.234,
+     false,
+     "time: the readings leave too little time for the scans at any power"
+    ],
+    [
+     0.227,
+     true,
+     null
+    ],
+    [
+     0.22,
+     true,
+     null
+    ],
+    [
+     0.21,
+     true,
+     null
+    ]
+   ]
+  },
+  "tighter: 0.7 nm read as matched, one table 0.62 nm": {
+   "below_converged": true,
+   "binding": "scale across the scan",
+   "ceiling_W": {
+    "end_of_life": 6.785,
+    "fresh": 7.732
+   },
+   "costs_s": {
+    "a table slot idling a lot (worst listed)": [
+     3.18,
+     10.74
+    ],
+    "lots falling well": [
+     2.08,
+     9.64
+    ]
+   },
+   "dose_window_ms": [
+    4.78,
+    2.39
+   ],
+   "gap_vs_inferred_1p36": 2.79,
+   "heat": {
+    "carried_W": 153.2,
+    "hottest_K": 139.5,
+    "level": 5.948,
+    "tightest": "M1",
+    "trim_mK": 14.0,
+    "wavefront_nm": 0.3466,
+    "zone_mW_asked": 0.182,
+    "zone_mW_to_hold_17nm_rows": 1.0,
+    "zone_percent_17nm": 0.01
+   },
+   "heat_q": 0.12,
+   "iterations": [
+    {
+     "alike": [
+      1.264,
+      1.315
+     ],
+     "binding": "scale across the scan",
+     "ceiling_W": 6.0,
+     "heat_core_nm": 0.049,
+     "heat_factor": 3.554,
+     "next_ceiling_W": 6.705,
+     "readings_before_lot": 76,
+     "readings_each_wafer": 8,
+     "scale_allotted_nm": 0.164,
+     "share": 0.3785,
+     "unlike": [
+      1.335,
+      1.377
+     ]
+    },
+    {
+     "alike": [
+      1.264,
+      1.316
+     ],
+     "binding": "scale across the scan",
+     "ceiling_W": 6.705,
+     "heat_core_nm": 0.055,
+     "heat_factor": 3.971,
+     "next_ceiling_W": 6.785,
+     "readings_before_lot": 78,
+     "readings_each_wafer": 8,
+     "scale_allotted_nm": 0.164,
+     "share": 0.378,
+     "unlike": [
+      1.337,
+      1.379
+     ]
+    },
+    {
+     "alike": [
+      1.264,
+      1.316
+     ],
+     "binding": "scale across the scan",
+     "ceiling_W": 6.785,
+     "heat_core_nm": 0.056,
+     "heat_factor": 4.019,
+     "next_ceiling_W": 6.785,
+     "readings_before_lot": 78,
+     "readings_each_wafer": 8,
+     "scale_allotted_nm": 0.164,
+     "share": 0.378,
+     "unlike": [
+      1.337,
+      1.38
+     ]
+    }
+   ],
+   "laser_kW": {
+    "chain": 285.5,
+    "maker_share_if_600W": 113.7
+   },
+   "mask_m_s": [
+    1.67,
+    3.34
+   ],
+   "needed_W": {
+    "a table slot idling a lot (worst listed)": [
+     2.721,
+     5.428
+    ],
+    "lots falling well": [
+     2.559,
+     4.608
+    ]
+   },
+   "one_reading_nm": 0.488,
+   "overlay": {
+    "alike": [
+     0.478,
+     0.498
+    ],
+    "heat_factor": 4.019,
+    "heat_per_watt": 0.0454,
+    "heat_rows_of_ch2": 0.182,
+    "mask_height_of_ch2": 0.294,
+    "other_table": [
+     0.493,
+     0.512
+    ],
+    "other_target": 0.64,
+    "others_of_ch2": 0.378,
+    "room_for_fixed_nm": 0.0,
+    "share": 0.378,
+    "share_for_pair_with_p90": 0.3518,
+    "unlike": [
+     0.506,
+     0.521
+    ]
+   },
+   "pulses_50kHz": [
+    239,
+    120
+   ],
+   "readings_before_lot": 78,
+   "readings_each_wafer": 8,
+   "source_W": {
+    "chain": 3320,
+    "maker_share_if_600W": 1322
+   },
+   "spare_worst": [
+    20.0,
+    59.9
+   ],
+   "speed_m_s": [
+    0.209,
+    0.418
+   ],
+   "target": 0.4976,
+   "tried": [
+    [
+     1.0,
+     false,
+     "heat: the heat part of the cross-scan scale row exceeds that row's whole allotment"
+    ],
+    [
+     0.5,
+     false,
+     "heat: the heat part of the cross-scan scale row exceeds that row's whole allotment"
+    ],
+    [
+     0.25,
+     false,
+     "time: the readings leave too little time for the scans at any power"
+    ],
+    [
+     0.125,
+     true,
+     null
+    ],
+    [
+     0.188,
+     false,
+     "time: the readings leave too little time for the scans at any power"
+    ],
+    [
+     0.157,
+     false,
+     "time: the readings leave too little time for the scans at any power"
+    ],
+    [
+     0.141,
+     false,
+     "time: the readings leave too little time for the scans at any power"
+    ],
+    [
+     0.133,
+     false,
+     "time: the readings leave too little time for the scans at any power"
+    ],
+    [
+     0.12,
+     true,
+     null
+    ],
+    [
+     0.11,
+     true,
+     null
+    ]
+   ]
+  }
+ },
+ "design_case": "tighter: 0.7 nm read as matched, one table 0.62 nm",
+ "maker": {
+  "chain_share_percent": 0.2329,
+  "fitted_overhead_per_field_s": 0.0157,
+  "mask_m_s_at_50": 2.16,
+  "old_model_step_s": 0.0621,
+  "overhead_s": 3.0,
+  "points": [
+   {
+    "dose_mJ": 50.0,
+    "source": "EXE:5200B product page, 50 mJ/cm2",
+    "wph": 175.0
+   },
+   {
+    "dose_mJ": 30.0,
+    "source": "2023 roadmap slide, dose not stated, read as 30 mJ/cm2",
+    "wph": 220.0
+   }
+  ],
+  "scan_accel_m_s2": 39.2,
+  "share_if_600W_percent": 0.585,
+  "speed_m_s_at_50": 0.27,
+  "wafer_W": 3.509,
+  "wafer_accel_m_s2": 78.5
+ },
+ "scan_length_mm": 20.98,
+ "script_sha256": "d7418e23c48470c3b52a215076b95aad17af2be592c99a2bacf69bdeb9769bd4",
+ "targets": {
+  "matched": 0.8,
+  "one_if_matched": 0.622,
+  "one_if_one": 0.7
+ },
+ "validation_ok": true
+}

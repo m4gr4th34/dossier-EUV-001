@@ -1002,15 +1002,19 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Second rung: one reading of 1.36 nm against 0.596 nm needed is 2.28 times too coarse
 - [PASS] Second rung: a three-dimensional diffusion length of 9.5 nm is about 5.5 nm along one axis
 - [PASS] Third rung: Chapter 3's 80 nm of focus scaled by (0.33/0.55)^2 is about 29 nm
-- [PASS] Third rung: 29 nm of focus with a fifth to spare asks about 36 nm
+- [PASS] Third rung: 29 nm of focus with a fifth to spare asks 36.25 nm, so 37 nm on a 1 nm grid
 - [PASS] Third rung: three quarters of the maker's 175 wafers an hour is about 131
 - [PASS] Third rung: 0.7 nm overlay with a fifth to spare is 0.56 nm
 - [PASS] Third rung: two more mirrors at 67% leave about 0.45 of the light
-- [PASS] Third rung: a 4690 W source at the 2019 ratio of 21.5 kW of laser per 250 W asks about 403 kW of laser
-- [PASS] Third rung: a wafer table at 80 m/s2 puts an 8x mask table at 640 m/s2
+- [PASS] Third rung, version 0.1 (withdrawn as a requirement): a 4690 W source at the 2019 ratio of 21.5 kW of laser per 250 W asks about 403 kW of laser
+- [PASS] Third rung, version 0.1 (withdrawn): a wafer table at 80 m/s2 puts an 8x mask table at 640 m/s2
+- [PASS] Third rung: the reticle stage's reported 32g is about 39 m/s2 at the wafer through an 8x reduction
+- [PASS] Third rung: 0.7 nm read as matched, times the NXE:3800E's 0.8 / 0.9, is about 0.62 nm on one table
+- [PASS] Third rung: 0.622 nm with a fifth to spare is about 0.498 nm
+- [PASS] Third rung: 3.51 W at the wafer from a 600 W source is a share of about 0.585%
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 979 checks · 979 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 983 checks · 983 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 
