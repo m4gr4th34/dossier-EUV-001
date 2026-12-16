@@ -1014,9 +1014,14 @@ Results from `verification/verify_numbers.py` — the same checks the in-page co
 - [PASS] Third rung: 3.51 W at the wafer from a 600 W source is a share of about 0.585%
 - [PASS] Third rung: the same source on eight mirrors at 7% instead of 0.67^8 (4.06%) falls to about 58% of it
 - [PASS] Third rung: 37 nm of focus over a 29 nm need keeps about 21.6% to spare
+- [PASS] Third rung: a 26 mm step at 8g, speeding up and slowing down, takes about 36.4 ms
+- [PASS] Third rung: the mask-height factor across the scan (4x) is twice the one along it (8x), 1.558
+- [PASS] Third rung: 0.498 nm is about 29% tighter than the 0.7 nm reported
+- [PASS] Third rung: a 0.30 nm wavefront budget with a fifth to spare is 0.24 nm
+- [PASS] Third rung: 4.98 W at the wafer from a 600 W source is a share of about 0.83%
 - [PASS] Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay
 
-**TOTAL: 985 checks · 985 pass · 0 fail** — All checks pass — the survey is internally consistent.
+**TOTAL: 990 checks · 990 pass · 0 fail** — All checks pass — the survey is internally consistent.
 
 **CHAPTER 1 · THE ANATOMY OF A SPECIFICATION**
 

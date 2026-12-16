@@ -6075,6 +6075,36 @@
     "hi": 21.7
    },
    {
+    "label": "Third rung: a 26 mm step at 8g, speeding up and slowing down, takes about 36.4 ms",
+    "expr": "2 * sqrt(0.026 / (8 * 9.81)) * 1000",
+    "lo": 36.3,
+    "hi": 36.5
+   },
+   {
+    "label": "Third rung: the mask-height factor across the scan (4x) is twice the one along it (8x), 1.558",
+    "expr": "2 * 0.779",
+    "lo": 1.557,
+    "hi": 1.559
+   },
+   {
+    "label": "Third rung: 0.498 nm is about 29% tighter than the 0.7 nm reported",
+    "expr": "100 * (1 - 0.498 / 0.7)",
+    "lo": 28.8,
+    "hi": 28.9
+   },
+   {
+    "label": "Third rung: a 0.30 nm wavefront budget with a fifth to spare is 0.24 nm",
+    "expr": "0.30 * (1 - 0.2)",
+    "lo": 0.239,
+    "hi": 0.241
+   },
+   {
+    "label": "Third rung: 4.98 W at the wafer from a 600 W source is a share of about 0.83%",
+    "expr": "100 * 4.98 / 600",
+    "lo": 0.829,
+    "hi": 0.831
+   },
+   {
     "label": "Sandbox: a three-quarter-power law means 2.5 times the corrections per halving of overlay",
     "expr": "2 ** (4 / 3)",
     "lo": 2.5,

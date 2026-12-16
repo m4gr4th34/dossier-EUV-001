@@ -1,0 +1,38 @@
+{
+ "agree": {
+  "ceiling_eol_016_W": true,
+  "ceiling_eol_084_W": true,
+  "ceiling_eol_inside_W": true,
+  "fit_220_at_20mJ_with_step_W": true,
+  "mask_height_across_factor": true,
+  "overhead_s": true,
+  "readings_084": true,
+  "source_share_084_W": true,
+  "unlike_along_nm": true,
+  "wafer_W": true,
+  "wafer_W_with_step": true,
+  "wavefront_084_nm": true,
+  "wavefront_lower_016_nm": true,
+  "wavefront_lower_inside_nm": true
+ },
+ "compared": 14,
+ "mine": {
+  "ceiling_eol_016_W": 3.39,
+  "ceiling_eol_084_W": 6.87,
+  "ceiling_eol_inside_W": 3.09,
+  "fit_220_at_20mJ_with_step_W": 4.89,
+  "mask_height_across_factor": 1.5578,
+  "overhead_s": 3.0048,
+  "readings_084": 80,
+  "source_share_084_W": 1338,
+  "unlike_along_nm": 0.522,
+  "wafer_W": 3.5094,
+  "wafer_W_with_step": 4.98,
+  "wavefront_084_nm": 0.3524,
+  "wavefront_lower_016_nm": 0.2445,
+  "wavefront_lower_inside_nm": 0.2419
+ },
+ "of": 14,
+ "script_sha256": "29971dfd188cba4b2fe63c7d4219cdfbf4bd34f3f4c29f41484f931354f63f8f",
+ "validation_ok": true
+}

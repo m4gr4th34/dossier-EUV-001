@@ -1,0 +1,58 @@
+{
+ "wafer_W": {
+  "referee": 3.512,
+  "document": 3.51
+ },
+ "overhead_s": {
+  "referee": 3.0,
+  "document": 3.0
+ },
+ "ceiling_eol_inside_W": {
+  "referee": 3.09,
+  "document": 3.09
+ },
+ "ceiling_eol_016_W": {
+  "referee": 3.4,
+  "document": 3.39
+ },
+ "ceiling_eol_084_W": {
+  "referee": 6.869,
+  "document": 6.87
+ },
+ "source_share_084_W": {
+  "referee": 1338,
+  "document": 1338
+ },
+ "readings_084": {
+  "referee": 80,
+  "document": 80
+ },
+ "unlike_along_nm": {
+  "referee": 0.522,
+  "document": 0.522
+ },
+ "wafer_W_with_step": {
+  "referee": 4.98,
+  "document": 3.51
+ },
+ "fit_220_at_20mJ_with_step_W": {
+  "referee": 4.89,
+  "document": null
+ },
+ "wavefront_lower_inside_nm": {
+  "referee": 0.242,
+  "document": null
+ },
+ "wavefront_lower_016_nm": {
+  "referee": 0.245,
+  "document": null
+ },
+ "wavefront_084_nm": {
+  "referee": 0.352,
+  "document": 0.35
+ },
+ "mask_height_across_factor": {
+  "referee": 1.558,
+  "document": 0.779
+ }
+}

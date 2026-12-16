@@ -1986,6 +1986,17 @@ verification script, and its claim ledger all live here.
   32g); 'the tighter reading' of 0.7 nm. `V7` reruns 7 of 7. Kept AS REFEREED (SPEC8 section 0, page section 26, referee files in
   `blueprint8/referee/first_*`). **STOPPED: no chain running, nothing scheduled.** For the AUTHOR: whether to repair Chapter 4
   (calibrate the time model against the maker's throughput first) or leave it; plus the older open rulings.
+  **AUTHOR, 2026-12-15 16:06 PT: "repair it. if we're going to walk away, let's walk away, for now, with pristine work."** Done the
+  same day, in the session, nothing scheduled: v0.2 (repair8, image8; time model fitted to the maker's 175 / 220 wph) FAILED a SECOND
+  pass (11 findings, 2 major; `V13` reruns 13/13); v0.3 (final8) FAILED a THIRD pass (10 findings, 1 major: the 26 mm step between
+  fields at 8g, 36.4 ms, was left out; `V19` reruns 14/14; referee files `blueprint8/referee/second_*`, `third_*`). **Version 0.4
+  (close8.py; `V16` the figures, `V18` the position) is CURRENT and UNREVIEWED**: fit with the step ~5.0 W at the wafer (4.15-5.74);
+  heat factor 0.28, no solution at 0.296 (the design sits at an edge); 4.59 / 9.89 W at 0.16 / 0.84 s a reading (end of mirror
+  life); no case keeps a fifth on the stand-in wavefront; unlike layers over 0.498 nm; image UNDETERMINED; 15 packages, none
+  designed. SPEC8.md keeps v0.3, v0.2, v0.1 as refereed under History (doc8: render_v01..render_v03 = the record, render = v0.4).
+  TRAP: Chapter 2's build_tests.py treats any token like `V17` in BLUEPRINT.md (block tags `<!-- V17 ... -->`) as a ledger id once
+  such a row exists - never give a ledger row the id V17 (or any id that appears as a tag in BLUEPRINT.md). **STOPPED again: no
+  chain running, nothing scheduled.**
   Overlay (older, 0.9 nm target): `E6`/`E7`/`E9`: three terms simulated, eight allowances; 0.90 nm against
   0.9 - does NOT close.
   Other: `G2` (measurement budgets), `G3` (OPEN-UNVERIFIED first-rung design

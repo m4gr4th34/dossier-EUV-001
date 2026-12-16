@@ -1,0 +1,138 @@
+{
+ "verdict": "version 0.3 FAILED",
+ "date": "2026-12-15",
+ "version": "0.3",
+ "scores": {
+  "P1": "NOT MET",
+  "P2": "NOT MET",
+  "P3": "NOT MET",
+  "P4": "NOT MET",
+  "P5": "NOT MET",
+  "P6": "MET"
+ },
+ "grades": {
+  "major": 1,
+  "moderate": 3,
+  "minor": 6
+ },
+ "second_pass": [
+  {
+   "n": 1,
+   "status": "ANSWERED",
+   "note": "consistent booking; rerun 0.46 -> 6.869 W, 80/8; no solution at 0.47-0.70"
+  },
+  {
+   "n": 2,
+   "status": "PARTLY",
+   "note": "three reading costs; clash with maker's overhead settled by an assumed zero-cost case"
+  },
+  {
+   "n": 3,
+   "status": "PARTLY",
+   "note": "sensitivity printed but cross-scan step omitted; no-fit at 20 mJ is a model artifact; roadmap vs spec not discussed"
+  },
+  {
+   "n": 4,
+   "status": "ANSWERED",
+   "note": "two loads, range, EOL stated; status then overgeneralises"
+  },
+  {
+   "n": 5,
+   "status": "ANSWERED",
+   "note": "obscuration loss named"
+  },
+  {
+   "n": 6,
+   "status": "ANSWERED",
+   "note": "7% column and card"
+  },
+  {
+   "n": 7,
+   "status": "ANSWERED",
+   "note": "mixed calibration disclosed"
+  },
+  {
+   "n": 8,
+   "status": "ANSWERED",
+   "note": "author lists verified externally"
+  },
+  {
+   "n": 9,
+   "status": "ANSWERED",
+   "note": "EOL included said"
+  },
+  {
+   "n": 10,
+   "status": "PARTLY",
+   "note": "vanschoot2023 card still calls 0.8 nm the matched requirement"
+  },
+  {
+   "n": 11,
+   "status": "PARTLY",
+   "note": "ledger V9 still says none in the blur grid"
+  }
+ ],
+ "findings": [
+  {
+   "n": 1,
+   "grade": "major",
+   "finding": "Time model omits the 26 mm cross-scan step at 8g (36.4 ms > 13.8-19.5 ms reversal); with it the fit gives 4.98 W (4.26-5.75), 220 wph at 20 mJ fits (4.89 W), design ceilings 4.09/4.59/9.90 W; chain/patent sources and heat load rise 30-45%; step requirement unused",
+   "p": "P2,P3"
+  },
+  {
+   "n": 2,
+   "grade": "moderate",
+   "finding": "Wavefront 'exceeds 0.30 nm in every case' computed at 0.84 s only; lower load gives 0.242/0.245 nm at the faster cases; allowance 0.30 is Chapter 2's while chapter's optics use 0.21 nm",
+   "p": "P2,P3"
+  },
+  {
+   "n": 3,
+   "grade": "moderate",
+   "finding": "Headline zero-cost-readings case justified by 'as the maker's machine suggests', an unsupported inference; readings sized against a target 29% tighter than the maker's",
+   "p": "P2,P3"
+  },
+  {
+   "n": 4,
+   "grade": "minor",
+   "finding": "imec2024 cited for the 8 nm print (card says 10/16 nm lines); 175 wph attributed to product page which shows no number",
+   "p": "P3"
+  },
+  {
+   "n": 5,
+   "grade": "minor",
+   "finding": "vanschoot2023 card and ledger V9 out of date",
+   "p": "P3"
+  },
+  {
+   "n": 6,
+   "grade": "minor",
+   "finding": "Mask-height factor 0.779 applied across the scan where 4x reduction gives 1.558",
+   "p": "P2"
+  },
+  {
+   "n": 7,
+   "grade": "minor",
+   "finding": "Design point sits at a feasibility cliff (no solution at 0.47); unstated",
+   "p": "P3,P6"
+  },
+  {
+   "n": 8,
+   "grade": "moderate",
+   "finding": "Running-average reading scheme and its slow-frame condition not explained; dose package has no number",
+   "p": "P4,P6"
+  },
+  {
+   "n": 9,
+   "grade": "minor",
+   "finding": "26 mm slit, 1 mm strip, lot of 25, 0.316 nm not stated; 0.48 nm and 0.35 share hold only at 0.84 s; 'OR one reading' omits readings before a lot",
+   "p": "P3,P6"
+  },
+  {
+   "n": 10,
+   "grade": "minor",
+   "finding": "Page lead: 'answers every finding' and 'calibrated on the maker's machine' stated flatly",
+   "p": "P5"
+  }
+ ],
+ "wall": "Not a genuine wall as a whole: P1, P4 and the image rest on unpublished data; P3 and the time, light, heat and overlay parts of P2 are work within reach."
+}
